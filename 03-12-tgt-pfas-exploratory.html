@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BHAGIRATH DPR 03-12 &#8212; TGT-12 PFAS &#8212; Exploratory, Capped</title>
+<style>
+:root{
+  --bg:#050d08; --panel:#0a1811; --panel2:#0d1f15; --panel3:#081510;
+  --line:#1b3a28; --line2:#24503590;
+  --green:#6ee7a0; --green-dim:#3f9c68; --mint:#a9e9c2;
+  --gold:#d8b96a; --amber:#e0a44f; --cyan:#6fd4d0; --violet:#a894e0; --rose:#e08a8a;
+  --text:#c2d4c8; --muted:#7c9687; --faint:#55705f;
+  --mono:"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Helvetica Neue",Arial,"Segoe UI",sans-serif;font-size:13px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.sheet{max-width:1240px;margin:0 auto;padding:0 34px 70px}
+h1,h2,h3,h4,h5{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+a{color:var(--green);text-decoration:none;border-bottom:1px solid var(--line)}
+a:hover{border-bottom-color:var(--green)}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding:13px 0;margin-bottom:14px;font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--green-dim)}
+.topbar .dot{color:var(--green)} .topbar .r{color:var(--faint);text-align:right}
+.backnav{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:28px;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase}
+.backnav a{border:1px solid var(--line);background:var(--panel);border-radius:2px;padding:6px 10px;color:var(--muted)}
+.backnav a:hover{color:var(--green);border-color:var(--green-dim)}
+.backnav .pend{border:1px solid var(--line);background:var(--panel3);border-radius:2px;padding:6px 10px;color:var(--faint);opacity:.72}
+.backnav .pend:after{content:" \00B7 pending";color:var(--faint);letter-spacing:.1em}
+.pend-ref{color:var(--faint);border-bottom:1px dotted var(--line2);font-family:var(--mono);font-size:.94em}
+.pend-ref:after{content:"\00A0\00B7\00A0pend";font-size:.78em;letter-spacing:.08em;color:var(--faint);opacity:.8}
+.backnav a.home{color:var(--gold);border-color:#3d3217}
+
+.crumb{font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.crumb i{color:var(--faint);font-style:normal;padding:0 10px}
+.chapno{font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:.14em;margin-bottom:10px}
+h1.word{font-size:52px;line-height:1.04;letter-spacing:-.02em;color:var(--green);margin-bottom:10px}
+.doctitle{font-family:Georgia,serif;font-size:21px;color:var(--mint);margin:0 0 18px;line-height:1.35}
+.lede{font-size:15px;line-height:1.72;max-width:930px;margin-bottom:26px}
+.lede b{color:var(--mint);font-weight:600}
+.lede em{color:var(--gold);font-style:normal;font-weight:600}
+.lede code{font-family:var(--mono);font-size:12px;color:var(--cyan)}
+
+.strip{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);background:var(--panel);border-radius:3px;overflow:hidden;margin-bottom:30px}
+.strip div{padding:14px 15px;border-right:1px solid var(--line)}
+.strip div:last-child{border-right:0}
+.strip .k{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+.strip .v{font-size:13px;color:var(--mint);font-weight:600}
+.strip .v.g{color:var(--green)} .strip .v.gold{color:var(--gold)} .strip .v.cy{color:var(--cyan)} .strip .v.ro{color:var(--rose)}
+
+.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:30px}
+.nav a{display:block;border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:9px 11px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.nav a:hover{color:var(--green);background:var(--panel2);border-color:var(--green-dim)}
+.nav a span{display:block;font-family:var(--mono);font-size:8px;color:var(--faint);margin-bottom:3px}
+
+section{margin-bottom:44px;scroll-margin-top:16px}
+.shead{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:18px}
+.num{font-family:var(--mono);font-size:9px;color:var(--green);border:1px solid var(--line);border-radius:2px;padding:4px 7px;letter-spacing:.08em;white-space:nowrap}
+.shead h2{font-size:26px;color:var(--mint);letter-spacing:-.01em;flex:1}
+.tag{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.intro{max-width:1020px;margin-bottom:18px}
+.intro b{color:var(--mint);font-weight:600}
+.intro code{font-family:var(--mono);font-size:11px;color:var(--cyan)}
+h3.sub{font-size:16px;color:var(--mint);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line2)}
+
+.cards{display:grid;gap:12px}
+.m4{grid-template-columns:repeat(4,1fr)} .m3{grid-template-columns:repeat(3,1fr)} .m2{grid-template-columns:repeat(2,1fr)}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:15px 16px}
+.chip{display:inline-block;font-size:7.5px;letter-spacing:.17em;text-transform:uppercase;border:1px solid var(--line);border-radius:2px;padding:3px 7px;margin-bottom:10px;color:var(--green);background:#0e2418}
+.chip.gold{color:var(--gold);border-color:#3d3217;background:#1c1609}
+.chip.cyan{color:var(--cyan);border-color:#17403e;background:#08201f}
+.chip.violet{color:var(--violet);border-color:#2e2545;background:#140f22}
+.chip.rose{color:var(--rose);border-color:#412424;background:#1e1010}
+.card h4{font-size:14.5px;color:var(--mint);margin-bottom:8px}
+.card p{font-size:11.2px;color:var(--muted);line-height:1.62}
+.card p+p{margin-top:8px}
+.card b{color:var(--text);font-weight:600}
+.card .hi{color:var(--green)}
+.card code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+
+.spec{list-style:none;margin-top:9px}
+.spec li{font-size:10.5px;color:var(--muted);line-height:1.55;padding:4px 0 4px 13px;border-top:1px solid var(--line2);position:relative}
+.spec li:first-child{border-top:0}
+.spec li:before{content:"\25B8";position:absolute;left:0;color:var(--green-dim);font-size:8px;top:5px}
+.spec li b{color:var(--text);font-weight:600}
+.spec li code{font-family:var(--mono);font-size:9.5px;color:var(--cyan)}
+
+table{width:100%;border-collapse:collapse;border:1px solid var(--line);background:var(--panel);border-radius:3px}
+th{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);text-align:left;padding:10px 12px;background:var(--panel2);border-bottom:1px solid var(--line);font-weight:400}
+td{padding:8px 12px;border-bottom:1px solid var(--line2);font-size:11.2px;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-family:var(--mono);font-size:10.6px;color:var(--mint)}
+th.n{text-align:right}
+td.c{text-align:center;font-family:var(--mono);font-size:10.4px;color:var(--cyan)}
+th.c{text-align:center}
+td.lab{color:var(--text)}
+td small{display:block;color:var(--faint);font-size:9.8px;margin-top:3px;line-height:1.45}
+tr.total td{background:var(--panel2);color:var(--gold);font-weight:600;border-top:1px solid var(--line)}
+tr.total td.n{color:var(--gold)}
+tr.sub td{background:var(--panel3);color:var(--mint);font-size:10.3px;letter-spacing:.06em;text-transform:uppercase}
+tr.sub td.n,tr.sub td.c{color:var(--mint)}
+tr.hard td{background:#140d0d}
+tr.ok td{background:#0c1d14}
+.pos{color:var(--green)} .neg{color:var(--rose)} .amb{color:var(--amber)}
+.mono{font-family:var(--mono);font-size:10.2px;color:var(--cyan)}
+.id{font-family:var(--mono);font-size:10px;color:var(--gold);white-space:nowrap}
+.vc{font-family:var(--mono);font-size:8.6px;letter-spacing:.08em;white-space:nowrap;text-transform:uppercase}
+.vc.v1{color:var(--cyan)} .vc.v2{color:var(--amber)} .vc.v3{color:var(--rose)}
+
+.note{border-left:2px solid var(--green-dim);background:#07140d;padding:11px 15px;margin-top:15px;font-size:10.5px;color:var(--muted);line-height:1.65}
+.note b{color:var(--mint);font-weight:600}
+.note code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+.note.warn{border-left-color:var(--amber)} .note.warn b{color:var(--amber)}
+.note.gold{border-left-color:var(--gold)} .note.gold b{color:var(--gold)}
+.note.rose{border-left-color:var(--rose)} .note.rose b{color:var(--rose)}
+.note.big{border-left-width:3px;font-size:11px;padding:14px 18px}
+
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}
+.two-eq{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+
+.eq{font-family:var(--mono);font-size:11px;color:var(--cyan);background:var(--panel3);border:1px solid var(--line);border-radius:3px;padding:11px 13px;margin:11px 0;overflow-x:auto;line-height:1.85;white-space:pre}
+.eq i{color:var(--mint);font-style:normal}
+.eq span.cm{color:var(--faint)}
+.eq b{color:var(--gold);font-weight:400}
+.eq u{color:var(--rose);text-decoration:none}
+
+.sources{font-size:9px;color:var(--faint);line-height:1.75;border-top:1px solid var(--line);padding-top:16px;margin-top:40px}
+.sources b{color:var(--muted);font-weight:600}
+.authorblock{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;
+  border:1px solid var(--line);border-left:2px solid var(--gold);background:var(--panel);
+  border-radius:3px;padding:18px 22px;margin-top:26px}
+.authorblock .a-k{font-size:7.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.authorblock .a-n{font-family:Georgia,serif;font-size:19px;color:var(--mint);margin-bottom:5px}
+.authorblock .a-d{font-size:11px;color:var(--muted);line-height:1.6}
+.authorblock .a-e{display:inline-block;margin-top:7px;font-size:11px;color:var(--green)}
+.authorblock .a-r{text-align:right}
+@media (max-width:1000px){.authorblock .a-r{text-align:left}}
+.foot{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:20px;padding-top:14px;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.foot .r{color:var(--gold)}
+
+@media (max-width:1100px){
+  .strip,.m4,.m3,.m2,.two,.two-eq,.nav{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr!important}
+  h1.word{font-size:34px}
+  .sheet{padding:0 18px 50px}
+  table{font-size:10px}
+}
+@media print{body{background:#fff} section{break-inside:avoid}}
+</style>
+<body>
+<div class="sheet">
+
+<div class="topbar">
+  <span><span class="dot">&#9679;</span> &nbsp;Detailed Project Report &middot; Volume III &middot; Dossier 12 &mdash; final</span>
+  <span class="r">BGH-DPR-03-12 &middot; Rev 1.0 &middot; Confidential</span>
+</div>
+
+<div class="backnav">
+  <a class="home" href="index.html">&larr; Master Index</a>
+  <a href="03-11-tgt-pet-hydrolase.html">&larr; 03-11 TGT-11 Polyesters</a>
+  <a href="03-07-tgt-triazine-dehalogenase.html">03-07 &sect;3.2 The Fluorine Boundary</a>
+  <a href="03-08-tgt-pharma-amr.html">03-08 &sect;6 One Threshold</a>
+  <a href="03-00-target-portfolio.html">03-00 &sect;3 PT-3 &amp; SPEC-171</a>
+  <span class="pend">04-01 Directed Evolution &rarr;</span>
+</div>
+
+<div class="crumb">BHAGIRATH <i>/</i> &#2349;&#2327;&#2368;&#2352;&#2341; <i>/</i> Volume III &mdash; Target Dossiers &middot; The Enzyme Development Core</div>
+<div class="chapno">DOSSIER 03-12 &middot; TGT-12 &middot; CLOSES VOLUME III</div>
+<h1 class="word">PFAS &mdash;<br>Exploratory, Capped</h1>
+<div class="doctitle">The one entry the register governs completely &mdash; route closed, capped below two per cent, &ldquo;not a deliverable&rdquo; in those words &mdash; and the one thing it requires and does not have: a stated falsifier and a date</div>
+
+<p class="lede">
+<b>Nothing in this dossier claims, implies or pursues a deployable capability against perfluorinated
+pollutants.</b>
+<a href="00-01-executive-summary.html"><code>Vol 0-01</code></a> &sect;5 states that <b>no enzyme is known to
+mineralise these compounds at practical rates</b>;
+<a href="03-00-target-portfolio.html"><code>Vol III-00</code></a> &sect;5.1 records the buyer gate as <b>none</b>
+and the route gate as <b>closed</b>, failing <i>&ldquo;two gates independently&rdquo;</i>; and Rev 1.1 capped the
+target below two per cent with a hard kill-gate and the phrase <b>&ldquo;not a deliverable&rdquo;</b>.
+<span class="hi"><b>That is the most complete governance any entry in this register carries, and this dossier does
+not disturb any of it.</b></span>
+<br><br>
+<b>What the register requires and does not have is one thing.</b> <code>Vol III-00</code> &sect;3 defines the
+<code>PT-3</code> tier as carrying <i>&ldquo;a hard cap and a hard kill-gate <b>with a stated falsifier and a
+date</b>&rdquo;</i>. <b>No falsifier is stated and no date is set.</b> &sect;7 produces both, and &sect;4 supplies
+the arithmetic that gives the falsifier its only possible measurement basis.
+<br><br>
+<span class="hi"><b>Because the gating question has an answer, and the answer explains the format.</b></span>
+<i>&ldquo;Is measurable, stoichiometric fluoride release achievable at all?&rdquo;</i> &mdash; <b>at bench, in a
+fluoride-free defined medium at milligram-per-litre loading, easily: about 6.9 mg/L of fluoride from 10 mg/L of a
+long-chain perfluoroalkyl acid.</b> <b>In any real water, never:</b> a microgram per litre of the same compound
+releases <b>0.68 &micro;g/L of fluoride against a natural groundwater background of 0.1 to 1.5 mg/L</b> &mdash;
+<span class="hi">a signal thirty to seventy times below the precision of any routine method. <b>So
+&ldquo;bench exploration only&rdquo; is not caution. It is a measurement constraint, and the register gave the
+restriction without the arithmetic.</b></span>
+<br><br>
+And &sect;5 finds the one place a closed gate can be reopened as a specification. <b>The route is closed because
+there is no sort-compatible readout &mdash; and the concentration arithmetic permits one.</b>
+<span class="hi">A hundred-picolitre droplet at bench loading would carry of order <b>360 &micro;M of
+fluoride</b>, which is well within reach of a selective probe. <b>The obstacle is probe chemistry in aqueous
+medium, not sensitivity</b> &mdash; which turns a closed gate into a specified work item with a number on it.</span>
+</p>
+
+<div class="strip">
+  <div><div class="k">Tier</div><div class="v ro">PT-3</div></div>
+  <div><div class="k">Cap</div><div class="v gold">&lt;2% &middot; fixed Rev 1.1</div></div>
+  <div><div class="k">Gates Failed</div><div class="v ro">Two, independently</div></div>
+  <div><div class="k">Status</div><div class="v ro">Not a deliverable</div></div>
+  <div><div class="k">Produced</div><div class="v cy">Falsifier &amp; date</div></div>
+  <div><div class="k">Raised</div><div class="v ro">7 findings &middot; 12 hard</div></div>
+</div>
+
+<div class="nav">
+  <a href="#s1"><span>1</span>Opening Conditions</a>
+  <a href="#s2"><span>2</span>The Gating Question</a>
+  <a href="#s3"><span>3</span>What Is Known</a>
+  <a href="#s4"><span>4</span>The Arithmetic</a>
+  <a href="#s5"><span>5</span>The Readout</a>
+  <a href="#s6"><span>6</span>Two Hazards</a>
+  <a href="#s7"><span>7</span>Falsifier &amp; Date</a>
+  <a href="#s8"><span>8</span>Option Value</a>
+  <a href="#s9"><span>9</span>Findings</a>
+  <a href="#s10"><span>10</span>Volume III Closed</a>
+</div>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <div class="shead"><span class="num">1</span><h2>Opening Conditions</h2><span class="tag">D1 to D4 &middot; The Most Completely Governed Entry In The Register</span></div>
+
+  <h3 class="sub">1.1 &mdash; D1 &middot; Gates, and what the register already did</h3>
+  <table>
+    <tr><th style="width:13%">Gate</th><th class="c" style="width:17%">Status</th><th style="width:19%">Route</th><th>Evidence and dependency</th></tr>
+    <tr class="hard"><td class="lab"><b>Buyer</b></td><td class="c neg"><b>None</b></td><td class="lab">&mdash;</td><td><b>Recorded without qualification in three places.</b> <span class="hi">And unlike <code>TGT-08</code> and <code>TGT-11</code>, which also read <i>none</i>, this one is not accompanied by a patent or strategic position &mdash; <code>Vol III-00</code> &sect;3's tier definition says the return is <i>&ldquo;nothing. Explicitly not a deliverable&rdquo;</i></span></td></tr>
+    <tr><td class="lab">Access</td><td class="c amb"><b>Open &mdash; unassessed</b></td><td class="lab">&mdash;</td><td><code>RV-12</code>, <code>RV-14</code>. <b>The twelfth consecutive target whose access cell reads <i>open</i> rather than <i>passed</i></b> &mdash; <code>Vol III-00</code> &sect;5.1's own note that <i>&ldquo;the portfolio's access position is unassessed, not satisfied&rdquo;</i></td></tr>
+    <tr class="hard"><td class="lab"><b>Route</b></td><td class="c neg"><b>CLOSED</b></td><td class="lab"><code>RT-4</code> &mdash; selection-first, pipeline inverted</td><td><b>The only closed route gate in the register.</b> <code>Vol III-00</code> &sect;4: <i>&ldquo;closed until a readout exists. <code>TGT-12</code>: no family signature and, for defluorination, no established sort-compatible readout&rdquo;</i>. <span class="hi"><b>Both discovery routes fail: no family signature closes the sequence route, no readout closes the functional one</b> &mdash; and &sect;5 finds the second of those is a probe-chemistry problem with a quantified target rather than an impossibility</span></td></tr>
+    <tr class="total"><td><b>Tier</b></td><td class="c neg"><b>PT-3</b></td><td colspan="2"><b><i>&ldquo;Two gates fail independently &hellip; Rev 1.1: capped below 2%, hard kill-gate, &lsquo;not a deliverable&rsquo;.&rdquo;</i></b> <span class="hi">The tier definition requires <b>a hard cap and a hard kill-gate <i>with a stated falsifier and a date</i></b>, and permits the gate to be <b>passed or stopped but not re-scoped</b> &mdash; because <i>&ldquo;a target that fails two gates and is permitted to re-scope on failure is a target with no kill-gate at all, which defeats the cap&rdquo;</i></span></td></tr>
+  </table>
+
+  <h3 class="sub">1.2 &mdash; D2 &middot; No allocation, declared</h3>
+  <table>
+    <tr><th style="width:13%">Spec</th><th style="width:23%">Status as published</th><th class="c" style="width:11%">This dossier</th><th>Note</th></tr>
+    <tr class="ok"><td class="id"><b>All of Section F</b></td><td class="lab"><b><i>&ldquo;n/a &hellip; bench exploration only &hellip; n/a &hellip; <code>PT-3</code>. <b>No allocation until a route opens</b>&rdquo;</i></b></td><td class="c pos"><b>Correct, entirely</b></td><td><b>The only target in the register with no specification allocated to it at all, and the allocation is correctly conditional on the route rather than on the science.</b> <span class="hi">A specification allocated to a target with no discovery route would be a specification nothing can be measured against &mdash; which is the defect twenty-one amendment windows have been finding, avoided here by refusing to allocate</span></td></tr>
+    <tr class="hard"><td class="id"><b>The falsifier</b></td><td class="lab"><b>Required by the <code>PT-3</code> definition and not stated</b></td><td class="c neg"><b>Produced &mdash; &sect;7</b></td><td><span class="hi"><b>The one thing the register requires of this entry and does not have.</b></span> <b>Third declared debt in the volume</b>, after <code>TGT-09</code>'s <code>GAP</code> and <code>TGT-11</code>'s owed rate basis &mdash; and the only one that is required by a specification rather than noted in passing</td></tr>
+    <tr class="hard"><td class="id"><b>The date</b></td><td class="lab"><b>Likewise required, likewise absent</b></td><td class="c neg"><b>Produced &mdash; &sect;7.2</b></td><td><b>And &sect;7.3 finds that a date is not sufficient on its own: <i>&ldquo;stopped but not re-scoped&rdquo;</i> leaves exactly one decision available, and that decision needs an expenditure trigger as well as a calendar</b></td></tr>
+    <tr class="total"><td class="id">SPEC-135</td><td class="lab">&ge;90% of mass accounted</td><td class="c neg"><b>Its extreme case</b></td><td><b>&sect;4.3: the analyte-to-background ratio here is of order 10<sup>&#8315;4</sup>, against M5's 0.02 and M4's 1.33</b> &mdash; <span class="hi">so the span of this uniform hard threshold across the register is <b>five orders of magnitude, plus a target where it closes absolutely because chromium is an element</b></span>. <code>Vol III-08</code> &sect;9.4's per-matrix finding, at its limit</td></tr>
+  </table>
+
+  <h3 class="sub">1.3 &mdash; D3 &middot; The kill-gate, which is the whole dossier</h3>
+  <div class="note warn">
+    <b>This is the only target in the volume whose kill-gate cannot be written as a re-scope, and the register says
+    why in terms.</b> <span class="hi">Four of the eleven dossiers before this one resolved a problem by narrowing
+    or re-aiming a target &mdash; <code>TGT-01</code> to residual-COD polishing, <code>TGT-04</code> into two
+    chemistries, <code>TGT-05</code> onto a strippable cathode, <code>TGT-10</code> onto the sidestream.
+    <b><code>SPEC-171</code> forbids that here, and the prohibition is correct: a target whose gating question asks
+    whether the chemistry exists cannot be re-scoped into one where it does.</b></span>
+    <b>So the kill-gate is the only instrument available, and writing it precisely is this dossier's
+    deliverable.</b> &sect;7.
+  </div>
+
+  <div class="note warn">
+    <b>D4 &middot; Phase 4, science risk <b>Frontier</b> &mdash; a rating no other target carries, above the
+    <i>High</i> of <code>TGT-08</code> and <code>TGT-11</code>.</b> <span class="hi">The register created a fourth
+    level of its own risk scale for this one entry, which is the same move it made with the internal buyer gate for
+    <code>TGT-09</code> and the <code>PT-2</code> tier for <code>TGT-08</code>: <b>when this register met a case its
+    categories did not fit, it made a category. Twenty-one windows of findings have not superseded one of
+    them.</b></span>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <div class="shead"><span class="num">2</span><h2>The Gating Question</h2><span class="tag">The Only One In Section E That Asks Whether The Chemistry Exists</span></div>
+
+  <p class="intro">
+    <b><i>&ldquo;Is measurable, stoichiometric fluoride release achievable at all?&rdquo;</i></b>
+    &mdash; three load-bearing words, and each of them is doing different work.
+  </p>
+
+  <table>
+    <tr><th style="width:21%">Word</th><th class="c" style="width:15%">What it excludes</th><th>Assessment</th></tr>
+    <tr class="ok"><td class="lab"><b>&ldquo;stoichiometric&rdquo;</b></td><td class="c pos"><b>Partial defluorination</b></td><td><b>Fluoride release on its own is not evidence of destruction &mdash; it is evidence that <i>some</i> carbon&ndash;fluorine bonds were cleaved, and the remainder may be a shorter fluorinated compound that is itself regulated.</b> <span class="hi">Requiring the fluoride to account for the parent's whole fluorine inventory is the difference between a result and an artefact, and &sect;6.2 finds it is also the difference between a solution and a worse problem</span></td></tr>
+    <tr class="hard"><td class="lab"><b>&ldquo;measurable&rdquo;</b></td><td class="c neg"><b>Field concentrations, entirely</b></td><td><b>&sect;4: at a microgram per litre of parent the fluoride signal is 0.68 &micro;g/L against a natural background of 0.1 to 1.5 mg/L.</b> <span class="hi"><b>Thirty to seventy times below the precision of any routine method</b> &mdash; so the word <i>measurable</i> silently restricts the whole question to a defined medium at elevated loading, <b>which is exactly the format the register declared and did not justify</b></span></td></tr>
+    <tr class="ok"><td class="lab"><b>&ldquo;at all&rdquo;</b></td><td class="c pos"><b>Any pretence of a rate</b></td><td><b>No other gating question in Section E asks whether its chemistry is achievable rather than affordable, tractable or attributable.</b> <span class="hi">It is the correct question for a target <code>Vol 0-01</code> &sect;5 introduces with <i>&ldquo;no enzyme is known to mineralise PFAS at practical rates&rdquo;</i></span></td></tr>
+    <tr class="total"><td colspan="3"><b>And the eleventh distinct outcome from the drafting rule, which is the last one this volume will produce.</b> <span class="hi"><b>The question answers <i>yes at bench and no in the field</i>, and the split is a property of the measurement rather than of the chemistry</b> &mdash; so answering it does not open the gate, it <i>explains the format</i>. The only gating question in the register whose answer justifies a restriction already in place</span></td></tr>
+  </table>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <div class="shead"><span class="num">3</span><h2>What Is Known</h2><span class="tag">And The Boundary A Neighbouring Dossier Required</span></div>
+
+  <h3 class="sub">3.1 &mdash; Why the bond is the problem, stated once</h3>
+  <ul class="spec">
+    <li><b>The carbon&ndash;fluorine bond is the strongest single bond carbon forms</b>, and in a perfluoroalkyl
+    chain there is nothing else to attack: <b>no carbon&ndash;hydrogen bond anywhere</b> for an oxidant to abstract,
+    a fluorine shell that shields the backbone sterically, and <b>carbons made electron-poor by that shell, so
+    that they resist nucleophilic attack and oxidation alike</b></li>
+    <li><b>Reductive defluorination is documented in narrow contexts</b> &mdash; particular unsaturated fluorinated
+    compounds, and certain trifluoromethyl groups, by cobalamin-dependent reductive dehalogenases &mdash;
+    <b>and not on saturated perfluoroalkyl chains</b>, which is the compound class that matters</li>
+    <li><b>Fluoroacetate dehalogenase cleaves one activated carbon&ndash;fluorine bond</b> on a carbon oriented and
+    activated by an adjacent carboxylate, which
+    <a href="03-07-tgt-triazine-dehalogenase.html"><code>Vol III-07</code></a> &sect;3.2 established is separated
+    from this problem by a very large margin</li>
+    <li class="hard"><b>And the one thing biology reliably does to this compound class is the wrong thing.</b>
+    <span class="hi"><b>Polyfluorinated precursors carry at least one carbon&ndash;hydrogen bond, so ordinary
+    oxidative metabolism transforms them &mdash; and what it produces is the terminal perfluoroalkyl acid.</b>
+    Biological transformation of this family is well established, and its product is the regulated
+    compound</span> &mdash; &sect;6.2</li>
+  </ul>
+
+  <div class="note rose">
+    <b>So the enzyme classes Section E names act on substrates <i>adjacent</i> to the problem rather than on the
+    problem, and the register says so in its own words:</b> <code>Vol 0-01</code> &sect;5 introduces this entry with
+    <b><i>&ldquo;no enzyme is known to mineralise PFAS at practical rates&rdquo;</i></b>.
+    <span class="hi"><b>Nothing in this dossier revises that.</b></span>
+  </div>
+
+  <h3 class="sub">3.2 &mdash; Reconciling this entry with the boundary <code>Vol III-07</code> required</h3>
+  <div class="note gold big">
+    <b><a href="03-07-tgt-triazine-dehalogenase.html"><code>Vol III-07</code></a> &sect;9.1 required the register to
+    state that no capability against perfluorinated or polyfluorinated persistent pollutants is claimed, implied or
+    pursued &mdash; because an accurate enzyme list in <i>that</i> target invited the inference. This entry pursues
+    exactly that subject.</b>
+    <br><br>
+    <span class="hi"><b>They are not in conflict, and the distinction is the whole point of the
+    <code>PT-3</code> tier.</b> A denial of capability and a declaration of an open question are different
+    statements. <b>What would create a conflict is any presentation that lets this entry's existence imply a
+    capability in <code>TGT-07</code>, or lets either imply a deployable technology.</b></span>
+    <br><br>
+    <b>And the register anticipated that too.</b> <code>Vol III-00</code> &sect;3's tier definition states this
+    target's return as <b><i>&ldquo;scientific interest and option value, said in those words&rdquo;</i></b>
+    &mdash; a requirement about <i>phrasing</i>, in a specification register, written before any dossier
+    existed.
+    <br><br>
+    <b>Which makes three instances of one problem, and three is the point at which a rule is adopted.</b>
+    <span class="hi"><code>Vol III-07</code> &sect;9.1's fluorine boundary, <code>Vol III-11</code> &sect;9.7's
+    <i>&ldquo;micro/nanoplastics&rdquo;</i> frontier label, and this entry's subject heading are all
+    <b>true entries that invite a capability inference the chemistry does not support</b> &mdash; and the
+    no-inferred-capability rule <code>Vol III-07</code> proposed from one instance should now be adopted, exactly as
+    <code>Vol III-09</code> &sect;9.4 argued for the scaffold declaration on its second.</span>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <div class="shead"><span class="num">4</span><h2>The Arithmetic</h2><span class="tag">Why &ldquo;Bench Exploration Only&rdquo; Is A Measurement Constraint</span></div>
+
+  <div class="eq">
+<span class="cm">Taking a long-chain perfluoroalkyl carboxylic acid, C&#8328;HF&#8321;&#8325;O&#8322;, molar mass 414, fifteen
+fluorines. Complete defluorination releases all fifteen as fluoride.</span>
+
+<span class="cm">FIELD &mdash; a contaminated plume at 1 &micro;g/L:</span>
+
+  parent    1 &micro;g/L  &rarr;  2.42 nmol/L
+  fluoride  &times;15      &rarr;  36.2 nmol/L  =  <b>0.69 &micro;g/L</b>
+
+  natural groundwater fluoride background      =  <b>100 to 1,500 &micro;g/L</b>
+  routine determination, ~3% of reading        =  3 to 45 &micro;g/L of noise
+  <u>signal sits 4 to 65 times BELOW the noise, depending on background</u>
+
+<span class="cm">and at a surface-water concentration of 10 ng/L, four hundred to six
+thousand times below it.</span>
+
+<span class="cm">BENCH &mdash; a defined, fluoride-free medium at 10 mg/L:</span>
+
+  parent   10 mg/L  &rarr;  24.2 &micro;mol/L
+  fluoride  &times;15     &rarr;  362 &micro;mol/L  =  <b>6.9 mg/L</b>
+  <u>trivially measurable against a fluoride-free blank</u>
+  </div>
+
+  <div class="note rose big">
+    <b>Four orders of magnitude separate the two cases in the measurand, and the separation is a property of the
+    measurement rather than of the chemistry.</b>
+    <br><br>
+    <span class="hi"><b>So <i>&ldquo;bench exploration only&rdquo;</i> is not caution and it is not a budget
+    decision. It is the only condition under which the gating question's own word &mdash; <i>measurable</i> &mdash;
+    can be satisfied.</b></span> <b>The register declared the restriction and did not give the arithmetic, and the
+    arithmetic is what makes the restriction defensible to anyone who asks why the work is not being done on real
+    water.</b>
+    <br><br>
+    <b>And it has a consequence beyond this target:</b> <span class="hi"><b>fluoride can never be the attribution
+    instrument for a field claim about this compound class</b>, by any method, at any sensitivity &mdash; because
+    the interference is not noise in the instrument but fluoride that is genuinely present in the water. <b>Any
+    field claim would have to rest on the parent's disappearance by mass spectrometry plus a closed fluorine
+    balance across identified products</b></span> &mdash; which is &sect;4.3.
+  </div>
+
+  <h3 class="sub">4.3 &mdash; Which puts <code>SPEC-135</code> at its limit</h3>
+  <table>
+    <tr><th style="width:17%">Matrix</th><th class="n" style="width:17%">Analyte</th><th class="n" style="width:17%">Background</th><th class="c" style="width:13%">Ratio</th><th>Assessment</th></tr>
+    <tr class="ok"><td class="lab">M3-H &middot; TGT-05</td><td class="n">Cr(VI) 25 mg/L</td><td class="n">&mdash;</td><td class="c pos"><b>Absolute</b></td><td>Chromium is an element and ICP-MS discriminates it completely</td></tr>
+    <tr><td class="lab">M4 &middot; TGT-07</td><td class="n">20 mg/L</td><td class="n">15 mg/L DOC</td><td class="c amb">1.33</td><td>The analyte exceeds its own background</td></tr>
+    <tr><td class="lab">M5 &middot; TGT-08</td><td class="n">200 &micro;g/L</td><td class="n">10 mg/L DOC</td><td class="c neg">0.02</td><td><code>Vol III-08</code> &sect;6.1 called this <i>&ldquo;hard but not impossible&rdquo;</i></td></tr>
+    <tr class="hard"><td class="lab"><b>PFAS &middot; TGT-12</b></td><td class="n neg"><b>1 &micro;g/L</b></td><td class="n neg"><b>~5 mg/L DOC</b></td><td class="c neg"><b>2&times;10<sup>&#8315;4</sup></b></td><td><b>A hundred times less favourable than the matrix <code>Vol III-08</code> already found the hardest</b></td></tr>
+    <tr class="total"><td colspan="5"><b>So one uniform hard threshold of &ge;90% mass accounting spans <b>nearly four orders of magnitude</b> between its worst and best organic cases, and then a target where it closes by construction because the analyte is an element.</b> <span class="hi"><code>Vol III-08</code> &sect;9.4 asked for the threshold to be declared per target against this ratio; <b>this is the case that makes the request unanswerable any other way</b></span></td></tr>
+  </table>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <div class="shead"><span class="num">5</span><h2>The Readout</h2><span class="tag">A Closed Gate, Reopened As A Specification</span></div>
+
+  <div class="eq">
+<span class="cm">RT-4 is "closed until a readout exists" because there is no sort-compatible
+assay for defluorination. Taking a hundred-picolitre droplet &mdash; the ordinary
+scale for droplet sorting &mdash; at the bench loading of section 4:</span>
+
+  fluoride concentration in the droplet  =  <b>362 &micro;mol/L</b>
+  absolute quantity in 100 pL            =  36 fmol
+
+<span class="cm">Concentration does not fall with droplet volume. Selective fluoride probes
+operate in the micromolar range.</span>
+
+  <u>&rarr; 362 &micro;M sits roughly two orders of magnitude ABOVE typical probe detection.
+     The obstacle is not sensitivity.</u>
+  </div>
+
+  <div class="note gold big">
+    <b>The obstacle is probe chemistry in water.</b>
+    <span class="hi">Selective fluoride recognition generally relies on fluoride's affinity for silicon or boron
+    &mdash; and <b>fluoride is strongly hydrated in aqueous medium, so the hydration enthalpy competes directly with
+    the probe's binding</b>. Many of the selective probes that work are organic-solvent chemistries.</span>
+    <br><br>
+    <b>Which converts a closed gate into a work item with numbers on it.</b> The readout specification:
+    <b>selective fluoride detection across roughly 10 to 400 &micro;mol/L in an aqueous droplet, against a
+    fluoride-free background, in a buffer the candidate catalyst tolerates, at sorting throughput.</b>
+    <br><br>
+    <span class="hi"><b>And that is what this target's option value consists of</b> &mdash; which
+    <code>Vol III-00</code> &sect;3 requires to be stated as <i>&ldquo;scientific interest and option value, said in
+    those words&rdquo;</i>. <b>A readout that detects fluoride in an aqueous droplet at those concentrations would
+    open <code>RT-4</code> for this target and would be useful well beyond it</b>, since every dehalogenase in
+    <code>TGT-07</code> releases a halide and <code>Vol III-07</code> &sect;7.2 found that target's own assay
+    buffered out of its own matrix.</span>
+    <br><br>
+    <b>Stated with its limit, because this is a <code>PT-3</code> entry:</b> <b>a readout specification is not a
+    readout.</b> Nothing here says one can be built, and the kill-gate of &sect;7 is written so that failing to
+    build one stops the target rather than extending it.
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <div class="shead"><span class="num">6</span><h2>Two Hazards</h2><span class="tag">One Flagged And Bounded &middot; One Unflagged And Not</span></div>
+
+  <h3 class="sub">6.1 &mdash; The flagged one is a laboratory requirement, not a deployment caveat</h3>
+  <div class="note warn">
+    <b>Section E and <code>Vol 0-01</code> &sect;5 both carry the note <i>&ldquo;released fluoride itself enters a
+    regulated parameter&rdquo;</i>, and the arithmetic of &sect;4 settles exactly where it bites.</b>
+    <br><br>
+    <b>At bench loading it is correct and material:</b> 6.9 mg/L of fluoride from 10 mg/L of parent is
+    <b>about four and a half times the drinking-water limit</b>, so <b>the laboratory's own effluent needs a
+    declared handling route</b> &mdash; which belongs with <span class="pend-ref">Vol IX-02</span>'s controlled-stock
+    machinery.
+    <br><br>
+    <b>At field concentrations it is negligible by three orders:</b> 0.69 &micro;g/L is under five hundredths of
+    one per cent of the same limit. <span class="hi"><b>So the note is right where the work will actually happen
+    and misleading if read as a deployment hazard &mdash; and since the format is bench-only, it is right where it
+    matters.</b> It should be labelled as a laboratory requirement, because as written it reads as a caveat about
+    a deployment that is not being proposed, which overstates this target's reach in the direction of making it
+    sound more consequential than it is.</span>
+  </div>
+
+  <h3 class="sub">6.2 &mdash; The unflagged one, and why the gating question's third word guards against it</h3>
+  <div class="note rose big">
+    <b>A perfluoroalkyl acid that is <i>partially</i> defluorinated becomes a shorter-chain perfluoroalkyl
+    acid.</b>
+    <br><br>
+    <span class="hi"><b>Short-chain acids are more mobile in water, sorb far less to solids, and are harder to
+    remove by the conventional methods &mdash; activated carbon works markedly better on long chains than on short
+    ones.</b> So partial success converts a less mobile regulated compound into a more mobile one, and does it at
+    the point where a fluoride measurement would read as encouraging.</span>
+    <br><br>
+    <b>Which is the fifth appearance of the pattern this volume opened with.</b>
+    <a href="03-02-tgt-azoreductase.html"><code>Vol III-02</code></a> found azo reduction producing aromatic
+    amines; <code>Vol III-06</code> found organophosphate hydrolysis producing regulated phenols;
+    <code>Vol III-07</code> found dechlorination stopping at a persistent hydroxy-triazine;
+    <code>Vol III-08</code> found partial antibiotic degradation moving a residual <i>into</i> the selective range.
+    <b>Five targets, five stages whose partial success makes the regulated harm worse, and the register named the
+    pattern on none of them.</b>
+    <br><br>
+    <b>And here the gating question already guards against it &mdash; which is why the word
+    <i>stoichiometric</i> is in it.</b> <span class="hi">Requiring the fluoride to account for the parent's whole
+    fluorine inventory excludes partial defluorination by construction. <b>But the requirement is stated and the
+    hazard is not</b>, so a reader who satisfies the criterion understands what is being asked and a reader who
+    partially satisfies it does not understand what they have made.</span>
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <div class="shead"><span class="num">7</span><h2>Falsifier and Date</h2><span class="tag">The One Thing The Register Requires Of This Entry And Does Not Have</span></div>
+
+  <h3 class="sub">7.1 &mdash; The falsifier</h3>
+  <div class="note rose big">
+    <b>Stated so that observing it stops the target:</b>
+    <br><br>
+    <span class="hi"><b>&ldquo;No candidate enzyme, variant or consortium, from any route, releases fluoride
+    stoichiometrically with the fluorine inventory of a declared perfluoroalkyl substrate &mdash; in a fluoride-free
+    defined medium, at a declared loading, within a declared mass-balance tolerance, and against both a
+    killed-catalyst and a no-catalyst control.&rdquo;</b></span>
+    <br><br>
+    <b>Every clause is load-bearing and each one closes a way the gate could otherwise be argued past.</b>
+  </div>
+
+  <table>
+    <tr><th style="width:27%">Clause</th><th>What it closes</th></tr>
+    <tr><td class="lab"><b>&ldquo;stoichiometrically with the fluorine inventory&rdquo;</b></td><td><b>&sect;6.2.</b> Partial defluorination releases fluoride and leaves a more mobile regulated compound, so <b>fluoride release alone would otherwise read as progress</b></td></tr>
+    <tr><td class="lab"><b>&ldquo;a declared perfluoroalkyl substrate&rdquo;</b></td><td><b>&sect;3.1.</b> <span class="hi">Excludes a polyfluorinated <i>precursor</i>, on which biology demonstrably works and whose transformation produces the terminal acid</b> &mdash; the single most available way to report a success that is not one</span></td></tr>
+    <tr><td class="lab"><b>&ldquo;fluoride-free defined medium, declared loading&rdquo;</b></td><td><b>&sect;4.</b> The only condition under which the measurement exists at all, and it keeps the claim inside the declared format</td></tr>
+    <tr><td class="lab"><b>&ldquo;declared mass-balance tolerance&rdquo;</b></td><td><b>Makes the criterion falsifiable rather than asymptotic.</b> Without a tolerance, &ldquo;stoichiometric&rdquo; is approached forever and never missed</td></tr>
+    <tr class="total"><td class="lab"><b>&ldquo;killed-catalyst and no-catalyst control&rdquo;</b></td><td><b><code>SPEC-140</code>'s control set, which applies here as everywhere</b> &mdash; fluoride can be released by hydrolysis and can be present in a reagent, <b>and this is the one target where a false positive would be most consequential and most quoted</b></td></tr>
+  </table>
+
+  <h3 class="sub">7.2 &mdash; The date</h3>
+  <div class="note gold">
+    <b>The date is the readout's date, because &sect;5 shows the readout is the only thing on the critical
+    path.</b> <span class="hi"><code>RT-4</code> is <i>&ldquo;closed until a readout exists&rdquo;</i>, and nothing
+    else on this target can begin until it does &mdash; <b>so a kill-gate dated to anything other than the readout
+    attempt is dated to an activity that cannot happen.</b></span>
+    <br><br>
+    <b>So: the gate fires at the earlier of (a) the readout specification of &sect;5 being unmet at a declared
+    date, or (b) the expenditure trigger of &sect;7.3</b> &mdash; and the falsifier of &sect;7.1 becomes testable
+    only if (a) is passed, which is the correct dependency and the reason the two must be written together.
+  </div>
+
+  <h3 class="sub">7.3 &mdash; And why a date alone would defeat the cap</h3>
+  <div class="note rose big">
+    <b><code>SPEC-171</code> forbids re-scoping a <code>PT-3</code> kill-gate and <code>Vol III-00</code> &sect;3
+    gives the reason in terms:</b> <i>&ldquo;a target that fails two gates and is permitted to re-scope on failure
+    is a target with no kill-gate at all, which defeats the cap&rdquo;</i>.
+    <br><br>
+    <span class="hi"><b>A date without an expenditure trigger permits exactly that defeat by a different
+    route.</b> &ldquo;Stopped but not re-scoped&rdquo; leaves precisely one decision available &mdash; and a
+    decision to stop cannot be made against a calendar alone, because a calendar can be extended by agreeing a new
+    one, and agreeing a new date on an unchanged target is a re-scope wearing different clothes.</span>
+    <br><br>
+    <b>So the two per cent cap must be declared as a <i>trigger</i> and not only as a ceiling: when cumulative
+    expenditure reaches it, the gate fires whatever the calendar says.</b>
+    <br><br>
+    <b>Which closes <code>SPEC-171</code>'s own argument rather than adding to it.</b> <span class="hi">The rule
+    was written to stop a capped target escaping its cap by redefinition; <b>this adds the one further condition
+    under which it cannot escape by extension either</b></span> &mdash; and it is the only governance addition this
+    dossier makes to an entry the register otherwise governs completely.
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <div class="shead"><span class="num">8</span><h2>Option Value</h2><span class="tag">What May Be Said, And What May Not</span></div>
+
+  <table>
+    <tr><th style="width:25%">Statement</th><th class="c" style="width:13%">Permitted</th><th>Basis</th></tr>
+    <tr class="ok"><td class="lab">&ldquo;Scientific interest and option value&rdquo;</td><td class="c pos"><b>Required wording</b></td><td><code>Vol III-00</code> &sect;3 states the return <b>in those words and requires them</b>. &sect;5 now gives the option value its content: <b>a quantified readout specification, useful beyond this target</b></td></tr>
+    <tr class="ok"><td class="lab">&ldquo;Bench exploration only&rdquo;</td><td class="c pos"><b>Yes, and now reasoned</b></td><td><b>&sect;4 supplies the arithmetic the register declared without</b></td></tr>
+    <tr class="hard"><td class="lab"><b>Any capability, rate, efficiency or removal figure</b></td><td class="c neg"><b>No</b></td><td><b><i>&ldquo;Not a deliverable&rdquo;</i>, and <code>Vol III-07</code> &sect;9.1's boundary, now adopted as a rule at &sect;3.2</b></td></tr>
+    <tr class="hard"><td class="lab"><b>Any revenue, allocation or capacity</b></td><td class="c neg"><b>No</b></td><td><b>The register allocates nothing: <i>&ldquo;no allocation until a route opens&rdquo;</i>.</b> <span class="hi">The same bar <code>Vol III-08</code> &sect;5.3 applies to <code>TGT-08</code>, here with the stronger ground that the route is closed rather than uncertain</span></td></tr>
+    <tr class="total"><td class="lab"><b>Any extension of the date without the trigger</b></td><td class="c neg"><b>No &mdash; &sect;7.3</b></td><td><b>A re-scope by another route, which <code>SPEC-171</code> forbids</b></td></tr>
+  </table>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+  <div class="shead"><span class="num">9</span><h2>Findings</h2><span class="tag">7 Raised &middot; 12 Hard Additions &middot; Running Total 179</span></div>
+
+  <table>
+    <tr><th style="width:5%">#</th><th style="width:27%">Finding</th><th class="c" style="width:9%">Class</th><th>Disposition</th></tr>
+    <tr class="hard"><td class="id"><b>9.1</b></td><td class="lab"><b>The <code>PT-3</code> definition requires &ldquo;a stated falsifier and a date&rdquo;. Neither exists.</b></td><td class="c neg"><b>Required instrument absent</b></td><td><b>&sect;7.1 and &sect;7.2 produce both.</b> <span class="hi">The third declared debt in the volume, after <code>TGT-09</code>'s <code>GAP</code> and <code>TGT-11</code>'s owed rate basis, <b>and the only one required by a specification rather than noted in passing</b></span>. <b>2 hard additions</b></td></tr>
+    <tr class="hard"><td class="id"><b>9.2</b></td><td class="lab"><b>The gating question answers yes at bench and no in the field, and the split is a measurement property &mdash; so the declared format is a constraint, not caution.</b></td><td class="c neg"><b>Declaration unreasoned</b></td><td><b>&sect;4: 0.69 &micro;g/L of fluoride against a 0.1 to 1.5 mg/L natural background, 4 to 65&times; below routine precision.</b> <span class="hi"><b>And the corollary: fluoride can never be the attribution instrument for a field claim on this compound class, at any sensitivity, because the interference is real fluoride and not instrument noise</b></span>. <b>2 hard</b></td></tr>
+    <tr class="hard"><td class="id"><b>9.3</b></td><td class="lab"><b>The closed route is closed on probe chemistry, not on sensitivity &mdash; and the specification can be written with numbers.</b></td><td class="c neg"><b>Closed gate, specifiable</b></td><td><b>&sect;5: a 100 pL droplet at bench loading carries ~362 &micro;M fluoride, two orders above typical probe detection.</b> <span class="hi">Specification: <b>selective fluoride detection across 10 to 400 &micro;mol/L in an aqueous droplet, fluoride-free background, catalyst-tolerant buffer, at sorting throughput</b> &mdash; and it would serve <code>TGT-07</code>'s halide-release assay too</span>. <b>2 hard</b></td></tr>
+    <tr class="hard"><td class="id"><b>9.4</b></td><td class="lab"><b>The flagged fluoride hazard is real at bench and negligible in the field by three orders; the hazard that is not flagged is the shorter-chain product.</b></td><td class="c neg"><b>Misplaced caveat &middot; unflagged hazard</b></td><td><b>&sect;6.1: 6.9 mg/L at bench against a 1.5 mg/L limit &mdash; a laboratory effluent requirement, mislabelled as a deployment caveat.</b> <span class="hi"><b>&sect;6.2: partial defluorination yields a shorter-chain regulated acid that is more mobile and harder to remove</b></span>. <b>2 hard</b></td></tr>
+    <tr class="hard"><td class="id"><b>9.5</b></td><td class="lab"><b>Biology already makes the terminal compounds from their precursors &mdash; so a hybrid aimed at precursors generates the regulated compound.</b></td><td class="c neg"><b>Mechanism inverted</b></td><td><b>&sect;3.1.</b> <span class="hi">Section E lists <i>&ldquo;enzymatic&ndash;AOP hybrids&rdquo;</i>; <b>the honest biological role in that hybrid is on precursors, and that role accelerates the problem unless coupled to something that destroys the terminal acid</b> &mdash; which the known destructive routes do at energy inputs orders of magnitude above any biological process</span>. <b>1 hard</b></td></tr>
+    <tr><td class="id"><b>9.6</b></td><td class="lab"><code>SPEC-135</code>'s &ge;90% mass-accounting threshold spans nearly four orders of magnitude across the portfolio, plus one target where it closes absolutely.</td><td class="c amb">Threshold span</td><td><b>&sect;4.3.</b> Analyte-to-background from <b>1.33</b> (M4) to <b>0.02</b> (M5) to <b>2&times;10<sup>&#8315;4</sup></b> here, and absolute for chromium. <b><code>Vol III-08</code> &sect;9.4's per-target declaration, at the case that makes it unanswerable any other way</b>. <b>1 hard</b></td></tr>
+    <tr class="hard"><td class="id"><b>9.7</b></td><td class="lab"><b>Seven declarations were proposed across the volume and none adopted; the no-inferred-capability rule reaches its third instance here and is adopted.</b></td><td class="c neg"><b>Volume-level backlog</b></td><td><b>&sect;3.2 and &sect;10.2.</b> <span class="hi">Adjacency, mechanism class, scaffold, unit, target class, growth-coupling and incumbent relation <b>all stand proposed and unadopted at the volume's close</b>, which is itself the fourth state of the standing conclusion operating at volume scale</span>. <b>2 hard</b></td></tr>
+    <tr class="total"><td colspan="2"><b>Total &mdash; this dossier</b></td><td class="c neg"><b>7 &middot; 12 hard</b></td><td><b>Running total across twenty-one amendment windows: 179</b></td></tr>
+  </table>
+
+  <div class="note gold big">
+    <b>And this dossier is the strongest confirmation of the standing conclusion that the volume could have
+    produced, because it is the entry best placed to break it.</b>
+    <br><br>
+    <span class="hi"><b>Every judgment in this entry was made and made correctly</b> &mdash; two gates failed and
+    recorded as failed, a fourth risk level created, a tier created, a hard cap, a re-scope prohibition with its
+    reasoning, <i>&ldquo;not a deliverable&rdquo;</i>, a required form of words, and no allocation at all. <b>The
+    one defect is that a judgment's own requirement &mdash; a falsifier and a date &mdash; was stated and never
+    met.</b></span>
+    <br><br>
+    <b>Which is the fourth state exactly:</b> <i>incomplete where a judgment was made and its consequences left
+    undrawn.</i> <b>Not the second state. No number was carried wrongly here, because no number was carried at
+    all.</b>
+  </div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <div class="shead"><span class="num">10</span><h2>Volume III Closed</h2><span class="tag">Twelve Dossiers &middot; Handover To Volume IV</span></div>
+
+  <h3 class="sub">10.1 &mdash; What this dossier hands forward</h3>
+  <ul class="spec">
+    <li class="hard"><b>To <span class="pend-ref">Vol IV-01</span> &mdash; the readout specification of &sect;5</b>, as a discovery-platform work item with numbers on it, <b>and the finding that it serves <code>TGT-07</code>'s halide-release assay as well</b></li>
+    <li class="hard"><b>To <span class="pend-ref">Vol IV-04</span> &mdash; the falsifier of &sect;7.1 as a screening criterion</b>, with its control set and its mass-balance tolerance to be declared</li>
+    <li class="hard"><b>To <span class="pend-ref">Vol VIII-01</span> &mdash; the expenditure trigger of &sect;7.3</b>, which is a governance instrument and not a laboratory one</li>
+    <li><b>To <span class="pend-ref">Vol IX-02</span> &mdash; the bench fluoride effluent of &sect;6.1</b>, at roughly 6.9 mg/L, needing a declared handling route</li>
+    <li><b>To <code>index.html</code> Section F &mdash; the no-inferred-capability rule adopted at &sect;3.2</b>, applying to <code>TGT-07</code>, <code>TGT-11</code> and <code>TGT-12</code> alike</li>
+  </ul>
+
+  <h3 class="sub">10.2 &mdash; The volume, stated once</h3>
+  <table>
+    <tr><th style="width:29%">What the volume established</th><th>Position at close</th></tr>
+    <tr><td class="lab"><b>Twelve targets, three tiers</b></td><td><b>Nine <code>PT-1</code>, two <code>PT-2</code>, one <code>PT-3</code>.</b> Two with no buyer and a patent or strategic position; one with no buyer and nothing; <b>one with a closed route</b></td></tr>
+    <tr class="hard"><td class="lab"><b>The standing conclusion, in four states</b></td><td><b>Strong wherever a judgment had to be made. Weak wherever a number had to be carried. Honest where a number could not yet be produced. Incomplete where a judgment was made and its consequences left undrawn.</b> <span class="hi"><b>Four targets were nominated across the volume to break it &mdash; <code>TGT-08</code>, <code>TGT-09</code>, <code>TGT-11</code> and now <code>TGT-12</code>. All four confirmed it</b>, and the last confirmed it as the fourth state on the entry that is otherwise governed completely</span></td></tr>
+    <tr><td class="lab">Six defect families</td><td><b><code>DR-1</code> declared denominator in six forms. <code>SPEC-139</code> applicability in four. Flattering artefacts in six kinds, every one reading favourably. Gating properties with no specification, five. One code covering several units of the science, five. Defective Rev 1.1 repairs, three &mdash; two of which reproduced their own error</b></td></tr>
+    <tr class="hard"><td class="lab"><b>Seven declarations proposed, none adopted</b></td><td><b>Adjacency (with relation kinds, directed edges and shared intermediates), mechanism class, scaffold, unit, target class, growth-coupling, incumbent relation.</b> <span class="hi"><b>Each was proposed from a case that needed it and each stands unadopted</b>, which is the volume's own instance of its fourth state. The eighth &mdash; no inferred capability &mdash; is adopted at &sect;3.2 on its third instance</span></td></tr>
+    <tr><td class="lab">Five deadline-bearing items</td><td><b><code>AQ-11</code> crosslinked aliquot, <code>AQ-3</code> SIP sizing, <code>G0-20</code> access authorisation, field Cr(VI) speciation, <code>CP-5</code> re-derivation.</b> <b>None has an amendment window, all remain open, and <code>Vol II-01</code>'s sampling design is closed</b></td></tr>
+    <tr class="total"><td class="lab"><b>And the organising fact</b></td><td><b>179 defects across twenty-one windows, <b>every one found by writing a chapter that depended on the register and not one by reviewing it</b>.</b> <span class="hi"><b>Twelve access cells still read <i>open</i> rather than <i>passed</i>, because <code>RV-12</code> and <code>RV-14</code> are unanswered &mdash; which is the single largest unresolved exposure the volume hands to Volume IV, and it is unchanged since <code>Vol II-07</code> raised it</b></span></td></tr>
+  </table>
+
+  <div class="note warn">
+    <b>Volume III is complete. <span class="pend-ref">Vol IV-01</span> opens the discovery platform with the twelve
+    portfolio entries, the eight declarations &mdash; seven owed and one adopted &mdash; the five deadline-bearing
+    items, and <code>RV-12</code> and <code>RV-14</code> still unanswered.</b>
+  </div>
+</section>
+
+<div class="authorblock">
+  <div class="ab-role">Prepared by</div>
+  <div class="ab-name">Sh. Mainaksh N P Singh</div>
+  <div class="ab-qual">M.Tech, National University of Singapore</div>
+  <div class="ab-mail"><a href="mailto:mainaksh@u.nus.edu">mainaksh@u.nus.edu</a></div>
+</div>
+
+<div class="foot">
+  <span>BGH-DPR-03-12 &middot; Rev 1.0 &middot; Volume III Dossier 12 of 12 &mdash; volume complete</span>
+  <span>Project BHAGIRATH &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Kannauj, Uttar Pradesh &middot; Confidential</span>
+</div>
+
+</div>
+</body>
+</html>
