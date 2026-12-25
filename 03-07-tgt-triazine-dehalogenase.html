@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BHAGIRATH DPR 03-07 &#8212; TGT-07 Triazine &amp; Haloalkane Pathways</title>
+<style>
+:root{
+  --bg:#050d08; --panel:#0a1811; --panel2:#0d1f15; --panel3:#081510;
+  --line:#1b3a28; --line2:#24503590;
+  --green:#6ee7a0; --green-dim:#3f9c68; --mint:#a9e9c2;
+  --gold:#d8b96a; --amber:#e0a44f; --cyan:#6fd4d0; --violet:#a894e0; --rose:#e08a8a;
+  --text:#c2d4c8; --muted:#7c9687; --faint:#55705f;
+  --mono:"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Helvetica Neue",Arial,"Segoe UI",sans-serif;font-size:13px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.sheet{max-width:1240px;margin:0 auto;padding:0 34px 70px}
+h1,h2,h3,h4,h5{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+a{color:var(--green);text-decoration:none;border-bottom:1px solid var(--line)}
+a:hover{border-bottom-color:var(--green)}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding:13px 0;margin-bottom:14px;font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--green-dim)}
+.topbar .dot{color:var(--green)} .topbar .r{color:var(--faint);text-align:right}
+.backnav{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:28px;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase}
+.backnav a{border:1px solid var(--line);background:var(--panel);border-radius:2px;padding:6px 10px;color:var(--muted)}
+.backnav a:hover{color:var(--green);border-color:var(--green-dim)}
+.backnav .pend{border:1px solid var(--line);background:var(--panel3);border-radius:2px;padding:6px 10px;color:var(--faint);opacity:.72}
+.backnav .pend:after{content:" \00B7 pending";color:var(--faint);letter-spacing:.1em}
+.pend-ref{color:var(--faint);border-bottom:1px dotted var(--line2);font-family:var(--mono);font-size:.94em}
+.pend-ref:after{content:"\00A0\00B7\00A0pend";font-size:.78em;letter-spacing:.08em;color:var(--faint);opacity:.8}
+.backnav a.home{color:var(--gold);border-color:#3d3217}
+
+.crumb{font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.crumb i{color:var(--faint);font-style:normal;padding:0 10px}
+.chapno{font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:.14em;margin-bottom:10px}
+h1.word{font-size:52px;line-height:1.04;letter-spacing:-.02em;color:var(--green);margin-bottom:10px}
+.doctitle{font-family:Georgia,serif;font-size:21px;color:var(--mint);margin:0 0 18px;line-height:1.35}
+.lede{font-size:15px;line-height:1.72;max-width:930px;margin-bottom:26px}
+.lede b{color:var(--mint);font-weight:600}
+.lede em{color:var(--gold);font-style:normal;font-weight:600}
+.lede code{font-family:var(--mono);font-size:12px;color:var(--cyan)}
+
+.strip{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);background:var(--panel);border-radius:3px;overflow:hidden;margin-bottom:30px}
+.strip div{padding:14px 15px;border-right:1px solid var(--line)}
+.strip div:last-child{border-right:0}
+.strip .k{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+.strip .v{font-size:13px;color:var(--mint);font-weight:600}
+.strip .v.g{color:var(--green)} .strip .v.gold{color:var(--gold)} .strip .v.cy{color:var(--cyan)} .strip .v.ro{color:var(--rose)}
+
+.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:30px}
+.nav a{display:block;border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:9px 11px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.nav a:hover{color:var(--green);background:var(--panel2);border-color:var(--green-dim)}
+.nav a span{display:block;font-family:var(--mono);font-size:8px;color:var(--faint);margin-bottom:3px}
+
+section{margin-bottom:44px;scroll-margin-top:16px}
+.shead{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:18px}
+.num{font-family:var(--mono);font-size:9px;color:var(--green);border:1px solid var(--line);border-radius:2px;padding:4px 7px;letter-spacing:.08em;white-space:nowrap}
+.shead h2{font-size:26px;color:var(--mint);letter-spacing:-.01em;flex:1}
+.tag{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.intro{max-width:1020px;margin-bottom:18px}
+.intro b{color:var(--mint);font-weight:600}
+.intro code{font-family:var(--mono);font-size:11px;color:var(--cyan)}
+h3.sub{font-size:16px;color:var(--mint);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line2)}
+
+.cards{display:grid;gap:12px}
+.m4{grid-template-columns:repeat(4,1fr)} .m3{grid-template-columns:repeat(3,1fr)} .m2{grid-template-columns:repeat(2,1fr)}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:15px 16px}
+.chip{display:inline-block;font-size:7.5px;letter-spacing:.17em;text-transform:uppercase;border:1px solid var(--line);border-radius:2px;padding:3px 7px;margin-bottom:10px;color:var(--green);background:#0e2418}
+.chip.gold{color:var(--gold);border-color:#3d3217;background:#1c1609}
+.chip.cyan{color:var(--cyan);border-color:#17403e;background:#08201f}
+.chip.violet{color:var(--violet);border-color:#2e2545;background:#140f22}
+.chip.rose{color:var(--rose);border-color:#412424;background:#1e1010}
+.card h4{font-size:14.5px;color:var(--mint);margin-bottom:8px}
+.card p{font-size:11.2px;color:var(--muted);line-height:1.62}
+.card p+p{margin-top:8px}
+.card b{color:var(--text);font-weight:600}
+.card .hi{color:var(--green)}
+.card code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+
+.spec{list-style:none;margin-top:9px}
+.spec li{font-size:10.5px;color:var(--muted);line-height:1.55;padding:4px 0 4px 13px;border-top:1px solid var(--line2);position:relative}
+.spec li:first-child{border-top:0}
+.spec li:before{content:"\25B8";position:absolute;left:0;color:var(--green-dim);font-size:8px;top:5px}
+.spec li b{color:var(--text);font-weight:600}
+.spec li code{font-family:var(--mono);font-size:9.5px;color:var(--cyan)}
+
+table{width:100%;border-collapse:collapse;border:1px solid var(--line);background:var(--panel);border-radius:3px}
+th{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);text-align:left;padding:10px 12px;background:var(--panel2);border-bottom:1px solid var(--line);font-weight:400}
+td{padding:8px 12px;border-bottom:1px solid var(--line2);font-size:11.2px;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-family:var(--mono);font-size:10.6px;color:var(--mint)}
+th.n{text-align:right}
+td.c{text-align:center;font-family:var(--mono);font-size:10.4px;color:var(--cyan)}
+th.c{text-align:center}
+td.lab{color:var(--text)}
+td small{display:block;color:var(--faint);font-size:9.8px;margin-top:3px;line-height:1.45}
+tr.total td{background:var(--panel2);color:var(--gold);font-weight:600;border-top:1px solid var(--line)}
+tr.total td.n{color:var(--gold)}
+tr.sub td{background:var(--panel3);color:var(--mint);font-size:10.3px;letter-spacing:.06em;text-transform:uppercase}
+tr.sub td.n,tr.sub td.c{color:var(--mint)}
+tr.hard td{background:#140d0d}
+tr.ok td{background:#0c1d14}
+.pos{color:var(--green)} .neg{color:var(--rose)} .amb{color:var(--amber)}
+.mono{font-family:var(--mono);font-size:10.2px;color:var(--cyan)}
+.id{font-family:var(--mono);font-size:10px;color:var(--gold);white-space:nowrap}
+.vc{font-family:var(--mono);font-size:8.6px;letter-spacing:.08em;white-space:nowrap;text-transform:uppercase}
+.vc.v1{color:var(--cyan)} .vc.v2{color:var(--amber)} .vc.v3{color:var(--rose)}
+
+.note{border-left:2px solid var(--green-dim);background:#07140d;padding:11px 15px;margin-top:15px;font-size:10.5px;color:var(--muted);line-height:1.65}
+.note b{color:var(--mint);font-weight:600}
+.note code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+.note.warn{border-left-color:var(--amber)} .note.warn b{color:var(--amber)}
+.note.gold{border-left-color:var(--gold)} .note.gold b{color:var(--gold)}
+.note.rose{border-left-color:var(--rose)} .note.rose b{color:var(--rose)}
+.note.big{border-left-width:3px;font-size:11px;padding:14px 18px}
+
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}
+.two-eq{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+
+.eq{font-family:var(--mono);font-size:11px;color:var(--cyan);background:var(--panel3);border:1px solid var(--line);border-radius:3px;padding:11px 13px;margin:11px 0;overflow-x:auto;line-height:1.85;white-space:pre}
+.eq i{color:var(--mint);font-style:normal}
+.eq span.cm{color:var(--faint)}
+.eq b{color:var(--gold);font-weight:400}
+.eq u{color:var(--rose);text-decoration:none}
+
+.sources{font-size:9px;color:var(--faint);line-height:1.75;border-top:1px solid var(--line);padding-top:16px;margin-top:40px}
+.sources b{color:var(--muted);font-weight:600}
+.authorblock{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;
+  border:1px solid var(--line);border-left:2px solid var(--gold);background:var(--panel);
+  border-radius:3px;padding:18px 22px;margin-top:26px}
+.authorblock .a-k{font-size:7.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.authorblock .a-n{font-family:Georgia,serif;font-size:19px;color:var(--mint);margin-bottom:5px}
+.authorblock .a-d{font-size:11px;color:var(--muted);line-height:1.6}
+.authorblock .a-e{display:inline-block;margin-top:7px;font-size:11px;color:var(--green)}
+.authorblock .a-r{text-align:right}
+@media (max-width:1000px){.authorblock .a-r{text-align:left}}
+.foot{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:20px;padding-top:14px;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.foot .r{color:var(--gold)}
+
+@media (max-width:1100px){
+  .strip,.m4,.m3,.m2,.two,.two-eq,.nav{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr!important}
+  h1.word{font-size:34px}
+  .sheet{padding:0 18px 50px}
+  table{font-size:10px}
+}
+@media print{body{background:#fff} section{break-inside:avoid}}
+</style>
+<body>
+<div class="sheet">
+
+<div class="topbar">
+  <span><span class="dot">&#9679;</span> &nbsp;Detailed Project Report &middot; Volume III &middot; Dossier 07</span>
+  <span class="r">BGH-DPR-03-07 &middot; Rev 1.0 &middot; Confidential</span>
+</div>
+
+<div class="backnav">
+  <a class="home" href="index.html">&larr; Master Index</a>
+  <a href="03-06-tgt-oph.html">&larr; 03-06 TGT-06 OPH</a>
+  <a href="02-03-assembly-binning-mags.html">02-03 &sect;4 Contiguity &amp; Linkage</a>
+  <a href="02-01-sampling-design.html">02-01 &sect;7 AQ-11</a>
+  <a href="03-00-target-portfolio.html">03-00 &sect;4 The Resource Modifier</a>
+  <span class="pend">03-08 TGT-08 Pharma &amp; AMR &rarr;</span>
+</div>
+
+<div class="crumb">BHAGIRATH <i>/</i> &#2349;&#2327;&#2368;&#2352;&#2341; <i>/</i> Volume III &mdash; Target Dossiers &middot; The Enzyme Development Core</div>
+<div class="chapno">DOSSIER 03-07 &middot; TGT-07</div>
+<h1 class="word">Triazine &amp;<br>Haloalkane Pathways</h1>
+<div class="doctitle">The first pathway target, carrying the sharpest gating question in the register and no specification able to express it &mdash; and one enzyme class whose presence invites a capability claim the chemistry does not support</div>
+
+<p class="lede">
+<b>Section E asks this target the best question in the register:</b>
+<i>&ldquo;Is the operon expressed stoichiometrically, or do intermediates accumulate?&rdquo;</i> It names the real
+failure mode of a multi-enzyme pathway directly, and <a href="03-00-target-portfolio.html"><code>Vol
+III-00</code></a> &sect;7 anticipated the structural consequence &mdash; <i>&ldquo;a pathway target, so the titre
+specification applies per enzyme and the rate specification to the whole&rdquo;</i>.
+<br><br>
+<b>&sect;4 finds that this is correct and cannot carry the question.</b> <span class="hi">Stoichiometric expression
+is a statement about <i>ratios between</i> enzymes, and a per-enzyme titre floor cannot express a ratio</span>
+&mdash; two enzymes can each satisfy <code>SPEC-105d</code> while the pathway stalls, and a fast enzyme needs less
+than the floor while a slow one needs more. <b>The quantity the gating question asks for is a capacity margin over
+the design flux at every step, and no specification in the register states one.</b>
+<br><br>
+<b>And &sect;3 raises something that belongs in a document other people will read.</b> Section E names
+<b>fluoroacetate dehalogenase, EC 3.8.1.3</b> among this target's enzyme classes. <span class="hi">That enzyme
+cleaves a carbon&ndash;fluorine bond, which makes its presence in a register readable as a capability against
+fluorinated persistent pollutants. It is not one</b> &mdash; cleaving an activated C&ndash;F bond adjacent to a
+carboxylate and cleaving C&ndash;F bonds in a perfluoroalkyl chain are separated by a very large margin, and this
+dossier states the boundary explicitly rather than leaving it to be inferred.</span>
+</p>
+
+<div class="strip">
+  <div><div class="k">Tier</div><div class="v g">PT-1</div></div>
+  <div><div class="k">Ceiling</div><div class="v gold">7% &middot; discounted</div></div>
+  <div><div class="k">Format</div><div class="v cy">Whole-cell pathway</div></div>
+  <div><div class="k">Chemistries</div><div class="v ro">Four &middot; three units</div></div>
+  <div><div class="k">Gating Question</div><div class="v ro">Unspecifiable as written</div></div>
+  <div><div class="k">Raised</div><div class="v ro">7 findings &middot; 1 new spec</div></div>
+</div>
+
+<div class="nav">
+  <a href="#s1"><span>1</span>Opening Conditions</a>
+  <a href="#s2"><span>2</span>The Gating Question</a>
+  <a href="#s3"><span>3</span>Four Chemistries</a>
+  <a href="#s4"><span>4</span>Ratios, Not Titres</a>
+  <a href="#s5"><span>5</span>The Endpoint</a>
+  <a href="#s6"><span>6</span>Where The Genes Are</a>
+  <a href="#s7"><span>7</span>The Ceiling Discount</a>
+  <a href="#s8"><span>8</span>Candidates &amp; Claims</a>
+  <a href="#s9"><span>9</span>Findings</a>
+  <a href="#s10"><span>10</span>Handover</a>
+</div>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <div class="shead"><span class="num">1</span><h2>Opening Conditions</h2><span class="tag">D1 to D4</span></div>
+
+  <h3 class="sub">1.1 &mdash; D1 &middot; Gates</h3>
+  <table>
+    <tr><th style="width:13%">Gate</th><th class="c" style="width:17%">Status</th><th style="width:19%">Route</th><th>Evidence and dependency</th></tr>
+    <tr class="hard"><td class="lab"><b>Buyer</b></td><td class="c neg"><b>Passed &mdash; B1</b><br><small>on the same unread fact</small></td><td class="lab">Regulatory obligation on pesticide residues</td><td><b>Identical to <code>TGT-06</code>'s position and for the same reason.</b> Section E carries the driver as <i>&ldquo;Moderate, pending <code>RV-07</code>&rdquo;</i>; <code>Vol I-04</code> states that <code>RV-07</code> <i>&ldquo;determines whether <code>TGT-06/07</code> has a compliance driver <b>or only a capability</b>&rdquo;</i>. <span class="hi">So the gate-sequencing finding of <code>Vol III-06</code> &sect;9.6 applies here unchanged, and <code>RV-07</code> should be resolved once for both targets rather than twice</span></td></tr>
+    <tr><td class="lab">Access</td><td class="c amb"><b>Open &mdash; unassessed</b></td><td class="lab">&mdash;</td><td><code>RV-12</code>, <code>RV-14</code>. <b>And &sect;6.3 finds a provenance wrinkle this target carries alone</b></td></tr>
+    <tr><td class="lab">Route</td><td class="c amb"><b>Open &mdash; RT-1</b></td><td class="lab">Mine, motif-validate, express</td><td><b>Open on three of the four chemistries and hardest on the one that matters most.</b> <span class="hi">&sect;6 finds the triazine genes are not contiguous in nature, so the sequence route must recover a pathway from a metagenome that will not assemble it on one contig</span></td></tr>
+    <tr class="total"><td><b>Tier</b></td><td class="c pos"><b>PT-1</b></td><td colspan="2"><b>Ceiling 7%, the lowest <code>PT-1</code> allocation, <i>&ldquo;discounted for shared infrastructure with <code>TGT-06</code> &mdash; the assay base is already paid for&rdquo;</i>.</b> <span class="hi">&sect;7 finds that discount to be the resource modifier <code>Vol III-00</code> &sect;4 explicitly rejected, applied with its sign reversed &mdash; and that the genuinely shared asset is a different one</span></td></tr>
+  </table>
+
+  <h3 class="sub">1.2 &mdash; D2 &middot; Specification allocation</h3>
+  <table>
+    <tr><th style="width:13%">Spec</th><th style="width:23%">Requirement</th><th class="c" style="width:11%">Fit</th><th>Note</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-105d</b></td><td class="lab">&ge;25% of total soluble protein, intracellular &mdash; <b>per enzyme</b>, per <code>Vol III-00</code> &sect;7</td><td class="c neg"><b>Cannot express a ratio</b></td><td><b>Six enzymes at 25% of total soluble protein each is 150% of the soluble proteome.</b> <span class="hi">Read as a floor it is arithmetically impossible for the operon; read as a per-enzyme target it says nothing about the balance between them, which is what the gating question asks</span> &mdash; &sect;4, &sect;9.2</td></tr>
+    <tr><td class="id">SPEC-114b</td><td class="lab"><i>q</i> &ge;0.8 g&middot;g DW&#8315;&sup1;&middot;h&#8315;&sup1; &mdash; <b>whole pathway</b></td><td class="c pos"><b>Correctly allocated</b></td><td><b><code>Vol III-00</code> &sect;7's reading is right: the rate applies to the pathway's throughput, not to any step.</b> <b>And <code>Vol III-05</code> &sect;9.2 withdrew this member from <code>TGT-05</code> over product occlusion</b>, which does not arise here &mdash; the products are soluble and assimilable</td></tr>
+    <tr class="hard"><td class="id"><b>SPEC-135</b></td><td class="lab">&ge;90% of mass accounted, non-target HRMS</td><td class="c pos"><b>A performance instrument here</b></td><td><span class="hi">On every other target this is a verification overhead. On a six-step pathway the mass balance <i>is</i> the intermediate profile, so <code>SPEC-135</code> measures the gating question directly</span> &mdash; the first target where the verification specification and the performance question coincide</td></tr>
+    <tr class="hard"><td class="id"><b>SPEC-106e</b></td><td class="lab">pH 6.5&ndash;8, &le;0.1% NaCl, humic present; &ge;60% retention</td><td class="c neg"><b>Cannot express product inhibition</b></td><td><b>For a dehalogenase the halide is the product.</b> <span class="hi">Chloride in the matrix is a thermodynamic and kinetic constraint on product release, not a protein-stability constraint &mdash; so a dehalogenase with flawless salt tolerance still slows in brine, and an activity-retention envelope cannot say so</span>. M4 at &le;0.1% is benign; M2 and M3 are not &mdash; &sect;9.7</td></tr>
+    <tr><td class="id">SPEC-182</td><td class="lab">Declared electron-transfer coupling where intermediates are more hazardous</td><td class="c amb"><b>Binds on the route not chosen</b></td><td><b>Every chemistry Section E names here is hydrolytic, so <code>SPEC-182</code> does not bind on this target as scoped</b> &mdash; which is the scope boundary <code>Vol III-06</code> &sect;10.1 expected it to have. <span class="hi">It binds hard on the <i>reductive</i> dehalogenation route the register did not choose, and nothing records that it was rejected or why</span> &mdash; &sect;9.7</td></tr>
+    <tr><td class="id">MR-06</td><td class="lab">Kinetics against measured free concentration; mandatory in M4</td><td class="c pos">Correct</td><td>Shared with <code>TGT-06</code>, and <code>Vol I-03</code>'s monthly free-fraction determination serves both</td></tr>
+    <tr class="total"><td class="id">SPEC-109</td><td class="lab">Metal-centre retention &mdash; as re-scoped by <code>Vol III-06</code> &sect;9.5</td><td class="c amb"><b>Two of four chemistries</b></td><td><b>The triazine chlorohydrolase carries a mononuclear metal centre and the ring-opening amidohydrolases carry metal centres; the dehalogenases carry none at all</b> &mdash; their catalysis is an aspartate nucleophile in an &alpha;/&beta;-hydrolase fold. <span class="hi">So the humic-chelation finding of <code>Vol III-06</code> &sect;6 applies to half this target and not the other half, under one envelope</span></td></tr>
+  </table>
+
+  <h3 class="sub">1.3 &mdash; D3 &middot; Kill-gates, per line</h3>
+  <table>
+    <tr><th style="width:11%">Line</th><th style="width:27%">Kill question</th><th class="c" style="width:11%">By</th><th>Pre-committed consequence</th></tr>
+    <tr class="hard"><td class="id"><b>A</b><br><small>triazine pathway</small></td><td class="lab"><b>Does the expressed pathway carry the design flux to its <i>declared endpoint</i> without accumulating any intermediate above the <code>SPEC-135</code> threshold?</b></td><td class="c" style="color:var(--rose)"><b>Phase 2 bench</b></td><td><b>The gating question, made into a gate.</b> <span class="hi">Failure at the first step leaves a persistent hydroxy-triazine; failure at the third leaves cyanuric acid. Both are real outcomes with different values, and &sect;5 argues one of them may be the right place to stop</b> &mdash; so this gate cannot be written until the endpoint is declared</span></td></tr>
+    <tr><td class="id">B</td><td class="lab">Does a dehalogenase line reach <code>SPEC-101</code> on the declared haloalkane set at measured free concentration, with halide release not rate-limiting at the matrix's chloride?</td><td class="c">Phase 2 bench</td><td><b>Independent of line A &mdash; different fold, different mechanism, no metal, no pathway.</b> Failure closes a line and leaves the triazine programme intact</td></tr>
+    <tr class="total"><td class="id">C</td><td class="lab">Does <code>RV-07</code> name specific residues at limits this chemistry addresses?</td><td class="c" style="color:var(--rose)"><b>Before any B1 claim</b></td><td><b>Joint with <code>TGT-06</code>, per &sect;1.1 &mdash; one reading, two gates</b></td></tr>
+  </table>
+
+  <div class="note warn">
+    <b>D4 &middot; Phase 2&ndash;3, science risk Moderate.</b> <b>Which corrects an error in the chapter
+    before this one.</b> <code>Vol III-06</code> &sect;10.2 predicted that low-risk targets would yield more
+    findings than high-risk ones and named this target as the next test, describing its science risk as
+    <i>Low&ndash;Mod</i>. <span class="hi">Section E rates it <b>Moderate</b>. The rating was inferred from
+    <code>Vol III-00</code>'s gate table, which carries no risk column, and it was wrong</span> &mdash; disclosed
+    and corrected at &sect;10.3, with the amendment applied to that chapter in place. <b>The prediction stands and
+    this target is a weaker test of it than claimed; <code>TGT-08</code> remains the counter-test.</b>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <div class="shead"><span class="num">2</span><h2>The Gating Question</h2><span class="tag">The Sharpest In The Register, And Unspecifiable As Written</span></div>
+
+  <p class="intro">
+    <b><i>&ldquo;Is the operon expressed stoichiometrically, or do intermediates accumulate?&rdquo;</i></b>
+    &mdash; a question with a mechanism in it, a failure mode named, and a measurement implied. <b>Six dossiers in,
+    it is the best-posed entry in Section E.</b>
+  </p>
+
+  <table>
+    <tr><th style="width:23%">Clause</th><th style="width:21%">Status as a prior finding</th><th>What this dossier adds</th></tr>
+    <tr class="ok"><td class="lab"><b>&ldquo;or do intermediates accumulate&rdquo;</b></td><td class="c pos"><b>Measurable today</b></td><td><b><code>SPEC-135</code>'s non-target screening at &ge;90% mass accounting <i>is</i> the intermediate profile</b> &mdash; so the instrument exists, is already a hard criterion, and needs no addition. <span class="hi">The first target in the series where a verification specification doubles as the performance measurement, which makes the verification burden cheaper here than anywhere</span></td></tr>
+    <tr class="hard"><td class="lab"><b>&ldquo;expressed stoichiometrically&rdquo;</b></td><td class="c neg"><b>No specification can state it</b></td><td><b><code>Vol III-00</code> &sect;7 read the titre specification as applying per enzyme, which is the right instinct and the wrong instrument.</b> <span class="hi">Stoichiometry is a relation <i>between</i> enzymes. A floor applied to each of them separately cannot express a relation, and six enzymes at <code>SPEC-105d</code>'s 25% of total soluble protein would be 150% of the soluble proteome.</span> &sect;4 and <code>SPEC-183</code></td></tr>
+    <tr class="total"><td colspan="3"><b>And a third clause is missing rather than present.</b> <span class="hi">&ldquo;Accumulate&rdquo; presupposes an endpoint &mdash; accumulate relative to <i>what</i> final product? Section D's <i>&ldquo;complete-pathway requirement&rdquo;</i> names the requirement and not the completion.</span> <b>&sect;5 finds three defensible endpoints with three different economics, three different enzyme counts and three different selection designs</b></td></tr>
+  </table>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <div class="shead"><span class="num">3</span><h2>Four Chemistries</h2><span class="tag">Three Enzyme Units And A Pathway &middot; And One Boundary To State Out Loud</span></div>
+
+  <table>
+    <tr><th style="width:9%">&nbsp;</th><th style="width:19%">Class</th><th class="c" style="width:15%">Fold</th><th class="c" style="width:11%">Metal</th><th>Mechanism and consequence</th></tr>
+    <tr class="ok"><td class="id">C1</td><td class="lab"><b>Atrazine chlorohydrolase</b><br><small>EC 3.8.1.8</small></td><td class="c">(&beta;/&alpha;)<sub>8</sub> barrel, <b>amidohydrolase superfamily</b></td><td class="c">Mononuclear divalent</td><td><b>Hydrolytic dechlorination of a chlorinated triazine ring &mdash; water displaces chloride from ring carbon.</b> <span class="hi">Same superfamily as <code>TGT-06</code>'s phosphotriesterase, which is the genuinely shared asset &sect;7 finds the ceiling discount missed</span></td></tr>
+    <tr><td class="id">C2</td><td class="lab"><b>Ring-opening operon</b></td><td class="c">Several, mostly amidohydrolase-family</td><td class="c">Mononuclear, variable</td><td><b>Five further enzymes from the hydroxy-triazine to ammonia and carbon dioxide.</b> <b>A pathway unit rather than an enzyme</b> &mdash; the fourth kind of unit <code>Vol III-06</code> &sect;10.1 predicted, and &sect;4 is about what that costs the specification set</td></tr>
+    <tr><td class="id">C3</td><td class="lab"><b>Haloalkane dehalogenase</b><br><small>EC 3.8.1.5</small></td><td class="c neg"><b>&alpha;/&beta;-hydrolase</b></td><td class="c neg"><b>None</b></td><td><b>An aspartate nucleophile displaces halide directly, forming a covalent alkyl-enzyme ester that an activated water then hydrolyses.</b> <span class="hi">No metal, no cofactor, no co-substrate but water &mdash; the simplest catalysis in the portfolio.</span> <b>Two consequences: activity is governed by substrate access through a buried tunnel</b>, which is what <span class="pend-ref">Vol IV-05</span>'s access-tunnel scope was written for; <b>and the halide must leave a dedicated binding site, so the product inhibits</b> &mdash; &sect;9.7</td></tr>
+    <tr class="hard"><td class="id"><b>C4</b></td><td class="lab"><b>Fluoroacetate dehalogenase</b><br><small>EC 3.8.1.3</small></td><td class="c">&alpha;/&beta;-hydrolase, as <code>C3</code></td><td class="c">None</td><td><b>The same fold and the same aspartate mechanism, acting on a carbon&ndash;fluorine bond.</b> <span class="hi">Which makes it the entry in this register most likely to be read as something it is not</span> &mdash; &sect;3.2</td></tr>
+    <tr class="total"><td colspan="5"><b>Four chemistries, two unrelated folds, metal centres on half of them, and three separate units &mdash; two single enzymes and one pathway.</b> <span class="hi">Fourth consecutive dossier to find one Section E row covering several units of the science: two chemistries on <code>TGT-04</code>, three mechanism classes on <code>TGT-05</code>, three folds on <code>TGT-06</code>, and four chemistries across three kinds of unit here.</span> <b>The scaffold and mechanism-class declarations those dossiers proposed now need a <i>unit</i> declaration as well &mdash; enzyme, pathway, consortium or sorbent</b></td></tr>
+  </table>
+
+  <h3 class="sub">3.1 &mdash; And M4 does carry the substrates, which is worth recording as a positive</h3>
+  <table>
+    <tr><th style="width:23%">Component</th><th class="n" style="width:13%">Load</th><th>The register's stated purpose</th></tr>
+    <tr class="ok"><td class="lab"><b>Atrazine</b></td><td class="n pos"><b>20 mg/L &plusmn;2</b></td><td><i>&ldquo;<code>TGT-07</code> primary substrate; AtzA chlorohydrolase duty&rdquo;</i>, and <b>a declared verification criterion</b>. <span class="hi">The largest single named analyte in M4 &mdash; two and a half times the entire organophosphate load the matrix carries for <code>TGT-06</code></span></td></tr>
+    <tr class="ok"><td class="lab"><b>1,2-dichloroethane</b><br><small>or equivalent haloalkane</small></td><td class="n pos"><b>10 mg/L &plusmn;1.5</b></td><td><i>&ldquo;Dehalogenase duty; halide-release assay substrate. <b>Volatile &mdash; sealed vessels mandatory</b>&rdquo;</i> &mdash; and &sect;8 finds both halves of that note load-bearing</td></tr>
+    <tr class="hard"><td class="lab"><b>Any organofluorine</b></td><td class="n neg"><b>Absent</b></td><td><b>No reference matrix in the set contains an organofluorine substrate.</b> <span class="hi">So <code>C4</code> is a named route with no load in any matrix &mdash; the exact inverse of <code>Vol III-06</code> &sect;4's problem, where a matrix carried the wrong analyte. Here a named enzyme has no analyte at all</span></td></tr>
+    <tr class="total"><td colspan="3"><b>So <code>Vol I-03</code> formulated this matrix properly for three of the four chemistries, with declared tolerances and stated duties.</b> <b>That is worth saying plainly after six dossiers of findings: the matrix chapter did this target's substrate work well</b></td></tr>
+  </table>
+
+  <h3 class="sub">3.2 &mdash; The boundary that has to be in writing</h3>
+  <div class="note rose big">
+    <b>The carbon&ndash;fluorine bond is the strongest single bond carbon forms, which is the whole reason
+    organofluorine compounds persist in the environment.</b> An enzyme that cleaves one is therefore remarkable, and
+    <b>a register entry naming such an enzyme is readable &mdash; by a funder, a partner or a journalist &mdash; as
+    a capability against fluorinated persistent pollutants.</b>
+    <br><br>
+    <span class="hi"><b>It is not one, and the gap is very large.</b></span> <b>Fluoroacetate dehalogenase acts on a
+    <i>single</i> fluorine on a carbon that sits next to a carboxylate</b>, which activates that carbon, orients the
+    substrate in the active site and makes the aspartate displacement geometrically possible.
+    <b>A perfluoroalkyl chain offers none of that</b>: no carbon&ndash;hydrogen bonds anywhere, no activating group
+    adjacent to the internal carbons, a sterically and electronically shielded backbone, and no binding mode the
+    fold presents. <b>The two problems share a bond type and nothing else that matters.</b>
+    <br><br>
+    <b>So this dossier states the boundary rather than leaving it to be inferred:</b>
+    <span class="hi"><b>no capability against perfluorinated or polyfluorinated persistent pollutants is claimed,
+    implied or pursued by this target, and none should be read into EC 3.8.1.3's presence in Section E.</b></span>
+    <br><br>
+    <b>And it proposes the general rule, because this is a document other people will read:</b>
+    <b>Section E's enzyme lists are read as capability statements, so each entry declares the substrate class it
+    reaches and, where a widely known and much harder adjacent class exists, states that it does not reach
+    it.</b> &sect;9.1.
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <div class="shead"><span class="num">4</span><h2>Ratios, Not Titres</h2><span class="tag">What The Gating Question Actually Asks For</span></div>
+
+  <h3 class="sub">4.1 &mdash; The arithmetic of an accumulating intermediate</h3>
+  <div class="eq">
+<span class="cm">In a linear pathway at steady state the flux J is equal through every step, so an
+intermediate rises until the enzyme consuming it carries J. Below saturation:</span>
+
+  J  =  (kcat/KM)<sub>i+1</sub> &middot; [E]<sub>i+1</sub> &middot; [I]        &rarr;        <b>[I]  =  J / ( (kcat/KM)<sub>i+1</sub> &middot; [E]<sub>i+1</sub> )</b>
+
+<u>&rarr; every intermediate's steady-state concentration is inversely proportional to
+   the CAPACITY of the enzyme that consumes it. That is the gating question,
+   stated exactly, and the quantity in it is a product of two terms.</u>
+
+<span class="cm">Worked, from the register's own values. SPEC-114b sets q &ge; 0.8 g &middot; g DW&#8315;&sup1; &middot; h&#8315;&sup1;
+on atrazine (215.7), at an illustrative 5 g DW/L and an intermediate held
+below 10% of the 20 mg/L inlet:</span>
+
+  design flux  J          =  5.15 &times; 10&#8315;&#8310; M/s
+  required capacity       =  J / [I]max   =  <b>0.59 s&#8315;&sup1;</b>
+
+  if that step's kcat/KM is 10&#8310;  &rarr;  [E] &ge; 0.59 &micro;M  =  <b>~0.6% of dry weight</b>
+  if that step's kcat/KM is 10&#8308;  &rarr;  [E] &ge;   59 &micro;M  =  <b>~59% of dry weight</b>
+  </div>
+
+  <div class="note rose big">
+    <b>So <code>SPEC-105d</code>'s uniform 25% floor is forty times too high for a fast step and a hundred times
+    too low for a slow one.</b>
+    <br><br>
+    <b>And read across the operon it is arithmetically impossible: six enzymes at 25% of total soluble protein each
+    is 150% of the soluble proteome.</b> <span class="hi"><code>Vol III-00</code> &sect;7 read the titre
+    specification as applying per enzyme, which is the right instinct and the wrong instrument &mdash; a floor
+    applied separately to each member of a set cannot express a relation between them, and stoichiometry is
+    nothing but a relation.</span>
+    <br><br>
+    <b>The requirement the gating question asks for is a capacity margin per step, with the threshold on the
+    intermediate that step consumes declared</b> &mdash; and it is <i>inversely</i> weighted by catalytic
+    efficiency, which is the opposite of how a uniform floor behaves. <b><code>SPEC-183</code>, &sect;9.2.</b>
+    <br><br>
+    <b>Two further consequences worth stating.</b> First, <b>the expression burden is the real cost of a long
+    pathway</b>: each additional step consumes proteome whether or not it is rate-limiting, so &sect;5's endpoint
+    choice is an expression-budget decision before it is a chemistry decision. Second, <b>the step with the lowest
+    capacity sets both the flux and the intermediate that accumulates in front of it</b> &mdash; so the
+    <code>SPEC-135</code> intermediate profile <i>identifies</i> the limiting step directly, which makes the
+    verification criterion a diagnostic and not just a gate.
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <div class="shead"><span class="num">5</span><h2>The Endpoint</h2><span class="tag">Complete To What &mdash; And The Nutrient That Decides It</span></div>
+
+  <h3 class="sub">5.1 &mdash; Three defensible endpoints</h3>
+  <table>
+    <tr><th style="width:11%">&nbsp;</th><th style="width:19%">Endpoint</th><th class="c" style="width:11%">Enzymes</th><th>Assessment</th></tr>
+    <tr class="hard"><td class="id">E1</td><td class="lab"><b>Hydroxy-triazine</b></td><td class="c neg"><b>One</b></td><td><b>Dechlorination alone. It removes the herbicidal mode of action, which is a real result, and leaves a triazine ring that is persistent.</b> <span class="hi">Cheapest, fastest, lowest expression burden &mdash; and the outcome <code>SPEC-135</code> would record as an accumulated intermediate rather than a product, unless this endpoint is declared</span></td></tr>
+    <tr class="ok"><td class="id">E2</td><td class="lab"><b>Cyanuric acid</b></td><td class="c amb"><b>Three</b></td><td><b>Fully dechlorinated and de-alkylated, ring intact.</b> Cyanuric acid is a commodity chemical and comparatively benign, <b>and it is the documented stalling point of triazine degradation in soils</b> &mdash; which is itself evidence that the first three steps are the ones nature selected for. <span class="hi">The side chains released at steps two and three are assimilable, which matters in &sect;5.2</span>. <b>This may well be the right place to stop and nothing in the register says so</b></td></tr>
+    <tr><td class="id">E3</td><td class="lab"><b>Ammonia and CO<sub>2</sub></b></td><td class="c neg"><b>Six</b></td><td><b>Full mineralisation of the ring.</b> The strongest claim, the highest expression burden per &sect;4, and <b>three more steps at which the pathway can stall</b></td></tr>
+    <tr class="total"><td colspan="4"><b>Section D requires a <i>&ldquo;complete-pathway requirement&rdquo;</i> and does not say complete to which of these.</b> <span class="hi">The three differ in enzyme count by a factor of six, in expression burden proportionally, in claim strength, and in what counts as a success versus an accumulated intermediate under the same hard criterion</span></td></tr>
+  </table>
+
+  <h3 class="sub">5.2 &mdash; And the selection design is the endpoint declaration</h3>
+  <div class="note gold big">
+    <b>Each of the three endpoints maps onto exactly one growth-coupled selection, because the pathway releases
+    different assimilable nutrients at different steps.</b>
+    <br><br>
+    <b>Atrazine as sole <i>nitrogen</i> source &rarr; <code>E3</code>.</b> The ring nitrogen is only liberated at
+    the final steps, <span class="hi">so an organism that stops anywhere short of the end starves. <b>Nitrogen
+    limitation enforces the complete pathway automatically</b></span> &mdash; the register names a
+    complete-pathway requirement, and the selection that satisfies it is the one that only works if the pathway is
+    complete.
+    <br><br>
+    <b>Atrazine as sole <i>carbon</i> source &rarr; <code>E2</code>.</b> The alkyl side chains released at steps
+    two and three are assimilable carbon, <b>so carbon limitation rewards reaching cyanuric acid and gives no
+    reason to open the ring</b>. The selection stops where the useful carbon stops.
+    <br><br>
+    <b>Cyanuric acid as sole nitrogen source &rarr; the <code>E2</code>-to-<code>E3</code> module alone</b>, which
+    is how that half of the pathway can be developed and verified independently.
+    <br><br>
+    <span class="hi"><b>So the nutrient you limit <i>is</i> the specification.</b> Declaring the endpoint stops
+    being a philosophical choice and becomes a medium formulation, which is the cheapest form a specification can
+    take.</span>
+  </div>
+
+  <h3 class="sub">5.3 &mdash; Which lets the programme classify its own central method in advance</h3>
+  <table>
+    <tr><th style="width:13%">Target</th><th class="c" style="width:17%">Growth coupling</th><th>Why, and where it was found</th></tr>
+    <tr class="hard"><td class="lab">TGT-02</td><td class="c neg"><b>Selects against</b></td><td>Cytoplasmic azo reduction is a futile electron sink &mdash; <a href="03-02-tgt-azoreductase.html"><code>Vol III-02</code></a>. <b>The method actively opposes the desired route</b></td></tr>
+    <tr><td class="lab">TGT-03 &middot; TGT-04</td><td class="c neg"><b>Unavailable</b></td><td>Co-metabolic oxidation &mdash; no carbon assimilated, so <code>Vol II-05</code> &sect;7.2's SIP conclusion and the selection conclusion are the same conclusion</td></tr>
+    <tr class="ok"><td class="lab">TGT-05</td><td class="c pos"><b>Available</b></td><td>Survival under a toxicant, and it favours the low-ROS coupling the programme wants &mdash; <a href="03-05-tgt-chromate-reduction.html"><code>Vol III-05</code></a> &sect;4</td></tr>
+    <tr class="ok"><td class="lab">TGT-06</td><td class="c pos"><b>Available</b></td><td>Phosphorus limitation, with a downstream phosphatase caveat &mdash; <a href="03-06-tgt-oph.html"><code>Vol III-06</code></a> &sect;8.2</td></tr>
+    <tr class="ok"><td class="lab"><b>TGT-07</b></td><td class="c pos"><b>Available, twice</b></td><td><b>Carbon and nitrogen, with endpoint control &mdash; and the dehalogenase line releases an assimilable carbon skeleton too</b></td></tr>
+    <tr class="total"><td colspan="3"><b>The rule, stated once rather than rediscovered per dossier:</b> <span class="hi"><b>growth coupling is available where the transformation yields carbon, nitrogen, phosphorus or sulphur the organism can assimilate, or confers survival under a toxicant; it is unavailable where the transformation is co-metabolic, and it selects <i>against</i> the target where the transformation is a futile sink.</b></span> <b>Six of twelve targets classify immediately on that test and the remaining six can be classified before any work is done</b> &mdash; which is the difference between a method and a discovery per target. &sect;9.4</td></tr>
+  </table>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <div class="shead"><span class="num">6</span><h2>Where The Genes Are</h2><span class="tag">And Where They Are Not &mdash; Contiguity, A Deadline, And A Provenance Wrinkle</span></div>
+
+  <h3 class="sub">6.1 &mdash; The register named the constraint; the constraint is that nature did not oblige</h3>
+  <div class="note rose big">
+    <b><code>Vol III-00</code> &sect;5.1 records <i>&ldquo;operon contiguity is the technical constraint&rdquo;</i>,
+    which is exactly right, and the reason is worth stating: the triazine catabolic genes are characteristically
+    <b>plasmid-borne, separated by intervening sequence and flanked by insertion elements</b> &mdash; assembled by
+    transposition over decades of herbicide use rather than organised as a single transcriptional unit.</b>
+    <br><br>
+    <span class="hi"><b>Which means the assembly breaks precisely at the junctions that would establish
+    linkage.</b></span> Insertion elements are repeats; short-read assembly collapses repeats; <b>so a
+    metagenomic assembly can recover every gene of the pathway and still not demonstrate that any one organism
+    carries them together</b> &mdash; and for a pathway target, co-occurrence in one genome is the finding, not the
+    gene list.
+    <br><br>
+    <b>Three consequences, and the first has a deadline.</b>
+  </div>
+
+  <ul class="spec">
+    <li><b>Hi-C proximity ligation is the instrument that links them &mdash; and <code>AQ-11</code> does not
+    exist.</b> <a href="02-01-sampling-design.html"><code>Vol II-01</code></a> carries an in-place disclosure that
+    Hi-C is committed in four places and no aliquot supports it, <b>because proximity ligation requires
+    formaldehyde crosslinking of intact cells before lysis and the ten declared aliquots do not include one</b>.
+    <span class="hi">This is the fifth commitment to depend on it, and the first where it is a <code>PT-1</code>
+    target's route gate rather than a supporting analysis.</span> <b>The sampling design is closed, so this is a
+    deadline and not an amendment window</b></li>
+    <li><b>Long reads become mandatory rather than preferred, for a fourth distinct reason.</b>
+    <a href="02-03-assembly-binning-mags.html"><code>Vol II-03</code></a> &sect;4 argued the long-read subset on
+    assembly contiguity, mobile-element linkage and allele haplotypes. <b>Operon linkage across insertion-element
+    junctions is the fourth, and it is the one that cannot be substituted by depth</b> &mdash; more short reads do
+    not resolve a repeat</li>
+    <li><b>And cultivation outruns both.</b> <a href="02-06-culturomics-strain-bank.html"><code>Vol
+    II-06</code></a>'s programme recovers the pathway in a genome by recovering the organism, <b>and &sect;5.2's
+    nitrogen-limited selection <i>is</i> a cultivation method</b> &mdash; atrazine as sole nitrogen source is both
+    the selection and the isolation. <span class="hi">So for this target the functional route and the cultivation
+    route are one experiment, which is the cheapest position any target in the portfolio has been in</span></li>
+  </ul>
+
+  <h3 class="sub">6.2 &mdash; And <code>CP-5</code>'s rationale describes the wrong chemistry</h3>
+  <div class="note rose big">
+    <b><code>Vol III-00</code> &sect;8 allocates this target to <code>CP-5</code>, the anoxic subsurface, on the
+    stated grounds of <i>&ldquo;three <code>PT-1</code> targets on <b>reductive</b> chemistry&rdquo;</i>.</b>
+    <br><br>
+    <span class="hi"><b>Every chemistry Section E names for this target is hydrolytic.</b></span> The triazine
+    chlorohydrolase displaces chloride with water; the dehalogenases displace halide with an aspartate and then
+    hydrolyse the intermediate. <b>None of them transfers an electron, and none of them requires anoxia</b>
+    &mdash; whereas <i>reductive</i> dehalogenation genuinely does, which is presumably where the description came
+    from.
+    <br><br>
+    <b>And the organisms follow the chemistry.</b> The classical hosts for both halves of this target are
+    <b>aerobes from agricultural soils and the vadose zone</b>, selected by decades of surface herbicide
+    application &mdash; <b>not from the anoxic subsurface</b>.
+    <br><br>
+    <b>The allocation may still be defensible on a different rationale</b> &mdash; these compounds do persist into
+    the subsurface, so selection pressure exists there. <span class="hi"><b>But an allocation whose stated reason is
+    wrong should be re-derived rather than kept, and the compartment this target's enzymes are actually enriched in
+    is an oxic one.</b></span> <b>The sampling design is closed and the <code>G0-17</code> reserve has been
+    released to <code>CP-2</code>, <code>CP-5</code> and <code>CP-4</code>, so this is the second deadline-bearing
+    finding to arrive from a target dossier</b> &mdash; after <code>Vol III-05</code> &sect;9.4's field Cr(VI)
+    speciation. &sect;9.5.
+  </div>
+
+  <h3 class="sub">6.3 &mdash; A mobile gene is a harder object to attribute</h3>
+  <div class="note warn">
+    <b>The accession scheme of <a href="00-03-glossary-nomenclature.html"><code>Vol 0-03</code></a> binds a
+    sequence to a metagenome-assembled genome &mdash; <span class="mono">BGH-MAG-&lt;site&gt;-&lt;season&gt;-&lt;serial&gt;</span>
+    &mdash; and <code>Vol II-07</code>'s access-and-benefit-sharing framework attributes a genetic resource to a
+    provider and, through that accession, to a source organism.</b>
+    <br><br>
+    <span class="hi">A plasmid-borne, insertion-element-flanked catabolic gene has no confident organism of
+    origin.</span> <b>It is the one class of sequence in this programme that may be recovered, used and licensed
+    without ever being assignable to a host genome</b> &mdash; and the scheme has no form for that.
+    <br><br>
+    <b>The requirement is small: an accession form for a mobile genetic element not confidently assigned to a MAG,
+    carrying its own site and season provenance.</b> <b>The obligation it serves is not small</b>, and
+    <code>Vol II-07</code> already treats provenance as the load-bearing element of the framework. &sect;9.6.
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <div class="shead"><span class="num">7</span><h2>The Ceiling Discount</h2><span class="tag">The Modifier The Portfolio Chapter Rejected, With Its Sign Reversed</span></div>
+
+  <h3 class="sub">7.1 &mdash; Two statements in one chapter</h3>
+  <table>
+    <tr><th style="width:21%">Source</th><th>Text</th></tr>
+    <tr class="ok"><td class="lab"><b><code>Vol III-00</code> &sect;4</b><br><small>the rejected modifier</small></td><td><i>&ldquo;<b>Resource modifier</b> &mdash; discovery route cost per validated lead; <b>shared infrastructure</b>. Changes the <b>price</b> of pursuing a target, not its value. <b>Modelled as value, an expensive route reads as a bad target.</b> <code>TGT-05</code> would be demoted for being hard to search rather than for being unattractive.&rdquo;</i> <b>Considered and rejected</b></td></tr>
+    <tr class="hard"><td class="lab"><b><code>Vol III-00</code> &sect;6.1</b><br><small>this target's ceiling</small></td><td><i>&ldquo;7%, derived. <b>Discounted for shared infrastructure with <code>TGT-06</code></b> &mdash; the assay base is already paid for.&rdquo;</i></td></tr>
+    <tr class="total"><td colspan="2"><span class="hi"><b>The same modifier, named in the same words, applied with its sign reversed: a credit for cheap infrastructure in place of a debit for expensive infrastructure.</b></span> <b>The chapter's own argument rejects both &mdash; a resource cost changes the price of pursuing a target and not its value, whichever direction it points</b></td></tr>
+  </table>
+
+  <h3 class="sub">7.2 &mdash; And the asset credited does not work</h3>
+  <table>
+    <tr><th style="width:9%">&nbsp;</th><th style="width:25%">Breakage</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id">B1</td><td class="lab"><b>The halide-release assay is buffered out of its own matrix</b></td><td><b>Dehalogenation releases hydrogen halide, and the classical assay reads the resulting pH shift. M4 contains 150 mg/L of sodium bicarbonate <i>&ldquo;to alkalinity&rdquo;</i>.</b> <span class="hi">That is 1.79 mmol/L of buffer against 0.20 mmol/L of acid from complete dehalogenation of the entire 10 mg/L haloalkane load &mdash; <b>the signal is 11% of the buffer capacity, so total conversion of all the substrate barely moves the pH</b></span></td></tr>
+    <tr class="hard"><td class="id">B2</td><td class="lab">And optically interfered with</td><td><b><code>Vol I-03</code> &sect;7 states that M4's humic fraction <i>&ldquo;interferes optically with chromogenic assays&rdquo;</i></b> &mdash; which applies to a colorimetric pH indicator exactly as it applies to <code>TGT-06</code>'s nitrophenol readout</td></tr>
+    <tr class="hard"><td class="id">B3</td><td class="lab">And on <code>TGT-06</code>'s side it reads the wrong compound</td><td><a href="03-06-tgt-oph.html"><code>Vol III-06</code></a> &sect;8.2: the chromogenic readout needs a leaving group the field analyte does not have. <b>Three independent breakages, all derivable from published register values</b></td></tr>
+    <tr class="total"><td class="id"><b>Fix</b></td><td class="lab"><b>Not research &mdash; instrumentation</b></td><td><b>Halide release is measured robustly by ion chromatography or a halide-selective electrode, neither of which is optical and neither of which cares about buffer capacity.</b> <span class="hi">So the shared asset is real, is currently broken, and is repaired by purchasing an instrument rather than by a research programme</span> &mdash; which is the opposite of a ceiling problem</td></tr>
+  </table>
+
+  <h3 class="sub">7.3 &mdash; What is genuinely shared, and it is two other things</h3>
+  <div class="note gold big">
+    <b>First, the measurement base that actually serves both targets is high-resolution mass spectrometry and the
+    <code>MR-06</code> free-concentration determination</b> &mdash; <code>SPEC-135</code> already requires
+    non-target HRMS as a hard criterion, <code>Vol I-03</code> already requires monthly free-fraction work in M4,
+    and <b>both are shared with <code>TGT-04</code> and <code>TGT-08</code> as well</b>.
+    <span class="hi">So the genuinely shared infrastructure is portfolio-wide and expensive, not pairwise and
+    cheap, and it should be allocated once at programme level rather than credited against one target's
+    ceiling.</span>
+    <br><br>
+    <b>Second, and unremarked anywhere: the <i>scaffold</i> is shared.</b> The triazine chlorohydrolase and
+    <code>TGT-06</code>'s phosphotriesterase <b>belong to the same amidohydrolase superfamily</b> &mdash; the same
+    fold, the same kind of metal-assisted hydrolysis, the same engineering literature, and
+    <b><span class="pend-ref">Vol IV-05</span>'s access-tunnel and stability scope serves both</b>.
+    <br><br>
+    <b>Which makes the discount right in amount and wrong in reason</b> &mdash; a conclusion more useful than
+    simply calling it wrong. <span class="hi">There is a real shared base between these two targets; it is not the
+    assay, and the thing that <i>is</i> shared supports an engineering credit rather than a discovery one.</span>
+    <b>And on the register's own matrix this target's primary substrate is 20 mg/L against the whole organophosphate
+    load's 8 mg/L</b>, so the duty being discounted is two and a half times the duty it was discounted against.
+    &sect;9.3.
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <div class="shead"><span class="num">8</span><h2>Candidates and Claims</h2><span class="tag">D7 to D11 &middot; Where Two Closed Deadlines Come Due</span></div>
+
+  <h3 class="sub">8.1 &mdash; Evidence, and the first target in the volume where isotope probing works</h3>
+  <table>
+    <tr><th style="width:17%">Instrument</th><th class="c" style="width:15%">Applicable?</th><th>Note</th></tr>
+    <tr class="ok"><td class="lab"><b>SIP &mdash; carbon and nitrogen</b></td><td class="c pos"><b>Applicable &mdash; the first time in Volume III</b></td><td><b>Five dossiers have recorded SIP as inapplicable because their transformations assimilate nothing &mdash; <code>Vol II-05</code> &sect;7.2's co-metabolic conclusion for <code>TGT-03</code> and <code>TGT-04</code>, and the same for <code>TGT-05</code>.</b> <span class="hi">Here the side chains are assimilable carbon and the ring is assimilable nitrogen, so labelled atrazine puts the label into the biomass of the organisms doing the work.</span> <b>And <sup>15</sup>N labelling identifies organisms completing the pathway specifically</b>, since ring nitrogen is only released at the end &mdash; the same logic as &sect;5.2's selection. <b>Which makes <code>AQ-3</code>'s SIP aliquot sizing, a deadline-bearing finding raised before any target dossier existed, load-bearing for the first time on this target</b></td></tr>
+    <tr class="hard"><td class="lab"><b>Hi-C &middot; <code>AQ-11</code></b></td><td class="c neg"><b>Required and unsupported</b></td><td><b>&sect;6.1: the pathway's genes are not contiguous, so co-occurrence in one genome is the finding and proximity ligation is the instrument.</b> <span class="hi">The fifth commitment to depend on an aliquot that does not exist, and the first where it is a <code>PT-1</code> target's route gate</span></td></tr>
+    <tr class="hard"><td class="lab"><b>Metaproteomics</b></td><td class="c neg"><b>Weak, and indispensable</b></td><td><b>These are cytoplasmic enzymes, so the dynamic-range problem <code>Vol II-05</code> &sect;6.2 identified for <code>TGT-05</code> applies in full. <span class="hi">And the gating question is a question about protein ratios, so the weakest instrument in the set is the only one that measures what Section E asks.</span></b> <b>Challenge transcriptomics measures the transcript ratios, which is necessary and not sufficient</b> &mdash; expression stoichiometry is a protein property</td></tr>
+    <tr class="ok"><td class="lab">Growth coupling</td><td class="c pos"><b>Available twice, and it is also the isolation</b></td><td>&sect;5.2 and &sect;6.1. <b>Atrazine as sole nitrogen source is simultaneously the selection, the endpoint declaration and the cultivation method</b> &mdash; which is the cheapest position any target in the portfolio occupies</td></tr>
+    <tr class="total"><td><b>Abiotic control set</b></td><td class="c amb"><b>Chemically empty, physically not</b></td><td><b>Uncatalysed hydrolysis of both substrate classes is negligible at M4's pH 7.3&ndash;7.7 against any reactor contact time.</b> <span class="hi">But <code>Vol I-03</code> marks the haloalkane <i>&ldquo;volatile &mdash; sealed vessels mandatory&rdquo;</i>, and that note protects the bench and not the plant: <b>an open or aerated reactor strips the substrate without any enzyme, so volatilisation is an attribution artefact at bench scale and a real removal mechanism at plant scale</b></span> &mdash; the fifth flattering artefact in five chapters, and the first that is <b>physical</b> rather than chemical, measurement-based or compositional. &sect;9.7</td></tr>
+  </table>
+
+  <h3 class="sub">8.2 &mdash; Claims</h3>
+  <table>
+    <tr><th style="width:21%">Claim type</th><th class="c" style="width:15%">Availability</th><th>Assessment</th></tr>
+    <tr class="hard"><td class="lab">Composition &mdash; wild types</td><td class="c neg"><b>None</b></td><td><b>Both scaffolds are long described in the open literature, as <code>TGT-06</code>'s are.</b> <span class="hi">Second target in the portfolio with no wild-type composition position &mdash; and both are the targets whose science risk the register rates lowest, which is the same trade appearing twice</span></td></tr>
+    <tr><td class="lab">Composition &mdash; tunnel-engineered variants</td><td class="c amb"><b>Real, crowded</b></td><td><b>Access-tunnel engineering on this fold is the canonical case study of the field</b>, which is why <span class="pend-ref">Vol IV-05</span> carries it &mdash; <b>and why the art around it is dense. A position exists and it is narrow</b></td></tr>
+    <tr class="ok"><td class="lab"><b>Strain and construct &mdash; a balanced pathway</b></td><td class="c pos"><b>A new claim class for this programme</b></td><td><b>A whole-cell pathway with declared per-step capacities is a construct claim, not a protein claim</b> &mdash; the first in the portfolio. <span class="hi">And an unusually durable one: a balanced multi-enzyme construct is hard to reverse-engineer from an effluent result, where a single protein can be sequenced from a sample</span></td></tr>
+    <tr class="ok"><td class="lab"><b>Process &mdash; closed reactor for a volatile substrate</b></td><td class="c pos"><b>Strong, and dual-purpose</b></td><td><b>&sect;8.1's volatilisation problem and the incumbent's air-emissions problem have one answer</b>, and a closed vessel that both excludes the artefact and prevents transfer to air is an apparatus position with a regulatory argument attached</td></tr>
+    <tr class="total"><td><b>Against</b></td><td class="c">&mdash;</td><td><b>The incumbents are air stripping for the volatile haloalkane and activated carbon for the triazine &mdash; both cheap, both mature, both widely deployed.</b> <span class="hi">And both <i>transfer</i> the pollutant rather than destroying it: stripping to air, carbon to a spent-carbon residue.</span> <b>So the enzymatic case here is destruction against transfer, which is a real and regulated distinction and the strongest commercial argument any target in this volume has had</b> &mdash; and it must be stated rather than assumed, which is the lesson <code>Vol III-01</code> paid for</td></tr>
+  </table>
+
+  <h3 class="sub">8.3 &mdash; Cost</h3>
+  <table>
+    <tr><th style="width:21%">Term</th><th class="c" style="width:19%">Magnitude</th><th>Basis</th></tr>
+    <tr class="hard"><td class="lab"><b>Proteome allocation</b></td><td class="c neg"><b>The dominant term</b></td><td><b>&sect;4: each step consumes expressed protein whether or not it limits, and the per-step requirement scales inversely with catalytic efficiency.</b> <span class="hi">The first target in the portfolio whose principal cost is not a reagent, a catalyst or a vessel but <b>proteome</b> &mdash; which appears as reduced growth yield and therefore as biomass cost, and which no specification prices</span></td></tr>
+    <tr><td class="lab">Co-substrate</td><td class="c pos"><b>Water, plus a trace metal on half</b></td><td>Hydrolytic throughout, so <code>SPEC-181</code> binds only through the mononuclear metal centres of <code>C1</code> and <code>C2</code> &mdash; <b><code>Vol III-06</code> &sect;6.3's humic-chelation consumable, at half this target's scope and none of the dehalogenase line's</b></td></tr>
+    <tr><td class="lab"><code>SPEC-114</code></td><td class="c neg"><b>Hydraulic here too</b></td><td><b>M4's whole COD is 120 mg/L and its named analytes total 38 mg/L, against the criterion's 450 mg&middot;L&#8315;&sup1;&middot;h&#8315;&sup1;</b> &mdash; so <code>Vol III-06</code> &sect;9.2's factor-of-56 finding generalises across this matrix: <b>4 to 12 passes per hour, a 5 to 16 minute residence time, and a statement about the pump</b></td></tr>
+    <tr class="total"><td>Instrumentation</td><td class="c amb"><b>Shared, and currently absent</b></td><td><b>&sect;7.2: ion chromatography or a halide electrode for the dehalogenase line; HRMS for the pathway line, already required by <code>SPEC-135</code></b></td></tr>
+  </table>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+  <div class="shead"><span class="num">9</span><h2>Findings Raised By This Dossier</h2><span class="tag">Seven &middot; Fourteen Hard Additions &middot; And One Correction To The Chapter Before It</span></div>
+
+  <h3 class="sub">9.1 &mdash; Finding 1 &middot; An enzyme list is read as a capability statement</h3>
+  <table>
+    <tr><th style="width:12%">Item</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>Scope boundary</b><br><small>Section E, this target</small></td><td class="lab"><b>The register states explicitly that no capability against perfluorinated or polyfluorinated persistent pollutants is claimed, implied or pursued, and that EC 3.8.1.3's presence does not constitute one</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;3.2. <b>The carbon&ndash;fluorine bond is the strongest single bond carbon forms, which is why organofluorines persist &mdash; so an enzyme that cleaves one reads as a capability against the compounds everybody associates with that bond.</b> <span class="hi">Fluoroacetate dehalogenase acts on a single fluorine on a carbon activated and oriented by an adjacent carboxylate. A perfluoroalkyl chain offers no carbon&ndash;hydrogen bonds, no activating group on its internal carbons, a shielded backbone and no binding mode the fold presents. The two problems share a bond type and nothing else that matters.</span> <b>A document that funders, partners and counsel will read should close that inference itself rather than wait to be asked</b></td></tr>
+    <tr class="hard"><td class="id"><b>No-inferred-capability rule</b><br><small>Section E, general</small></td><td class="lab"><b>Each enzyme-class entry declares the substrate class it reaches and, where a widely known and much harder adjacent class exists, states that it does not reach it</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;3.1. <b>And this target supplies the companion defect: <code>C4</code> is a named route with no load in any reference matrix</b> &mdash; the matrix set contains no organofluorine at all. <span class="hi">The exact inverse of <code>Vol III-06</code> &sect;4, where a matrix carried the wrong analyte. Here a named enzyme has no analyte</span></td></tr>
+  </table>
+
+  <h3 class="sub">9.2 &mdash; Finding 2 &middot; Stoichiometry is a relation, and no specification can state one</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-183</b><br><small>NEW</small></td><td class="lab"><b>Each step of a pathway target declares its catalytic efficiency, its expressed concentration, the resulting capacity, the design flux and the threshold on the intermediate it consumes &mdash; and meets a stated capacity margin over that flux</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;4. <b>At steady state every intermediate's concentration is <i>J</i> divided by the capacity of the enzyme consuming it, so the gating question is a statement about a product of two terms.</b> <span class="hi">From the register's own <code>SPEC-114b</code> flux, holding an intermediate below a tenth of the inlet needs about 0.6% of dry weight at a catalytic efficiency of 10<sup>6</sup> and about 59% at 10<sup>4</sup> &mdash; so <code>SPEC-105d</code>'s uniform 25% floor is forty times too high for a fast step and a hundred times too low for a slow one.</span> <b>And six enzymes at 25% of total soluble protein each is 150% of the soluble proteome.</b> <code>Vol III-00</code> &sect;7's per-enzyme reading was the right instinct and the wrong instrument &mdash; <b>a floor applied separately to each member of a set cannot express a relation between them</b></td></tr>
+    <tr class="hard"><td class="id"><b>Declared endpoint</b><br><small>Section D, this target</small></td><td class="lab"><b>The <i>&ldquo;complete-pathway requirement&rdquo;</i> declares which endpoint it means &mdash; dechlorination, ring retention or mineralisation &mdash; and the kill-gate is written against it</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;5.1. <b>Three defensible endpoints differing by a factor of six in enzyme count, proportionally in expression burden, in claim strength, and in whether the same compound counts as a product or an accumulated intermediate under <code>SPEC-135</code>.</b> <span class="hi">&ldquo;Accumulate&rdquo; presupposes an endpoint and Section D names the requirement without naming the completion</span></td></tr>
+  </table>
+
+  <h3 class="sub">9.3 &mdash; Finding 3 &middot; The ceiling discount is the modifier the same chapter rejected</h3>
+  <table>
+    <tr><th style="width:12%">Item</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>Ceiling re-derivation</b><br><small><code>Vol III-00</code> &sect;6.1</small></td><td class="lab"><b>The 7% ceiling is re-derived without the shared-infrastructure adjustment, and shared measurement infrastructure is allocated once at programme level rather than credited against a target</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;7.1. <b><code>Vol III-00</code> &sect;4 considered and rejected a <i>&ldquo;resource modifier &mdash; discovery route cost per validated lead; shared infrastructure&rdquo;</i> on the grounds that it <i>&ldquo;changes the price of pursuing a target, not its value&rdquo;</i>. &sect;6.1 then discounted this target's ceiling for <i>&ldquo;shared infrastructure with <code>TGT-06</code>&rdquo;</i>.</b> <span class="hi">The same modifier, named in the same words, applied with its sign reversed &mdash; a credit for cheap infrastructure in place of a debit for expensive infrastructure. The chapter's own argument rejects both.</span> <b>And on the register's own matrix this target's primary substrate is 20 mg/L against the whole organophosphate load's 8 mg/L</b>, so the duty discounted is two and a half times the duty it was discounted against</td></tr>
+    <tr class="hard"><td class="id"><b>The credited asset</b><br><small>and the real one</small></td><td class="lab"><b>The halide-release assay is recorded as unusable in M4 and replaced by a non-optical endpoint; and the genuinely shared asset is declared as HRMS with <code>MR-06</code> free-concentration work, plus the shared amidohydrolase scaffold</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;7.2&ndash;7.3. <b>Three independent breakages, all from published register values: M4 carries 150 mg/L of sodium bicarbonate, which is 1.79 mmol/L of buffer against the 0.20 mmol/L of acid released by complete dehalogenation of the entire haloalkane load</b> &mdash; <span class="hi">the signal is 11% of the buffer capacity, so total conversion of all the substrate barely moves the pH</span>; M4's humics <i>&ldquo;interfere optically with chromogenic assays&rdquo;</i>; and on <code>TGT-06</code>'s side the readout needs a leaving group the field analyte lacks. <b>The fix is an instrument, not a research programme.</b> <b>And the real shared base is twofold: HRMS and free-concentration work, which are portfolio-wide and expensive; and the amidohydrolase superfamily, which this target's chlorohydrolase shares with <code>TGT-06</code>'s phosphotriesterase &mdash; so the discount is right in amount and wrong in reason</b></td></tr>
+  </table>
+
+  <h3 class="sub">9.4 &mdash; Finding 4 &middot; The central method can be classified in advance instead of per dossier</h3>
+  <table>
+    <tr><th style="width:12%">Item</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>Growth-coupling declaration</b><br><small>Section E, all targets</small></td><td class="lab"><b>Each target declares whether growth-coupled selection is available, by the assimilable-product test: <i>available</i> where the transformation yields carbon, nitrogen, phosphorus or sulphur the organism can assimilate or confers survival under a toxicant; <i>unavailable</i> where it is co-metabolic; <i>adverse</i> where it is a futile sink</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;5.3. <b>Six of twelve targets classify immediately on that test from work already published</b> &mdash; adverse on <code>TGT-02</code>, unavailable on <code>TGT-03</code> and <code>TGT-04</code>, available on <code>TGT-05</code>, <code>TGT-06</code> and here. <span class="hi">The programme's central method has been rediscovered one target at a time across five dossiers, and the test that predicts it is a single question about what the reaction leaves behind.</span> <b>And on this target the result is unusually strong: &sect;5.2 shows the nutrient limited <i>is</i> the endpoint declaration, so nitrogen limitation enforces the complete-pathway requirement automatically &mdash; the selection only works if the pathway is complete</b></td></tr>
+  </table>
+
+  <h3 class="sub">9.5 &mdash; Finding 5 &middot; A compartment allocated on a mis-description, against a closed design</h3>
+  <table>
+    <tr><th style="width:12%">Item</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>CP-5 rationale</b><br><small><code>Vol III-00</code> &sect;8</small></td><td class="lab"><b>This target's compartment allocation is re-derived, and the rationale corrected: its chemistry is hydrolytic, not reductive</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;6.2. <b><code>CP-5</code> allocates it to the anoxic subsurface on the stated grounds of <i>&ldquo;three <code>PT-1</code> targets on <b>reductive</b> chemistry&rdquo;</i>, and every chemistry Section E names here displaces a halide with water or an aspartate.</b> <span class="hi">None transfers an electron and none requires anoxia &mdash; whereas reductive dehalogenation genuinely does, which is presumably where the description came from. And the organisms follow the chemistry: the classical hosts for both halves are aerobes from agricultural soils and the vadose zone.</span> <b>The allocation may be defensible on a different rationale, since these compounds do persist into the subsurface &mdash; but an allocation whose stated reason is wrong should be re-derived rather than kept</b></td></tr>
+    <tr class="hard"><td class="id"><b>Deadline</b><br><small>not a window</small></td><td class="lab"><b>The re-derivation is completed before the first collection event</b></td><td class="c" style="color:var(--rose)">Hard</td><td><b><code>Vol II-01</code>'s sampling design is closed and the <code>G0-17</code> reserve has been released to <code>CP-2</code>, <code>CP-5</code> and <code>CP-4</code>.</b> <span class="hi">Second deadline-bearing finding to arrive from a target dossier, after <code>Vol III-05</code> &sect;9.4's field Cr(VI) speciation &mdash; and both concern the sampling design rather than the specification register</span></td></tr>
+  </table>
+
+  <h3 class="sub">9.6 &mdash; Finding 6 &middot; Two closed deadlines come due on this one target</h3>
+  <table>
+    <tr><th style="width:12%">Item</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>AQ-11 &middot; AQ-3</b><br><small>escalation</small></td><td class="lab"><b>The crosslinked aliquot and the SIP aliquot sizing are escalated from supporting analyses to route-gate dependencies for this target, and long reads are declared mandatory rather than preferred</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;6.1, &sect;8.1. <b>The triazine catabolic genes are characteristically plasmid-borne, separated by intervening sequence and flanked by insertion elements &mdash; assembled by transposition rather than organised as one transcriptional unit.</b> <span class="hi">So the assembly breaks precisely at the junctions that would establish linkage, and a metagenome can yield every gene of the pathway without showing that any organism carries them together &mdash; which for a pathway target <i>is</i> the finding. <b>Proximity ligation is the instrument and <code>AQ-11</code> does not exist; this is the fifth commitment to depend on it and the first where it gates a <code>PT-1</code> route.</b></span> <b>And <code>AQ-3</code> comes due here too, because this is the first target in the volume where isotope probing works at all</b> &mdash; the side chains are assimilable carbon and the ring assimilable nitrogen. <b>Depth does not substitute for either: more short reads do not resolve a repeat</b></td></tr>
+    <tr class="hard"><td class="id"><b>Mobile-element accession</b><br><small><code>Vol 0-03</code>, <code>Vol II-07</code></small></td><td class="lab"><b>An accession form for a mobile genetic element not confidently assigned to a MAG, carrying its own site and season provenance</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;6.3. <b>The accession scheme binds a sequence to a metagenome-assembled genome, and the benefit-sharing framework attributes a genetic resource through that binding.</b> <span class="hi">A plasmid-borne, insertion-element-flanked catabolic gene has no confident organism of origin &mdash; the one class of sequence in this programme that may be recovered, used and licensed without ever being assignable to a host genome, and the scheme has no form for it</span></td></tr>
+  </table>
+
+  <h3 class="sub">9.7 &mdash; Finding 7 &middot; Three constraints the envelope and the control set cannot express</h3>
+  <table>
+    <tr><th style="width:12%">Item</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-106</b><br><small>product-inhibition limb</small></td><td class="lab"><b>Where a matrix component is the catalyst's own reaction product, the envelope declares it as a product-inhibition constraint and not as a tolerance constraint</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;1.2. <b>For a dehalogenase the halide <i>is</i> the product, and it leaves from a dedicated binding site.</b> <span class="hi">Chloride in the matrix is a thermodynamic and kinetic constraint on product release, so a dehalogenase with flawless salt tolerance still slows in brine &mdash; and an activity-retention envelope cannot say so.</span> M4 at &le;0.1% NaCl is benign and M2 and M3 are not. <b>Fourth instance supporting the <code>SPEC-180</code> generalisation <code>Vol III-06</code> &sect;9.5 proposed &mdash; after potential, electron coupling and metal affinity, the gating property here is product release, and the general rule should now be adopted rather than extended a fourth time</b></td></tr>
+    <tr class="hard"><td class="id"><b>SPEC-182</b><br><small>recorded rejection</small></td><td class="lab"><b>The reductive dehalogenation route is recorded as considered and not chosen, with its hazardous-intermediate problem stated, so that a later route extension inherits the reason</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;1.2. <b>Every chemistry Section E names is hydrolytic, so <code>SPEC-182</code> does not bind on this target as scoped &mdash; the scope boundary <code>Vol III-06</code> &sect;10.1 expected.</b> <span class="hi">It binds hard on the reductive route, where incompletely dechlorinated intermediates can be substantially more hazardous than the parent compound, and that route reaches substrate classes the hydrolytic enzymes do not touch &mdash; which makes it a natural future extension.</span> <b>The register chose the safe route and nothing records that the alternative was considered, so the hazard would arrive unrecorded with the extension</b></td></tr>
+    <tr class="total"><td class="id"><b>SPEC-140</b><br><small>volatilisation arm</small></td><td class="lab"><b>A no-catalyst arm in an identically agitated and identically open vessel, wherever a substrate is volatile</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;8.1. <b><code>Vol I-03</code> marks the haloalkane <i>&ldquo;volatile &mdash; sealed vessels mandatory&rdquo;</i>, which protects the bench and not the plant.</b> <span class="hi">An open or aerated reactor strips the substrate with no enzyme present, so volatilisation is an attribution artefact at bench scale and a real removal mechanism at plant scale &mdash; and the incumbent it competes with <i>is</i> air stripping.</span> <b>Fifth flattering artefact in five chapters, and the first that is physical rather than chemical, measurement-based or compositional</b></td></tr>
+  </table>
+
+  <h3 class="sub">9.8 &mdash; Summary</h3>
+  <table>
+    <tr><th style="width:17%">Addition</th><th style="width:11%">Class</th><th style="width:30%">Closes</th><th>Owed to</th></tr>
+    <tr class="hard"><td class="id">Scope boundary &middot; no-inferred-capability rule</td><td class="c" style="color:var(--rose)">2 hard</td><td>An enzyme list readable as a capability the chemistry does not support, and a named route with no substrate in any matrix</td><td>Section E; <b>before any external circulation</b></td></tr>
+    <tr class="hard"><td class="id">SPEC-183 &middot; declared endpoint</td><td class="c" style="color:var(--rose)">2 hard</td><td>A titre floor cannot express a ratio, and six at 25% is 150% of the proteome; and &ldquo;complete&rdquo; names no completion</td><td>Section F; Section D; <span class="pend-ref">Vol V-02</span></td></tr>
+    <tr class="hard"><td class="id">Ceiling re-derivation &middot; the credited asset</td><td class="c" style="color:var(--rose)">2 hard</td><td>The rejected resource modifier applied with its sign reversed, against an asset broken three ways</td><td><code>Vol III-00</code> &sect;&sect;4, 6.1; <span class="pend-ref">Vol V-07</span></td></tr>
+    <tr class="hard"><td class="id">Growth-coupling declaration</td><td class="c" style="color:var(--rose)">1 hard</td><td>The central method rediscovered one target at a time, when one question predicts it</td><td>Section E, all twelve; <code>Vol 0-02</code></td></tr>
+    <tr class="hard"><td class="id">CP-5 re-derivation</td><td class="c" style="color:var(--rose)">2 hard</td><td>A compartment allocated on a mis-description of the chemistry, against a closed sampling design</td><td><b>Deadline</b> &mdash; first collection event; <code>Vol II-01</code></td></tr>
+    <tr class="hard"><td class="id">AQ-11 / AQ-3 escalation &middot; mobile-element accession</td><td class="c" style="color:var(--rose)">2 hard</td><td>Two closed-design deadlines becoming route-gate dependencies, and a sequence class the accession scheme cannot hold</td><td><b>Deadline</b>; <code>Vol 0-03</code>, <code>Vol II-07</code></td></tr>
+    <tr class="total"><td class="id">SPEC-106 product limb &middot; SPEC-182 rejection &middot; SPEC-140 volatilisation</td><td class="c" style="color:var(--rose)">3 hard</td><td>Salt as a product rather than a stressor; an unchosen route whose hazard is unrecorded; and a physical artefact the control set has no arm for</td><td>Section F; <span class="pend-ref">Vol VI-03</span>, <span class="pend-ref">Vol V-07</span></td></tr>
+  </table>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <div class="shead"><span class="num">10</span><h2>Handover</h2><span class="tag">And A Correction Owned</span></div>
+
+  <h3 class="sub">10.1 &mdash; What <code>03-08</code> inherits</h3>
+  <ul class="spec">
+    <li><b>The counter-test, and it is the sharpest one available.</b> <code>Vol III-06</code> &sect;10.2 predicted
+    that low-risk targets would yield more findings than high-risk ones, because specifications were written
+    carefully where the science looked dangerous. <b><code>TGT-08</code> is the target
+    <a href="01-04-discharge-standards.html"><code>Vol I-04</code></a> &sect;8 found has <i>no compliance driver at
+    all</i></b> &mdash; so if the prediction is about attention rather than about difficulty,
+    <span class="hi">a target nobody could sell should have attracted the least careful specification work in the
+    register</span></li>
+    <li><b><code>SPEC-183</code>, because <code>TGT-08</code>'s own scope is oxidative degradation of
+    pharmaceutical actives <i>plus</i> resistance-gene surveillance</b> &mdash; two deliverables in one row again,
+    and the second is not a catalyst at all. <b>So the unit declaration of &sect;3 and the mechanism-class column
+    of <code>Vol III-05</code> &sect;9.6 both come due there</b></li>
+    <li><b>The growth-coupling declaration, where it will read <i>unavailable</i></b> &mdash; oxidative
+    degradation of a micropollutant at microgram-per-litre concentrations assimilates nothing and cannot support
+    growth at any density. <b>Which makes <code>TGT-08</code> the hardest evidence case in the portfolio and
+    sharpens the 9% ceiling question</b></li>
+    <li><b>And the artefact taxonomy, which now has five members and will be tested there.</b> At
+    microgram-per-litre concentrations <b>sorption onto biomass and onto the humic fraction removes the analyte
+    from solution without transforming it</b> &mdash; which would be the sixth kind, and
+    <code>MR-06</code>'s free-concentration rule is the instrument that already exists for it</li>
+  </ul>
+
+  <h3 class="sub">10.2 &mdash; Seven dossiers, and what the bundling finding has become</h3>
+  <div class="note gold big">
+    <b>Four consecutive dossiers have found one Section E row covering several units of the science, and the axis
+    has been different every time.</b>
+    <br><br>
+    <b><code>TGT-04</code>: two chemistries</b> &mdash; one-electron oxidation and oxygen transfer, with different
+    products, tracers and verification burdens. <b><code>TGT-05</code>: three mechanism classes</b> &mdash; an
+    enzyme, a chemical process driven by a microbial product, and a sorbent. <b><code>TGT-06</code>: three protein
+    folds</b> &mdash; between which catalytic promiscuity does not transfer. <b><code>TGT-07</code>: four
+    chemistries across three kinds of unit</b> &mdash; two single enzymes, one pathway, two folds, metal centres on
+    half.
+    <br><br>
+    <span class="hi"><b>Which is one structural fact, not four findings: a target is a commercial object and the
+    science is organised by enzyme, fold, mechanism and pathway. Section E has one row per commercial object, so
+    every scientific unit boundary inside a target is invisible to it.</b></span>
+    <br><br>
+    <b>And the four declarations the dossiers have proposed &mdash; adjacency, mechanism class, scaffold, unit
+    &mdash; are one declaration with four columns.</b> It should be written once, now, rather than accreted a
+    column per dossier for the five targets remaining.
+  </div>
+
+  <h3 class="sub">10.3 &mdash; A correction to <code>Vol III-06</code>, disclosed</h3>
+  <div class="note rose">
+    <b><code>Vol III-06</code> &sect;10.2 described this target's science risk as <i>Low&ndash;Mod</i> and named it
+    the next test of its prediction. Section E rates it <b>Moderate</b>.</b>
+    <br><br>
+    <b>The rating was inferred from <code>Vol III-00</code>'s gate table, which carries no risk column, rather than
+    read from Section E, which does.</b> <span class="hi">The error is the author's and not the register's, and it
+    is the first error in this series traceable to reading a derived table instead of the controlling one &mdash;
+    which is the failure mode the whole document is organised to prevent.</span>
+    <br><br>
+    <b>That chapter has been amended in place and its register entry corrected.</b> The prediction it made stands
+    and this target is a weaker test of it than claimed; <b><code>TGT-08</code> remains the counter-test, and
+    &sect;10.1 states why it is a sharper one.</b>
+  </div>
+
+  <div class="note rose">
+    <b>One hundred and twenty-three defects have now been found in this register.</b> <b>This dossier's
+    distinguishing contribution is &sect;9.1: the first finding about how the document will be <i>read</i> rather
+    than about what it specifies.</b> <span class="hi">Every finding before it concerned a criterion that could not
+    measure what it was for, an allocation resting on the wrong quantity, or an absence in a control set. This one
+    concerns an inference a reasonable reader would draw from an accurate enzyme list &mdash; and the remedy is not
+    a measurement but a sentence.</span> <b>A detailed project report is an instrument for persuading people, and
+    this is the first point at which that has been treated as a specification problem.</b>
+  </div>
+</section>
+
+<div class="sources">
+  <b>SOURCES &amp; BASIS FOR THIS DOSSIER</b> &mdash; <b>This is a target dossier, not a report of results. No
+  pathway has been assembled, no atrazine dechlorinated, no halide measured and no capacity determined.</b> Its
+  inputs are this document's own chapters. The target definition, the four enzyme classes with their EC
+  assignments, the ring-opening operon, the whole-cell pathway format, Phase 2&ndash;3, the Moderate science risk,
+  the compliance driver as <i>&ldquo;Moderate, pending <code>RV-07</code>&rdquo;</i> and the gating question are
+  quoted as published in <a href="index.html">index.html</a> Section E at Rev 1.1, and the
+  <i>&ldquo;complete-pathway requirement&rdquo;</i> is Section D. The 7% ceiling with its shared-infrastructure
+  discount, the <code>B1</code> gate, the <code>RT-1</code> route, the <code>PT-1</code> tier, the
+  <i>&ldquo;operon contiguity is the technical constraint&rdquo;</i> note, <b>the rejected resource modifier quoted
+  in full at &sect;7.1</b>, the per-enzyme-titre and whole-pathway-rate allocation, and the <code>CP-5</code>
+  compartment rationale are <a href="03-00-target-portfolio.html"><span class="mono">Vol III-00</span></a>
+  &sect;&sect;4, 5.1, 6.1, 7 and 8. <b>The M4 values are quoted exactly and two of them carry findings on their
+  own</b>: atrazine at 20 &plusmn;2 mg/L with its stated duty, the haloalkane at 10 &plusmn;1.5 mg/L with its
+  volatility note, <b>sodium bicarbonate at 150 mg/L</b>, humic acid to 15 mg/L DOC with its optical-interference
+  note, COD at 120 mg/L and pH 7.3&ndash;7.7 &mdash; all
+  <a href="01-03-reference-matrices.html"><span class="mono">Vol I-03</span></a> &sect;&sect;7 and 9.
+  <code>AQ-11</code>'s absence is <a href="02-01-sampling-design.html"><span class="mono">Vol II-01</span></a>
+  &sect;7's in-place disclosure; the contiguity, mobile-element and haplotype arguments for long reads are
+  <a href="02-03-assembly-binning-mags.html"><span class="mono">Vol II-03</span></a> &sect;4; the accession scheme
+  is <a href="00-03-glossary-nomenclature.html"><span class="mono">Vol 0-03</span></a>.
+  <br><br>
+  <b>The biochemistry and molecular genetics in Sections 3, 4, 5 and 6 are the author's working knowledge, stated
+  by mechanism rather than by citation, and they carry the dossier's conclusions.</b> The two folds and their metal
+  requirements; hydrolytic dechlorination of a triazine ring; the aspartate-nucleophile displacement and covalent
+  alkyl-enzyme intermediate of the dehalogenases, with halide release from a dedicated site and the access-tunnel
+  dependence; <b>the activation of fluoroacetate's carbon by its adjacent carboxylate and the absence of any
+  equivalent in a perfluoroalkyl chain</b>; the plasmid-borne, insertion-element-flanked organisation of the
+  triazine catabolic genes; the sequence of the ring-opening pathway and which steps release assimilable carbon and
+  nitrogen; and the greater hazard of partially dechlorinated intermediates on the reductive route.
+  <b>No enzyme variant, organism, host, plasmid, specific rate constant or supplier is named anywhere, and no
+  fluorinated compound other than the substrate class under discussion is named.</b>
+  <br><br>
+  <b>The arithmetic is exact given its inputs and reproducible by the reader.</b>
+  <span class="hi">&sect;7.2's buffer calculation uses only two published register values &mdash; 150 mg/L of
+  sodium bicarbonate and 10 mg/L of 1,2-dichloroethane &mdash; and their molar masses, and contains no assumptions
+  at all.</span> &sect;8.3's residence-time range likewise uses only <code>SPEC-114</code>'s published value and
+  M4's published loads. <b>&sect;4's capacity calculation assumes an illustrative 5 g DW/L cell density, an
+  intermediate threshold at 10% of the inlet, a 50 kDa subunit, and catalytic efficiencies of
+  10<sup>4</sup> and 10<sup>6</sup> M&#8315;&sup1;s&#8315;&sup1; to bracket the sensitivity</b> &mdash; the
+  load-bearing claim is that the requirement scales inversely with catalytic efficiency and therefore cannot be a
+  uniform floor, which holds at any density and any threshold. <b>&sect;5.1's three endpoints are chemically
+  determined and their relative economics are argued, not costed; no price, market size or recovery value appears
+  anywhere in this dossier.</b> <b>Expression burden, proteome allocation, bed design and instrument capital are
+  not estimated</b>, and &sect;8.3 records proteome allocation as the dominant cost term without putting a figure
+  on it.
+  <br><br>
+  <b>BASIS OF ESTIMATES</b> &mdash; All capacities, fluxes, thresholds, residence times, endpoint recommendations
+  and gate re-readings in this dossier are <b>forward-looking planning values prepared by the promoter</b>. They
+  are not measurements, commitments, quotations or approvals, and <b>no value may be used in a design freeze, a
+  procurement specification, a licence discussion or any external claim</b>. <b>The access gate reads <i>open</i>
+  rather than <i>passed</i></b> pending <span class="mono">RV-12</span> and <span class="mono">RV-14</span>, and
+  <b>no <span class="mono">B1</span> compliance position may be asserted for this target before
+  <span class="mono">RV-07</span> is read</b> &mdash; jointly with <span class="mono">TGT-06</span>, per &sect;1.1.
+  <span class="hi"><b>No capability against perfluorinated or polyfluorinated persistent pollutants is claimed,
+  implied or pursued by this target or by this programme, and none may be inferred from EC 3.8.1.3's presence in
+  Section E</b></span> &mdash; &sect;3.2, and this statement is owed into Section E itself.
+  <b>No dehalogenation result may be attributed to biocatalysis without the volatilisation arm of
+  &sect;9.7</b>, and <b>no pathway result may be reported without its intermediate profile</b> under
+  <span class="mono">SPEC-135</span>. <span class="mono">SPEC-183</span>, the
+  <span class="mono">SPEC-106</span>, <span class="mono">SPEC-140</span> and <span class="mono">SPEC-182</span>
+  amendments, the declared endpoint, the growth-coupling declaration, the no-inferred-capability rule, the ceiling
+  re-derivation, the <span class="mono">CP-5</span> re-derivation, the <span class="mono">AQ-11</span> and
+  <span class="mono">AQ-3</span> escalations and the mobile-element accession form are <b>proposals owed into the
+  next amendment window and are not yet binding</b>; they become binding only on adoption into
+  <a href="index.html">index.html</a> Sections D, E and F, <span class="mono">Vol 0-02</span>,
+  <span class="mono">Vol 0-03</span>, <span class="mono">Vol II-01</span> and
+  <span class="mono">Vol III-00</span> &sect;&sect;4, 6.1 and 8 through change control. <b>The
+  <span class="mono">CP-5</span> re-derivation and the two aliquot escalations carry deadlines rather than
+  windows: they must enter the sampling design before the first collection event, and after that event no
+  amendment recovers that season's material.</b>
+</div>
+
+<div class="authorblock">
+  <div class="a-l">
+    <div class="a-k">Author</div>
+    <div class="a-n">Mainaksh NP Singh</div>
+    <div class="a-d">M.Tech &mdash; National University of Singapore</div>
+    <a class="a-e" href="mailto:mainaksh@u.nus.edu">mainaksh@u.nus.edu</a>
+  </div>
+  <div class="a-r">
+    <div class="a-k">Document</div>
+    <div class="a-d">BGH-DPR-03-07 &middot; Rev 1.0 &middot; 12 December 2026</div>
+    <div class="a-d">Volume III, Dossier 07 &mdash; TGT-07 &middot; Triazine &amp; Haloalkane Pathways</div>
+    <div class="a-d">Project BHAGIRATH &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Kannauj, Uttar Pradesh</div>
+    <div class="a-d">PT-1 &middot; 7% &middot; First Pathway Target &middot; 7 Findings &middot; Fourteen Hard</div>
+  </div>
+</div>
+
+<div class="foot">
+  <span>Project Bhagirath &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Volume III &middot; Dossier 07 &middot; TGT-07 Triazine &amp; Haloalkane Pathways</span>
+  <span class="r">Confidential &mdash; Not For Circulation</span>
+</div>
+
+</div>
+</body>
+</html>

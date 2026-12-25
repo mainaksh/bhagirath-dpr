@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BHAGIRATH DPR 00-01 — Executive &amp; Technical Summary · Rev 1.1</title>
+<style>
+:root{
+  --bg:#050d08; --panel:#0a1811; --panel2:#0d1f15; --panel3:#081510;
+  --line:#1b3a28; --line2:#24503590;
+  --green:#6ee7a0; --green-dim:#3f9c68; --mint:#a9e9c2;
+  --gold:#d8b96a; --amber:#e0a44f; --cyan:#6fd4d0; --violet:#a894e0; --rose:#e08a8a;
+  --text:#c2d4c8; --muted:#7c9687; --faint:#55705f;
+  --mono:"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Helvetica Neue",Arial,"Segoe UI",sans-serif;font-size:13px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.sheet{max-width:1240px;margin:0 auto;padding:0 34px 70px}
+h1,h2,h3,h4,h5{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+a{color:var(--green);text-decoration:none;border-bottom:1px solid var(--line)}
+a:hover{border-bottom-color:var(--green)}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding:13px 0;margin-bottom:14px;font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--green-dim)}
+.topbar .dot{color:var(--green)} .topbar .r{color:var(--faint);text-align:right}
+.backnav{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:28px;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase}
+.backnav a{border:1px solid var(--line);background:var(--panel);border-radius:2px;padding:6px 10px;color:var(--muted)}
+.backnav a:hover{color:var(--green);border-color:var(--green-dim)}
+.backnav a.home{color:var(--gold);border-color:#3d3217}
+
+.crumb{font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.crumb i{color:var(--faint);font-style:normal;padding:0 10px}
+.chapno{font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:.14em;margin-bottom:10px}
+h1.word{font-size:56px;line-height:1;letter-spacing:-.02em;color:var(--green);margin-bottom:10px}
+.doctitle{font-family:Georgia,serif;font-size:21px;color:var(--mint);margin:0 0 18px;line-height:1.35}
+.lede{font-size:15px;line-height:1.72;max-width:930px;margin-bottom:26px}
+.lede b{color:var(--mint);font-weight:600}
+.lede em{color:var(--gold);font-style:normal;font-weight:600}
+.lede code{font-family:var(--mono);font-size:12px;color:var(--cyan)}
+
+.strip{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);background:var(--panel);border-radius:3px;overflow:hidden;margin-bottom:24px}
+.strip div{padding:14px 15px;border-right:1px solid var(--line)}
+.strip div:last-child{border-right:0}
+.strip .k{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+.strip .v{font-size:13px;color:var(--mint);font-weight:600}
+.strip .v.g{color:var(--green)} .strip .v.gold{color:var(--gold)} .strip .v.cy{color:var(--cyan)} .strip .v.ro{color:var(--rose)}
+
+.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:30px}
+.nav a{display:block;border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:9px 11px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.nav a:hover{color:var(--green);background:var(--panel2);border-color:var(--green-dim)}
+.nav a span{display:block;font-family:var(--mono);font-size:8px;color:var(--faint);margin-bottom:3px}
+.nav a.new{border-left:2px solid var(--gold);color:var(--gold)}
+
+section{margin-bottom:44px;scroll-margin-top:16px}
+.shead{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:18px}
+.num{font-family:var(--mono);font-size:9px;color:var(--green);border:1px solid var(--line);border-radius:2px;padding:4px 7px;letter-spacing:.08em;white-space:nowrap}
+.shead h2{font-size:26px;color:var(--mint);letter-spacing:-.01em;flex:1}
+.tag{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.intro{max-width:1020px;margin-bottom:18px}
+.intro b{color:var(--mint);font-weight:600}
+.intro code{font-family:var(--mono);font-size:11px;color:var(--cyan)}
+h3.sub{font-size:16px;color:var(--mint);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line2)}
+
+.metrics{display:grid;gap:12px}
+.m6{grid-template-columns:repeat(6,1fr)} .m5{grid-template-columns:repeat(5,1fr)}
+.m4{grid-template-columns:repeat(4,1fr)} .m3{grid-template-columns:repeat(3,1fr)} .m2{grid-template-columns:repeat(2,1fr)}
+.metric{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:14px 15px}
+.metric .big{font-family:Georgia,serif;font-size:25px;color:var(--green);line-height:1;margin-bottom:8px}
+.metric .big.gold{color:var(--gold)} .metric .big.cyan{color:var(--cyan)} .metric .big.rose{color:var(--rose)} .metric .big.violet{color:var(--violet)}
+.metric p{font-size:10.8px;color:var(--muted);line-height:1.5}
+.metric .src{font-size:7.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:8px;border-top:1px solid var(--line2);padding-top:6px}
+
+.cards{display:grid;gap:12px}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:15px 16px}
+.chip{display:inline-block;font-size:7.5px;letter-spacing:.17em;text-transform:uppercase;border:1px solid var(--line);border-radius:2px;padding:3px 7px;margin-bottom:10px;color:var(--green);background:#0e2418}
+.chip.gold{color:var(--gold);border-color:#3d3217;background:#1c1609}
+.chip.cyan{color:var(--cyan);border-color:#17403e;background:#08201f}
+.chip.violet{color:var(--violet);border-color:#2e2545;background:#140f22}
+.chip.rose{color:var(--rose);border-color:#412424;background:#1e1010}
+.card h4{font-size:14.5px;color:var(--mint);margin-bottom:8px}
+.card p{font-size:11.2px;color:var(--muted);line-height:1.62}
+.card p+p{margin-top:8px}
+.card b{color:var(--text);font-weight:600}
+.card .hi{color:var(--green)}
+.card code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+
+.spec{list-style:none;margin-top:9px}
+.spec li{font-size:10.5px;color:var(--muted);line-height:1.55;padding:4px 0 4px 13px;border-top:1px solid var(--line2);position:relative}
+.spec li:first-child{border-top:0}
+.spec li:before{content:"\25B8";position:absolute;left:0;color:var(--green-dim);font-size:8px;top:5px}
+.spec li b{color:var(--text);font-weight:600}
+.spec li code{font-family:var(--mono);font-size:9.5px;color:var(--cyan)}
+
+table{width:100%;border-collapse:collapse;border:1px solid var(--line);background:var(--panel);border-radius:3px}
+th{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);text-align:left;padding:10px 12px;background:var(--panel2);border-bottom:1px solid var(--line);font-weight:400}
+td{padding:8px 12px;border-bottom:1px solid var(--line2);font-size:11.2px;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-family:var(--mono);font-size:10.6px;color:var(--mint)}
+th.n{text-align:right}
+td.c{text-align:center;font-family:var(--mono);font-size:10.4px;color:var(--cyan)}
+th.c{text-align:center}
+td.lab{color:var(--text)}
+td small{display:block;color:var(--faint);font-size:9.8px;margin-top:3px;line-height:1.45}
+tr.total td{background:var(--panel2);color:var(--gold);font-weight:600;border-top:1px solid var(--line)}
+tr.total td.n{color:var(--gold)}
+tr.sub td{background:var(--panel3);color:var(--mint);font-size:10.3px;letter-spacing:.06em;text-transform:uppercase}
+tr.sub td.n,tr.sub td.c{color:var(--mint)}
+tr.ip td{background:#0c1d14}
+tr.hard td{background:#140d0d}
+tr.newr td{background:#1a1208}
+.pos{color:var(--green)} .neg{color:var(--rose)} .amb{color:var(--amber)}
+.mono{font-family:var(--mono);font-size:10.2px;color:var(--cyan)}
+.id{font-family:var(--mono);font-size:10px;color:var(--gold);white-space:nowrap}
+.amd{font-family:var(--mono);font-size:8.6px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.amd.new{color:var(--gold)} .amd.rev{color:var(--cyan)} .amd.un{color:var(--faint)}
+
+.note{border-left:2px solid var(--green-dim);background:#07140d;padding:11px 15px;margin-top:15px;font-size:10.5px;color:var(--muted);line-height:1.65}
+.note b{color:var(--mint);font-weight:600}
+.note code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+.note.warn{border-left-color:var(--amber)} .note.warn b{color:var(--amber)}
+.note.gold{border-left-color:var(--gold)} .note.gold b{color:var(--gold)}
+.note.rose{border-left-color:var(--rose)} .note.rose b{color:var(--rose)}
+.note.big{border-left-width:3px;font-size:11px;padding:14px 18px}
+
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}
+.two-eq{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+
+.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:14px 0}
+.flow .st-box{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:12px 11px}
+.flow .st-box .sn{font-family:var(--mono);font-size:8.5px;color:var(--green);letter-spacing:.1em;margin-bottom:7px}
+.flow .st-box h5{font-size:12.5px;color:var(--mint);margin-bottom:6px}
+.flow .st-box p{font-size:9.8px;color:var(--muted);line-height:1.5}
+.flow .st-box .out{font-family:var(--mono);font-size:8.5px;color:var(--gold);margin-top:7px;border-top:1px solid var(--line2);padding-top:6px}
+
+.eq{font-family:var(--mono);font-size:11px;color:var(--cyan);background:var(--panel3);border:1px solid var(--line);border-radius:3px;padding:11px 13px;margin:11px 0;overflow-x:auto;line-height:1.85;white-space:pre}
+.eq i{color:var(--mint);font-style:normal}
+.eq span.cm{color:var(--faint)}
+.eq b{color:var(--gold);font-weight:400}
+.eq u{color:var(--rose);text-decoration:none}
+
+.ask{border:1px solid var(--line);border-left:2px solid var(--green);background:var(--panel);border-radius:3px;padding:20px 22px}
+.ask h3{font-size:18px;color:var(--mint);margin-bottom:12px;line-height:1.35}
+.ask p{font-size:11.8px;color:var(--muted);line-height:1.7}
+.ask p+p{margin-top:10px}
+.ask b{color:var(--green);font-weight:600}
+
+.sources{font-size:9px;color:var(--faint);line-height:1.75;border-top:1px solid var(--line);padding-top:16px;margin-top:40px}
+.sources b{color:var(--muted);font-weight:600}
+.authorblock{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;
+  border:1px solid var(--line);border-left:2px solid var(--gold);background:var(--panel);
+  border-radius:3px;padding:18px 22px;margin-top:26px}
+.authorblock .a-k{font-size:7.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.authorblock .a-n{font-family:Georgia,serif;font-size:19px;color:var(--mint);margin-bottom:5px}
+.authorblock .a-d{font-size:11px;color:var(--muted);line-height:1.6}
+.authorblock .a-e{display:inline-block;margin-top:7px;font-size:11px;color:var(--green)}
+.authorblock .a-r{text-align:right}
+@media (max-width:1000px){.authorblock .a-r{text-align:left}}
+.foot{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:20px;padding-top:14px;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.foot .r{color:var(--gold)}
+
+@media (max-width:1100px){
+  .strip,.m6,.m5,.m4,.m3,.m2,.flow,.two,.two-eq,.nav{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr!important}
+  h1.word{font-size:36px}
+  .sheet{padding:0 18px 50px}
+  table{font-size:10px}
+}
+@media print{body{background:#fff} section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<div class="topbar">
+  <span><span class="dot">&#9679;</span> &nbsp;Detailed Project Report &middot; Volume 0 &middot; Chapter 01</span>
+  <span class="r">BGH-DPR-00-01 &middot; Rev 1.1 &middot; Confidential</span>
+</div>
+
+<div class="backnav">
+  <a class="home" href="index.html">&larr; Master Index &middot; Rev 1.1</a>
+  <a href="00-02-programme-logic-gates.html">00-02 Phases &amp; Gates &rarr;</a>
+  <a href="01-01-pollution-load.html">01-01 Pollution Load</a>
+  <a href="01-02-point-source-inventory.html">01-02 Point Sources</a>
+  <a href="01-03-reference-matrices.html">01-03 Reference Matrices</a>
+  <a href="01-04-discharge-standards.html">01-04 Discharge Standards</a>
+</div>
+
+<div class="crumb">BHAGIRATH <i>/</i> &#2349;&#2327;&#2368;&#2352;&#2341; <i>/</i> Volume 0 &mdash; Document Control &amp; Programme Definition</div>
+<div class="chapno">CHAPTER 00-01 &middot; REV 1.1</div>
+<h1 class="word">Executive &amp;<br>Technical Summary</h1>
+<div class="doctitle">The proposition, the mechanism, the reframe that Volume I produced, the four numbers it reduces to, and the two largest uncertainties &mdash; stated before the favourable case</div>
+
+<p class="lede">
+A self-sufficient institute on the banks of the Ganga at Kannauj with one objective:
+<b>destroy pollutants in captured effluent using catalysts recovered from the river's own metagenome.</b>
+It mines the Ganga's native degradative organisms, engineers the rate-limiting enzymes <i>inside</i> them, assembles
+them into designed consortia, and runs them as contained reactors at pollution point-sources.
+<em>Rev 1.1 carries two material changes from Volume I. The value proposition is restated &mdash; enzyme engineering
+buys a <b>smaller reactor</b>, not cleaner water per litre, and a smaller reactor is what makes the technology
+licensable. And a second large uncertainty is disclosed alongside the valuation question: on the axis of whether
+anyone is legally obliged to buy the result, the portfolio is unbalanced.</em>
+</p>
+
+<div class="strip">
+  <div><div class="k">Structure</div><div class="v">Private SPV &middot; Autonomous</div></div>
+  <div><div class="k">Site</div><div class="v">Kannauj, U.P. &middot; 18 acres</div></div>
+  <div><div class="k">Programme Outlay</div><div class="v gold">&#8377;600 Cr</div></div>
+  <div><div class="k">Horizon</div><div class="v">5 Years &middot; 5 Gated Phases</div></div>
+  <div><div class="k">Establishment (Peak)</div><div class="v">145 FTE &middot; 90 SME</div></div>
+  <div><div class="k">Gated Capital</div><div class="v g">&#8377;385 Cr &middot; 64 criteria</div></div>
+</div>
+
+<div class="nav">
+  <a href="#s1"><span>1</span>The Proposition</a>
+  <a href="#s2" class="new"><span>2</span>Thesis &amp; Reframe</a>
+  <a href="#s3"><span>3</span>The Platform</a>
+  <a href="#s4" class="new"><span>4</span>Specifications</a>
+  <a href="#s5" class="new"><span>5</span>Portfolio</a>
+  <a href="#s6"><span>6</span>Programme &amp; Returns</a>
+  <a href="#s7"><span>7</span>Risks</a>
+  <a href="#s8"><span>8</span>The Ask</a>
+  <a href="#s9" class="new"><span>9</span>Amendment Record</a>
+</div>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <div class="shead"><span class="num">1</span><h2>The Proposition in Six Statements</h2><span class="tag">Ninety-Second Read</span></div>
+
+  <div class="two">
+    <div>
+      <div class="card" style="margin-bottom:12px">
+        <span class="chip gold">The Core</span>
+        <h4>Clean the river with its own bacteria &mdash; and patent the reactor that makes it affordable</h4>
+        <p><b>1 &middot; What it does.</b> Recovers the Ganga's native degradative bacteria, engineers the rate-limiting enzymes inside them, assembles designed consortia, and runs them in <b>contained reactors at drains and industrial outfalls</b> &mdash; where concentration is high, volume is bounded, residence time is controllable and the catalyst cannot wash away. Whole cells rather than isolated enzymes wherever the chemistry demands it, because only a living pathway mineralises a pollutant <b>completely</b> and regenerates its own cofactors at zero marginal cost.</p>
+        <p><b>2 &middot; Why the market already exists.</b> Drain bioremediation on the Ganga is not a new idea &mdash; it is already funded, already contracted and already deployed. On the regulator's own record it is also failing in a specific, fixable way: microbial composition and dose are held as trade secrets, so claims are unverifiable and non-comparable, and measured performance is capped at roughly half the load on drains below about 10 MLD.</p>
+        <p><b>3 &middot; Why the ceiling exists, and what lifts it.</b> <span class="hi">The 10 MLD ceiling is not biological &mdash; it is reactor volume.</span> Required volume is <i>V</i> = <i>Q</i>&middot;&Delta;[S]/<i>r</i><sub>V</sub>: an unengineered inoculum has a low volumetric rate, needs a large reactor, and is therefore affordable only on small drains. <b>Engineering the catalyst makes the reactor smaller, which is what converts a bespoke civil works contract into a manufacturable, licensable product.</b> &sect;2.3 works the arithmetic.</p>
+        <p><b>4 &middot; How it answers the evidentiary failure.</b> The opposite of a trade secret &mdash; named, sequenced, deposited organisms; measured kinetics against numbered specifications with declared matrices, denominators and inlet envelopes; patents instead of secrecy; third-party audited field data with ecotoxicity at every reactor exit.</p>
+        <p><b>5 &middot; Why now.</b> Computational protein design and structure prediction became genuinely capable between 2023 and 2025 &mdash; recognised by the 2024 Nobel Prize in Chemistry. <b>No one has yet pointed that capability at the Ganga.</b> The structure&ndash;activity dataset generated in this window, on authentic Indian industrial effluent, cannot be reconstructed later at any price.</p>
+        <p><b>6 &middot; Why it stays small.</b> 145 people at peak. Throughput that would conventionally be bought with 60&ndash;70 additional technicians is bought instead with a &#8377;19 Cr automation stack that runs unattended overnight. Licensing earns roughly 92% gross margin and requires no plant, no working capital and no headcount growth.</p>
+      </div>
+
+      <div class="note warn">
+        <b>Uncertainty 1 &mdash; valuation framing.</b> Value depends entirely on whether the market prices this as a
+        <b>licensing business</b> or as a <b>specialty enzyme manufacturer</b>. On identical Year-8 numbers the spread
+        is roughly <b>&#8377;1,450 Cr against &#8377;4,620 Cr</b>. The listed enzyme-engineering comparable with
+        roughly $78M of trailing revenue does <i>not</i> trade at fourteen times EBITDA &mdash; it trades on revenue,
+        because its earnings are thin and its mix is manufacturing and services. BHAGIRATH earns the higher multiple
+        only if royalties genuinely dominate: granted claims, several independent licensees, two to three years of
+        demonstrated payment history. That is a Year 6&ndash;8 proof.
+        <span class="hi">The honest entry price sits nearer the lower figure, with the higher as the upside
+        case.</span>
+      </div>
+
+      <div class="note rose">
+        <b>Uncertainty 2 &mdash; who is obliged to buy. New at Rev 1.1, and it was not disclosed before.</b>
+        <code>Vol I-04</code> &sect;8 maps the portfolio against compliance drivers and the result is unbalanced:
+        <b>three targets have no compliance driver at all</b> (pharmaceuticals, microplastics, PFAS); the conventional
+        targets have strong drivers but face cheap, mature incumbents; and <b>exactly one target family &mdash; dye
+        oxidation &mdash; is both differentiated and compliance-driven</b>, because colour is regulated in the textile
+        sector standard and conventional treatment removes it poorly.
+        <br><br>
+        The portfolio was built on scientific tractability and patentability. <b>It was never built on whether anyone
+        must purchase the result.</b> Four mechanisms substitute for a compliance driver &mdash; anticipatory
+        compliance, supply-chain requirement, litigation exposure and recovered-product value &mdash; and
+        <code>Vol I-04</code> &sect;8.1 assesses each honestly, including which are weak.
+        <span class="hi">This raises the dye lines in priority and lowers the pharmaceutical line on commercial
+        readiness while retaining its strategic and patent value.</span>
+      </div>
+    </div>
+
+    <div>
+      <table>
+        <tr><th colspan="2">Programme at a Glance</th></tr>
+        <tr><td class="lab">Total outlay</td><td class="n">&#8377;600 Cr over 5 years</td></tr>
+        <tr><td class="lab">Phase 0 ask</td><td class="n" style="color:var(--gold)">&#8377;215 Cr &middot; 12 months</td></tr>
+        <tr><td class="lab">Peak funding requirement</td><td class="n">&#8377;482 Cr (end Y4)</td></tr>
+        <tr><td class="lab">Self-funded from revenue in-programme</td><td class="n">&#8377;156 Cr</td></tr>
+        <tr><td class="lab">Gated fraction of capital</td><td class="n">&#8377;385 Cr &middot; 64% </td></tr>
+        <tr><td class="lab">Gate criteria &middot; hard criteria</td><td class="n">64 &middot; 28</td></tr>
+        <tr><td class="lab">Establishment at peak</td><td class="n">145 FTE &middot; 90 specialists</td></tr>
+        <tr><td class="lab">Campus</td><td class="n">18 acres &middot; 132,000 sq ft</td></tr>
+        <tr><td class="lab">Energy &middot; water autonomy target</td><td class="n">&ge;70% &middot; &ge;85% ZLD</td></tr>
+        <tr><td class="lab">Pollutant targets under management</td><td class="n">12 &middot; 1 capped exploratory</td></tr>
+        <tr><td class="lab">Reference matrices to certify</td><td class="n">9 &middot; externally</td></tr>
+        <tr><td class="lab">Patent families by Y5</td><td class="n" style="color:var(--gold)">95 filed &middot; 28 granted</td></tr>
+        <tr><td class="lab">Y5 revenue</td><td class="n">&#8377;212 Cr &middot; 64% from IP</td></tr>
+        <tr><td class="lab">EBITDA positive</td><td class="n pos">Year 5</td></tr>
+        <tr><td class="lab">Cumulative cash break-even</td><td class="n">Year 8</td></tr>
+        <tr class="total"><td>Base-case IRR range</td><td class="n">29&ndash;48%</td></tr>
+      </table>
+
+      <div class="note warn" style="margin-top:12px">
+        <b>Scope boundaries that belong in a summary, not a footnote.</b>
+        <b>(1)</b> <b>No open-water dosing</b> &mdash; <code>Vol I-01</code> &sect;4 shows 1 mg/L of catalyst in a
+        500 m&sup3;/s river is <b>43 tonnes per day</b>, unrecoverable, at roughly &#8377;8.6 crore per day.
+        <b>(2)</b> <b>No substitute for sewerage</b> &mdash; interception and conveyance remain the dominant
+        determinant of river quality.
+        <b>(3)</b> <b>No destruction of metals</b> &mdash; chromium is reduced, immobilised and recovered, and
+        reported as a mass balance.
+        <b>(4)</b> <b>No removal of chloride or dissolved solids</b> &mdash; and <code>Vol I-04</code> &sect;7
+        establishes these are the <b>binding compliance parameters at the programme's first commercial target</b>.
+        <b>(5)</b> <b>No PFAS deliverable.</b>
+      </div>
+
+      <div class="note" style="margin-top:12px">
+        <b>Where to go next, by audience.</b> Diligence: <code>10-08</code>, then <code>10-06</code> and
+        <code>10-07</code>; and <b><code>01-04</code> &sect;8 for the compliance-driver analysis</b>. Science:
+        <code>01-03</code> reference matrices before anything else, then <code>03-00</code> and your dossier, then
+        <code>05-03</code> and <code>05-07</code>. Engineering: <b><code>01-02</code> &sect;6 for the volume
+        derivation</b>. Regulatory: <code>09-03</code>, <code>07-04</code>, <code>08-06</code>, <code>02-07</code>.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <div class="shead"><span class="num">2</span><h2>The Scientific Thesis</h2><span class="tag">Rev 1.1 &middot; With The Volume I Reframe</span></div>
+
+  <p class="intro">
+    Three failure modes account for most of the gap between laboratory bioremediation results and field performance.
+    Each has a structural countermeasure built into the programme architecture rather than bolted on as a mitigation.
+  </p>
+
+  <div class="cards m3">
+    <div class="card">
+      <span class="chip rose">Failure Mode I</span><h4>Wrong catalyst</h4>
+      <p>Laboratory strains are selected on clean model substrates, then collapse on real effluent &mdash; a matrix of surfactants, chloride, sulphide, competing metals and inhibitors.</p>
+      <p><b>Countermeasure.</b> Enzymes discovered <span class="hi">from the Ganga under genuine pollution stress</span>; every selection round and every specification test in <span class="hi">authentic effluent or one of the nine certified reference matrices</span>, never in buffer alone. <b>Matrix declaration is a schema constraint, not a convention</b> &mdash; <code>Vol I-03</code>, <code>MR-01</code>.</p>
+    </div>
+    <div class="card">
+      <span class="chip rose">Failure Mode II</span><h4>Wrong context</h4>
+      <p>Free enzymes are fragile and non-recoverable. Single-pass dosing makes cost per kilolitre absurd regardless of how good the catalysis is.</p>
+      <p><b>Countermeasure.</b> Immobilisation on metal&ndash;organic frameworks, nanocellulose, crosslinked aggregates and magnetic carriers targeting <span class="hi">&ge;80 operational cycles</span> and <span class="hi">&ge;720 h operational half-life</span> &mdash; converting the enzyme from a consumable into capital equipment. <code>SPEC-103</code>, <code>SPEC-104</code>.</p>
+    </div>
+    <div class="card">
+      <span class="chip rose">Failure Mode III</span><h4>Wrong place</h4>
+      <p>Dosing an open river is thermodynamically and economically hopeless. <b>At 1 mg/L in a 500 m&sup3;/s stream the duty is 43 tonnes of enzyme per day</b>, unrecoverable, single-pass, swept downstream within hours.</p>
+      <p><b>Countermeasure.</b> Intervene at <span class="hi">point-source</span> &mdash; drain, CETP outfall, dye-house discharge. The same duty on a 10 MLD drain with &ge;80 reuse cycles is <b>~0.125 kg/day effective</b>. <span class="hi">A ratio of roughly 345,000 : 1</span>, robust to any plausible combination of improvements &mdash; <code>Vol I-01</code> &sect;4.</p>
+    </div>
+  </div>
+
+  <h3 class="sub">2.1 &mdash; The central method: make growth rate depend on enzyme performance</h3>
+
+  <div class="two-eq">
+    <div class="card">
+      <span class="chip violet">Selection, Not Screening</span>
+      <h4>Two to four orders of magnitude more variants per round</h4>
+      <p>The highest-leverage decision in the programme is to <b>couple bacterial fitness to catalytic activity</b>, so that a better enzyme makes the cell grow faster and <b>evolution performs the optimisation</b>. Plate and microplate screening reaches 10<sup>2</sup>&ndash;10<sup>4</sup> variants per round and consumes an instrument and an operator. Growth selection reaches <span class="hi">&gt;10<sup>6</sup></span> per round, continuously, at near-zero marginal cost per variant.</p>
+      <p><b>It runs unattended.</b> That is not a convenience: it is precisely how 145 people sustain the variant throughput of a far larger institute, and it is the quantitative basis of the headcount plan.</p>
+      <p>Four coupling architectures: <b>sole-carbon-source</b> selection; <b>redox-cofactor coupling</b> in NAD(P)H-cycling-deficient hosts, which fits every azoreductase and chromate reductase in the portfolio; <b>toxicity relief</b>, where Cr(VI) survival is itself the selection; and <b>biosensor-driven</b> selection for targets with no natural metabolic link.</p>
+    </div>
+    <div>
+      <div class="note warn" style="margin-top:0">
+        <b>The refinement that prevents the standard applied-bioremediation error.</b> Growth rate is the right
+        instrument and the wrong objective. Inside the selection vessel, maximising &mu; is exactly correct.
+        <b>Inside a treatment reactor it is counterproductive</b>, for four reasons: carbon routed into biomass is
+        carbon <i>not</i> mineralised; more biomass means more sludge, and chromium-bearing sludge is a regulated
+        waste rather than a by-product; faster growth means proportionally higher aeration energy, the dominant
+        operating cost and a direct attack on the &#8377;/kL target; and fast generalists outcompete slow specialist
+        degraders, so an unconstrained community <b>drifts away from the target chemistry</b> over weeks.
+        <br><br>
+        <b>The correct formulation: select on growth, operate on flux.</b> The reactor is run under carbon- or
+        nitrogen-limited conditions that suppress growth while sustaining catabolism, and for most targets the final
+        answer is the immobilised cell-free enzyme, where <i>Y</i><sub>x/s</sub> is zero by construction.
+      </div>
+      <div class="note">
+        <b>Rev 1.1 precision note.</b> The reactor criterion is now the <b>volumetric</b> rate
+        <i>r</i><sub>V</sub> &ge; 450 mg&middot;L&#8315;&sup1;&middot;h&#8315;&sup1; (<code>SPEC-114</code>), which is
+        format-agnostic and appears directly in the volume equation. Specific rate <i>q</i> is retained as a
+        format-specific diagnostic with a <b>declared denominator</b> &mdash; volatile suspended solids, cell dry
+        weight, or total immobilised catalyst. <span class="hi">Rev 1.0 stated <i>q</i> as the hard criterion without
+        a denominator, which made it three different quantities sharing one number.</span>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="sub">2.2 &mdash; Why whole cells where whole cells, and enzymes where enzymes</h3>
+
+  <div class="cards m4">
+    <div class="card">
+      <span class="chip">Cells win I</span><h4>Complete mineralisation</h4>
+      <p>An isolated enzyme breaks <b>one bond</b>. A cell carries the <b>entire pathway</b> &mdash; ring hydroxylation, ring cleavage, &beta;-oxidation, into central metabolism and out as CO&#8322;.</p>
+      <p>For azo dyes this is decisive: reductive cleavage yields aromatic amines frequently <b>more toxic than the parent dye</b>. <span class="hi">Only a complete catabolic pathway destroys them.</span> Hence <code>SPEC-134</code> is an ecotoxicity gate, not a colour measurement.</p>
+    </div>
+    <div class="card">
+      <span class="chip">Cells win II</span><h4>Free cofactor regeneration</h4>
+      <p>Azoreductases and chromate reductases are <b>NAD(P)H-dependent</b>. Supplying that cofactor externally to an isolated enzyme is economically impossible at drain scale.</p>
+      <p>A living cell <b>regenerates it continuously from central metabolism at no marginal cost</b>. <b>And these enzymes are therefore intracellular</b> &mdash; which is why <code>SPEC-105d</code> measures expression as a fraction of total soluble protein rather than as a secreted titre.</p>
+    </div>
+    <div class="card">
+      <span class="chip">Cells win III</span><h4>Self-replicating, self-repairing</h4>
+      <p>Enzyme cost scales linearly with volume treated; bacterial catalyst cost does not, because the reactor manufactures its own catalyst from the pollutant it destroys.</p>
+      <p>And oxidative or thermal damage degrades an immobilised enzyme irreversibly, while a cell <b>resynthesises damaged protein continuously</b>. Against a shock-loaded, seasonally shifting drain, a self-repairing catalyst outlives a fixed one.</p>
+    </div>
+    <div class="card">
+      <span class="chip cyan">Enzymes win</span><h4>Where cell-free is correct</h4>
+      <p>Immobilised enzymes remain superior for <b>single-step transformations on concentrated streams needing no cofactor</b>: laccase decolourisation in high-salt dye-house discharge, organophosphate hydrolysis, polyester depolymerisation at elevated temperature. They also survive substrate famine trivially &mdash; a real advantage for intermittent industrial streams.</p>
+      <p><b>The programme builds both and routes each target to the format its chemistry dictates.</b> <span class="hi">The same engineered gene is either expressed in the consortium or manufactured as a protein.</span></p>
+    </div>
+  </div>
+
+  <h3 class="sub">2.3 &mdash; The reframe: enzyme engineering buys a smaller reactor</h3>
+
+  <div class="two">
+    <div>
+      <div class="eq">
+<span class="cm">Required reactor volume:</span>
+
+<b><i>V</i> = <i>Q</i> &middot; &Delta;[S] / <i>r</i><sub>V</sub></b>        <i>r</i><sub>V</sub> = <i>q</i> &middot; <i>X</i>
+
+<span class="cm">At &Delta;[S] = 150 mg/L and X = 3 g/L:</span>
+
+ catalyst          r<sub>V</sub>     V @ 10 MLD   V @ 50 MLD
+ ───────────────  ─────   ──────────   ──────────
+ conventional      ~45    ~1,390 m&sup3;   <u>~6,940 m&sup3;</u>
+ incumbent dosed   ~70      ~890 m&sup3;   <u>~4,460 m&sup3;</u>
+ 3&times; engineered    ~150      ~417 m&sup3;     ~2,080 m&sup3;
+ <b>10&times; engineered   ~450      ~139 m&sup3;       ~694 m&sup3;</b>
+
+<span class="cm">(mg&middot;L&#8315;&sup1;&middot;h&#8315;&sup1;)</span>
+
+<u>&rarr; A 10&times; rate gain does not treat the river
+   10&times; better. It makes the reactor 10&times;
+   smaller.</u>
+      </div>
+      <div class="note gold">
+        <b>And that is what makes the technology licensable.</b> A 139 m&sup3; skid can be standardised,
+        manufactured, shipped, installed in weeks and replicated by a licensee across many sites.
+        A 6,940 m&sup3; basin is a bespoke infrastructure contract every time, with land acquisition attached.
+        <span class="hi">In dense urban reaches the binding constraint on deployment is almost never chemistry,
+        consent or counterparty &mdash; it is land. A tenfold rate improvement is, commercially, a tenfold increase
+        in the number of sites where the technology physically fits.</span>
+      </div>
+    </div>
+    <div>
+      <div class="note rose" style="margin-top:0">
+        <b>Why this reframe matters to the investment case, and it is new at Rev 1.1.</b> Rev 1.0 described the
+        proposition as making a better catalyst. That is true and it undersells what the better catalyst does.
+        <br><br>
+        <b>The incumbent industry is not failing because its biology is wrong.</b> It is failing because an
+        unengineered inoculum has a low volumetric rate, which demands a large reactor, which is unaffordable above
+        small flows &mdash; so the technology gets deployed only on small drains, where it delivers partial removal
+        because even there the available volume is marginal. <b>The regulator's recorded sub-10-MLD ceiling and ~50%
+        outcome are both consequences of one equation.</b>
+        <br><br>
+        <b>Consequence for the patent estate, owed to <code>Vol X-05</code>:</b> if the commercial product is a
+        compact high-rate unit rather than a molecule, then <b>apparatus and process claims around that unit may be
+        worth more than composition-of-matter claims on the enzyme</b>. Rev 1.0 ranked composition claims first.
+        <span class="hi">That ranking is now under review.</span>
+      </div>
+      <div class="note warn">
+        <b>Three caveats, so the table is not over-read.</b> <b>(1)</b> It assumes the catalyst is <b>retained</b> at
+        loading <i>X</i>; a single-pass dose achieves none of it. <b>(2)</b> It assumes mass transfer is not limiting
+        &mdash; and for an immobilised bed at high rate that is exactly the assumption most likely to fail, because
+        as intrinsic activity rises the process becomes diffusion-controlled and the apparent rate plateaus.
+        <b>A Thiele-modulus analysis bounding the high-rate regime is owed by <code>Vol VIII-04</code> and is a
+        genuine ceiling of its own.</b> <b>(3)</b> It is a first-order sizing calculation. <b>The ratios between rows
+        are the robust part; the absolute volumes are indicative.</b>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <div class="shead"><span class="num">3</span><h2>The Platform</h2><span class="tag">Six Stages &middot; One Closed Loop &middot; Fully In-House</span></div>
+
+  <div class="flow">
+    <div class="st-box"><div class="sn">01 &middot; MINE</div><h5>Multi-omics discovery</h5><p>Long-read metagenomics with Hi-C host linkage, direct-RNA metatranscriptomics, DIA metaproteomics, <sup>13</sup>C DNA-SIP, culturomics of the unculturable majority.</p><div class="out">&ge;120 sites &middot; 4 seasons &middot; &ge;2,000 MAGs</div></div>
+    <div class="st-box"><div class="sn">02 &middot; DESIGN</div><h5>Computational engineering</h5><p>Ligand- and cofactor-bound structure prediction, protein language-model ranking, motif scaffolding and inverse folding, MD and QM/MM mechanism, substrate-tunnel widening, halotolerance design.</p><div class="out">10&#8309;&ndash;10&#8310; candidates ranked</div></div>
+    <div class="st-box"><div class="sn">03 &middot; BUILD</div><h5>Gene to protein</h5><p>Benchtop enzymatic DNA synthesis, acoustic-dispensed modular assembly, cell-free prototyping in hours, secretion- and intracellular-host construction.</p><div class="out">Same-day oligos &middot; no vendor</div></div>
+    <div class="st-box"><div class="sn">04 &middot; EVOLVE</div><h5>Ultra-high-throughput</h5><p>Droplet microfluidic sorting at 10&#8310;&ndash;10&#8312;/day, acoustic-ejection MS where no fluorogenic probe exists, continuous mutagenesis with growth-coupled selection.</p><div class="out">&ge;10&#8310; variants/round, unattended</div></div>
+    <div class="st-box"><div class="sn">05 &middot; SCALE</div><h5>Bioprocess</h5><p>24-way micro-bioreactor DoE &rarr; 10 L &rarr; 300 L &rarr; 2,000 L demonstration, in-line process analytics, downstream recovery and formulation.</p><div class="out">&#8377;/kg audited, not modelled</div></div>
+    <div class="st-box"><div class="sn">06 &middot; DEPLOY</div><h5>Contained reactors</h5><p>Immobilised beds, enzyme-membrane reactors, moving-bed biofilm with native consortia or engineered living materials, digital-twin control, ecotoxicity-gated exit, Tier-3 metering.</p><div class="out">Field data &rarr; back to Stage 02</div></div>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <span class="chip gold">The Loop Closes</span>
+      <h4>Why the dataset compounds rather than depreciates</h4>
+      <p>Field performance re-enters Stage 02 as training data, linked back to variant identity. That is the mechanism by which the proprietary asset grows: each reactor-month produces sequence-to-measured-performance records on authentic Indian industrial effluent that no public database contains and no global biodiversity atlas can be converted into.</p>
+      <p><b>This is the entire competitive argument, and it is conditional.</b> Protein and DNA foundation models are close to commodity, with credible open-weight options appearing every few months &mdash; <span class="hi">the models are not the moat and never will be</span>. A well-capitalised incumbent could redirect toward environmental targets tomorrow with more money and better tooling. The three things they cannot quickly acquire are the effluent-specific measured dataset, physical field access to Indian drains, and the cost base.</p>
+      <p><b>If the dataset is not proprietary and field access is not locked, there is no business here</b> &mdash; which is why Phase 0 is weighted toward sampling and priority dates rather than toward hardware, and why the registry schema is specified at the same rigour as the laboratory methods.</p>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:12px">
+        <span class="chip violet">Autonomy</span>
+        <h4>Why self-sufficiency is cycle-time engineering, not ideology</h4>
+        <ul class="spec">
+          <li><b>Energy</b> &mdash; 1.5 MWp solar, 3 MWh storage, 400 kW biogas CHP; grid retained as backup rather than baseload. <b>&ge;70% captive, 100% uninterrupted for compute and cold chain</b></li>
+          <li><b>Water</b> &mdash; reverse osmosis into multi-effect evaporation and thin-film drying; <b>zero liquid discharge, &ge;85% recycle</b>. An institute that discharges to the Ganga while claiming to clean it has no licence to operate</li>
+          <li><b>Data</b> &mdash; all prediction, design, dynamics and model training on owned hardware; <b>air-gapped vault for pre-filing sequences</b></li>
+          <li><b>DNA</b> &mdash; benchtop enzymatic synthesis removes the oligo vendor, <b>which alone is 5&ndash;15 days of the 14-day design&ndash;build&ndash;test&ndash;learn budget</b></li>
+          <li><b>Analytics</b> &mdash; complete in-house chain from sequencing to process analytics; no sample ships out, no result waits in another institute's queue</li>
+          <li><b>People</b> &mdash; 38,500 sq ft resident campus and an own institutional biosafety committee</li>
+        </ul>
+      </div>
+      <div class="note warn">
+        <b>What autonomy cannot cover.</b> Four dependencies are irreducible and managed rather than eliminated:
+        <b>(1)</b> state pollution-control-board consent for each field reactor plus a drain access agreement
+        &mdash; <code>Vol I-02</code> &sect;8 shows these run 6&ndash;18 months and are the critical-path item;
+        <b>(2)</b> national review-committee oversight of engineered-host work, however contained;
+        <b>(3)</b> capital imports of major instruments, addressed by ordering the long-lead platforms in Phase 0;
+        <b>(4)</b> synchrotron beam time for diffraction data collection. <b>Anyone claiming a research institute with
+        zero external dependency is describing something that does not exist.</b>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <div class="shead"><span class="num">4</span><h2>Headline Specifications</h2><span class="tag">Rev 1.1 &middot; As Amended</span></div>
+
+  <p class="intro">
+    Extracted from the master register at <a href="index.html">index.html</a> Section F <b>as amended at Rev 1.1</b>.
+    Specifications marked <b style="color:var(--rose)">HARD</b> are non-negotiable gates. <b>Seven Rev 1.0
+    specifications were found defective and corrected</b> &mdash; the amendment record is at F.6 and &sect;9 below.
+  </p>
+
+  <table>
+    <tr><th style="width:9%">ID</th><th class="c" style="width:5%">Amd</th><th style="width:22%">Specification</th><th class="n" style="width:12%">Baseline</th><th class="n" style="width:14%">Target</th><th class="c" style="width:6%">Class</th><th>Why it decides the programme</th></tr>
+    <tr><td class="id">SPEC-101</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Catalytic efficiency <i>k</i><sub>cat</sub>/<i>K</i><sub>M</sub></td><td class="n">10&sup3;&ndash;10&#8308; M&#8315;&sup1;s&#8315;&sup1;</td><td class="n pos">&ge;10&#8309; M&#8315;&sup1;s&#8315;&sup1;</td><td class="c">&mdash;</td><td>The 10&ndash;100&times; gain is the central engineering claim. <b>Measured against free concentration in sorptive matrices</b></td></tr>
+    <tr class="hard"><td class="id">SPEC-103</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab"><b>Operational half-life, immobilised, in effluent</b></td><td class="n">&lt;24 h free</td><td class="n pos">&ge;720 h</td><td class="c" style="color:var(--rose)">Hard</td><td><b>The single most economically decisive parameter.</b> Catalyst replacement frequency dominates &#8377;/kL. Observed, not extrapolated</td></tr>
+    <tr><td class="id">SPEC-104</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Reuse cycles at &ge;70% activity retention</td><td class="n">1</td><td class="n pos">&ge;80 (stretch 250)</td><td class="c">&mdash;</td><td>Converts the enzyme from consumable to capital equipment &mdash; the formulation patent family lives here</td></tr>
+    <tr class="newr"><td class="id">SPEC-105a&ndash;d</td><td class="c"><span class="amd new">NEW</span></td><td class="lab"><b>Expression level, by enzyme class</b></td><td class="n">class-dependent</td><td class="n pos">8 / 1.5 / 1.0 g/L;<br>25% TSP</td><td class="c">&mdash;</td><td><b>Replaces a category error.</b> Rev 1.0 set a universal secreted titre of 8 g/L &mdash; meaningless for the <b>cytoplasmic</b> reductases of <code>TGT-02</code> and <code>TGT-05</code>, which are never secreted, and not credible for multi-copper oxidases</td></tr>
+    <tr class="newr"><td class="id">SPEC-106a&ndash;e</td><td class="c"><span class="amd new">NEW</span></td><td class="lab"><b>Tolerance envelope, per matrix</b></td><td class="n">narrow</td><td class="n pos">up to pH 11.5,<br><b>6% NaCl</b></td><td class="c">&mdash;</td><td><b>Replaces an envelope a compliant catalyst could pass while being unable to operate in two of five matrices.</b> M3 tannery is 1.98% NaCl; segregated dyebath is 6%, and that is where the value is</td></tr>
+    <tr class="newr"><td class="id">SPEC-109</td><td class="c"><span class="amd new">NEW</span></td><td class="lab"><b>Sulphide tolerance</b></td><td class="n">unknown</td><td class="n pos">&ge;60% at 150 mg/L S&sup2;&#8315;</td><td class="c" style="color:var(--rose)">Hard</td><td><b>Absent from Rev 1.0 entirely.</b> Sulphide displaces metal centres, consumes oxidative equivalents, and is unavoidable at the first commercial target. <b>Metal-centre retention verified analytically</b></td></tr>
+    <tr class="newr"><td class="id">SPEC-114</td><td class="c"><span class="amd rev">REV</span></td><td class="lab"><b>Volumetric degradation rate <i>r</i><sub>V</sub></b></td><td class="n">~45&ndash;70</td><td class="n pos">&ge;450 mg&middot;L&#8315;&sup1;&middot;h&#8315;&sup1;</td><td class="c" style="color:var(--rose)">Hard</td><td><b>The criterion that breaks the incumbent flow ceiling and sizes the reactor.</b> Restated from a specific rate with no declared denominator &mdash; which was three quantities sharing one number</td></tr>
+    <tr><td class="id">SPEC-119</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Assay screening-window quality <i>Z</i>&prime;</td><td class="n">&mdash;</td><td class="n pos">&ge;0.5</td><td class="c" style="color:var(--rose)">Hard</td><td>No campaign opens below this. The gate that keeps 10&#8310;-variant throughput from producing 10&#8310; artefacts</td></tr>
+    <tr><td class="id">SPEC-131</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Colour removal, textile effluent</td><td class="n">&mdash;</td><td class="n pos">&ge;85% at HRT &le;6 h</td><td class="c">&mdash;</td><td>The commercially visible endpoint, <b>and the only differentiated capability with a real compliance driver</b>. Reported as a spectrum, not an index</td></tr>
+    <tr class="newr"><td class="id">SPEC-133a</td><td class="c"><span class="amd new">NEW</span></td><td class="lab"><b>Residual Cr(VI) at reactor exit</b></td><td class="n">inlet &le;30 mg/L</td><td class="n pos">&lt;0.05 mg/L</td><td class="c" style="color:var(--rose)">Hard</td><td><b>Replaces a self-contradictory criterion.</b> Rev 1.0 required &ldquo;&ge;95%, to &lt;0.1 mg/L&rdquo;; from a 25 mg/L inlet, 95% leaves 1.25 mg/L &mdash; <b>twelve times the concentration clause</b>. A percentage without a declared inlet is unfalsifiable</td></tr>
+    <tr class="newr"><td class="id">SPEC-133b</td><td class="c"><span class="amd new">NEW</span></td><td class="lab"><b>Chromium mass balance closure</b></td><td class="n">&mdash;</td><td class="n pos">&ge;95% accounted</td><td class="c" style="color:var(--rose)">Hard</td><td><b>Separated out, because reduction and removal are different claims.</b> A solution-phase measurement reads sorption and precipitation as reduction</td></tr>
+    <tr><td class="id">SPEC-134</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab"><b>Residual ecotoxicity after treatment</b></td><td class="n">often worse</td><td class="n pos">EC<sub>50</sub> improved &ge;5&times;</td><td class="c" style="color:var(--rose)">Hard</td><td><b>A decolourised stream that is more toxic is a programme failure, not a result.</b> And it has <b>no statutory counterpart</b> &mdash; a self-imposed standard that is a commercial asset, not an overhead</td></tr>
+    <tr><td class="id">SPEC-136</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Resistance-gene abundance across the reactor</td><td class="n">&mdash;</td><td class="n pos">net reduction</td><td class="c" style="color:var(--rose)">Hard</td><td>The central claim of the pharmaceutical line, independently falsifiable. <b>AUTH only &mdash; a sterile synthetic matrix carries neither community nor mobile elements</b></td></tr>
+    <tr class="newr"><td class="id">SPEC-140</td><td class="c"><span class="amd new">NEW</span></td><td class="lab"><b>Abiotic attribution control</b></td><td class="n">&mdash;</td><td class="n pos">full control set;<br>2 estimates agree</td><td class="c" style="color:var(--rose)">Hard</td><td><b>New, and it prevents the most likely false claim in the programme.</b> Sulphide reduces Cr(VI) chemically with no enzyme present, and <b>the artefact grows with matrix realism</b> &mdash; so it looks more credible the more realistic the test</td></tr>
+    <tr><td class="id">SPEC-138</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Manufacturing cost ex-works at 2,000 L</td><td class="n">&mdash;</td><td class="n pos">&#8377;1,400&ndash;2,600/kg</td><td class="c">&mdash;</td><td>Audited demonstration-batch costing on &ge;5 batches. Without the 2,000 L train the &#8377;/kg claim is theoretical</td></tr>
+    <tr class="total"><td class="id">SPEC-139</td><td class="c"><span class="amd un">&mdash;</span></td><td>Incremental treatment cost</td><td class="n">&#8377;6&ndash;14/kL conv.</td><td class="n pos">&#8377;4&ndash;9/kL</td><td class="c" style="color:var(--rose)">Hard</td><td><b>The commercial gate for every target.</b> From field data with <b>Tier-3 metering</b> &mdash; without it, flow uncertainty alone puts 27% error on the figure</td></tr>
+  </table>
+
+  <div class="metrics m4" style="margin-top:14px">
+    <div class="metric"><div class="big">&ge;720 h</div><p><b>SPEC-103</b> &mdash; operational half-life. If the catalyst does not last, nothing else matters</p><div class="src">Vol VIII-03</div></div>
+    <div class="metric"><div class="big cyan">&ge;450</div><p><b>SPEC-114</b> &mdash; mg&middot;L&#8315;&sup1;&middot;h&#8315;&sup1; volumetric rate. <b>The number that makes the reactor small enough to licence</b></p><div class="src">Vol VIII-04</div></div>
+    <div class="metric"><div class="big gold">&#8377;4&ndash;9</div><p><b>SPEC-139</b> &mdash; per kilolitre. The only number a municipal or industrial operator actually buys</p><div class="src">Vol VIII-04</div></div>
+    <div class="metric"><div class="big rose">&ge;5&times;</div><p><b>SPEC-134</b> &mdash; EC<sub>50</sub> improvement. The gate that separates treatment from cosmetics</p><div class="src">Vol VIII-06</div></div>
+  </div>
+
+  <div class="note gold">
+    <b>If you have ten minutes and one question.</b> The question is not whether bacteria can degrade a pollutant
+    &mdash; they demonstrably can, it is already funded at scale, and it is already deployed on the Ganga's drains.
+    The question is whether a catalyst can be made <b>fast enough, stable enough, cheap enough and auditable
+    enough</b> to break the limits the incumbent approach is on record as having. That reduces to the four numbers
+    above. <span class="hi">Everything else in these 58 files exists to produce them, measure them honestly, and own
+    the result.</span>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <div class="shead"><span class="num">5</span><h2>Target Portfolio</h2><span class="tag">Rev 1.1 &middot; Compliance-Driver Axis Added</span></div>
+
+  <table>
+    <tr><th style="width:9%">Code</th><th style="width:15%">Target</th><th style="width:13%">Primary format</th><th class="c" style="width:6%">Phase</th><th class="c" style="width:8%">Sci. risk</th><th class="c" style="width:9%">Compliance driver</th><th>Role in the portfolio</th></tr>
+    <tr><td class="id">TGT-01</td><td class="lab"><b>Organic load</b><small>BOD / COD</small></td><td>Secreted cocktail &middot; immobilised bed</td><td class="c">1&ndash;2</td><td class="c pos">Low</td><td class="c pos">Strong</td><td><b>Credibility anchor.</b> The win is rate, stability and cost, not feasibility. <b>But cheap mature incumbents compete here</b></td></tr>
+    <tr><td class="id">TGT-06</td><td class="lab"><b>Organophosphates</b><small>Agrochemical</small></td><td>Immobilised cell-free</td><td class="c">1&ndash;2</td><td class="c pos">Low&ndash;Mod</td><td class="c amb">Moderate</td><td><b>Earliest revenue line.</b> Most predictably engineerable scaffold in the portfolio; commercially independent of river deployment</td></tr>
+    <tr><td class="id">TGT-09</td><td class="lab"><b>Oxidative scaffolds</b><small>P450 &middot; SDR</small></td><td>Scaffold library</td><td class="c">1&ndash;3</td><td class="c amb">Moderate</td><td class="c">n/a</td><td><b>Platform enabler.</b> Both families recovered from Ganga sediment in the foundational survey &mdash; already in the river and already sequenced</td></tr>
+    <tr class="newr"><td class="id">TGT-03</td><td class="lab"><b>Dye oxidation</b><small>Laccase&ndash;mediator</small></td><td>Immobilised cell-free</td><td class="c">2&ndash;3</td><td class="c amb">Moderate</td><td class="c pos"><b>Strong</b></td><td><b>Ceiling raised to 11% at Rev 1.1.</b> <span class="hi">The only target family that is both differentiated and compliance-driven</span> &mdash; colour is regulated in the textile sector standard and conventional treatment removes it poorly. Mediator recovery and 6% NaCl survival are the gates</td></tr>
+    <tr><td class="id">TGT-02/04</td><td class="lab"><b>Dyes</b><small>Reductive + peroxide</small></td><td>Sequential anaerobic &rarr; aerobic</td><td class="c">2&ndash;3</td><td class="c amb">Moderate</td><td class="c pos">Strong</td><td>Decolourisation is easy; true detoxification is not &mdash; which is exactly why the mandated train with an ecotoxicity gate is defensible IP</td></tr>
+    <tr><td class="id">TGT-05</td><td class="lab"><b>Chromium Cr(VI)</b><small>Jajmau cluster</small></td><td>Whole-cell or biocathode + recovery</td><td class="c">2&ndash;3</td><td class="c amb">Moderate</td><td class="c amb">Moderate<small>recovered value</small></td><td><b>Defined, bounded first customer.</b> Chemistry is solid; sludge economics and <b>provable attribution against the sulphide pathway</b> are the real risks. <b>Note: chloride and TDS at a tannery are the binding compliance parameters and biocatalysis does not address them</b></td></tr>
+    <tr><td class="id">TGT-07</td><td class="lab"><b>Triazines &amp; haloalkanes</b></td><td>Whole-cell pathway</td><td class="c">2&ndash;3</td><td class="c amb">Moderate</td><td class="c amb">Moderate</td><td>Complete-operon mineralisation, adjacent to the agrochemical line and sharing its assay infrastructure</td></tr>
+    <tr><td class="id">TGT-10</td><td class="lab"><b>Nutrients</b><small>N / P recovery</small></td><td>Enriched consortium</td><td class="c">3&ndash;4</td><td class="c pos">Low</td><td class="c amb">Moderate<small>recovered value</small></td><td>Converts pollutant to saleable product. Mature microbiology; value is process integration and recovery economics</td></tr>
+    <tr class="hard"><td class="id">TGT-08</td><td class="lab"><b>Pharmaceuticals &amp; AMR</b></td><td>Immobilised cell-free + surveillance</td><td class="c">3&ndash;4</td><td class="c" style="color:var(--amber)">High</td><td class="c neg"><b>None</b></td><td><b>Highest patent and strategic value; weakest purchase obligation.</b> Ceiling reduced to 9% at Rev 1.1 with a <b>named-counterparty continue criterion added</b>. If resistance genes are enriched rather than reduced, the claim inverts and the line terminates</td></tr>
+    <tr class="hard"><td class="id">TGT-11</td><td class="lab"><b>Polyesters</b><small>Micro/nanoplastics</small></td><td>Contained reactor on collected waste</td><td class="c">4</td><td class="c" style="color:var(--amber)">High</td><td class="c neg"><b>None</b></td><td>High visibility, no compliance driver, and <b>must not be oversold.</b> Explicitly a process on collected waste, not in-river degradation</td></tr>
+    <tr class="total"><td class="id">TGT-12</td><td><b>PFAS</b><small>Exploratory only</small></td><td>Bench exploration only</td><td class="c">4</td><td class="c" style="color:var(--rose)">Frontier</td><td class="c neg"><b>None</b></td><td><b>No enzyme is known to mineralise PFAS at practical rates.</b> Capped below 2% with a hard kill-gate. Not a deliverable. <b>Released fluoride itself enters a regulated parameter</b></td></tr>
+  </table>
+
+  <div class="note rose">
+    <b>What the compliance-driver column exposes.</b> Mapping capability against obligation produces four quadrants,
+    and the portfolio sits badly in them. Where there is a standard there is usually a <b>cheap incumbent</b> &mdash;
+    BOD, solids, ammonia, all handled by mature inexpensive technology. Where the programme is <b>uniquely strong
+    there is often no standard</b> &mdash; pharmaceuticals, resistance genes, microplastics, ecotoxicity. And some of
+    the hardest compliance problems at the programme's own target sites are ones biocatalysis <b>cannot touch</b>:
+    chloride and TDS at a tannery.
+    <br><br>
+    <b>The one place the asymmetry inverts into an advantage.</b> <code>SPEC-134</code> has no statutory counterpart
+    &mdash; the programme imposes it on itself, which looks like pure overhead. It is not: the incumbent industry's
+    recorded weakness is that its claims cannot be verified. A supplier arriving with third-party ecotoxicity data at
+    every exit, speciated chromium, closed mass balance and transformation-product screening is not meeting a
+    standard &mdash; <b>it is defining one.</b> <span class="hi">Self-imposed verification converts &ldquo;nobody
+    requires this&rdquo; into &ldquo;nobody else can prove this&rdquo;, which is worth a premium to a CETP operator
+    under judicial scrutiny that no regulation requires.</span>
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <div class="shead"><span class="num">6</span><h2>Programme, Capital &amp; Returns</h2><span class="tag">Five Gated Phases &middot; &#8377;600 Cr</span></div>
+
+  <table>
+    <tr><th style="width:23%">Phase</th><th style="width:7%">Window</th><th class="c" style="width:5%">Team</th><th class="c" style="width:5%">TRL</th><th>Gate criteria &mdash; capital releases on verification, never on elapsed time</th><th class="n" style="width:8%">&#8377; Cr</th></tr>
+    <tr class="newr"><td class="lab"><b>P0 &middot; Found, Build &amp; Bioprospect</b><small>Land assembly, construction start, interim lab from Month 4, long-lead orders, multi-season sampling</small></td><td>Year 1</td><td class="c">42</td><td class="c">2&rarr;3</td><td><small>Land registered, construction underway; interim laboratory operational Month 4; &ge;800 MAGs; &ge;120 candidates expressed; <b>4 provisional patent families</b>; ABS filings for 100% of sites; TEA model live; <b>Rev 1.1: regulatory verification programme RV-01 to RV-11 closed clause-level, and RK-01 reference stations sampled</b></small></td><td class="n">215</td></tr>
+    <tr class="newr"><td class="lab"><b>P1 &middot; Discover &amp; Design</b><small>Campus handover, microgrid energised, compute live, self-driving loop commissioned</small></td><td>Year 2</td><td class="c">88</td><td class="c">3&rarr;5</td><td><small>DBTL cycle &lt;14 days median; <b>&ge;10&times; activity gain on two leads in authentic effluent</b>; <i>Z</i>&prime; &ge;0.5 on every open campaign; growth-coupled selection demonstrated end-to-end; <b>Rev 1.1: nine reference matrices certified and reconciled, and the inhibitor inventory established</b></small></td><td class="n">165</td></tr>
+    <tr class="newr"><td class="lab"><b>P2 &middot; Evolve &amp; Engineer</b><small>Ultra-HT evolution at full rate, immobilisation, bioprocess block</small></td><td>Year 3</td><td class="c">128</td><td class="c">5&rarr;6</td><td><small>Full applicable specification set on &ge;3 leads <b>including class-appropriate expression and matrix-appropriate tolerance</b>; half-life &ge;720 h; live side-stream pilot &ge;100 L/h for &ge;30 d; ecotoxicity cleared; first licence with an <b>unaffiliated</b> counterparty; <b>Rev 1.1: sulphide tolerance and abiotic attribution control</b></small></td><td class="n">105</td></tr>
+    <tr class="newr"><td class="lab"><b>P3 &middot; Scale &amp; Pilot</b><small>2,000 L demonstration, first field reactors, regulatory dossiers</small></td><td>Year 4</td><td class="c">145</td><td class="c">6&rarr;7</td><td><small>&#8377;/kg from &ge;5 real batches; <b>&#8377;/kL from field data</b>; 4 field units &ge;90 d each; ecotoxicity cleared at <b>every</b> exit; <b>Rev 1.1: Tier-3 flow metering installed at every unit, and chromium stated as residual concentration plus closed mass balance</b></small></td><td class="n">70</td></tr>
+    <tr><td class="lab"><b>P4 &middot; Validate &amp; License</b><small>Multi-site validation, independent audit, portfolio licensing</small></td><td>Year 5</td><td class="c">145</td><td class="c">7&rarr;8</td><td><small>8 field units independently audited across &ge;3 sites; 95 families with &ge;28 granted; &#8377;212 Cr revenue with 64% from IP; <b>positive EBITDA with no further programme capital required</b></small></td><td class="n">45</td></tr>
+    <tr class="total"><td>Total programme &mdash; 5 years</td><td></td><td class="c">145</td><td class="c">8</td><td>64 criteria, 28 hard. <b>36% ungated (formation), 64% contingent on measured performance</b></td><td class="n">600</td></tr>
+  </table>
+
+  <div class="two" style="margin-top:14px">
+    <table>
+      <tr><th style="width:34%">&#8377; Cr</th><th class="n">Y1</th><th class="n">Y2</th><th class="n">Y3</th><th class="n">Y4</th><th class="n">Y5</th><th class="n" style="color:var(--faint)">Y8</th></tr>
+      <tr class="ip"><td class="lab" style="color:var(--gold)"><b>IP-derived income</b><small>Upfronts, milestones, royalties, transfer</small></td><td class="n">&mdash;</td><td class="n">&mdash;</td><td class="n" style="color:var(--gold)">12</td><td class="n" style="color:var(--gold)">46</td><td class="n" style="color:var(--gold)">136</td><td class="n" style="color:var(--gold)">470</td></tr>
+      <tr><td class="lab">Specialty enzyme sales</td><td class="n">&mdash;</td><td class="n">&mdash;</td><td class="n">10</td><td class="n">28</td><td class="n">42</td><td class="n" style="color:var(--faint)">115</td></tr>
+      <tr><td class="lab">Contract research &amp; analytical services</td><td class="n">&mdash;</td><td class="n">6</td><td class="n">12</td><td class="n">16</td><td class="n">20</td><td class="n" style="color:var(--faint)">40</td></tr>
+      <tr><td class="lab">Treat-per-kilolitre contracts</td><td class="n">&mdash;</td><td class="n">&mdash;</td><td class="n">&mdash;</td><td class="n">6</td><td class="n">14</td><td class="n" style="color:var(--faint)">35</td></tr>
+      <tr class="total"><td>Total revenue</td><td class="n">&mdash;</td><td class="n">6</td><td class="n">34</td><td class="n">96</td><td class="n">212</td><td class="n">660</td></tr>
+      <tr><td class="lab" style="color:var(--gold)">IP share of revenue</td><td class="n">&mdash;</td><td class="n">&mdash;</td><td class="n" style="color:var(--gold)">35%</td><td class="n" style="color:var(--gold)">48%</td><td class="n" style="color:var(--gold)">64%</td><td class="n" style="color:var(--gold)">71%</td></tr>
+      <tr class="total"><td>EBITDA</td><td class="n">&mdash;</td><td class="n">3</td><td class="n">18</td><td class="n">52</td><td class="n pos">83</td><td class="n pos">330</td></tr>
+      <tr><td class="lab">Cumulative cash position</td><td class="n neg">(215)</td><td class="n neg">(377)</td><td class="n neg">(464)</td><td class="n neg">(482)</td><td class="n neg">(444)</td><td class="n pos">246</td></tr>
+    </table>
+
+    <div>
+      <div class="card" style="margin-bottom:12px">
+        <span class="chip gold">Why IP income, not manufacture</span>
+        <h4>What a 145-person institute can actually sustain</h4>
+        <p>Licensing carries roughly <b>92% gross margin against ~55% on manufactured enzyme</b>, and requires no additional plant, no working capital and no headcount growth. Enzyme manufacture is deliberately capped at specialty volumes: a lean campus cannot compete on bulk tonnage against the global fermentation majors. <span class="hi">Those majors are the licensee base and the exit, not the competition.</span></p>
+        <p><b>Rev 1.1 addition.</b> If the commercial product is a <b>compact high-rate reactor</b> rather than a molecule &mdash; &sect;2.3 &mdash; then <b>apparatus and process claims may carry more value than composition-of-matter claims</b>. That re-ranking is owed to <code>Vol X-05</code>.</p>
+        <p><b>The honest counterpoint.</b> Licensing revenue is lumpy, slower to start, and depends on patents granting. <b>The likely failure shape is not scientific collapse but a working platform whose licences arrive late</b> &mdash; which is why the agrochemical and organic-load lines plus contract research are sequenced early.</p>
+      </div>
+      <table>
+        <tr><th style="width:26%">Scenario</th><th class="n">Y8 rev</th><th class="n">EV</th><th class="n">IRR</th></tr>
+        <tr><td class="lab"><b>Base</b><small>Gates met; 14 active licences by Y5; 14&times; EBITDA</small></td><td class="n">&#8377;660 Cr</td><td class="n pos">&#8377;4,620 Cr</td><td class="n pos">~48%</td></tr>
+        <tr><td class="lab"><b>Conservative</b><small>18-month slip; half the licences; grants delayed</small></td><td class="n">&#8377;430 Cr</td><td class="n">&#8377;2,160 Cr</td><td class="n">~30%</td></tr>
+        <tr><td class="lab"><b>Downside</b><small>Platform works; licensing stalls; enzyme sales only</small></td><td class="n">&#8377;240 Cr</td><td class="n">&#8377;750 Cr</td><td class="n amb">~8%</td></tr>
+        <tr><td class="lab"><b>Failure</b><small>Campus and land recoverable; instruments at ~35%; IP residual</small></td><td class="n">&mdash;</td><td class="n neg">~&#8377;210 Cr</td><td class="n neg">Loss</td></tr>
+        <tr class="total"><td>Read the downside as the live risk</td><td class="n">&mdash;</td><td class="n">&mdash;</td><td class="n">&mdash;</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <div class="shead"><span class="num">7</span><h2>Principal Risks</h2><span class="tag">Stated Before They Are Asked</span></div>
+
+  <table>
+    <tr><th style="width:26%">Risk</th><th class="c" style="width:9%">Severity</th><th>Mitigation &mdash; and its honest limit</th></tr>
+    <tr><td class="lab">Lean establishment has no bench depth; loss of two or three senior specialists in one discipline</td><td class="c" style="color:var(--rose)">Critical</td><td>Equity with meaningful vesting, resident housing, version-controlled protocols so knowledge is institutional, deliberate cross-training. <b>Mitigated, not eliminated &mdash; the honest price of refusing redundant headcount</b></td></tr>
+    <tr><td class="lab">Senior talent will not relocate to a tier-three district</td><td class="c" style="color:var(--rose)">Critical</td><td>38,500 sq ft resident campus, international compensation bands, equity, joint appointments with IIT Kanpur at 84 km and the Lucknow CSIR cluster at ~110 km</td></tr>
+    <tr class="newr"><td class="lab"><b>Three targets have no compliance driver; only one is both differentiated and compliance-driven</b></td><td class="c amb">High</td><td><b>New at Rev 1.1.</b> Four substitute mechanisms assessed in <code>Vol I-04</code> &sect;8.1 &mdash; anticipatory compliance, <b>supply-chain requirement</b> (the most underrated), litigation exposure, recovered-product value. Portfolio ceilings re-weighted. <b>Reputation alone will not fund a capital item, and a DPR that leans on it is substituting hope for a buyer</b></td></tr>
+    <tr><td class="lab">Licensing revenue arrives late or patents do not grant</td><td class="c amb">High</td><td>Early agrochemical and organic-load lines plus contract research sequenced to carry the institute; composition claims prioritised as most defensible, <b>now under review against apparatus claims</b>; filings staged so revenue depends on no single family</td></tr>
+    <tr><td class="lab">Engineered enzymes fail to hold performance in authentic effluent</td><td class="c amb">High</td><td>Authentic effluent as the selection medium <b>from Year 1, not as final validation</b>; multiple independent scaffolds per target; <b>Rev 1.1: the inhibitor inventory (<code>G1-14</code>) gives mechanistic early warning</b> &mdash; a variant that loses tenfold in matrix has almost always met a specific inhibitor</td></tr>
+    <tr class="newr"><td class="lab"><b>Every regulatory value in the DPR is reconstructed and unverified</b></td><td class="c amb">High</td><td><b>New at Rev 1.1.</b> <code>Vol I-04</code> discloses this explicitly with per-value confidence classes. <b>Closure is a hard Phase-0 criterion (<code>G0-16</code>)</b>: eleven items, four months of specialist time, five months of float. <b>One of the cheapest risk reductions in the programme</b></td></tr>
+    <tr><td class="lab">Land assembly delays the critical path</td><td class="c amb">High</td><td>Multiple parcels in parallel; interim laboratory decouples science from site. <b>Phase 0 is necessarily the largest and least protected tranche &mdash; land and concrete precede science, and this is not disguised</b></td></tr>
+    <tr class="newr"><td class="lab">Dilution competes with treatment, because the regime is concentration-based</td><td class="c">Medium</td><td><b>New at Rev 1.1.</b> A discharger can meet a concentration limit by adding water. Counters: dilution water is not free where groundwater is regulated or scarce; <b>ZLD mandates forbid it and make load removal directly valuable, because a ZLD plant pays per kilogram evaporated</b>; load-based consent conditions close it. <span class="hi">Implies a different pitch to a different buyer &mdash; owed to <code>Vol X-08</code></span></td></tr>
+    <tr><td class="lab">Dye degradation produces more toxic intermediates</td><td class="c">Medium</td><td>Mandatory ecotoxicity assay at every exit as a hard gate; sequential reductive&ndash;oxidative train designed to mineralise aromatic amines rather than merely decolourise</td></tr>
+    <tr><td class="lab">Regulatory or site-access delay on field reactors</td><td class="c">Medium</td><td>Native-strain and cell-free strategy stays outside the GMO release regime entirely; consents pursued from Month 6 across multiple sites; local attar-unit effluent as a captive target. <b>Engineered organisms in the field are upside, not the plan</b></td></tr>
+    <tr class="total"><td>A well-capitalised incumbent redirects onto environmental targets</td><td class="c">Medium</td><td>Cannot be prevented. The three assets they cannot quickly acquire are the effluent-specific dataset, physical field access, and the cost base</td></tr>
+  </table>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <div class="shead"><span class="num">8</span><h2>The Ask</h2><span class="tag">Phase 0 &middot; Year One</span></div>
+
+  <div class="two">
+    <div class="ask">
+      <h3>Anchor the formation of BHAGIRATH as an autonomous private research institute at Kannauj.</h3>
+      <p>
+        <b>Phase 0 &mdash; &#8377;215 Cr over 12 months</b> to incorporate the special-purpose vehicle, assemble and
+        register 18 acres, begin construction, stand up interim laboratory capability by Month 4, place the long-lead
+        instrument orders, recruit the 42-person founding team including 26 senior specialists, complete the first
+        multi-season bioprospecting of the Ganga <b>including the upstream reference reach</b>, close the regulatory
+        verification programme, and file the <b>first four provisional patent families</b>.
+      </p>
+      <p>
+        The company owns outright the land, the campus, the captive utilities, every strain, sequence, formulation and
+        process &mdash; and the <b>patent estate those become</b>. All intellectual property is held in the operating
+        entity itself rather than a separate vehicle, because splitting IP from operations creates transfer-pricing
+        exposure, complicates licensing and reduces what an acquirer pays for the whole. Subsequent tranches release
+        against verified, externally auditable milestones &mdash; <b>64 criteria, 28 of them hard, never against
+        elapsed time</b>.
+      </p>
+      <p>
+        The proposition is narrow and testable: <b>the window in which computational protein design became genuinely
+        capable has opened, and no one has yet pointed it at the Ganga's own enzymes.</b> The asset built in that
+        window &mdash; a measured structure&ndash;activity dataset on real Indian effluent, and the patent estate
+        drawn from it &mdash; cannot be reconstructed later at any price.
+      </p>
+    </div>
+    <div>
+      <div class="metrics m2" style="gap:12px">
+        <div class="metric"><div class="big gold">&#8377;215 Cr</div><p>Phase 0 ask<br>12 months</p></div>
+        <div class="metric"><div class="big">18 ac</div><p>Kannauj campus<br>132,000 sq ft built</p></div>
+        <div class="metric"><div class="big cyan">&#8377;600 Cr</div><p>Full programme<br>5 years, 5 gated phases</p></div>
+        <div class="metric"><div class="big violet">95</div><p>Patent families<br>by Year 5, 28 granted</p></div>
+      </div>
+      <div class="note gold" style="margin-top:12px">
+        <b>What Phase 0 buys that cannot be bought later.</b> Baseline multi-season sampling of the Ganga at its
+        current pollution state is a <b>one-time, non-recoverable scientific opportunity</b> &mdash; and the seasonal
+        series is the only schedule risk in the programme that <b>money cannot compress</b>, because a monsoon window
+        missed in Year 1 can only be recovered in Year 2. The <b>priority date</b> on the first patent families is a
+        legal asset that only becomes more expensive to establish. Every year of delay costs both.
+      </div>
+      <div class="note rose" style="margin-top:12px">
+        <b>What would falsify this proposition.</b> Four observations would mean stopping, and each is reachable
+        inside Phase 1 or 2 rather than at the end: <b>(1)</b> engineered variants that gain activity in buffer but
+        not in authentic matrix &mdash; the most likely fatal outcome, detected at <code>G1-01</code> with mechanistic
+        early warning from the inhibitor inventory; <b>(2)</b> an operational half-life that plateaus an order of
+        magnitude below <code>SPEC-103</code>; <b>(3)</b> a cost per kilolitre that cannot be brought under
+        conventional treatment cost at any realistic titre; <b>(4)</b> an incumbent dataset of comparable specificity
+        entering the public domain. <b>These are written as gate criteria in <code>Vol 0-02</code> &sect;9 precisely
+        so that the programme can be stopped on evidence rather than continued on commitment.</b>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+  <div class="shead"><span class="num">9</span><h2>Amendment Record</h2><span class="tag">Rev 1.0 &rarr; Rev 1.1</span></div>
+
+  <table>
+    <tr><th style="width:5%">&nbsp;</th><th style="width:20%">Change</th><th style="width:30%">Reason</th><th>Effect on the summary</th></tr>
+    <tr class="hard"><td class="id">A</td><td class="lab"><b>Kannauj reference-reach claim withdrawn</b></td><td>Rev 1.0 &sect;1 stated Kannauj is &ldquo;upstream of Kanpur &mdash; giving a genuine low-load reference baseline&rdquo;. <b>Half right. Kannauj is downstream of the Kali Nadi (East) and Ramganga confluences, both carrying substantial urban and industrial load</b> &mdash; <code>Vol I-01</code> &sect;7</td><td>Claim removed. The true reference is reach <b>RK-01 above the Kali confluence</b>, and sampling there is now a Phase-0 criterion. <b>The siting argument survives and improves:</b> the campus sits mid-way along a complete load gradient &mdash; reference, tributary-mixing, transitional, heaviest, recovery &mdash; <b>inside a two-hour drive</b>, which is a better scientific asset than a pristine site given that the wanted organisms are most abundant where load is highest</td></tr>
+    <tr class="hard"><td class="id">B</td><td class="lab"><b>Value proposition restated &mdash; &sect;2.3 added</b></td><td>Rev 1.0 described the proposition as making a better catalyst, which undersells what the better catalyst does. <code>Vol I-02</code> &sect;6 derives the incumbent flow ceiling from <i>V</i> = <i>Q</i>&middot;&Delta;[S]/<i>r</i><sub>V</sub></td><td><b>New &sect;2.3.</b> A 10&times; rate gain makes the reactor ~10&times; smaller, converting a 6,940 m&sup3; civil works contract into a ~694 m&sup3; skid. <b>That is what makes the technology manufacturable, licensable and replicable</b> &mdash; and it implies apparatus and process claims may outrank composition claims, a re-ranking owed to <code>Vol X-05</code></td></tr>
+    <tr class="hard"><td class="id">C</td><td class="lab"><b>Second uncertainty disclosed &mdash; compliance drivers</b></td><td><code>Vol I-04</code> &sect;8: <b>three targets have no compliance driver; exactly one family is both differentiated and compliance-driven</b>. The portfolio was built on tractability and patentability, never on obligation to purchase</td><td>Added to &sect;1 alongside the valuation uncertainty; compliance-driver column added to &sect;5; new risk row in &sect;7. <b>Dye oxidation rises in priority; the pharmaceutical line falls on commercial readiness while retaining strategic and patent value</b></td></tr>
+    <tr class="newr"><td class="id">D</td><td class="lab">Specification table rebuilt</td><td>Seven Rev 1.0 specifications found defective &mdash; <a href="index.html">index.html</a> F.6</td><td><code>SPEC-105a&ndash;d</code>, <code>-106a&ndash;e</code>, <code>-109</code>, <code>-114</code> (restated as volumetric), <code>-133a/b</code>, <code>-140</code>. <b>The four decisive numbers now include <i>r</i><sub>V</sub> rather than an undeclared specific rate</b></td></tr>
+    <tr class="newr"><td class="id">E</td><td class="lab">Dilution arithmetic quantified in &sect;2</td><td>Rev 1.0 asserted that open-water dosing is hopeless without giving the number</td><td><b>43 tonnes per day</b> at 1 mg/L in a 500 m&sup3;/s stream, ~&#8377;8.6 crore/day, against ~0.125 kg/day effective on a 10 MLD drain with reuse. <b>Ratio ~345,000 : 1</b>, robust to any plausible combination of improvements</td></tr>
+    <tr class="newr"><td class="id">F</td><td class="lab">Scope boundaries promoted into &sect;1</td><td>The chloride and TDS non-addressability was not disclosed in the summary, although <code>Vol I-04</code> &sect;7 establishes they are the <b>binding compliance parameters at the first commercial target</b></td><td>Five scope boundaries now in &sect;1 rather than deeper in the set. <b>A reader of the summary alone now knows what the programme does not address</b></td></tr>
+    <tr class="newr"><td class="id">G</td><td class="lab">Two risks added, two mitigations strengthened</td><td>Regulatory values unverified; dilution as a competing technology; inhibitor inventory as early warning; Tier-3 metering as a precondition for the &#8377;/kL claim</td><td>&sect;7 rows added and revised. <b>The ZLD finding implies a different pitch to a different buyer</b> and is owed to <code>Vol X-08</code></td></tr>
+    <tr class="total"><td>H</td><td>Gate and phase references updated</td><td>61 &rarr; 64 criteria, 23 &rarr; 28 hard; new P0 and P1 obligations</td><td>&sect;6 phase table reflects the Rev 1.1 criteria set, including regulatory verification, matrix certification, inhibitor inventory, sulphide tolerance, abiotic attribution and Tier-3 metering</td></tr>
+  </table>
+
+  <div class="note gold">
+    <b>What a summary chapter should carry out of an amendment pass.</b> Two of the eight changes above are
+    <b>improvements to the case</b> &mdash; the reactor-volume reframe and the load-gradient siting argument. Two are
+    <b>disclosures that weaken it</b> &mdash; the compliance-driver asymmetry and the unverified regulatory basis. Four
+    are precision.
+    <br><br>
+    <span class="hi">A summary that only ever gains in successive revisions is being written for the reader rather
+    than from the evidence.</span> This one now states two large uncertainties before the favourable case, names five
+    things the programme cannot do, and gives the arithmetic by which each of its four decisive numbers can be
+    checked.
+  </div>
+</section>
+
+<div class="sources">
+  <b>SOURCES &amp; BASIS FOR THIS CHAPTER</b> &mdash; Native Ganga microbiome composition, the dominance of
+  bioremediation-capable taxa in the most polluted stretch, and the recovery of cytochrome P450 and short-chain
+  dehydrogenase/reductase sequences from river sediment: the foundational ICAR-CIFRI sediment metagenomics work, cited
+  in full in <span class="mono">Vol II</span> and <span class="mono">Vol III-09</span>. Drain counts, the identified
+  bioremediation programme, the flow-dependent performance ceiling, the trade-secret verifiability finding, and
+  cumulative mission financials: National Mission for Clean Ganga, Central Pollution Control Board and National Green
+  Tribunal filings, cited inline in <span class="mono">Vol I-01</span>, <span class="mono">I-02</span> and
+  <span class="mono">I-05</span>. Growth-coupled selection principle and throughput advantage, continuous
+  mutagenesis-plus-selection systems, and redox-cofactor coupling strategies: peer-reviewed literature cited inline in
+  <span class="mono">Vol V-03</span> and <span class="mono">V-06</span>. Synthetic consortia, engineered living
+  materials, four-strategy biocontainment and microbial electrochemistry: cited inline in
+  <span class="mono">Vol VII</span>. Jajmau tannery cluster treatment scope and unit counts: NMCG sanction documents,
+  cited in <span class="mono">Vol III-05</span>. Site economics and the accredited fragrance institute: state
+  industrial development authority and ministry publications, cited in <span class="mono">Vol X-01</span>. Competitive
+  comparables: company announcements and financial press, cited inline in <span class="mono">Vol X-08</span>, current
+  as at the dates of those sources. The 2024 Nobel Prize in Chemistry for computational protein design and protein
+  structure prediction, and the 2018 prize for directed evolution: established record.
+  <b>The dilution arithmetic in &sect;2 and the reactor-volume table in &sect;2.3 use explicitly stated assumed inputs
+  and are presented as order-of-magnitude arguments</b>, deliberately robust to large errors in those inputs; the
+  ratios between rows are the robust part, the absolute volumes are indicative, and the high-rate regime is bounded
+  separately by the Thiele analysis owed by <span class="mono">Vol VIII-04</span>. <b>Regulatory statements rest on
+  values that <span class="mono">Vol I-04</span> establishes are reconstructed and unverified pending
+  <span class="mono">G0-16</span>.</b> <b>This chapter carries no inline citations by design</b>, so that no claim
+  appears sourced here when its evidence sits in the chapter that owns it.
+  <br><br>
+  <b>BASIS OF ESTIMATES</b> &mdash; All financial figures, headcounts, instrument costs, construction rates, areas,
+  TRL progressions, phase windows, performance specifications, patent-portfolio projections, revenues, margins, exit
+  multiples and returns are <b>forward-looking planning estimates prepared by the promoter</b>. They are not
+  quotations, commitments, guarantees or an offer of securities, and are to be finalised against vendor quotation,
+  land valuation, site survey, architectural tender and patent-counsel opinion during Phase 0. Performance
+  specifications are engineering targets derived from published state of the art &mdash; what the programme is designed
+  and gated to achieve, not results achieved. Targets marked exploratory are explicitly not deliverables. Revenue
+  projections assume the programme meets its technical gates and are to be read against the downside scenario in
+  &sect;6 and the valuation analysis in <span class="mono">Vol X-08</span>.
+</div>
+
+<div class="authorblock">
+  <div class="a-l">
+    <div class="a-k">Author</div>
+    <div class="a-n">Mainaksh NP Singh</div>
+    <div class="a-d">M.Tech &mdash; National University of Singapore</div>
+    <a class="a-e" href="mailto:mainaksh@u.nus.edu">mainaksh@u.nus.edu</a>
+  </div>
+  <div class="a-r">
+    <div class="a-k">Document</div>
+    <div class="a-d">BGH-DPR-00-01 &middot; Rev 1.1 &middot; 09 December 2026</div>
+    <div class="a-d">Volume 0, Chapter 01 &mdash; Executive &amp; Technical Summary</div>
+    <div class="a-d">Project BHAGIRATH &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Kannauj, Uttar Pradesh</div>
+    <div class="a-d">&#8377;600 Cr &middot; 5 Years &middot; 145 FTE &middot; 12 Targets &middot; 64 Gate Criteria</div>
+  </div>
+</div>
+
+<div class="foot">
+  <span>Project Bhagirath &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Volume 0 &middot; Chapter 01 &middot; Executive &amp; Technical Summary &middot; Rev 1.1</span>
+  <span class="r">Confidential &mdash; Not For Circulation</span>
+</div>
+
+</div>
+</body>
+</html>

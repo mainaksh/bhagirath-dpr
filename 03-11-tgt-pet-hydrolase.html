@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BHAGIRATH DPR 03-11 &#8212; TGT-11 Polyester Hydrolases</title>
+<style>
+:root{
+  --bg:#050d08; --panel:#0a1811; --panel2:#0d1f15; --panel3:#081510;
+  --line:#1b3a28; --line2:#24503590;
+  --green:#6ee7a0; --green-dim:#3f9c68; --mint:#a9e9c2;
+  --gold:#d8b96a; --amber:#e0a44f; --cyan:#6fd4d0; --violet:#a894e0; --rose:#e08a8a;
+  --text:#c2d4c8; --muted:#7c9687; --faint:#55705f;
+  --mono:"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Helvetica Neue",Arial,"Segoe UI",sans-serif;font-size:13px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.sheet{max-width:1240px;margin:0 auto;padding:0 34px 70px}
+h1,h2,h3,h4,h5{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+a{color:var(--green);text-decoration:none;border-bottom:1px solid var(--line)}
+a:hover{border-bottom-color:var(--green)}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding:13px 0;margin-bottom:14px;font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--green-dim)}
+.topbar .dot{color:var(--green)} .topbar .r{color:var(--faint);text-align:right}
+.backnav{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:28px;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase}
+.backnav a{border:1px solid var(--line);background:var(--panel);border-radius:2px;padding:6px 10px;color:var(--muted)}
+.backnav a:hover{color:var(--green);border-color:var(--green-dim)}
+.backnav .pend{border:1px solid var(--line);background:var(--panel3);border-radius:2px;padding:6px 10px;color:var(--faint);opacity:.72}
+.backnav .pend:after{content:" \00B7 pending";color:var(--faint);letter-spacing:.1em}
+.pend-ref{color:var(--faint);border-bottom:1px dotted var(--line2);font-family:var(--mono);font-size:.94em}
+.pend-ref:after{content:"\00A0\00B7\00A0pend";font-size:.78em;letter-spacing:.08em;color:var(--faint);opacity:.8}
+.backnav a.home{color:var(--gold);border-color:#3d3217}
+
+.crumb{font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.crumb i{color:var(--faint);font-style:normal;padding:0 10px}
+.chapno{font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:.14em;margin-bottom:10px}
+h1.word{font-size:52px;line-height:1.04;letter-spacing:-.02em;color:var(--green);margin-bottom:10px}
+.doctitle{font-family:Georgia,serif;font-size:21px;color:var(--mint);margin:0 0 18px;line-height:1.35}
+.lede{font-size:15px;line-height:1.72;max-width:930px;margin-bottom:26px}
+.lede b{color:var(--mint);font-weight:600}
+.lede em{color:var(--gold);font-style:normal;font-weight:600}
+.lede code{font-family:var(--mono);font-size:12px;color:var(--cyan)}
+
+.strip{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);background:var(--panel);border-radius:3px;overflow:hidden;margin-bottom:30px}
+.strip div{padding:14px 15px;border-right:1px solid var(--line)}
+.strip div:last-child{border-right:0}
+.strip .k{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+.strip .v{font-size:13px;color:var(--mint);font-weight:600}
+.strip .v.g{color:var(--green)} .strip .v.gold{color:var(--gold)} .strip .v.cy{color:var(--cyan)} .strip .v.ro{color:var(--rose)}
+
+.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:30px}
+.nav a{display:block;border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:9px 11px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.nav a:hover{color:var(--green);background:var(--panel2);border-color:var(--green-dim)}
+.nav a span{display:block;font-family:var(--mono);font-size:8px;color:var(--faint);margin-bottom:3px}
+
+section{margin-bottom:44px;scroll-margin-top:16px}
+.shead{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:18px}
+.num{font-family:var(--mono);font-size:9px;color:var(--green);border:1px solid var(--line);border-radius:2px;padding:4px 7px;letter-spacing:.08em;white-space:nowrap}
+.shead h2{font-size:26px;color:var(--mint);letter-spacing:-.01em;flex:1}
+.tag{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.intro{max-width:1020px;margin-bottom:18px}
+.intro b{color:var(--mint);font-weight:600}
+.intro code{font-family:var(--mono);font-size:11px;color:var(--cyan)}
+h3.sub{font-size:16px;color:var(--mint);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line2)}
+
+.cards{display:grid;gap:12px}
+.m4{grid-template-columns:repeat(4,1fr)} .m3{grid-template-columns:repeat(3,1fr)} .m2{grid-template-columns:repeat(2,1fr)}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:15px 16px}
+.chip{display:inline-block;font-size:7.5px;letter-spacing:.17em;text-transform:uppercase;border:1px solid var(--line);border-radius:2px;padding:3px 7px;margin-bottom:10px;color:var(--green);background:#0e2418}
+.chip.gold{color:var(--gold);border-color:#3d3217;background:#1c1609}
+.chip.cyan{color:var(--cyan);border-color:#17403e;background:#08201f}
+.chip.violet{color:var(--violet);border-color:#2e2545;background:#140f22}
+.chip.rose{color:var(--rose);border-color:#412424;background:#1e1010}
+.card h4{font-size:14.5px;color:var(--mint);margin-bottom:8px}
+.card p{font-size:11.2px;color:var(--muted);line-height:1.62}
+.card p+p{margin-top:8px}
+.card b{color:var(--text);font-weight:600}
+.card .hi{color:var(--green)}
+.card code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+
+.spec{list-style:none;margin-top:9px}
+.spec li{font-size:10.5px;color:var(--muted);line-height:1.55;padding:4px 0 4px 13px;border-top:1px solid var(--line2);position:relative}
+.spec li:first-child{border-top:0}
+.spec li:before{content:"\25B8";position:absolute;left:0;color:var(--green-dim);font-size:8px;top:5px}
+.spec li b{color:var(--text);font-weight:600}
+.spec li code{font-family:var(--mono);font-size:9.5px;color:var(--cyan)}
+
+table{width:100%;border-collapse:collapse;border:1px solid var(--line);background:var(--panel);border-radius:3px}
+th{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);text-align:left;padding:10px 12px;background:var(--panel2);border-bottom:1px solid var(--line);font-weight:400}
+td{padding:8px 12px;border-bottom:1px solid var(--line2);font-size:11.2px;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-family:var(--mono);font-size:10.6px;color:var(--mint)}
+th.n{text-align:right}
+td.c{text-align:center;font-family:var(--mono);font-size:10.4px;color:var(--cyan)}
+th.c{text-align:center}
+td.lab{color:var(--text)}
+td small{display:block;color:var(--faint);font-size:9.8px;margin-top:3px;line-height:1.45}
+tr.total td{background:var(--panel2);color:var(--gold);font-weight:600;border-top:1px solid var(--line)}
+tr.total td.n{color:var(--gold)}
+tr.sub td{background:var(--panel3);color:var(--mint);font-size:10.3px;letter-spacing:.06em;text-transform:uppercase}
+tr.sub td.n,tr.sub td.c{color:var(--mint)}
+tr.hard td{background:#140d0d}
+tr.ok td{background:#0c1d14}
+.pos{color:var(--green)} .neg{color:var(--rose)} .amb{color:var(--amber)}
+.mono{font-family:var(--mono);font-size:10.2px;color:var(--cyan)}
+.id{font-family:var(--mono);font-size:10px;color:var(--gold);white-space:nowrap}
+.vc{font-family:var(--mono);font-size:8.6px;letter-spacing:.08em;white-space:nowrap;text-transform:uppercase}
+.vc.v1{color:var(--cyan)} .vc.v2{color:var(--amber)} .vc.v3{color:var(--rose)}
+
+.note{border-left:2px solid var(--green-dim);background:#07140d;padding:11px 15px;margin-top:15px;font-size:10.5px;color:var(--muted);line-height:1.65}
+.note b{color:var(--mint);font-weight:600}
+.note code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+.note.warn{border-left-color:var(--amber)} .note.warn b{color:var(--amber)}
+.note.gold{border-left-color:var(--gold)} .note.gold b{color:var(--gold)}
+.note.rose{border-left-color:var(--rose)} .note.rose b{color:var(--rose)}
+.note.big{border-left-width:3px;font-size:11px;padding:14px 18px}
+
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}
+.two-eq{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+
+.eq{font-family:var(--mono);font-size:11px;color:var(--cyan);background:var(--panel3);border:1px solid var(--line);border-radius:3px;padding:11px 13px;margin:11px 0;overflow-x:auto;line-height:1.85;white-space:pre}
+.eq i{color:var(--mint);font-style:normal}
+.eq span.cm{color:var(--faint)}
+.eq b{color:var(--gold);font-weight:400}
+.eq u{color:var(--rose);text-decoration:none}
+
+.sources{font-size:9px;color:var(--faint);line-height:1.75;border-top:1px solid var(--line);padding-top:16px;margin-top:40px}
+.sources b{color:var(--muted);font-weight:600}
+.authorblock{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;
+  border:1px solid var(--line);border-left:2px solid var(--gold);background:var(--panel);
+  border-radius:3px;padding:18px 22px;margin-top:26px}
+.authorblock .a-k{font-size:7.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.authorblock .a-n{font-family:Georgia,serif;font-size:19px;color:var(--mint);margin-bottom:5px}
+.authorblock .a-d{font-size:11px;color:var(--muted);line-height:1.6}
+.authorblock .a-e{display:inline-block;margin-top:7px;font-size:11px;color:var(--green)}
+.authorblock .a-r{text-align:right}
+@media (max-width:1000px){.authorblock .a-r{text-align:left}}
+.foot{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:20px;padding-top:14px;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.foot .r{color:var(--gold)}
+
+@media (max-width:1100px){
+  .strip,.m4,.m3,.m2,.two,.two-eq,.nav{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr!important}
+  h1.word{font-size:34px}
+  .sheet{padding:0 18px 50px}
+  table{font-size:10px}
+}
+@media print{body{background:#fff} section{break-inside:avoid}}
+</style>
+<body>
+<div class="sheet">
+
+<div class="topbar">
+  <span><span class="dot">&#9679;</span> &nbsp;Detailed Project Report &middot; Volume III &middot; Dossier 11</span>
+  <span class="r">BGH-DPR-03-11 &middot; Rev 1.0 &middot; Confidential</span>
+</div>
+
+<div class="backnav">
+  <a class="home" href="index.html">&larr; Master Index</a>
+  <a href="03-10-tgt-nutrient-recovery.html">&larr; 03-10 TGT-10 Nutrients</a>
+  <a href="03-08-tgt-pharma-amr.html">03-08 &sect;7 The Governance Class</a>
+  <a href="03-03-tgt-laccase-mediator.html">03-03 TGT-03 &middot; The Textile Line</a>
+  <a href="03-00-target-portfolio.html">03-00 &sect;7 Owed To The Dossier</a>
+  <span class="pend">03-12 TGT-12 PFAS &rarr;</span>
+</div>
+
+<div class="crumb">BHAGIRATH <i>/</i> &#2349;&#2327;&#2368;&#2352;&#2341; <i>/</i> Volume III &mdash; Target Dossiers &middot; The Enzyme Development Core</div>
+<div class="chapno">DOSSIER 03-11 &middot; TGT-11</div>
+<h1 class="word">Polyester<br>Hydrolases</h1>
+<div class="doctitle">A chemical manufacturing target inside a water-treatment register &mdash; whose gating question is answered yes by a factor of twenty and whose buyer gate still fails, because the energy was never the binding risk</div>
+
+<p class="lede">
+<b>Section E asks: <i>&ldquo;Is pre-treatment energy smaller than the value recovered?&rdquo;</i></b> &mdash; and
+<a href="03-00-target-portfolio.html"><code>Vol III-00</code></a> &sect;7 ends this target's allocation row with
+<i>&ldquo;note the substrate is a solid, so the volumetric parent <code>SPEC-114</code> needs a declared basis of
+its own &mdash; <b>owed to the dossier</b>&rdquo;</i>. <b>Both are produced here.</b>
+<br><br>
+<span class="hi"><b>The gating question answers yes, comfortably.</b></span> &sect;5 puts amorphisation at about
+<b>&#8377;0.9 per kilogram</b> of polymer and the full thermal and separation duty at
+<b>&#8377;3 to &#8377;26</b>, against a recovered monomer value of about <b>&#8377;80</b> &mdash; a margin of
+three-fold at worst and eighty-fold at best. <b>And the target still fails its buyer gate, which
+<code>Vol III-00</code> recorded as <i>none</i> and called <i>&ldquo;the cleanest <code>PT-2</code> case in the
+portfolio&rdquo;</i>.</b>
+<span class="hi">So the energy was never the binding risk. <b>The binding risk is an incumbent &mdash; mechanical
+recycling &mdash; which is simpler, cheaper, and already captures most of the same value.</b></span>
+<br><br>
+<b>&sect;6 finds the argument that does work, and it is the inverse of the one
+<a href="03-10-tgt-nutrient-recovery.html"><code>Vol III-10</code></a> &sect;4.3 found for the dossier before
+this.</b> <span class="hi">There the incumbent <i>was</i> the business, because displacing it at lower cost was
+the sale. Here the incumbent cannot be displaced on cost at all &mdash; <b>so the case is <i>reach</i>: the
+feedstock mechanical recycling rejects, which is cheap precisely because it is rejected, returned as virgin-grade
+monomer rather than degraded flake.</b></span> <b>And the largest such stream is polyester textile waste
+&mdash; which is the cluster this programme already has a relationship with through <code>TGT-03</code>.</b>
+<br><br>
+And &sect;7 states the thing the register judged correctly and never followed through.
+<b>&ldquo;Contained reactor on collected waste&rdquo; is not an effluent process.</b>
+<span class="hi">No reference matrix applies to it, <code>SPEC-139</code>'s rupees per kilolitre is the wrong
+physical dimension, <code>SPEC-134</code>'s ecotoxicity battery has no stream to test, and
+<code>SPEC-135</code>'s mass balance becomes a yield &mdash; <b>which is what a manufacturing process wanted
+anyway.</b></span>
+</p>
+
+<div class="strip">
+  <div><div class="k">Tier</div><div class="v g">PT-2</div></div>
+  <div><div class="k">Ceiling</div><div class="v gold">4% &middot; smallest</div></div>
+  <div><div class="k">Driver</div><div class="v ro">None &middot; declared</div></div>
+  <div><div class="k">Gating Question</div><div class="v cy">Yes <div class="v cy">Yes, by 20&times;</div>mdash; 3 to 80&times;</div></div>
+  <div><div class="k">Binding Risk</div><div class="v ro">The incumbent</div></div>
+  <div><div class="k">Raised</div><div class="v ro">7 findings &middot; 12 hard</div></div>
+</div>
+
+<div class="nav">
+  <a href="#s1"><span>1</span>Opening Conditions</a>
+  <a href="#s2"><span>2</span>The Gating Question</a>
+  <a href="#s3"><span>3</span>Two Phases, One Material</a>
+  <a href="#s4"><span>4</span>The Temperature Trap</a>
+  <a href="#s5"><span>5</span>The Energy Arithmetic</a>
+  <a href="#s6"><span>6</span>The Incumbent, Inverted</a>
+  <a href="#s7"><span>7</span>Not An Effluent</a>
+  <a href="#s8"><span>8</span>Feedstock &amp; Claims</a>
+  <a href="#s9"><span>9</span>Findings</a>
+  <a href="#s10"><span>10</span>Handover</a>
+</div>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <div class="shead"><span class="num">1</span><h2>Opening Conditions</h2><span class="tag">D1 to D4 &middot; The Cleanest PT-2 Case, By The Register's Own Account</span></div>
+
+  <h3 class="sub">1.1 &mdash; D1 &middot; Gates</h3>
+  <table>
+    <tr><th style="width:13%">Gate</th><th class="c" style="width:17%">Status</th><th style="width:19%">Route</th><th>Evidence and dependency</th></tr>
+    <tr class="hard"><td class="lab"><b>Buyer</b></td><td class="c neg"><b>None</b></td><td class="lab">&mdash;</td><td><b><code>Vol III-00</code> &sect;5.1: <i>&ldquo;high visibility, no compliance driver. <b>Route is open and the buyer is not</b>, which is the cleanest <code>PT-2</code> case in the portfolio. Rev 1.1: &lsquo;must not be oversold&rsquo;.&rdquo;</i></b> <span class="hi">Two independent passes reached the same judgment, and the second attached a warning about presentation rather than about science</span> &mdash; and &sect;9.7 finds the one place in Section E that breaches it</td></tr>
+    <tr><td class="lab">Access</td><td class="c pos"><b>Open &mdash; and lightest in the register</b></td><td class="lab">&mdash;</td><td><b>The feedstock is collected post-consumer waste, not a genetic resource from a provider country</b> &mdash; <span class="hi">so <code>Vol II-07</code>'s benefit-sharing framework governs the enzymes and not the substrate, which is unique to this target</span></td></tr>
+    <tr class="ok"><td class="lab">Route</td><td class="c pos"><b>Open &mdash; RT-1</b></td><td class="lab">Mine, motif-validate, express</td><td><b>Secreted &alpha;/&beta;-hydrolases with a serine&ndash;histidine&ndash;aspartate triad and a surface cleft</b> &mdash; the motif filter of <code>Vol II-04</code> works cleanly, and <b>the published art on these three families is the deepest of any target in the portfolio</b></td></tr>
+    <tr class="total"><td><b>Tier</b></td><td class="c amb"><b>PT-2</b></td><td colspan="2"><b>Ceiling 4%, the smallest in the register: <i>&ldquo;open route, no buyer. <b>Sized to keep the patent position alive and no larger.</b>&rdquo;</i></b> <span class="hi">Which is the most precisely reasoned ceiling note in Section F, and &sect;6 finds it correct &mdash; though for a reason the note does not give</span></td></tr>
+  </table>
+
+  <h3 class="sub">1.2 &mdash; D2 &middot; Specification allocation, and the basis the register owes this chapter</h3>
+  <table>
+    <tr><th style="width:13%">Spec</th><th style="width:23%">Status as published</th><th class="c" style="width:11%">This dossier</th><th>Note</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-114</b><br><small>and <code>114c</code></small></td><td class="lab"><b><i>&ldquo;Assignable. Note the substrate is a solid, so the volumetric parent needs a declared basis of its own &mdash; owed to the dossier&rdquo;</i></b></td><td class="c neg"><b>Produced &mdash; <code>SPEC-114g</code></b></td><td><span class="hi"><b>A declared debt, and the second in the series after <code>TGT-09</code>'s <code>GAP</code>.</b></span> <b>An enzyme acting on a solid works at an interface, so the rate's denominator is <i>accessible surface area</i>, not reactor volume and not catalyst mass</b> &mdash; and the accessible fraction is itself set by &sect;3's crystallinity. &sect;7.2, &sect;9.1</td></tr>
+    <tr class="hard"><td class="id"><b>SPEC-139</b></td><td class="lab">&#8377;4&ndash;9 per kilolitre, <b>Hard</b></td><td class="c neg"><b>Wrong dimension</b></td><td><b>This target buys a solid and sells monomers. The cost basis is rupees per kilogram of polymer</b>, and a kilolitre of what is not a question the process asks. <span class="hi"><b>Fourth form of the <code>SPEC-139</code> problem</b> &mdash; after a denominator that did not apply at <code>Vol III-06</code> &sect;9.6, an allowance that did not exist at <code>Vol III-08</code> &sect;9.5, and a cost that was negative at <code>Vol III-10</code> &sect;9.2. <b>Four in six dossiers</b></span></td></tr>
+    <tr class="hard"><td class="id"><b>Thermostability</b></td><td class="lab"><b>No specification anywhere</b></td><td class="c neg"><b>The engineering programme</b></td><td><b>&sect;4: the substrate only becomes reactive near its glass transition, around seventy degrees, and most hydrolases denature below that.</b> <span class="hi">The entire published engineering effort on this family has been thermostability, and <code>SPEC-106a</code>&ndash;<code>e</code> carry pH, salinity, surfactant and humic terms and <b>no temperature term at all</b></span> &mdash; &sect;9.3</td></tr>
+    <tr><td class="id">SPEC-105a</td><td class="lab">Secreted hydrolase titre &ge;8 g/L</td><td class="c amb"><b>Right class, undeclared basis</b></td><td><b>Two enzymes in series, so the same question <code>Vol III-06</code> &sect;9.1 raised for <code>TGT-01</code>'s five-activity cocktail arises here for two</b> &mdash; eight grams each or eight in total &mdash; <b>and <code>SPEC-183</code> governs the ratio between them</b>, &sect;8.1</td></tr>
+    <tr><td class="id">SPEC-134 &middot; 135</td><td class="c">Ecotoxicity battery; &ge;90% mass accounted</td><td class="c amb"><b>One void, one transformed</b></td><td><b>A contained reactor discharges nothing to a river, so the ecotoxicity battery has no stream to test.</b> <span class="hi">And the mass balance stops being a verification overhead and becomes a <i>yield</i> &mdash; which is the number a manufacturing process wanted in the first place</span> &mdash; &sect;7.1</td></tr>
+    <tr class="total"><td class="id"><b>No matrix</b></td><td class="lab">M1 to M5 are all aqueous effluents</td><td class="c neg"><b>A feedstock specification instead</b></td><td><b>The nine-member matrix set has no entry for a solid, and should not acquire one.</b> <span class="hi">What this target needs is a declared <b>feedstock</b> specification &mdash; crystallinity, particle size distribution, colourant and contaminant load, and polymer blend fraction</span> &mdash; &sect;8.2</td></tr>
+  </table>
+
+  <h3 class="sub">1.3 &mdash; D3 &middot; Kill-gates</h3>
+  <table>
+    <tr><th style="width:11%">Line</th><th style="width:27%">Kill question</th><th class="c" style="width:11%">By</th><th>Pre-committed consequence</th></tr>
+    <tr class="hard"><td class="id"><b>A</b><br><small>the real one</small></td><td class="lab"><b>Is there a feedstock stream that mechanical recycling rejects, in volume, at a price the monomer value supports?</b></td><td class="c" style="color:var(--rose)"><b>Desk, now</b></td><td><b>&sect;6: the incumbent cannot be beaten on cost, so the whole target rests on reach.</b> <span class="hi">Failure leaves a patent position and nothing else &mdash; which is precisely what the 4% ceiling was sized for, so failure here costs the programme its stated intent and not more</span></td></tr>
+    <tr><td class="id">B<br><small>thermostability</small></td><td class="lab">Does a variant hold activity at the glass-transition temperature for an industrially useful half-life?</td><td class="c">Phase 4 bench</td><td><b>The scientific gate, and the one with the deepest published art behind it</b> &mdash; &sect;4</td></tr>
+    <tr class="total"><td class="id">C<br><small>separation</small></td><td class="lab">Can ethylene glycol be recovered from the dilute aqueous phase at an energy cost the margin supports?</td><td class="c">Phase 4 desk</td><td><b>&sect;5 finds this is the dominant energy term and the gating question does not mention it</b></td></tr>
+  </table>
+
+  <div class="note warn">
+    <b>D4 &middot; Phase 4, science risk <b>High</b> &mdash; the latest phase and the joint-highest risk in the
+    register, alongside <code>TGT-08</code>.</b> <span class="hi">Which places this target squarely in the
+    governance class <a href="03-08-tgt-pharma-amr.html"><code>Vol III-08</code></a> &sect;7 described: no buyer,
+    latest phase, highest risk, and the most carefully reasoned treatment in the register.
+    <b>And <a href="03-10-tgt-nutrient-recovery.html"><code>Vol III-10</code></a> &sect;10.1 nominated it as the
+    third and last test of the replacement hypothesis, because it carries <code>TGT-08</code>'s commercial position
+    and <code>TGT-06</code>'s kind of specification problem at once.</b></span> &sect;10.2 reports the outcome.
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <div class="shead"><span class="num">2</span><h2>The Gating Question</h2><span class="tag">Answered Yes, And Aimed At The Wrong Risk</span></div>
+
+  <p class="intro">
+    <b><i>&ldquo;Is pre-treatment energy smaller than the value recovered?&rdquo;</i></b> &mdash; a question with a
+    number behind it, asked of the right process step and the wrong risk.
+  </p>
+
+  <table>
+    <tr><th style="width:23%">Clause</th><th class="c" style="width:17%">Answer</th><th>Where</th></tr>
+    <tr class="ok"><td class="lab"><b>&ldquo;smaller than the value recovered&rdquo;</b></td><td class="c pos"><b>Yes <b>Yes, by 20 to 80&times;</b>mdash; 3 to 80&times;</b></td><td><b>&sect;5: amorphisation at about &#8377;0.9/kg against a recovered monomer value of about &#8377;80/kg.</b> <span class="hi">Even on the worst reading of the full thermal and separation duty &mdash; &#8377;26/kg with no heat recovery and no vapour recompression &mdash; the margin is threefold</span></td></tr>
+    <tr class="hard"><td class="lab"><b>&ldquo;pre-treatment&rdquo;</b></td><td class="c neg"><b>Not the dominant term</b></td><td><b>&sect;5.2: the largest energy charge is downstream, in recovering ethylene glycol from a dilute aqueous phase &mdash; of order <b>ten to twenty times</b> the amorphisation duty without multiple-effect evaporation or mechanical vapour recompression.</b> <span class="hi">The same shape of correction <code>Vol III-08</code> &sect;4.1 made to <i>&ldquo;the dominant cost driver in micropollutant oxidation&rdquo;</i>: the register named the right concern and attributed it to the wrong step</span></td></tr>
+    <tr class="total"><td colspan="3"><b>And the tenth distinct outcome from the drafting rule: the question resolves <i>yes</i>, and resolving it changes nothing.</b> <span class="hi"><b>The buyer gate was already recorded as <i>none</i>, and &sect;6 finds the reason is an incumbent the energy arithmetic has no bearing on.</b> A gating question that can be answered favourably without moving the gate it was written for is aimed at a risk the target does not have</span></td></tr>
+  </table>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <div class="shead"><span class="num">3</span><h2>Two Phases, One Material</h2><span class="tag">And A Conversion Figure That Is A Curve</span></div>
+
+  <div class="eq">
+<span class="cm">The hydrolysis, which is stoichiometrically simple:</span>
+
+  PET repeat unit  +  2 H&#8322;O   &rarr;   terephthalic acid  +  ethylene glycol
+     192.17            36.03          166.13             62.07
+
+  <b>1 kg PET  &rarr;  0.865 kg TPA  +  0.323 kg EG</b>   <span class="cm">(the mass gain is the water)</span>
+
+<span class="cm">And the constraint that is not simple. Bottle-grade PET is typically 30 to 40 per
+cent crystalline, and an enzyme reaches only the amorphous fraction &mdash; in a
+crystalline lamella the chains are packed and immobile and no ester carbonyl can
+be presented to the active site in a productive geometry.</span>
+
+  at 35% crystallinity, accessible fraction          =  <b>65%</b>
+  conversion on exhausting the amorphous phase       =  <b>~65%, then it stops</b>
+  </div>
+
+  <div class="note rose big">
+    <b>So the process autoretards, and that is a material property rather than a catalyst property.</b>
+    <br><br>
+    <span class="hi"><b>As the amorphous fraction is consumed, the residue's crystallinity rises, the accessible
+    surface falls, and the rate decays toward zero at the crystalline fraction.</b> The characteristic signature is
+    a fast initial rate and a hard asymptote &mdash; and the asymptote is set by how the feedstock was
+    made.</span>
+    <br><br>
+    <b>Which makes a conversion percentage a point on a decaying curve rather than a number.</b> <b>Ninety per cent
+    on amorphised film and ninety per cent on untreated bottle flake are different claims, and the second is not
+    reachable at all:</b> on the arithmetic above an untreated 35%-crystalline flake asymptotes near 65%, and the
+    missing twenty-five points are not a catalyst deficiency.
+    <br><br>
+    <b>Third instance of the aggregate-resolution problem, in a form the first two did not have.</b>
+    <span class="hi"><code>Vol III-06</code> &sect;4 found a composite figure dominated by an assay substrate and
+    <code>Vol III-08</code> &sect;6.2 found one dominated by a control compound &mdash; both <i>mixtures</i>.
+    <b>This is one substrate with two phases and one number</b>, so no amount of resolving by component helps: the
+    figure has to be declared against the feedstock's crystallinity or it means nothing.</span>
+    <br><br>
+    <b>And it reverses which step is hard.</b> <span class="hi"><b>Amorphisation is the process and the enzyme is
+    the easy part</b> &mdash; every demonstrated enzymatic depolymerisation at scale reduces crystallinity first,
+    and &sect;5 prices that step because the register's gating question asks about it.</span>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <div class="shead"><span class="num">4</span><h2>The Temperature Trap</h2><span class="tag">A Gating Property That Belongs To The Substrate</span></div>
+
+  <div class="note rose big">
+    <b>The amorphous fraction is only <i>reactive</i> near its glass transition.</b>
+    <br><br>
+    <b>Below the transition the amorphous chains are glassy and immobile; above it they gain segmental mobility and
+    the enzyme can engage a chain, bind it across the cleft and hydrolyse it.</b> <span class="hi">So the rate rises
+    steeply through the transition rather than following an ordinary temperature dependence &mdash; <b>and for
+    polyethylene terephthalate that transition sits around seventy degrees, while most hydrolases of this fold
+    denature well below it.</b></span>
+    <br><br>
+    <b>There is no margin between the two, and buying margin is the entire engineering programme</b> &mdash; which
+    is why the deepest published effort on this enzyme family has been thermostability rather than rate, and why
+    the thermophilic cutinases rather than the mesophilic hydrolases are the industrially relevant starting
+    points.
+    <br><br>
+    <b>One piece of good news, and it is the only slack in the problem:</b> <span class="hi">water plasticises the
+    amorphous phase and depresses the transition, so an aqueous process operates against a lower effective
+    transition than a dry one. <b>The gap the engineering must close is real and narrower than the dry figures
+    suggest</b></span> &mdash; which is worth stating because it is the difference between a hard problem and an
+    impossible one.
+  </div>
+
+  <h3 class="sub">4.1 &mdash; Which is a fifth gating property, and the first that is not the catalyst's</h3>
+  <table>
+    <tr><th style="width:15%">Target</th><th style="width:23%">Gating property</th><th class="c" style="width:13%">Belongs to</th><th>Where raised</th></tr>
+    <tr><td class="lab">TGT-03</td><td class="lab">Redox potential against the substrate set</td><td class="c">Catalyst</td><td><code>Vol III-03</code> &sect;9.2 &mdash; <code>SPEC-180</code>, because a kinetic criterion cannot express a thermodynamic bar</td></tr>
+    <tr><td class="lab">TGT-05</td><td class="lab">Electron-transfer coupling</td><td class="c">Catalyst</td><td><code>Vol III-05</code> &sect;9.7 &mdash; <code>SPEC-182</code>, because the rate criterion rewarded the genotoxic route</td></tr>
+    <tr><td class="lab">TGT-06</td><td class="lab">Metal affinity against a chelating matrix</td><td class="c">Catalyst</td><td><code>Vol III-06</code> &sect;9.5, which asked for the general rule</td></tr>
+    <tr><td class="lab">TGT-07</td><td class="lab">Halide release &mdash; product inhibition</td><td class="c">Catalyst</td><td><code>Vol III-07</code> &sect;9.7, which asked for it to be adopted rather than extended a fourth time</td></tr>
+    <tr class="hard"><td class="lab"><b>TGT-11</b></td><td class="lab"><b>Glass transition</b>, setting a thermostability requirement</td><td class="c neg"><b>The substrate</b></td><td><b>&sect;4 &mdash; and <code>SPEC-106a</code>&ndash;<code>e</code> carry pH, salinity, surfactant and humic terms and <b>no temperature term at all</b></b></td></tr>
+    <tr class="total"><td colspan="4"><b>So <code>SPEC-180</code>'s generalisation needs widening as well as adopting.</b> <span class="hi"><b>Declare the gating property, whether it belongs to the catalyst or the substrate, and the requirement it sets on the other.</b> Four dossiers asked for the rule and all four instances were catalyst properties; this one is a property of a polymer, and the requirement it generates lands on the enzyme</span> &mdash; &sect;9.3</td></tr>
+  </table>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <div class="shead"><span class="num">5</span><h2>The Energy Arithmetic</h2><span class="tag">The Register's Question, Answered &mdash; And Re-Aimed</span></div>
+
+  <h3 class="sub">5.1 &mdash; Pre-treatment, which is what the question asks about</h3>
+  <div class="eq">
+<span class="cm">Amorphisation by melt and quench, per kilogram of PET:</span>
+
+  sensible heat, 25 &rarr; 270 &deg;C   at ~1.5 kJ&middot;kg&#8315;&sup1;&middot;K&#8315;&sup1;      =  368 kJ/kg
+  fusion of the 35% crystalline fraction
+       at ~140 J/g for fully crystalline PET    =   49 kJ/kg
+  <u>total                                        =  417 kJ/kg  =  0.116 kWh/kg</u>
+
+  at &#8377;8/kWh, before any recovery on the quench  =  <b>&#8377;0.93 / kg</b>
+
+<span class="cm">Against the monomer value at illustrative commodity levels:</span>
+
+  0.865 kg TPA &times; &#8377;70  =  &#8377;60.6
+  0.323 kg EG  &times; &#8377;60  =  &#8377;19.4
+  <u>                        =  <b>&#8377;80 / kg of PET</b></u>
+
+  <b>pre-treatment : value   &asymp;   1 : 86</b>
+  </div>
+
+  <h3 class="sub">5.2 &mdash; And the term the question does not mention, which is larger</h3>
+  <table>
+    <tr><th style="width:9%">&nbsp;</th><th style="width:23%">Energy term</th><th class="n" style="width:15%">Best case</th><th class="n" style="width:15%">Worst case</th><th>Basis</th></tr>
+    <tr><td class="id">E1</td><td class="lab">Amorphisation</td><td class="n">&#8377;0.9/kg</td><td class="n">&#8377;0.9/kg</td><td>&sect;5.1. <b>Micronisation in place of melt&ndash;quench is of the same order</b> at 0.1&ndash;0.5 kWh/kg</td></tr>
+    <tr><td class="id">E2</td><td class="lab">Reactor thermal duty</td><td class="n pos">&#8377;0.5/kg</td><td class="n amb">&#8377;2.0/kg</td><td><b>At 20% solids, four kilograms of water per kilogram of polymer heated to the operating temperature of &sect;4</b> &mdash; 0.25 kWh/kg, largely recoverable against the product stream</td></tr>
+    <tr class="hard"><td class="id"><b>E3</b></td><td class="lab"><b>Ethylene glycol separation</b></td><td class="n amb"><b>&#8377;2.0/kg</b></td><td class="n neg"><b>&#8377;20/kg</b></td><td><b>0.323 kg of glycol dissolved in four kilograms of water. Evaporating that water at 2.26 MJ/kg is 9 MJ, or 2.5 kWh, per kilogram of polymer.</b> <span class="hi">Single-effect, &#8377;20/kg. With mechanical vapour recompression or multiple-effect at roughly a tenth of the latent duty, &#8377;2/kg. <b>Ten to twenty times the pre-treatment charge either way</b></span></td></tr>
+    <tr class="total"><td class="id"><b>&Sigma;</b></td><td><b>Total energy</b></td><td class="n pos"><b>&#8377;3.4/kg</b></td><td class="n neg"><b>&#8377;23/kg</b></td><td><b>Against &#8377;80/kg of monomer: a margin of <b>3.5&times; at worst and 24&times; at best</b>, with the pre-treatment step alone at 86&times;</b></td></tr>
+  </table>
+
+  <div class="note gold big">
+    <b>So the gating question is answered yes on any reading, and the register named the wrong step.</b>
+    <span class="hi"><b>The dominant energy charge is the separation of a dilute glycol stream, not the
+    pre-treatment of the solid</b> &mdash; which is the same correction
+    <a href="03-08-tgt-pharma-amr.html"><code>Vol III-08</code></a> &sect;4.1 made when it found humics dominate
+    the oxidant budget and not the cost: <b>the register identified a real concern and attributed it to the step
+    that looked most unusual rather than the step that is largest.</b></span>
+    <br><br>
+    <b>And the design consequence is specific: solids loading is the lever.</b> <b>Every kilogram of water not
+    added is a kilogram not evaporated</b>, so <code>E3</code> falls in direct proportion to the solids
+    concentration the reactor can carry &mdash; which makes the slurry rheology at high solids, and not the
+    enzyme, the thing that sets this process's energy bill. <span class="hi">Owed to
+    <span class="pend-ref">Vol VIII-03</span>, and it is a mixing problem rather than a biocatalysis
+    one.</span>
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <div class="shead"><span class="num">6</span><h2>The Incumbent, Inverted</h2><span class="tag">And A Driver The Register Looked For In The Wrong Chain</span></div>
+
+  <h3 class="sub">6.1 &mdash; Why the energy answer does not move the gate</h3>
+  <div class="note rose big">
+    <b>Mechanical recycling washes, sorts, flakes and extrudes. It costs of order ten to twenty rupees a kilogram to
+    process and yields a flake worth sixty to eighty &mdash; against virgin resin at eighty-five to a hundred.</b>
+    <br><br>
+    <span class="hi"><b>So the incumbent captures most of the material value at a small fraction of the complexity,
+    and enzymatic depolymerisation cannot beat it on cost at any energy price.</b> &sect;5's favourable margin is
+    real and it is competing against a process whose margin is better still.</span>
+    <br><br>
+    <b>Which is the exact inverse of the mechanism
+    <a href="03-10-tgt-nutrient-recovery.html"><code>Vol III-10</code></a> &sect;4.3 found one dossier ago.</b>
+    <b>There the incumbent was the customer's own operating cost and displacing it <i>was</i> the business.
+    Here the incumbent cannot be displaced, so the business is the material the incumbent will not take.</b>
+    <span class="hi">Two opposite relationships to an incumbent, two dossiers apart &mdash; and after four dossiers
+    that recorded a cheap mature incumbent as an obstacle, the series now has one of each sign.</span>
+  </div>
+
+  <h3 class="sub">6.2 &mdash; The case that does work</h3>
+  <table>
+    <tr><th style="width:9%">&nbsp;</th><th style="width:21%">Argument</th><th class="c" style="width:13%">Strength</th><th>Assessment</th></tr>
+    <tr class="ok"><td class="id">A1</td><td class="lab"><b>Reach</b></td><td class="c pos"><b>The whole case</b></td><td><b>Coloured, multilayer, food-contaminated, textile-blended and already multiply-recycled polyester is rejected or downcycled by mechanical recycling.</b> <span class="hi">Depolymerisation is indifferent to colour, to laminate structure and to prior processing history, because it takes the polymer apart</span></td></tr>
+    <tr class="ok"><td class="id">A2</td><td class="lab"><b>Quality</b></td><td class="c pos"><b>Strong</b></td><td><b>Mechanical recycling degrades the polymer each cycle &mdash; chain scission, loss of intrinsic viscosity, yellowing &mdash; so rPET is a downcycling cascade with a finite number of passes.</b> <b>Depolymerisation resets it: the monomer is virgin-grade or it is not monomer</b></td></tr>
+    <tr class="ok"><td class="id"><b>A3</b></td><td class="lab"><b>Feedstock price</b></td><td class="c pos"><b>The quiet one</b></td><td><span class="hi"><b>The rejected fraction is cheap precisely because it is rejected.</b> So the margin is monomer value less a feedstock cost that is near zero, or negative where a disposal charge attaches</span> &mdash; <b>and the register's 4% ceiling, <i>&ldquo;sized to keep the patent position alive and no larger&rdquo;</i>, was set without this term in view</b></td></tr>
+    <tr class="total"><td class="id">A4</td><td>Cost against mechanical</td><td class="c neg"><b>Does not exist</b></td><td><b>Stated so that it is not reached for later.</b> <span class="hi">Any presentation of this target that compares favourably with mechanical recycling on cost per kilogram is the overselling Rev 1.1 warned against</span></td></tr>
+  </table>
+
+  <h3 class="sub">6.3 &mdash; And the driver the register recorded as <i>none</i></h3>
+  <div class="note rose big">
+    <b>Section E records the compliance driver as <b>None</b>, and <code>Vol III-00</code> &sect;5.1 as
+    <i>&ldquo;no compliance driver&rdquo;</i>. Both looked for an obligation in the effluent chain, where every
+    other target's sits.</b>
+    <br><br>
+    <span class="hi"><b>This target's obligation, if it has one, sits in the <i>product</i> chain: extended
+    producer responsibility and mandated recycled content oblige a brand owner or converter to incorporate recycled
+    material &mdash; and mechanically recycled flake frequently cannot meet a food-contact or a colour
+    specification, where depolymerised monomer can.</b></span>
+    <br><br>
+    <b>And the mechanism for it already exists in the register, rated Strong.</b>
+    <a href="01-04-discharge-standards.html"><code>Vol I-04</code></a> &sect;8.1 lists
+    <b>supply-chain requirement</b> &mdash; <i>&ldquo;the most underrated mechanism in this table. A multinational
+    buyer can impose requirements on an Indian supplier that exceed Indian law, as a condition of the
+    contract&rdquo;</i>. <span class="hi"><b>That is this target's buyer, described exactly, in the chapter that
+    set the driver to none</b> &mdash; and <code>Vol III-00</code> &sect;3's <code>B3</code> gate is the gate it
+    satisfies, which is the same gate <code>SPEC-171</code> requires a named counterparty to close.</span>
+    <br><br>
+    <b>Which is a conclusion this series has not reached before: the ceiling may be too low.</b>
+    <span class="hi">Every previous ceiling finding has argued a figure down or questioned its basis.
+    <b>This one argues that a 4% cap <i>&ldquo;sized to keep the patent position alive and no larger&rdquo;</i> was
+    set against a buyer gate that was searched in the wrong chain</b></span> &mdash; and it is properly hedged:
+    <b>whether an Indian recycled-content obligation exists, at what level and on what timetable, is a regulatory
+    unknown of exactly the kind <code>RV-01</code> to <code>RV-14</code> record, and it is not among
+    them.</b> &sect;9.5.
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <div class="shead"><span class="num">7</span><h2>Not An Effluent</h2><span class="tag">The Judgment The Register Made And Did Not Follow</span></div>
+
+  <h3 class="sub">7.1 &mdash; What &ldquo;contained reactor on collected waste&rdquo; costs the specification set</h3>
+  <table>
+    <tr><th style="width:17%">Instrument</th><th class="c" style="width:15%">Applies?</th><th>Consequence</th></tr>
+    <tr class="hard"><td class="lab"><b>The matrix set</b><br><small>M1 to M5</small></td><td class="c neg"><b>None of nine</b></td><td><b>Every member is an aqueous effluent with a declared composition, a source cluster and a discharge destination. This target buys a solid.</b> <span class="hi">And it should <i>not</i> acquire a tenth matrix: what it needs is a <b>feedstock specification</b> &mdash; crystallinity, particle size distribution, colourant and contaminant load, polymer blend fraction &mdash; which is a different kind of object</span></td></tr>
+    <tr class="hard"><td class="lab"><b><code>SPEC-139</code></b></td><td class="c neg"><b>Wrong dimension</b></td><td><b>Rupees per kilolitre of what? The process consumes a solid and water is a reagent and a heat-transfer medium.</b> <b>The basis is rupees per kilogram of polymer</b>, and &sect;5 states it that way throughout</td></tr>
+    <tr class="hard"><td class="lab"><b><code>SPEC-114</code></b></td><td class="c neg"><b>Needs the basis the register owed</b></td><td><b>An enzyme acting on a solid works at an interface, so neither reactor volume nor catalyst mass is the denominator &mdash; <b>accessible surface area is</b></b>, and &sect;3 shows the accessible fraction is itself set by crystallinity. <span class="hi"><code>SPEC-114g</code>, &sect;9.1</span></td></tr>
+    <tr><td class="lab"><code>SPEC-134</code></td><td class="c neg"><b>Void</b></td><td><b>A contained reactor discharges nothing to a river, so the ecotoxicity battery has no stream to test.</b> <b>The process safety case replaces it</b> and belongs to <span class="pend-ref">Vol IX</span></td></tr>
+    <tr class="ok"><td class="lab"><code>SPEC-135</code></td><td class="c pos"><b>Transformed, and improved</b></td><td><span class="hi"><b>Mass accounting stops being a verification overhead and becomes a <i>yield</i></b> &mdash; which is the number a manufacturing process wanted in the first place, and the one commercial figure that is also a scientific one</span></td></tr>
+    <tr class="total"><td><code>CR-01</code></td><td class="c pos"><b>Satisfied by construction</b></td><td><b>The prohibition on the word <i>treatment</i> without mass-balance and ecotoxicity evidence guards against claiming destruction that has not been shown.</b> <b>Here the polymer genuinely is taken apart and the products are two defined commodity chemicals</b> &mdash; so the claim is a yield claim, which is the easiest evidentiary position any target in this volume has held</td></tr>
+  </table>
+
+  <div class="note rose big">
+    <b>Which is the structural finding, and it is larger than this target.</b>
+    <br><br>
+    <span class="hi"><b>Volume I is the foundation of this document &mdash; pollution load, point-source inventory,
+    reference matrices, discharge standards, incumbent failure analysis &mdash; and not one chapter of it applies to
+    <code>TGT-11</code>.</b></span>
+    <br><br>
+    <b>The register made the judgment in three words and did not draw the consequence.</b>
+    <i>&ldquo;Contained reactor on collected waste&rdquo;</i> is in Section E's format column, and
+    <i>&ldquo;contained-reactor framing&rdquo;</i> is in Section D's scope line. <b>Both are correct, both are
+    deliberate, and between them they place this target outside the apparatus the other eleven are assessed
+    by</b> &mdash; which nothing records.
+    <br><br>
+    <b>So: a declared target class.</b> <span class="hi">The portfolio contains <b>effluent-treatment targets</b>,
+    which Volume I's apparatus is built for, and <b>at least one contained-process target</b>, which it is not
+    &mdash; and each target declares which it is, so that the specifications that apply to it are the ones that can
+    mean anything.</span> &sect;9.1.
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <div class="shead"><span class="num">8</span><h2>Feedstock and Claims</h2><span class="tag">D7 to D11 &middot; Two Enzymes, And The Stream The Programme Already Knows</span></div>
+
+  <h3 class="sub">8.1 &mdash; Two enzymes in series, with the second's substrate inhibiting the first</h3>
+  <div class="eq">
+<span class="cm">The depolymerisation runs in two enzymatic stages:</span>
+
+  <b>PET hydrolase</b>   PET surface  &rarr;  MHET  (+ some BHET, some TPA)
+  <b>MHETase</b>        MHET         &rarr;  TPA  +  ethylene glycol
+
+<u>&rarr; and MHET inhibits the PET hydrolase. So this is not merely a sequential pair:
+   the intermediate accumulates against the first enzyme, and the capacity of the
+   second sets how much of it there is.</u>
+  </div>
+
+  <div class="note gold">
+    <b>Which is <code>SPEC-183</code>'s sequential relation with the inhibition term made explicit</b> &mdash;
+    <a href="03-07-tgt-triazine-dehalogenase.html"><code>Vol III-07</code></a> &sect;4 derived the margin as
+    holding an intermediate below a threshold, <span class="hi"><b>and here the threshold is not a discharge limit
+    but the first enzyme's inhibition constant</b>, which makes the capacity requirement on the second enzyme
+    tighter and gives it a measurable target rather than a declared one.</span>
+    <br><br>
+    <b>And it sharpens <code>SPEC-105a</code>'s undeclared basis.</b> That member asks for eight grams per litre of
+    secreted hydrolase titre; <code>Vol III-06</code> &sect;9.1 raised the question for
+    <code>TGT-01</code>'s five-activity cocktail. <b>Two activities here, and the ratio between them is set by the
+    inhibition constant rather than chosen</b> &mdash; so the titre specification should be stated as a total with
+    a declared ratio, and the ratio is an experimental output.
+  </div>
+
+  <h3 class="sub">8.2 &mdash; The feedstock specification that replaces a matrix</h3>
+  <table>
+    <tr><th style="width:23%">Declared term</th><th>Why it is on the list</th></tr>
+    <tr class="hard"><td class="lab"><b>Crystallinity, as received and after pre-treatment</b></td><td><b>&sect;3: it sets the accessible fraction, the asymptote of the conversion curve and the denominator of <code>SPEC-114g</code>.</b> <span class="hi">The single most consequential feedstock property and the one that makes two conversion figures incomparable</span></td></tr>
+    <tr><td class="lab">Particle size distribution</td><td><b>Accessible surface area per unit mass</b>, which is the other half of <code>SPEC-114g</code>'s denominator &mdash; and the micronisation route of &sect;5 buys it directly</td></tr>
+    <tr><td class="lab">Colourant and additive load</td><td><b>Irrelevant to the enzyme and critical to the product:</b> dyes and additives report to the monomer stream and set the purification duty on the terephthalic acid</td></tr>
+    <tr><td class="lab">Polymer blend fraction</td><td><b>Textile feedstock is rarely pure polyester.</b> Cotton, elastane and polyamide fractions are inert to this enzyme and become a solid residue with its own disposal route</td></tr>
+    <tr class="total"><td><b>Contamination</b></td><td>Food residue, adhesives and label stock, which load the aqueous phase and compound &sect;5's separation duty</td></tr>
+  </table>
+
+  <h3 class="sub">8.3 &mdash; And the feedstock the programme already has a relationship with</h3>
+  <div class="note gold big">
+    <b>&sect;6.2 concludes the case rests on the fraction mechanical recycling rejects, and the largest such stream
+    is polyester textile waste &mdash; blended, dyed, finished, and poorly served by flake recycling for exactly
+    those reasons.</b>
+    <br><br>
+    <span class="hi"><b>Which is the cluster this programme is already working in.</b>
+    <code>TGT-03</code> is a textile-effluent target, <code>Vol I-03</code> formulates M2 and M2-C from a textile
+    cluster, and <code>Vol III-03</code> &sect;5 recommends a segregated dyebath skid <i>at the mill</i>.
+    <b>The counterparty for a polyester feedstock agreement and the counterparty for a dye-oxidation skid are the
+    same kind of party, and in some cases the same party.</b></span>
+    <br><br>
+    <b>And <code>B3</code> requires exactly that: <i>&ldquo;a named counterparty with a contractual
+    requirement &hellip; a named party, not a category&rdquo;</i>.</b> <span class="hi"><b><code>SPEC-171</code>
+    makes closing <code>B3</code> the condition for releasing this target's ceiling, and the programme's existing
+    textile relationships are the shortest path to naming one</b> &mdash; which is a portfolio fact that neither
+    target's dossier could have seen from its own side, and the second directed relation the adjacency register has
+    been asked to hold.</span>
+    <br><br>
+    <b>Stated with its limit: this is an argument about where to look for a counterparty, not a counterparty.</b>
+    Nothing here closes <code>B3</code>, and under <code>SPEC-171</code> nothing in this dossier may appear in a
+    revenue projection.
+  </div>
+
+  <h3 class="sub">8.4 &mdash; Claims</h3>
+  <table>
+    <tr><th style="width:21%">Claim type</th><th class="c" style="width:15%">Availability</th><th>Assessment</th></tr>
+    <tr class="hard"><td class="lab">Composition &mdash; the wild-type enzymes</td><td class="c neg"><b>None, and the art is dense</b></td><td><b>Third target in the portfolio with no wild-type composition position, and the most heavily worked of the three.</b> <span class="hi">These three families carry the deepest published engineering record of any target here, and <b>the thermostable variants that matter are themselves extensively claimed</b> &mdash; which is the real content of Rev 1.1's <i>&ldquo;must not be oversold&rdquo;</i></span></td></tr>
+    <tr><td class="lab">Composition &mdash; a further thermostable variant</td><td class="c amb"><b>Narrow</b></td><td><b>&sect;4 makes it the engineering objective and the crowded art makes it a narrow position.</b> <b>The honest framing is freedom-to-operate work before engineering work</b>, which is a <span class="pend-ref">Vol X</span> item and should precede Phase 4 rather than follow it</td></tr>
+    <tr class="ok"><td class="lab"><b>Process &mdash; high-solids operation</b></td><td class="c pos"><b>The best position here</b></td><td><b>&sect;5.2: every kilogram of water not added is a kilogram not evaporated, so solids loading sets the energy bill and the rheology sets the solids loading.</b> <span class="hi">A reactor and mixing configuration that holds high solids at the operating temperature of &sect;4 is an apparatus position, it is where the money is, and it is not where the published effort has gone</span></td></tr>
+    <tr class="total"><td><b>Process &mdash; feedstock-to-monomer on rejected streams</b></td><td class="c pos"><b>Real, and conditional</b></td><td><b>&sect;6.2's reach argument as an integrated process claim on the blended and coloured fraction</b> &mdash; <b>conditional on the freedom-to-operate position above</b>, and the one claim that follows the business rather than the chemistry</td></tr>
+  </table>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+  <div class="shead"><span class="num">9</span><h2>Findings Raised By This Dossier</h2><span class="tag">Seven &middot; Twelve Hard Additions &middot; And The First Ceiling Argued Upward</span></div>
+
+  <h3 class="sub">9.1 &mdash; Finding 1 &middot; A target class the register judged into existence and never declared</h3>
+  <table>
+    <tr><th style="width:12%">Item</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>Target class</b><br><small>Sections D and E</small></td><td class="lab"><b>Each target declares whether it is an <i>effluent-treatment</i> target, which Volume I's apparatus is built for, or a <i>contained-process</i> target, which it is not &mdash; so that the specifications applied to it are the ones that can mean anything</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;7. <b>Section E's format column reads <i>&ldquo;contained reactor on collected waste&rdquo;</i> and Section D's scope line <i>&ldquo;contained-reactor framing&rdquo;</i> &mdash; both correct, both deliberate.</b> <span class="hi"><b>And between them they place this target outside the apparatus the other eleven are assessed by: not one of Volume I's five chapters applies to it</b> &mdash; no reference matrix, no discharge standard, no point-source entry, no pollution-load share, no incumbent-failure analysis. <b>The judgment was made in three words and the consequence was never drawn.</b></span></td></tr>
+    <tr class="hard"><td class="id"><b>SPEC-114g</b><br><small>NEW &mdash; the owed basis</small></td><td class="lab"><b>A rate member for interfacial formats: rate per unit of accessible substrate surface, with feedstock crystallinity and particle size distribution declared</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;7.1. <b><code>Vol III-00</code> &sect;7 ends this target's allocation with <i>&ldquo;the substrate is a solid, so the volumetric parent needs a declared basis of its own &mdash; <b>owed to the dossier</b>&rdquo;</i>.</b> <span class="hi">An enzyme acting on a solid works at an interface, so neither reactor volume nor catalyst mass is the denominator &mdash; <b>and &sect;3 shows the accessible fraction is itself set by crystallinity, which makes the feedstock declaration part of the rate specification rather than context for it</b></span></td></tr>
+    <tr class="total"><td class="id"><b>SPEC-139</b> dimension<br><b>SPEC-134/135</b> restated</td><td class="lab"><b><code>SPEC-139</code>'s basis for a contained-process target is rupees per kilogram of feedstock; <code>SPEC-134</code> is declared void and replaced by a process safety case; <code>SPEC-135</code> is restated as a yield</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;7.1. <b>Rupees per kilolitre of what, when water is a reagent and a heat-transfer medium.</b> <span class="hi"><b>Fourth form of the <code>SPEC-139</code> problem in six dossiers</b> &mdash; after inapplicable, absent and negative, now the wrong physical dimension.</span> <b>And the transformation runs the other way on <code>SPEC-135</code>: a mass balance that is a verification overhead on every other target is <i>the</i> commercial figure here</b></td></tr>
+  </table>
+
+  <h3 class="sub">9.2 &mdash; Finding 2 &middot; The gating question answered, and re-aimed</h3>
+  <table>
+    <tr><th style="width:12%">Item</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>Gating question</b><br><small>Section E, restated</small></td><td class="lab"><b>The question is restated against the dominant energy term: <i>can the glycol be separated from the aqueous phase at an energy cost the margin supports?</i> &mdash; and the pre-treatment answer is recorded as yes</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;5. <b>Amorphisation is about &#8377;0.9/kg against &#8377;80/kg of monomer value, a ratio of 1 to 86. The full duty is &#8377;3.4 to &#8377;23/kg, a margin of 3.5 to 24 times.</b> <span class="hi"><b>And the largest single charge is downstream: evaporating four kilograms of water per kilogram of polymer is 2.5 kWh, ten to twenty times the pre-treatment duty.</b> The same correction <code>Vol III-08</code> &sect;4.1 made to <i>&ldquo;the dominant cost driver in micropollutant oxidation&rdquo;</i> &mdash; a real concern attributed to the step that looked most unusual rather than the step that is largest</span></td></tr>
+    <tr class="total"><td class="id"><b>Solids loading</b><br><small>design consequence</small></td><td class="lab"><b>Solids loading is declared as the governing design variable, and the high-solids rheology is owed to <span class="pend-ref">Vol VIII-03</span></b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;5.2. <b>Every kilogram of water not added is a kilogram not evaporated, so the separation charge falls in direct proportion to the solids concentration the reactor can carry.</b> <span class="hi">Which makes slurry rheology at high solids, and not the enzyme, the thing that sets this process's energy bill &mdash; <b>a mixing problem rather than a biocatalysis one, on a target in an enzyme register</b></span></td></tr>
+  </table>
+
+  <h3 class="sub">9.3 &mdash; Finding 3 &middot; A fifth gating property, and the first belonging to the substrate</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-180</b><br><small>widened and adopted</small></td><td class="lab"><b>The rule is widened: declare the gating property <i>whether it belongs to the catalyst or the substrate</i>, and the requirement it sets on the other</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;4.1. <b>Four dossiers have asked for this rule and all four instances were catalyst properties &mdash; redox potential, electron coupling, metal affinity, halide release.</b> <span class="hi"><b>Here the gating property is the glass transition of a polymer, and the requirement it generates lands on the enzyme as thermostability.</b> The amorphous fraction is only reactive near its transition; below it the chains are glassy and immobile; and that transition sits around seventy degrees while most hydrolases of this fold denature below it</span></td></tr>
+    <tr class="total"><td class="id"><b>SPEC-106</b><br><small>temperature term</small></td><td class="lab"><b>The envelope family carries an operating-temperature term and a thermostability requirement</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;4. <b><code>SPEC-106a</code> to <code>106e</code> carry pH, salinity, surfactant and humic terms and no temperature term at all</b>, and <code>SPEC-103</code> specifies an operational half-life without a temperature requirement behind it. <span class="hi"><b>So thermostability &mdash; the entire published engineering programme on this enzyme family &mdash; appears nowhere in this register as a specification</b></span></td></tr>
+  </table>
+
+  <h3 class="sub">9.4 &mdash; Finding 4 &middot; One material, two phases, one number</h3>
+  <table>
+    <tr><th style="width:12%">Item</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="total"><td class="id"><b>Conversion basis</b><br><small>aggregate rule, third form</small></td><td class="lab"><b>Every conversion figure on a semi-crystalline substrate is reported against the feedstock's crystallinity, as a curve with its asymptote stated rather than as a percentage</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;3. <b>An enzyme reaches only the amorphous fraction, so as that fraction is consumed the residue's crystallinity rises and the rate decays to zero at the crystalline fraction.</b> <span class="hi"><b>At 35% crystallinity an untreated flake asymptotes near 65% conversion, and the missing twenty-five points are a material property rather than a catalyst deficiency.</b> Third instance of the aggregate-resolution problem and the first within a single substrate: <code>Vol III-06</code> and <code>Vol III-08</code> found composite figures dominated by one component of a <i>mixture</i>, and resolving by component fixed them. <b>Two phases of one material cannot be resolved that way &mdash; the figure has to be declared against the feedstock or it means nothing</b></span></td></tr>
+  </table>
+
+  <h3 class="sub">9.5 &mdash; Finding 5 &middot; The driver was searched in the wrong chain, and the ceiling may be too low</h3>
+  <table>
+    <tr><th style="width:12%">Item</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>Buyer gate</b><br><small>re-search, not re-read</small></td><td class="lab"><b>The buyer gate is re-assessed against the <i>product</i> chain: <code>Vol I-04</code> &sect;8.1's <b>supply-chain requirement</b> mechanism, rated Strong, is the gate this target satisfies &mdash; and it is <code>B3</code></b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;6.3. <b>Section E records the driver as <i>None</i> and <code>Vol III-00</code> as <i>&ldquo;no compliance driver&rdquo;</i>. Both looked where every other target's obligation sits &mdash; in the effluent chain.</b> <span class="hi"><b>This target's sits in the product chain: recycled-content and producer-responsibility obligations fall on a brand owner or converter, and mechanical flake frequently cannot meet a food-contact or colour specification where depolymerised monomer can.</b> And <code>Vol I-04</code> &sect;8.1 already describes that buyer exactly &mdash; <i>&ldquo;a multinational buyer can impose requirements on an Indian supplier that exceed Indian law, as a condition of the contract&rdquo;</i> &mdash; in the same chapter that set the driver to none</span></td></tr>
+    <tr class="hard"><td class="id"><b>RV &mdash; NEW</b><br><small>and the ceiling</small></td><td class="lab"><b>A regulatory unknown is registered: whether an Indian recycled-content or producer-responsibility obligation applies to polyester packaging and textile, at what level and on what timetable. The 4% ceiling is re-derived once it is read</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;6.3. <b>Exactly the kind of item <code>RV-01</code> to <code>RV-14</code> record &mdash; <code>RV-07</code> decides whether <code>TGT-06/07</code> has a driver or only a capability &mdash; and it is not among them.</b> <span class="hi"><b>And this is the first ceiling finding in the series that argues a figure <i>upward</i>.</b> Every previous one argued a number down or questioned its basis; <b>this one says a 4% cap <i>&ldquo;sized to keep the patent position alive and no larger&rdquo;</i> was set against a buyer gate searched in the wrong chain, with <code>&sect;6.2</code>'s near-zero feedstock cost also out of view</b></span></td></tr>
+  </table>
+
+  <h3 class="sub">9.6 &mdash; Finding 6 &middot; The incumbent, and the textile adjacency</h3>
+  <table>
+    <tr><th style="width:12%">Item</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>Incumbent relation</b><br><small>declared, with its sign</small></td><td class="lab"><b>The relation to the incumbent is declared per target with its sign: <i>displaceable at lower cost</i>, or <i>not displaceable &mdash; the case is the fraction it rejects</i></b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;6.1. <b>Mechanical recycling costs of order &#8377;10&ndash;20/kg to process and yields flake worth &#8377;60&ndash;80 &mdash; most of the material value at a small fraction of the complexity &mdash; so enzymatic depolymerisation cannot beat it on cost at any energy price.</b> <span class="hi"><b>The exact inverse of <code>Vol III-10</code> &sect;4.3, where the incumbent <i>was</i> the business.</b> Two opposite relationships to an incumbent, two dossiers apart, after four dossiers that recorded one only as an obstacle &mdash; <b>and the taxonomy has an entry for none of the three cases</b></span></td></tr>
+    <tr class="total"><td class="id"><b>Textile adjacency</b><br><small>directed, to <code>TGT-03</code></small></td><td class="lab"><b>The adjacency register carries the feedstock relation: this target's best feedstock stream and <code>TGT-03</code>'s customer are the same cluster, and in some cases the same party</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;8.3. <b>&sect;6.2 puts the case on the fraction mechanical recycling rejects, and the largest such stream is blended, dyed and finished polyester textile.</b> <span class="hi"><b><code>TGT-03</code> is a textile-effluent target, <code>Vol I-03</code> formulates M2 and M2-C from a textile cluster, and <code>Vol III-03</code> &sect;5 recommends a skid at the mill.</b> <code>SPEC-171</code> makes closing <code>B3</code> the condition for releasing this ceiling, and the programme's existing textile relationships are the shortest path to naming a counterparty</span> &mdash; <b>a portfolio fact neither dossier could see from its own side</b></td></tr>
+  </table>
+
+  <h3 class="sub">9.7 &mdash; Finding 7 &middot; One column oversells, against the register's own instruction</h3>
+  <table>
+    <tr><th style="width:12%">Item</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="total"><td class="id"><b>Frontier column</b><br><small>Section E</small></td><td class="lab"><b>The frontier label is corrected from <i>&ldquo;micro/nanoplastics&rdquo;</i> to the collected-waste stream the format actually addresses</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;1. <b>Section E's second column reads <i>&ldquo;micro/nanoplastics&rdquo;</i> and its format column reads <i>&ldquo;contained reactor on collected waste&rdquo;</i>.</b> <span class="hi"><b>Dispersed micro- and nanoplastic particles in a river cannot be collected and fed to a contained reactor; the reactor processes baled and sorted polymer. The two columns describe two different programmes</b> &mdash; and <code>Vol III-00</code> &sect;5.1 records Rev 1.1's instruction for this very target as <i>&ldquo;must not be oversold&rdquo;</i>.</span> <b>The same class as <code>Vol III-07</code> &sect;9.1's fluorine boundary: a true entry that invites a capability inference the chemistry does not support, in a document other people will read</b></td></tr>
+  </table>
+
+  <h3 class="sub">9.8 &mdash; Summary</h3>
+  <table>
+    <tr><th style="width:17%">Addition</th><th style="width:11%">Class</th><th style="width:30%">Closes</th><th>Owed to</th></tr>
+    <tr class="hard"><td class="id">Target class &middot; SPEC-114g &middot; SPEC-139 dimension and 134/135</td><td class="c" style="color:var(--rose)">3 hard</td><td>A contained-process target assessed by an effluent register; the rate basis the register owed this dossier; and three criteria in the wrong dimension or void</td><td>Sections D, E and F; <code>Vol III-00</code> &sect;7</td></tr>
+    <tr class="hard"><td class="id">Gating question restated &middot; solids loading</td><td class="c" style="color:var(--rose)">2 hard</td><td>A question answered yes by 86&times; and aimed at a step ten to twenty times smaller than the largest one</td><td>Section E; <span class="pend-ref">Vol VIII-03</span></td></tr>
+    <tr class="hard"><td class="id">SPEC-180 widened &middot; SPEC-106 temperature</td><td class="c" style="color:var(--rose)">2 hard</td><td>A gating property belonging to the substrate; and thermostability absent from a register whose one target needs nothing else</td><td>Section F; <span class="pend-ref">Vol IV-05</span>, <span class="pend-ref">Vol VI-03</span></td></tr>
+    <tr class="hard"><td class="id">Conversion basis</td><td class="c" style="color:var(--rose)">1 hard</td><td>One material, two phases, one number &mdash; and an asymptote twenty-five points below the headline</td><td>Section F; the feedstock specification</td></tr>
+    <tr class="hard"><td class="id">Buyer gate re-search &middot; new RV &middot; ceiling</td><td class="c" style="color:var(--rose)">2 hard</td><td>A driver searched in the effluent chain when it sits in the product chain, under a mechanism the register already rates Strong</td><td><code>Vol I-04</code> &sect;8.1; <code>Vol III-00</code> &sect;&sect;5.1, 6.1</td></tr>
+    <tr class="hard"><td class="id">Incumbent relation &middot; textile adjacency</td><td class="c" style="color:var(--rose)">2 hard</td><td>Three unrecorded relations to an incumbent; and a feedstock counterparty the programme already knows</td><td>The adjacency register; <code>Vol III-03</code></td></tr>
+    <tr class="total"><td class="id">Frontier column</td><td class="c" style="color:var(--rose)">1 hard</td><td>A label describing a programme the format cannot deliver, against the register's own warning</td><td>Section E &mdash; <b>before any external circulation</b></td></tr>
+  </table>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <div class="shead"><span class="num">10</span><h2>Handover</h2><span class="tag">Three Tests, Three Confirmations &mdash; And A Target Class</span></div>
+
+  <h3 class="sub">10.1 &mdash; What <code>03-12</code> inherits</h3>
+  <ul class="spec">
+    <li><b>The last dossier in the volume, and the only one the register calls <i>&ldquo;exploratory only&rdquo;</i>
+    and <i>&ldquo;bench exploration only&rdquo;</i>, at a <b>Frontier</b> science risk the other eleven do not
+    carry.</b> <span class="hi">Its gating question &mdash; <i>&ldquo;is measurable, stoichiometric fluoride release
+    achievable at all?&rdquo;</i> &mdash; is the only one in Section E that asks whether the chemistry
+    exists</span></li>
+    <li><b>And the boundary this dossier's neighbour drew.</b>
+    <a href="03-07-tgt-triazine-dehalogenase.html"><code>Vol III-07</code></a> &sect;9.1 required the register to
+    state that no capability against perfluorinated pollutants is claimed or pursued, <b>and
+    <code>TGT-12</code> is the entry that pursues exactly that</b> &mdash; <span class="hi">so
+    <code>03-12</code>'s first task is to reconcile a declared exploratory target with a declared scope boundary,
+    which are not in conflict but must be written so that they read as not in conflict</span></li>
+    <li><b>Section E's own note that <i>&ldquo;released fluoride itself enters a regulated parameter&rdquo;</i></b>
+    &mdash; which is this volume's cleanest instance of a target whose success creates its own compliance
+    obligation, <b>and the fifth appearance of the pattern <code>Vol III-02</code> opened with</b></li>
+    <li><b>Plus the <code>PT-3</code> tier and the under-2% ceiling recorded in
+    <a href="00-01-executive-summary.html"><code>Vol 0-01</code></a> &sect;5</b>, with <code>SPEC-171</code>'s rule
+    that <code>PT-3</code> <i>&ldquo;carries a hard cap and a kill-gate that may be passed or stopped but <b>not
+    re-scoped</b>&rdquo;</i> &mdash; <span class="hi">so <code>03-12</code> is the one dossier in the volume
+    forbidden the re-scope that four of its predecessors used</span></li>
+  </ul>
+
+  <h3 class="sub">10.2 &mdash; Eleven dossiers, and a hypothesis that has survived three tests</h3>
+  <div class="note gold big">
+    <b>This target was nominated as the third and last test because it carries <code>TGT-08</code>'s commercial
+    position and <code>TGT-06</code>'s kind of specification problem at once. The result holds, with one
+    refinement.</b>
+    <br><br>
+    <span class="hi"><b>The judgments are right and unusually fine-grained.</b> <i>&ldquo;Contained reactor on
+    collected waste&rdquo;</i>; <i>&ldquo;route is open and the buyer is not&rdquo;</i>;
+    <i>&ldquo;sized to keep the patent position alive and no larger&rdquo;</i>;
+    <i>&ldquo;must not be oversold&rdquo;</i>; and an explicit debt &mdash; <i>&ldquo;the substrate is a solid, so
+    the volumetric parent needs a declared basis of its own, owed to the dossier&rdquo;</i>. <b>Five judgments, all
+    correct, one of them attaching a warning about presentation rather than about science.</b></span>
+    <br><br>
+    <b>And the numbers are missing in the now-familiar way</b> &mdash; no thermostability requirement, no
+    temperature term in the envelope family, no interfacial rate basis, no feedstock specification, a cost
+    criterion in the wrong dimension, and a conversion figure with no phase basis.
+    <br><br>
+    <b>The refinement is this: a right judgment can be <i>unfollowed</i>.</b>
+    <span class="hi"><code>Vol III-09</code> distinguished a declared gap from a concealed defect and called the
+    first a work queue. <b>This dossier adds a third state. <i>&ldquo;Contained reactor on collected waste&rdquo;</i>
+    is not a gap and not a defect &mdash; it is a correct judgment whose consequences were never traced, and
+    tracing them voids three hard criteria and an entire volume's apparatus for this target.</b></span>
+    <b>So: strong where a judgment was made, weak where a number was carried, honest where a number could not yet be
+    produced &mdash; and <i>incomplete where a judgment was made and its consequences left undrawn</i>.</b>
+  </div>
+
+  <div class="note rose">
+    <b>One hundred and sixty-seven defects have now been found in this register.</b>
+    <b>This dossier's distinguishing contribution is &sect;9.5: the first ceiling in the series argued
+    <i>upward</i>.</b> <span class="hi">Every previous ceiling finding has argued a figure down, questioned its
+    derivation, or found it credited against an asset that did not work. <b>This one finds a 4% cap set against a
+    buyer gate that was searched in the effluent chain when this target's obligation, if it has one, sits in the
+    product chain &mdash; under a mechanism <code>Vol I-04</code> &sect;8.1 already rates Strong and describes
+    exactly, in the same chapter that set the driver to none.</b></span> <b>Properly hedged: whether that
+    obligation exists in India, at what level and on what timetable, is a regulatory unknown of precisely the kind
+    this register already keeps fourteen of &mdash; and it is not among them.</b>
+  </div>
+</section>
+
+<div class="sources">
+  <b>SOURCES &amp; BASIS FOR THIS DOSSIER</b> &mdash; <b>This is a target dossier, not a report of results. No
+  enzyme has been expressed, no polymer depolymerised, no monomer recovered and no feedstock sourced.</b> Its inputs
+  are this document's own chapters. The target definition, the three enzyme families with their EC assignments,
+  <b>the <i>&ldquo;micro/nanoplastics&rdquo;</i> frontier label and the <i>&ldquo;contained reactor on collected
+  waste&rdquo;</i> format</b>, Phase 4, the High science risk, the compliance driver recorded as <b>None</b> and
+  the gating question are quoted as published in <a href="index.html">index.html</a> Section E at Rev 1.1, and the
+  scope line naming <i>&ldquo;PET hydrolase and MHETase engineering, crystallinity and glass-transition
+  constraints, contained-reactor framing&rdquo;</i> is Section D. The buyer gate recorded as <b>none</b>, the
+  <code>RT-1</code> route, the <code>PT-2</code> tier, <i>&ldquo;route is open and the buyer is not, which is the
+  cleanest <code>PT-2</code> case in the portfolio&rdquo;</i>, Rev 1.1's <i>&ldquo;must not be oversold&rdquo;</i>,
+  the 4% ceiling <i>&ldquo;sized to keep the patent position alive and no larger&rdquo;</i> and
+  <b>the explicit debt <i>&ldquo;the substrate is a solid, so the volumetric parent <code>SPEC-114</code> needs a
+  declared basis of its own &mdash; owed to the dossier&rdquo;</i></b> are
+  <a href="03-00-target-portfolio.html"><span class="mono">Vol III-00</span></a> &sect;&sect;3, 5.1, 6.1 and 7.
+  <b>The six selling mechanisms, including the supply-chain requirement rated Strong and quoted at &sect;6.3, are
+  <a href="01-04-discharge-standards.html"><span class="mono">Vol I-04</span></a> &sect;8.1</b>, in the same
+  chapter whose &sect;8 re-weighting placed this target among those that <i>&ldquo;fall on commercial readiness
+  while retaining strategic and patent value&rdquo;</i>.
+  <br><br>
+  <b>The polymer physics and enzymology in Sections 3, 4 and 8 are the author's working knowledge, stated by
+  mechanism rather than by citation, and they carry the dossier's conclusions.</b> That an enzyme reaches only the
+  amorphous fraction of a semi-crystalline polyester, because crystalline lamellae present no ester carbonyl in a
+  productive geometry; that the residue's crystallinity therefore rises as hydrolysis proceeds and the process
+  autoretards; that the amorphous phase becomes reactive near its glass transition because segmental mobility
+  appears there; that water plasticises the amorphous phase and depresses that transition; the two-stage
+  hydrolysis through the mono-ester intermediate and that intermediate's inhibition of the first enzyme; and that
+  mechanical recycling degrades the polymer each cycle through chain scission while depolymerisation resets it.
+  <b>No enzyme variant, organism, host, commercial process, vendor or published rate is named anywhere</b>, and
+  <b>&sect;8.4 records that the thermostable variants which matter are themselves extensively claimed</b> rather
+  than naming any.
+  <br><br>
+  <b>The arithmetic is exact given its inputs and every input is stated.</b>
+  <span class="hi">The stoichiometry of &sect;3 uses only standard molar masses and is exact.</span>
+  <b>&sect;5 assumes a heat capacity of order 1.5 kJ&middot;kg&#8315;&sup1;&middot;K&#8315;&sup1; across the melt
+  range, an enthalpy of fusion of order 140 J/g for fully crystalline material at 35% crystallinity, a 20% solids
+  loading, a latent heat of 2.26 MJ/kg, mechanical vapour recompression at roughly a tenth of the latent duty, and
+  illustrative electricity, terephthalic acid and glycol prices</b>; <span class="hi">the load-bearing claims are
+  the <i>ratios</i> &mdash; that pre-treatment is of order one per cent of the monomer value, and that glycol
+  separation is ten to twenty times the pre-treatment charge &mdash; both of which hold across any plausible choice
+  of those inputs, and the second of which is the finding</span>. <b>Mechanical recycling's processing cost and
+  flake value, and the 65% conversion asymptote's dependence on an assumed 35% feedstock crystallinity, are
+  illustrative and the conclusions are stated as inequalities rather than as figures.</b> <b>Reactor capital,
+  freedom-to-operate position, feedstock availability in tonnes and every revenue figure are not estimated at
+  all</b>, and under <span class="mono">SPEC-171</span> none may be.
+  <br><br>
+  <b>BASIS OF ESTIMATES</b> &mdash; All energies, margins, conversions, feedstock terms and gate re-readings in
+  this dossier are <b>forward-looking planning values prepared by the promoter</b>. They are not measurements,
+  commitments, quotations or approvals, and <b>no value may be used in a design freeze, a procurement
+  specification, a licence discussion or any external claim</b>. <b>The access gate reads <i>open</i> rather than
+  <i>passed</i></b> pending <span class="mono">RV-12</span> and <span class="mono">RV-14</span>.
+  <span class="hi"><b>This target is <span class="mono">PT-2</span>: under <span class="mono">SPEC-171</span> its
+  4% figure is a ceiling and not an allocation, it may not be exceeded until a named counterparty closes
+  <span class="mono">B3</span>, and it may not appear in any revenue projection. &sect;9.5 argues the ceiling was
+  derived against a buyer gate searched in the wrong chain and asks for it to be re-derived &mdash; it does not
+  raise it, and nothing in this dossier closes <span class="mono">B3</span> or names a
+  counterparty.</b></span> <b>No comparison favourable to this target against mechanical recycling on cost per
+  kilogram may be made</b>, per &sect;6.2, and <b>no capability against dispersed micro- or nanoplastics may be
+  claimed or implied</b>, per &sect;9.7 &mdash; both of which are this dossier's reading of Rev 1.1's
+  <i>&ldquo;must not be oversold&rdquo;</i>. <b>No conversion figure may be reported without its feedstock
+  crystallinity</b>, per &sect;9.4. The target class, <span class="mono">SPEC-114g</span>, the
+  <span class="mono">SPEC-139</span>, <span class="mono">SPEC-134</span>, <span class="mono">SPEC-135</span>,
+  <span class="mono">SPEC-180</span> and <span class="mono">SPEC-106</span> amendments, the restated gating
+  question, the conversion basis, the buyer-gate re-search, the new regulatory unknown, the incumbent-relation
+  declaration, the textile adjacency and the frontier-column correction are <b>proposals owed into the next
+  amendment window and are not yet binding</b>; they become binding only on adoption into
+  <a href="index.html">index.html</a> Sections D, E and F, <span class="mono">Vol I-04</span> &sect;8.1 and
+  <span class="mono">Vol III-00</span> &sect;&sect;5.1, 6.1 and 7 through change control.
+</div>
+
+<div class="authorblock">
+  <div class="a-l">
+    <div class="a-k">Author</div>
+    <div class="a-n">Mainaksh NP Singh</div>
+    <div class="a-d">M.Tech &mdash; National University of Singapore</div>
+    <a class="a-e" href="mailto:mainaksh@u.nus.edu">mainaksh@u.nus.edu</a>
+  </div>
+  <div class="a-r">
+    <div class="a-k">Document</div>
+    <div class="a-d">BGH-DPR-03-11 &middot; Rev 1.0 &middot; 25 December 2026</div>
+    <div class="a-d">Volume III, Dossier 11 &mdash; TGT-11 &middot; Polyester Hydrolases</div>
+    <div class="a-d">Project BHAGIRATH &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Kannauj, Uttar Pradesh</div>
+    <div class="a-d">PT-2 &middot; 4% Ceiling &middot; Contained Process &middot; 7 Findings &middot; Twelve Hard</div>
+  </div>
+</div>
+
+<div class="foot">
+  <span>Project Bhagirath &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Volume III &middot; Dossier 11 &middot; TGT-11 Polyester Hydrolases</span>
+  <span class="r">Confidential &mdash; Not For Circulation</span>
+</div>
+
+</div>
+</body>
+</html>

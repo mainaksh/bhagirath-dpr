@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BHAGIRATH DPR 03-00 &#8212; Target Portfolio Architecture</title>
+<style>
+:root{
+  --bg:#050d08; --panel:#0a1811; --panel2:#0d1f15; --panel3:#081510;
+  --line:#1b3a28; --line2:#24503590;
+  --green:#6ee7a0; --green-dim:#3f9c68; --mint:#a9e9c2;
+  --gold:#d8b96a; --amber:#e0a44f; --cyan:#6fd4d0; --violet:#a894e0; --rose:#e08a8a;
+  --text:#c2d4c8; --muted:#7c9687; --faint:#55705f;
+  --mono:"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Helvetica Neue",Arial,"Segoe UI",sans-serif;font-size:13px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.sheet{max-width:1240px;margin:0 auto;padding:0 34px 70px}
+h1,h2,h3,h4,h5{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+a{color:var(--green);text-decoration:none;border-bottom:1px solid var(--line)}
+a:hover{border-bottom-color:var(--green)}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding:13px 0;margin-bottom:14px;font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--green-dim)}
+.topbar .dot{color:var(--green)} .topbar .r{color:var(--faint);text-align:right}
+.backnav{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:28px;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase}
+.backnav a{border:1px solid var(--line);background:var(--panel);border-radius:2px;padding:6px 10px;color:var(--muted)}
+.backnav a:hover{color:var(--green);border-color:var(--green-dim)}
+.backnav .pend{border:1px solid var(--line);background:var(--panel3);border-radius:2px;padding:6px 10px;color:var(--faint);opacity:.72}
+.backnav .pend:after{content:" \00B7 pending";color:var(--faint);letter-spacing:.1em}
+.pend-ref{color:var(--faint);border-bottom:1px dotted var(--line2);font-family:var(--mono);font-size:.94em}
+.pend-ref:after{content:"\00A0\00B7\00A0pend";font-size:.78em;letter-spacing:.08em;color:var(--faint);opacity:.8}
+.backnav a.home{color:var(--gold);border-color:#3d3217}
+
+.crumb{font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.crumb i{color:var(--faint);font-style:normal;padding:0 10px}
+.chapno{font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:.14em;margin-bottom:10px}
+h1.word{font-size:52px;line-height:1.04;letter-spacing:-.02em;color:var(--green);margin-bottom:10px}
+.doctitle{font-family:Georgia,serif;font-size:21px;color:var(--mint);margin:0 0 18px;line-height:1.35}
+.lede{font-size:15px;line-height:1.72;max-width:930px;margin-bottom:26px}
+.lede b{color:var(--mint);font-weight:600}
+.lede em{color:var(--gold);font-style:normal;font-weight:600}
+.lede code{font-family:var(--mono);font-size:12px;color:var(--cyan)}
+
+.strip{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);background:var(--panel);border-radius:3px;overflow:hidden;margin-bottom:30px}
+.strip div{padding:14px 15px;border-right:1px solid var(--line)}
+.strip div:last-child{border-right:0}
+.strip .k{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+.strip .v{font-size:13px;color:var(--mint);font-weight:600}
+.strip .v.g{color:var(--green)} .strip .v.gold{color:var(--gold)} .strip .v.cy{color:var(--cyan)} .strip .v.ro{color:var(--rose)}
+
+.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:30px}
+.nav a{display:block;border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:9px 11px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.nav a:hover{color:var(--green);background:var(--panel2);border-color:var(--green-dim)}
+.nav a span{display:block;font-family:var(--mono);font-size:8px;color:var(--faint);margin-bottom:3px}
+
+section{margin-bottom:44px;scroll-margin-top:16px}
+.shead{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:18px}
+.num{font-family:var(--mono);font-size:9px;color:var(--green);border:1px solid var(--line);border-radius:2px;padding:4px 7px;letter-spacing:.08em;white-space:nowrap}
+.shead h2{font-size:26px;color:var(--mint);letter-spacing:-.01em;flex:1}
+.tag{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.intro{max-width:1020px;margin-bottom:18px}
+.intro b{color:var(--mint);font-weight:600}
+.intro code{font-family:var(--mono);font-size:11px;color:var(--cyan)}
+h3.sub{font-size:16px;color:var(--mint);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line2)}
+
+.cards{display:grid;gap:12px}
+.m4{grid-template-columns:repeat(4,1fr)} .m3{grid-template-columns:repeat(3,1fr)} .m2{grid-template-columns:repeat(2,1fr)}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:15px 16px}
+.chip{display:inline-block;font-size:7.5px;letter-spacing:.17em;text-transform:uppercase;border:1px solid var(--line);border-radius:2px;padding:3px 7px;margin-bottom:10px;color:var(--green);background:#0e2418}
+.chip.gold{color:var(--gold);border-color:#3d3217;background:#1c1609}
+.chip.cyan{color:var(--cyan);border-color:#17403e;background:#08201f}
+.chip.violet{color:var(--violet);border-color:#2e2545;background:#140f22}
+.chip.rose{color:var(--rose);border-color:#412424;background:#1e1010}
+.card h4{font-size:14.5px;color:var(--mint);margin-bottom:8px}
+.card p{font-size:11.2px;color:var(--muted);line-height:1.62}
+.card p+p{margin-top:8px}
+.card b{color:var(--text);font-weight:600}
+.card .hi{color:var(--green)}
+.card code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+
+.spec{list-style:none;margin-top:9px}
+.spec li{font-size:10.5px;color:var(--muted);line-height:1.55;padding:4px 0 4px 13px;border-top:1px solid var(--line2);position:relative}
+.spec li:first-child{border-top:0}
+.spec li:before{content:"\25B8";position:absolute;left:0;color:var(--green-dim);font-size:8px;top:5px}
+.spec li b{color:var(--text);font-weight:600}
+.spec li code{font-family:var(--mono);font-size:9.5px;color:var(--cyan)}
+
+table{width:100%;border-collapse:collapse;border:1px solid var(--line);background:var(--panel);border-radius:3px}
+th{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);text-align:left;padding:10px 12px;background:var(--panel2);border-bottom:1px solid var(--line);font-weight:400}
+td{padding:8px 12px;border-bottom:1px solid var(--line2);font-size:11.2px;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-family:var(--mono);font-size:10.6px;color:var(--mint)}
+th.n{text-align:right}
+td.c{text-align:center;font-family:var(--mono);font-size:10.4px;color:var(--cyan)}
+th.c{text-align:center}
+td.lab{color:var(--text)}
+td small{display:block;color:var(--faint);font-size:9.8px;margin-top:3px;line-height:1.45}
+tr.total td{background:var(--panel2);color:var(--gold);font-weight:600;border-top:1px solid var(--line)}
+tr.total td.n{color:var(--gold)}
+tr.sub td{background:var(--panel3);color:var(--mint);font-size:10.3px;letter-spacing:.06em;text-transform:uppercase}
+tr.sub td.n,tr.sub td.c{color:var(--mint)}
+tr.hard td{background:#140d0d}
+tr.ok td{background:#0c1d14}
+.pos{color:var(--green)} .neg{color:var(--rose)} .amb{color:var(--amber)}
+.mono{font-family:var(--mono);font-size:10.2px;color:var(--cyan)}
+.id{font-family:var(--mono);font-size:10px;color:var(--gold);white-space:nowrap}
+.vc{font-family:var(--mono);font-size:8.6px;letter-spacing:.08em;white-space:nowrap;text-transform:uppercase}
+.vc.v1{color:var(--cyan)} .vc.v2{color:var(--amber)} .vc.v3{color:var(--rose)}
+
+.note{border-left:2px solid var(--green-dim);background:#07140d;padding:11px 15px;margin-top:15px;font-size:10.5px;color:var(--muted);line-height:1.65}
+.note b{color:var(--mint);font-weight:600}
+.note code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+.note.warn{border-left-color:var(--amber)} .note.warn b{color:var(--amber)}
+.note.gold{border-left-color:var(--gold)} .note.gold b{color:var(--gold)}
+.note.rose{border-left-color:var(--rose)} .note.rose b{color:var(--rose)}
+.note.big{border-left-width:3px;font-size:11px;padding:14px 18px}
+
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}
+.two-eq{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+
+.eq{font-family:var(--mono);font-size:11px;color:var(--cyan);background:var(--panel3);border:1px solid var(--line);border-radius:3px;padding:11px 13px;margin:11px 0;overflow-x:auto;line-height:1.85;white-space:pre}
+.eq i{color:var(--mint);font-style:normal}
+.eq span.cm{color:var(--faint)}
+.eq b{color:var(--gold);font-weight:400}
+.eq u{color:var(--rose);text-decoration:none}
+
+.sources{font-size:9px;color:var(--faint);line-height:1.75;border-top:1px solid var(--line);padding-top:16px;margin-top:40px}
+.sources b{color:var(--muted);font-weight:600}
+.authorblock{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;
+  border:1px solid var(--line);border-left:2px solid var(--gold);background:var(--panel);
+  border-radius:3px;padding:18px 22px;margin-top:26px}
+.authorblock .a-k{font-size:7.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.authorblock .a-n{font-family:Georgia,serif;font-size:19px;color:var(--mint);margin-bottom:5px}
+.authorblock .a-d{font-size:11px;color:var(--muted);line-height:1.6}
+.authorblock .a-e{display:inline-block;margin-top:7px;font-size:11px;color:var(--green)}
+.authorblock .a-r{text-align:right}
+@media (max-width:1000px){.authorblock .a-r{text-align:left}}
+.foot{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:20px;padding-top:14px;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.foot .r{color:var(--gold)}
+
+@media (max-width:1100px){
+  .strip,.m4,.m3,.m2,.two,.two-eq,.nav{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr!important}
+  h1.word{font-size:34px}
+  .sheet{padding:0 18px 50px}
+  table{font-size:10px}
+}
+@media print{body{background:#fff} section{break-inside:avoid}}
+</style>
+<body>
+<div class="sheet">
+
+<div class="topbar">
+  <span><span class="dot">&#9679;</span> &nbsp;Detailed Project Report &middot; Volume III &middot; Chapter 00</span>
+  <span class="r">BGH-DPR-03-00 &middot; Rev 1.0 &middot; Confidential</span>
+</div>
+
+<div class="backnav">
+  <a class="home" href="index.html">&larr; Master Index</a>
+  <a href="02-07-abs-compliance.html">&larr; 02-07 ABS &mdash; Volume II Closes</a>
+  <a href="index.html#E">Section E &mdash; Target Register</a>
+  <a href="01-04-discharge-standards.html">01-04 &sect;8 Compliance Driver</a>
+  <a href="01-05-incumbent-failure-analysis.html">01-05 &sect;7.1 Attribution Driver</a>
+  <span class="pend">03-01 Dossiers &rarr;</span>
+</div>
+
+<div class="crumb">BHAGIRATH <i>/</i> &#2349;&#2327;&#2368;&#2352;&#2341; <i>/</i> Volume III &mdash; Target Dossiers &middot; The Enzyme Development Core</div>
+<div class="chapno">CHAPTER 03-00</div>
+<h1 class="word">Target Portfolio<br>Architecture</h1>
+<div class="doctitle">The chapter every preceding volume has been owed &mdash; why two of the axes it was handed are the same axis, why a portfolio needs gates rather than a league table, and the three specification classes the allocation exercise discovered were missing</div>
+
+<p class="lede">
+<b>Eleven chapters have deferred something to this one.</b> Volume I owed it a compliance-driver re-weighting and an
+attribution-driver re-weighting; Volume II owed it discovery routes, usage-evidence tiers, an allele spectrum, SIP
+applicability, readout availability and access terms; the Rev 1.1 amendment pass owed it the per-target allocation
+of two specification families. The chapter's first job is therefore to accept the inventory &mdash; <em>and its
+first finding is that two items in it are the same item.</em>
+<b><a href="01-05-incumbent-failure-analysis.html"><code>Vol I-05</code></a> &sect;7.1 said so explicitly</b>:
+proof is purchasable only where some party is obliged to obtain it, so the attribution driver and the compliance
+driver are one axis seen twice. <b>Adding both would double-penalise precisely the targets that are already
+commercially weakest</b>, which is the opposite of a correction.
+<br><br>
+The second finding follows from doing the allocation rather than describing it. <b>Assigning
+<code>SPEC-105a&ndash;d</code> and <code>SPEC-114a/b/c</code> target by target leaves four of twelve targets
+unassignable</b> &mdash; including the platform enabler &mdash; because the families contain no class for a
+membrane-associated, redox-partner-dependent enzyme, none for a consortium with no isolable single enzyme, and no
+rate member for a bioelectrochemical format that this programme's own register names.
+<span class="hi">The <code>SPEC-105</code> family was created at Rev 1.1 to fix a category error. It contains the
+same category error one level down.</span>
+</p>
+
+<div class="strip">
+  <div><div class="k">Axes Handed Over</div><div class="v gold">6 &rarr; collapsed to 4</div></div>
+  <div><div class="k">Structure</div><div class="v g">3 gates + 3 scores</div></div>
+  <div><div class="k">Tiers</div><div class="v cy">PT-1 &middot; PT-2 &middot; PT-3</div></div>
+  <div><div class="k">Un-Driven Share</div><div class="v ro">15% &middot; now stated</div></div>
+  <div><div class="k">Unassignable</div><div class="v ro">4 of 12 targets</div></div>
+  <div><div class="k">Raised</div><div class="v ro">6 findings &middot; 7 specs</div></div>
+</div>
+
+<div class="nav">
+  <a href="#s1"><span>1</span>The Inventory</a>
+  <a href="#s2"><span>2</span>Gates vs Scores</a>
+  <a href="#s3"><span>3</span>The Buyer Gate</a>
+  <a href="#s4"><span>4</span>Access &amp; Route Gates</a>
+  <a href="#s5"><span>5</span>Tiers PT-1&ndash;3</a>
+  <a href="#s6"><span>6</span>Ceilings</a>
+  <a href="#s7"><span>7</span>Spec Allocation</a>
+  <a href="#s8"><span>8</span>Dossier &amp; Kill-Gates</a>
+  <a href="#s9"><span>9</span>Findings</a>
+  <a href="#s10"><span>10</span>Handover</a>
+</div>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <div class="shead"><span class="num">1</span><h2>The Inventory</h2><span class="tag">What Eleven Chapters Deferred Here</span></div>
+
+  <table>
+    <tr><th style="width:13%">Owed from</th><th style="width:30%">Item</th><th>Disposition in this chapter</th></tr>
+    <tr class="hard"><td class="id">01-04 &sect;8</td><td class="lab"><b>Compliance-driver re-weighting</b> &mdash; the dye lines rise, TGT-05 holds on recovered value, TGT-01 holds as credibility anchor, TGT-08 and TGT-11 fall on commercial readiness while retaining strategic and patent value</td><td><b>Accepted, and converted from a re-weighting into a gate</b> &mdash; &sect;3. A re-weighting treats &ldquo;no buyer&rdquo; as a low score; a gate treats it as a different kind of line altogether, which is what &sect;5's tiers express</td></tr>
+    <tr class="hard"><td class="id">01-05 &sect;7.1</td><td class="lab"><b>Attribution-driver re-weighting</b> &mdash; verifiable proof is purchasable only where obligation exists, so the evidentiary architecture monetises only on the compliance-driven families</td><td><b>Collapsed into the same gate, as that chapter itself directed.</b> &sect;3.1. <b>This is Finding 2 and it prevents a double penalty</b></td></tr>
+    <tr class="hard"><td class="id">Rev 1.1 F.6</td><td class="lab"><b><code>SPEC-105a&ndash;d</code> and <code>SPEC-114a/b/c</code> per-target allocation</b></td><td>&sect;7 &mdash; <b>and the allocation exercise is what surfaced three missing classes</b></td></tr>
+    <tr><td class="id">02-04 &sect;9.2</td><td class="lab">Discovery routes <code>RT-1</code>&ndash;<code>RT-5</code>, slots allocated by expected yield per route</td><td>&sect;4.2 as a <b>gate on whether a route is open</b>, and &sect;6.3 as a resource modifier. <b>Not a ranking axis</b> &mdash; it determines how to spend, not whether to</td></tr>
+    <tr><td class="id">02-05 &sect;9.1, &sect;9.4</td><td class="lab"><code>FA</code> &times; <code>UE</code> triage matrix; SIP applicability on six of twelve targets</td><td>&sect;8 in the dossier template, as candidate-level evidence requirements rather than portfolio-level axes</td></tr>
+    <tr><td class="id">02-06 &sect;3.1</td><td class="lab">Droplet-compatible functional readout availability</td><td>&sect;4.2 &mdash; feeds the route gate, since a sort-based route is closed without one</td></tr>
+    <tr class="hard"><td class="id">02-07 &sect;4</td><td class="lab"><b>Access terms</b> on the material a target derives from</td><td>&sect;4.1 as the third gate. <b>Independent of everything else and binary in effect</b></td></tr>
+    <tr class="total"><td class="id">02-01 &sect;9.1</td><td><b><code>G0-17</code>'s adaptive library reserve</b> &mdash; 25% held uncommitted until this chapter closes</td><td><b>This chapter's close is a gating event for the field campaign.</b> &sect;10.1 states what the reserve is released to, which is the one output Volume II is waiting on</td></tr>
+  </table>
+
+  <div class="note gold">
+    <b>Eight items, and reading them together shows they are not eight things.</b> Three are <b>gates</b> &mdash;
+    conditions a target either meets or does not. Three are <b>scores</b> &mdash; quantities that scale expected
+    value. One is a <b>resource modifier</b>. One is a <b>candidate-level</b> requirement that belongs in a
+    dossier rather than in a portfolio. <span class="hi">Treating all eight as weights in one ranking function
+    would be the single most consequential error available to this chapter</span>, and &sect;2 explains why.
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <div class="shead"><span class="num">2</span><h2>Gates and Scores Are Different Things</h2><span class="tag">And A League Table Conceals The Difference</span></div>
+
+  <p class="intro">
+    The register's brief for this chapter is &ldquo;ranking by tractability &times; patentability &times; load
+    &times; compliance driver&rdquo;. <b>The multiplication is the problem.</b> A product of scores is the right
+    model for quantities that trade off against one another; it is the wrong model for a condition whose failure
+    is categorical.
+  </p>
+
+  <div class="eq">
+<span class="cm">The brief, as a scoring function:</span>
+
+  value  &prop;  tractability &times; patentability &times; load &times; compliance-driver
+
+<span class="cm">which implies that a weak buyer can be compensated by strong science:</span>
+
+  low driver &times; high tractability  &asymp;  high driver &times; low tractability
+
+<u>&rarr; It cannot. A target with no buyer has no revenue at ANY level of scientific
+   excellence. The two are not substitutable, and a product treats them as if they were.</u>
+  </div>
+
+  <table>
+    <tr><th style="width:17%">Kind</th><th style="width:21%">Items</th><th style="width:24%">Behaviour</th><th>Consequence of modelling it wrongly</th></tr>
+    <tr class="hard"><td class="lab"><b>Gate</b></td><td>Buyer exists; access terms permit commercial use; a discovery route is open</td><td><b>Near-binary.</b> Failure is not a low score &mdash; it is the absence of a path</td><td><b>Modelled as a score, a failed gate is hidden by strong performance elsewhere</b>, and a target with no revenue path is funded alongside one that has three. This is how a portfolio acquires lines nobody can explain</td></tr>
+    <tr class="ok"><td class="lab"><b>Score</b></td><td>Tractability (the register's science risk), patentability, load</td><td>Continuous and genuinely substitutable &mdash; a harder target with a larger market is a real trade</td><td>Modelled as a gate, a merely difficult target is killed for being difficult. <b>Which would remove the whole frontier end of the portfolio</b></td></tr>
+    <tr><td class="lab">Resource modifier</td><td>Discovery route cost per validated lead; shared infrastructure</td><td>Changes the <i>price</i> of pursuing a target, not its value</td><td>Modelled as value, an expensive route reads as a bad target. <b><code>TGT-05</code> would be demoted for being hard to search rather than for being unattractive</b></td></tr>
+    <tr class="total"><td>Candidate requirement</td><td><code>FA</code> &times; <code>UE</code> tiers, SIP applicability</td><td>Applies to individual candidates inside a target</td><td>Modelled at portfolio level it penalises a whole target for a property of its evidence pipeline</td></tr>
+  </table>
+
+  <div class="note rose">
+    <b>So this chapter does not produce a league table, and the refusal is the architectural decision.</b> It
+    produces <b>three gates, a score for what passes them, and three tiers that record what happens to what does
+    not</b>. A ranking would have collapsed all of that into one ordered list, in which <code>TGT-08</code> &mdash;
+    highest patent value, no purchase obligation &mdash; would sit at a middling rank, and nothing about that rank
+    would tell a reader that it has no identified buyer. <span class="hi">The Rev 1.1 annotations in
+    <a href="00-01-executive-summary.html"><code>Vol 0-01</code></a> &sect;5 already behave as though tiers exist
+    &mdash; &ldquo;named-counterparty&rdquo; conditions, &ldquo;must not be oversold&rdquo;, &ldquo;not a
+    deliverable&rdquo; &mdash; and the structure has no formal existence, so nothing enforces any of it.</span>
+    That is Finding 1.
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <div class="shead"><span class="num">3</span><h2>The Buyer Gate</h2><span class="tag">Two Axes That Are One Axis</span></div>
+
+  <h3 class="sub">3.1 &mdash; Why the compliance and attribution drivers must not both be counted</h3>
+
+  <div class="note rose big" style="margin-top:0">
+    <b><a href="01-04-discharge-standards.html"><code>Vol I-04</code></a> &sect;8 established that only one target
+    family is both differentiated and compliance-driven, and recommended re-weighting on compliance-driver
+    strength. <a href="01-05-incumbent-failure-analysis.html"><code>Vol I-05</code></a> &sect;7.1 then established
+    that the programme's second differentiator &mdash; verifiable attribution at <code>AT-4</code> and
+    <code>AT-5</code> &mdash; is subject to <i>the same asymmetry</i>, because proof is purchasable only where some
+    party is obliged to obtain it.</b>
+    <br><br>
+    That chapter said in terms that the two are <b>&ldquo;one axis seen twice and the portfolio should be weighted
+    on it once&rdquo;</b>. The register nonetheless records both as separate items owed here, and the obvious thing
+    to do with two owed axes is to add two columns.
+    <br><br>
+    <b>Adding both would apply the same penalty twice.</b> A target with no compliance driver would score low on
+    the compliance axis and <i>also</i> low on the attribution axis &mdash; for the identical underlying reason,
+    that nobody is obliged to buy anything there. <span class="hi">The targets double-penalised are exactly
+    <code>TGT-08</code>, <code>TGT-11</code> and <code>TGT-12</code>: the frontier, high-patent-value end of the
+    portfolio.</span> Double-counting would not sharpen the correction. It would quietly convert a re-weighting
+    recommendation into a re-scoping one, which <code>Vol I-04</code> &sect;8 explicitly said it was not.
+    <br><br>
+    <b>Collapsed, the two become one question with three independent ways of answering yes.</b>
+  </div>
+
+  <h3 class="sub">3.2 &mdash; The gate, stated</h3>
+  <table>
+    <tr><th style="width:9%">&nbsp;</th><th style="width:23%">Route to a buyer</th><th style="width:21%">Satisfied by</th><th>Evidence that closes it</th></tr>
+    <tr class="ok"><td class="id">B1</td><td class="lab"><b>Regulatory obligation</b></td><td>A monitored parameter with a limit and a consequence</td><td><code>Vol I-04</code>'s compliance-driver rating, verified under <code>RV-01</code>&ndash;<code>RV-11</code> and <code>G0-16</code>. <b>The strongest route and the one the portfolio has least of</b></td></tr>
+    <tr class="ok"><td class="id">B2</td><td class="lab"><b>Recovered-product value</b></td><td>The recovered material pays independently of any obligation</td><td>A costed recovery case. <b>Applies to <code>TGT-05</code> and <code>TGT-10</code> only</b>, per <code>Vol I-04</code> &sect;8.1, and it is the strongest mechanism where it applies because it needs no regulator at all</td></tr>
+    <tr><td class="id">B3</td><td class="lab"><b>A named counterparty with a contractual requirement</b></td><td>A supply-chain condition imposed by a buyer on its supplier, exceeding local law</td><td><b>A named party, not a category.</b> <code>Vol I-04</code> &sect;8.1 rates this the most underrated mechanism in its table &mdash; and its honest limit is that until a specific counterparty exists it is a hypothesis</td></tr>
+    <tr class="hard"><td class="total" colspan="4"><b>The gate: a target passes if B1, B2 or B3 is closed with evidence. Anticipatory compliance, litigation exposure, consent-negotiation leverage and reputation &mdash; the remaining mechanisms in <code>Vol I-04</code> &sect;8.1 &mdash; are real and are <i>not</i> sufficient to pass</b>, because each is episodic, deferred or unfundable on its own. They raise a <code>PT-2</code> line's prospects; they do not make it a <code>PT-1</code> line</td></tr>
+  </table>
+
+  <div class="note gold">
+    <b>And the inversion <code>Vol I-04</code> &sect;8 identified sits inside this gate rather than beside it.</b>
+    <code>SPEC-134</code>'s ecotoxicity requirement has no statutory counterpart, so it looks like pure overhead
+    &mdash; and it converts <i>&ldquo;nobody requires this&rdquo;</i> into <i>&ldquo;nobody else can prove
+    this&rdquo;</i>, which is worth a premium to an operator under judicial scrutiny that no regulation requires.
+    <br><br>
+    <b>That is a B3 mechanism, not a fourth route.</b> It is how the programme <i>creates</i> a named counterparty
+    where no obligation exists &mdash; by making verifiability the purchase criterion. <span class="hi">Which means
+    the evidentiary architecture of <code>Vol I-05</code> is not a cost centre looking for a market: it is the
+    instrument that opens B3 on targets where B1 is absent.</span> The collapse of the two axes does not lose that
+    argument. It locates it.
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <div class="shead"><span class="num">4</span><h2>The Access and Route Gates</h2><span class="tag">Two Conditions That Are Not About Value At All</span></div>
+
+  <h3 class="sub">4.1 &mdash; The access gate</h3>
+  <p class="intro">
+    <a href="02-07-abs-compliance.html"><code>Vol II-07</code></a> &sect;4 established that research authorisation
+    characteristically does not cover commercial utilisation, that the transition falls at the programme's point of
+    minimum leverage, and that where terms differ by site the difference belongs here.
+  </p>
+  <ul class="spec">
+    <li><b>The gate is binary in effect:</b> a target whose material cannot lawfully be used commercially has no
+    commercial value, whatever its science. <b>No score compensates for it</b>, which is why it is a gate and not a
+    weight</li>
+    <li><b>It is also the only gate that can be <i>created</i> rather than discovered</b>, and only in advance.
+    <code>SPEC-166</code> requires the commercial route determined at collection time; a target whose route was
+    secured then passes, and one whose was not may be unpassable later at any price</li>
+    <li><b>It is unknown today for every target</b>, because <code>RV-12</code> and <code>RV-14</code> are
+    unanswered. <b>So this gate is recorded as open-and-unassessed rather than as passed</b> &mdash; which is
+    materially different from assuming it passes, and is the honest state of the portfolio until counsel reports</li>
+    <li><b>It can differ within a target.</b> A target drawing candidates from several strata may hold acceptable
+    terms on some and not others, in which case the dossier records which material its claims may rest on &mdash;
+    a provenance constraint on the candidate set, carried by <code>SPEC-168</code>'s traversal</li>
+  </ul>
+
+  <h3 class="sub">4.2 &mdash; The route gate</h3>
+  <p class="intro">
+    <a href="02-04-functional-annotation.html"><code>Vol II-04</code></a> &sect;4 sorted the portfolio into five
+    discovery routes and <a href="02-06-culturomics-strain-bank.html"><code>Vol II-06</code></a> &sect;3.1 added
+    that a sort-based route needs a droplet-compatible functional readout. Together they answer a question that
+    precedes value: <b>is there any way to find candidates for this target at all?</b>
+  </p>
+
+  <table>
+    <tr><th style="width:11%">Route</th><th style="width:21%">Instrument</th><th class="c" style="width:15%">Readout needed?</th><th>Gate status</th></tr>
+    <tr class="ok"><td class="id"><b>RT-1</b></td><td class="lab">Mine, motif-validate, express</td><td class="c pos">No</td><td><b>Open.</b> Sequence mining suffices. Five targets</td></tr>
+    <tr><td class="id"><b>RT-2</b></td><td class="lab">Screening or selection on the matrix</td><td class="c amb">Helpful</td><td><b>Open</b> &mdash; annotation defines the pool and <code>SPEC-153</code>'s provenance and diversity criteria rank it</td></tr>
+    <tr class="hard"><td class="id"><b>RT-3</b></td><td class="lab">Pooled functional screening or selection</td><td class="c neg"><b>Yes &mdash; required</b></td><td><b>Conditionally open.</b> Without a readout there is neither a sequence route nor a functional one. <b>For <code>TGT-05</code> and <code>TGT-08</code> the readout must be built, and that work is owed to <span class="pend-ref">Vol V-07</span></b></td></tr>
+    <tr class="hard"><td class="id"><b>RT-4</b></td><td class="lab">Selection-first; pipeline inverted</td><td class="c neg"><b>Yes &mdash; the only route</b></td><td><b>Closed until a readout exists.</b> <code>TGT-12</code>: no family signature and, for defluorination, no established sort-compatible readout. <b>Which is a second, independent reason that target is <code>PT-3</code></b></td></tr>
+    <tr class="total"><td class="id"><b>RT-5</b></td><td>Enrichment and consortium characterisation</td><td class="c">Process-level</td><td><b>Open.</b> <code>TGT-10</code> &mdash; the deliverable is a community, so the readout is the process performance</td></tr>
+  </table>
+
+  <div class="note warn">
+    <b>The route gate's useful property is that it is the one gate the programme can open by spending money.</b>
+    A buyer cannot be legislated into existence and an access term cannot be retroactively obtained &mdash; but an
+    assay can be built. <span class="hi">So assay development is not support work for the dossiers; for
+    <code>RT-3</code> and <code>RT-4</code> targets it is the precondition for the dossier existing at all.</span>
+    That changes where it sits in the plan: <b><span class="pend-ref">Vol V-07</span> is on the critical path for
+    four targets, not downstream of them</b>, and &sect;6.3 prices it accordingly.
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <div class="shead"><span class="num">5</span><h2>The Three Tiers</h2><span class="tag">PT-1 to PT-3 &middot; Giving The Implicit Structure A Name</span></div>
+
+  <table>
+    <tr><th style="width:9%">Tier</th><th style="width:21%">Definition</th><th style="width:23%">Governance</th><th>What it may claim</th></tr>
+    <tr class="ok"><td class="id"><b>PT-1</b><br><small>fundable line</small></td><td class="lab"><b>Passes all three gates</b> &mdash; buyer, access, route. Ranked within the tier on tractability &times; patentability &times; load</td><td>Ordinary portfolio management. Resource ceiling per &sect;6; kill-gates per &sect;8.2</td><td><b>A revenue path.</b> May appear in a commercial projection, a licensee discussion and an external deck</td></tr>
+    <tr class="hard"><td class="id"><b>PT-2</b><br><small>strategic hold</small></td><td class="lab"><b>Fails the buyer gate</b> and carries real patent or strategic value. Science may be excellent</td><td><b>Hard ceiling, and escalation requires a closed B3 &mdash; a <i>named</i> counterparty, not a category.</b> Reviewed at every phase gate against that condition</td><td><b>Patent and strategic value only.</b> <span class="hi">May not appear in a revenue projection</span>, and must be presented externally with its missing buyer stated</td></tr>
+    <tr class="hard"><td class="id"><b>PT-3</b><br><small>exploratory</small></td><td class="lab"><b>Fails two or more gates.</b> Typically no buyer and no open route</td><td><b>Hard cap and a hard kill-gate</b> with a stated falsifier and a date</td><td><b>Nothing. Explicitly not a deliverable.</b> Scientific interest and option value, said in those words</td></tr>
+  </table>
+
+  <h3 class="sub">5.1 &mdash; The twelve targets placed</h3>
+  <table>
+    <tr><th style="width:9%">Code</th><th style="width:17%">Target</th><th class="c" style="width:9%">Buyer</th><th class="c" style="width:9%">Access</th><th class="c" style="width:9%">Route</th><th class="c" style="width:7%">Tier</th><th>Basis</th></tr>
+    <tr class="ok"><td class="id">TGT-01</td><td class="lab">Organic load</td><td class="c pos">B1</td><td class="c amb">open</td><td class="c pos">RT-2</td><td class="c pos"><b>PT-1</b></td><td>Credibility anchor. <b>Cheap mature incumbents compete</b>, so the win is rate, stability and cost &mdash; which is a <i>price</i> problem, not a buyer problem</td></tr>
+    <tr class="ok"><td class="id">TGT-02</td><td class="lab">Azo dyes &mdash; reductive</td><td class="c pos">B1</td><td class="c amb">open</td><td class="c pos">RT-3</td><td class="c pos"><b>PT-1</b></td><td>Colour is regulated in the textile sector standard. Route needs a readout, which decolourisation supplies more readily than any other target</td></tr>
+    <tr class="ok"><td class="id">TGT-03</td><td class="lab">Dye oxidation</td><td class="c pos"><b>B1</b></td><td class="c amb">open</td><td class="c pos"><b>RT-1</b></td><td class="c pos"><b>PT-1</b></td><td><b>The only target both differentiated and compliance-driven, and the best-conditioned for mining.</b> Ceiling raised to 11% at Rev 1.1</td></tr>
+    <tr class="ok"><td class="id">TGT-04</td><td class="lab">Recalcitrant aromatics</td><td class="c pos">B1</td><td class="c amb">open</td><td class="c pos">RT-1</td><td class="c pos"><b>PT-1</b></td><td>Shares the dye train and the ecotoxicity gate with TGT-02</td></tr>
+    <tr class="ok"><td class="id">TGT-05</td><td class="lab">Chromium Cr(VI)</td><td class="c pos"><b>B2</b></td><td class="c amb">open</td><td class="c amb">RT-3</td><td class="c pos"><b>PT-1</b></td><td><b>Holds on recovered-product value, which needs no regulator.</b> Defined bounded first customer. Route conditional on a readout being built</td></tr>
+    <tr class="ok"><td class="id">TGT-06</td><td class="lab">Organophosphates</td><td class="c pos">B1</td><td class="c amb">open</td><td class="c pos">RT-1</td><td class="c pos"><b>PT-1</b></td><td><b>Earliest revenue line</b> and commercially independent of river deployment. Most predictably engineerable scaffold</td></tr>
+    <tr class="ok"><td class="id">TGT-07</td><td class="lab">Triazines &amp; haloalkanes</td><td class="c pos">B1</td><td class="c amb">open</td><td class="c pos">RT-1</td><td class="c pos"><b>PT-1</b></td><td>Shares assay infrastructure with TGT-06. Operon contiguity is the technical constraint</td></tr>
+    <tr class="ok"><td class="id">TGT-09</td><td class="lab">Oxidative scaffolds</td><td class="c pos"><b>internal</b></td><td class="c amb">open</td><td class="c pos">RT-2</td><td class="c pos"><b>PT-1</b></td><td><b>Platform enabler &mdash; the buyer gate passes internally</b>, because the scaffold library's customer is the rest of the portfolio. <b>Its value is realised through other targets, so it is never ranked against them</b></td></tr>
+    <tr class="ok"><td class="id">TGT-10</td><td class="lab">Nutrients</td><td class="c pos"><b>B2</b></td><td class="c amb">open</td><td class="c pos">RT-5</td><td class="c pos"><b>PT-1</b></td><td>Recovered value. Mature microbiology; the work is process integration and recovery economics rather than enzyme discovery</td></tr>
+    <tr class="hard"><td class="id">TGT-08</td><td class="lab">Pharmaceuticals &amp; AMR</td><td class="c neg"><b>none</b></td><td class="c amb">open</td><td class="c amb">RT-3</td><td class="c neg"><b>PT-2</b></td><td><b>Highest patent and strategic value; weakest purchase obligation.</b> Rev 1.1 already attached a named-counterparty condition and reduced the ceiling to 9% &mdash; <b>which is exactly a <code>PT-2</code> governance rule written before the tier existed</b></td></tr>
+    <tr class="hard"><td class="id">TGT-11</td><td class="lab">Polyesters</td><td class="c neg"><b>none</b></td><td class="c amb">open</td><td class="c pos">RT-1</td><td class="c neg"><b>PT-2</b></td><td>High visibility, no compliance driver. <b>Route is open and the buyer is not</b>, which is the cleanest <code>PT-2</code> case in the portfolio. Rev 1.1: &ldquo;must not be oversold&rdquo;</td></tr>
+    <tr class="hard"><td class="id">TGT-12</td><td class="lab">PFAS</td><td class="c neg"><b>none</b></td><td class="c amb">open</td><td class="c neg"><b>closed</b></td><td class="c neg"><b>PT-3</b></td><td><b>Two gates fail independently</b> &mdash; no purchase obligation, and no family signature <i>and</i> no sort-compatible readout, so neither discovery route is available. Rev 1.1: capped below 2%, hard kill-gate, &ldquo;not a deliverable&rdquo;</td></tr>
+    <tr class="total"><td colspan="7"><b>Nine <code>PT-1</code>, two <code>PT-2</code>, one <code>PT-3</code>.</b> Every access cell reads <b>open</b> rather than passed, because <code>RV-12</code> and <code>RV-14</code> are unanswered &mdash; <b>the portfolio's access position is unassessed, not satisfied</b>, and &sect;4.1 says that is materially different</td></tr>
+  </table>
+
+  <div class="note gold">
+    <b>The tier placement reproduces the Rev 1.1 annotations almost exactly, which is the point.</b>
+    &ldquo;Named-counterparty condition&rdquo; on TGT-08, &ldquo;must not be oversold&rdquo; on TGT-11,
+    &ldquo;not a deliverable&rdquo; on TGT-12 &mdash; these are <code>PT-2</code> and <code>PT-3</code>
+    governance rules, written one target at a time, by a chapter that had noticed the problem and had no structure
+    to put it in. <span class="hi">Naming the tiers adds no new judgement. It makes the judgements already made
+    enforceable, and it stops the next target from needing its own bespoke annotation.</span>
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <div class="shead"><span class="num">6</span><h2>Resource Ceilings</h2><span class="tag">And A Percentage With No Denominator</span></div>
+
+  <div class="note rose big" style="margin-top:0">
+    <b>Before any allocation: the three ceilings the register already carries are percentages of an unstated
+    quantity.</b>
+    <br><br>
+    <a href="00-01-executive-summary.html"><code>Vol 0-01</code></a> &sect;5 records that TGT-03's ceiling was
+    &ldquo;raised to 11%&rdquo;, TGT-08's &ldquo;reduced to 9%&rdquo; and TGT-12 &ldquo;capped below 2%&rdquo;.
+    <b>Eleven per cent of what?</b> Of <code>SPEC-141</code>'s &#8377;600 crore total outlay, which includes
+    campus, energy, water, compute, cold chain, staff and every other head? Of the research budget? Of the
+    target-directed R&amp;D envelope within it? <b>The three readings differ by a large factor and the document
+    does not say which is meant.</b>
+    <br><br>
+    <span class="hi">This is <code>DR-1</code> &mdash; the declared-denominator rule &mdash; being violated by the
+    portfolio table, in a document where <code>DR-1</code> is binding and was created at Rev 1.1 precisely because
+    <code>SPEC-114</code> stated a quantity without saying what it was divided by.</span> The same defect, in the
+    same amendment window, in a different table, and nobody checked the other tables.
+    <br><br>
+    <b>Declared here: ceilings are percentages of the target-directed R&amp;D envelope</b> &mdash; the share of
+    <code>SPEC-141</code> allocated to target work, exclusive of platform, infrastructure, campus and corporate
+    heads. <b>What that envelope is as a fraction of &#8377;600 crore is owed to
+    <span class="pend-ref">Vol X-06</span> and is not invented here</b>, which means the ceilings below are
+    proportions and not sums until that chapter exists.
+  </div>
+
+  <h3 class="sub">6.1 &mdash; The allocation</h3>
+  <table>
+    <tr><th style="width:9%">Code</th><th style="width:15%">Target</th><th class="c" style="width:7%">Tier</th><th class="n" style="width:9%">Ceiling</th><th class="c" style="width:11%">Source</th><th>Basis</th></tr>
+    <tr><td class="id">TGT-01</td><td class="lab">Organic load</td><td class="c pos">PT-1</td><td class="n">12%</td><td class="c">derived</td><td>Largest load, strongest driver, lowest risk &mdash; and a <b>price</b> contest against mature incumbents, which is where volume is needed</td></tr>
+    <tr class="ok"><td class="id">TGT-03</td><td class="lab">Dye oxidation</td><td class="c pos">PT-1</td><td class="n pos"><b>11%</b></td><td class="c pos"><b>fixed Rev 1.1</b></td><td><b>Anchor value, not re-derived.</b> The only doubly-qualified target</td></tr>
+    <tr><td class="id">TGT-06</td><td class="lab">Organophosphates</td><td class="c pos">PT-1</td><td class="n">11%</td><td class="c">derived</td><td>Earliest revenue, lowest execution risk, independent of river deployment. <b>Weighted up for <i>time-to-revenue</i>, which no axis in the brief captures</b></td></tr>
+    <tr><td class="id">TGT-05</td><td class="lab">Chromium Cr(VI)</td><td class="c pos">PT-1</td><td class="n">10%</td><td class="c">derived</td><td>B2 buyer, bounded first customer. <b>Carries a route-gate cost: the readout must be built</b></td></tr>
+    <tr><td class="id">TGT-09</td><td class="lab">Oxidative scaffolds</td><td class="c pos">PT-1</td><td class="n">10%</td><td class="c">derived</td><td><b>Platform spend serving several targets.</b> Charged here rather than distributed, so its total is visible</td></tr>
+    <tr><td class="id">TGT-02</td><td class="lab">Azo dyes</td><td class="c pos">PT-1</td><td class="n">9%</td><td class="c">derived</td><td>Strong driver; shares the mandated train and the ecotoxicity gate with TGT-04</td></tr>
+    <tr><td class="id">TGT-04</td><td class="lab">Recalcitrant aromatics</td><td class="c pos">PT-1</td><td class="n">8%</td><td class="c">derived</td><td>As TGT-02, with the peroxide-supply question unresolved</td></tr>
+    <tr><td class="id">TGT-07</td><td class="lab">Triazines &amp; haloalkanes</td><td class="c pos">PT-1</td><td class="n">7%</td><td class="c">derived</td><td><b>Discounted for shared infrastructure with TGT-06</b> &mdash; the assay base is already paid for</td></tr>
+    <tr><td class="id">TGT-10</td><td class="lab">Nutrients</td><td class="c pos">PT-1</td><td class="n">7%</td><td class="c">derived</td><td>B2 buyer, mature microbiology. <b>The work is process and recovery economics, which is cheaper per unit of progress than enzyme discovery</b></td></tr>
+    <tr class="hard"><td class="id">TGT-08</td><td class="lab">Pharmaceuticals &amp; AMR</td><td class="c neg">PT-2</td><td class="n amb"><b>9%</b></td><td class="c pos"><b>fixed Rev 1.1</b></td><td><b>Ceiling, not an allocation.</b> May not be exceeded until a named counterparty closes B3</td></tr>
+    <tr class="hard"><td class="id">TGT-11</td><td class="lab">Polyesters</td><td class="c neg">PT-2</td><td class="n amb">4%</td><td class="c">derived</td><td>Open route, no buyer. Sized to keep the patent position alive and no larger</td></tr>
+    <tr class="hard"><td class="id">TGT-12</td><td class="lab">PFAS</td><td class="c neg">PT-3</td><td class="n neg"><b>2%</b></td><td class="c pos"><b>fixed Rev 1.1</b></td><td>Hard cap with a hard kill-gate</td></tr>
+    <tr class="total"><td colspan="3"><b>Total</b></td><td class="n"><b>100%</b></td><td class="c">&mdash;</td><td><b>Three values fixed at Rev 1.1 and nine derived here. The derivation is a promoter judgement, not a calculation</b> &mdash; &sect;6.2</td></tr>
+  </table>
+
+  <h3 class="sub">6.2 &mdash; What the derivation is and is not</h3>
+  <div class="note warn">
+    <b>These nine numbers are a declared decision, not an output.</b> There is no honest way to compute a portfolio
+    allocation from tractability, patentability and load ratings that are themselves qualitative
+    &mdash; &ldquo;Low&rdquo;, &ldquo;Moderate&rdquo;, &ldquo;High&rdquo; &mdash; and a scoring function with
+    invented weights would convert a judgement into a false precision, which is the defect this document's own
+    findings keep identifying.
+    <br><br>
+    <b>What is stated instead is the reasoning per line and the three things the allocation is most sensitive
+    to:</b>
+    <b>(1) Time-to-revenue</b>, which lifts TGT-06 above its risk-and-load position and is <b>an axis the
+    register's brief does not contain</b>;
+    <b>(2) shared infrastructure</b>, which discounts TGT-07 and concentrates platform spend in TGT-09;
+    <b>(3) route cost</b>, which lifts TGT-05 because its readout must be built before its dossier can open.
+    <br><br>
+    <b>Any of the nine may move by two or three points without the tier structure changing, and the tier structure
+    is the load-bearing output.</b> <span class="hi">A reader who disagrees with 8% for TGT-04 should argue about
+    8%; a reader who disagrees that TGT-08 is <code>PT-2</code> is arguing about something that matters.</span>
+  </div>
+
+  <h3 class="sub">6.3 &mdash; Two numbers worth governing</h3>
+  <div class="note gold big">
+    <b>First: the un-driven share is 15%.</b>
+    <br><br>
+    <code>PT-2</code> plus <code>PT-3</code> &mdash; TGT-08 at 9%, TGT-11 at 4%, TGT-12 at 2% &mdash; is <b>15% of
+    the target-directed envelope committed to lines with no identified buyer</b>. That may be exactly right: it
+    holds the highest-patent-value frontier open and it is the part of the portfolio a strategic acquirer would
+    value most highly. <b>It may also be too much for a programme whose <code>PT-1</code> lines face cheap
+    incumbents on price.</b>
+    <br><br>
+    <span class="hi">The point is that it is now a number.</span> Before this chapter the un-driven share was
+    implicit, distributed across three bespoke annotations, and unbounded in principle &mdash; nothing stopped a
+    fourth no-buyer target being added. <b>A declared ceiling on the whole un-driven tier is a governance
+    instrument the board can set; three separate target annotations are not.</b>
+    <br><br>
+    <b>Second: <span class="pend-ref">Vol V-07</span> is on the critical path for four targets.</b> The route gate
+    is the only gate money can open, and <code>TGT-02</code>, <code>TGT-05</code>, <code>TGT-08</code> and
+    <code>TGT-12</code> are all <code>RT-3</code> or <code>RT-4</code> &mdash; so their dossiers cannot open until
+    a sort-compatible readout exists. <b>Assay development is therefore not support work downstream of the
+    dossiers; for a third of the portfolio it is the precondition for a dossier existing</b>, and it should be
+    resourced and scheduled as a <code>PT-1</code>-equivalent line in its own right rather than as overhead.
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <div class="shead"><span class="num">7</span><h2>Per-Target Specification Allocation</h2><span class="tag">The Exercise That Found Three Missing Classes</span></div>
+
+  <p class="intro">
+    The Rev 1.1 amendment pass split <code>SPEC-105</code> into four expression classes and
+    <code>SPEC-114</code> into three denominator-declared rate members, and owed the per-target allocation here.
+    <b>Doing the allocation is mechanical for eight targets and impossible for four.</b>
+  </p>
+
+  <table>
+    <tr><th style="width:9%">Code</th><th style="width:21%">Enzyme class, from Section E</th><th class="c" style="width:11%">SPEC-105</th><th style="width:17%">Format</th><th class="c" style="width:11%">SPEC-114</th><th>Note</th></tr>
+    <tr class="ok"><td class="id">TGT-01</td><td class="lab">Secreted hydrolases &mdash; proteases, lipase, amylase, cellulase, esterase</td><td class="c pos"><b>105a</b><br><small>&ge;8 g/L</small></td><td class="lab">Secreted cocktail; immobilised bed</td><td class="c pos"><b>114a</b><br><small>bulk COD</small></td><td>The clean case the families were designed around</td></tr>
+    <tr class="ok"><td class="id">TGT-02</td><td class="lab">Intracellular FMN-dependent azoreductases</td><td class="c pos"><b>105d</b><br><small>&ge;25% TSP</small></td><td class="lab">Whole-cell anaerobic stage</td><td class="c pos"><b>114b</b><br><small>single substrate</small></td><td>The <code>105d</code> case that drove the original split</td></tr>
+    <tr class="ok"><td class="id">TGT-03</td><td class="lab">Secreted multi-copper oxidases</td><td class="c pos"><b>105b</b><br><small>&ge;1.5 g/L</small></td><td class="lab">Immobilised cell-free</td><td class="c pos"><b>114c</b><br><small>immobilised</small></td><td>Copper loading, not transcription, is the ceiling</td></tr>
+    <tr class="ok"><td class="id">TGT-04</td><td class="lab">Secreted haem peroxidases and peroxygenases</td><td class="c pos"><b>105c</b><br><small>&ge;1.0 g/L</small></td><td class="lab">Immobilised cell-free</td><td class="c pos"><b>114c</b></td><td>Haem loading is the equivalent constraint</td></tr>
+    <tr class="hard"><td class="id">TGT-05</td><td class="lab">Intracellular flavin-dependent reductases</td><td class="c pos"><b>105d</b></td><td class="lab">Whole-cell <b>or biocathode</b> + recovery</td><td class="c neg"><b>GAP</b></td><td><b>The register's own entry names a biocathode, and <code>SPEC-114a/b/c</code> has no member for a bioelectrochemical format</b> &mdash; neither suspended whole-cell nor immobilised cell-free catalyst. &sect;7.2</td></tr>
+    <tr><td class="id">TGT-06</td><td class="lab">Metallohydrolases &mdash; phosphotriesterases</td><td class="c amb"><b>105a or 105d</b></td><td class="lab">Immobilised cell-free</td><td class="c pos"><b>114c</b></td><td><b>Depends on an expression-route decision nobody is required to record.</b> Secreted gives <code>105a</code>; intracellular gives <code>105d</code>; the targets differ by a factor of order thirty. &sect;7.3</td></tr>
+    <tr><td class="id">TGT-07</td><td class="lab">Intracellular pathway &mdash; chlorohydrolase, dehalogenases, ring-opening operon</td><td class="c pos"><b>105d</b></td><td class="lab">Whole-cell pathway</td><td class="c pos"><b>114b</b></td><td>A pathway target, so the titre specification applies per enzyme and the rate specification to the whole</td></tr>
+    <tr class="hard"><td class="id">TGT-08</td><td class="lab">Laccase&ndash;mediator, unspecific peroxygenase, <b>cytochrome P450</b></td><td class="c neg"><b>105b + 105c + GAP</b></td><td class="lab">Immobilised cell-free + surveillance</td><td class="c pos"><b>114c</b></td><td><b>Two of three families map; the P450 does not.</b> &sect;7.1</td></tr>
+    <tr class="hard"><td class="id">TGT-09</td><td class="lab"><b>Cytochrome P450</b>, SDR superfamily, alkane monooxygenase, nitrile hydratase</td><td class="c neg"><b>GAP</b></td><td class="lab">Scaffold library &mdash; no deployment format</td><td class="c neg">n/a yet</td><td><b>The platform enabler is the least assignable target in the portfolio.</b> &sect;7.1</td></tr>
+    <tr class="hard"><td class="id">TGT-10</td><td class="lab">Hydrazine synthase and dehydrogenase, nitrite oxidoreductase, polyphosphate kinase</td><td class="c neg"><b>GAP</b></td><td class="lab"><b>Enriched consortium &mdash; not engineered</b></td><td class="c neg"><b>GAP</b></td><td><b>No isolable single enzyme, so no titre class and no specific-rate member applies at all.</b> &sect;7.2</td></tr>
+    <tr class="ok"><td class="id">TGT-11</td><td class="lab">Secreted hydrolases &mdash; PET hydrolase, MHETase, cutinase</td><td class="c pos"><b>105a</b></td><td class="lab">Contained reactor on collected waste</td><td class="c pos"><b>114c</b></td><td>Assignable. <b>Note the substrate is a solid, so the volumetric parent <code>SPEC-114</code> needs a declared basis of its own</b> &mdash; owed to the dossier</td></tr>
+    <tr class="total"><td class="id">TGT-12</td><td>Reductive dehalogenases, candidate defluorinases</td><td class="c">n/a</td><td>Bench exploration only</td><td class="c">n/a</td><td><code>PT-3</code>. No allocation until a route opens</td></tr>
+  </table>
+
+  <h3 class="sub">7.1 &mdash; The same category error, one level down</h3>
+
+  <div class="note rose big">
+    <b><code>SPEC-105</code> was split at Rev 1.1 because the original specified a <i>secreted</i> titre for the
+    whole portfolio, and azoreductases and chromate reductases are cytoplasmic and are never secreted. The fix
+    created four classes: three secreted, by enzyme family, and one intracellular measured as a fraction of total
+    soluble protein.</b>
+    <br><br>
+    <b>Cytochrome P450s fit none of them.</b> They are not secreted. And a bacterial P450 system is not simply
+    &ldquo;intracellular soluble protein&rdquo; either: it is <b>redox-partner dependent</b> &mdash; it requires a
+    reductase, and often a second electron-transfer protein, in matched stoichiometry &mdash; and in many systems
+    it is <b>membrane-associated</b>, so a specification expressed as a percentage of <i>total soluble protein</i>
+    may be measuring a fraction the enzyme is not in.
+    <br><br>
+    <span class="hi">So <code>SPEC-105d</code> applied to a P450 is the original <code>SPEC-105</code> defect
+    reproduced exactly: a quantity specified in a denominator the enzyme does not occupy.</span> And it affects
+    <b><code>TGT-08</code>, the highest-patent-value target, and <code>TGT-09</code>, the platform enabler whose
+    output serves several other lines</b> &mdash; so the gap propagates rather than sitting still.
+    <br><br>
+    <b>Raised as <code>SPEC-105e</code>:</b> a class for <b>membrane-associated and redox-partner-dependent
+    enzymes</b>, specified on the fraction of the relevant cellular fraction rather than of total soluble protein,
+    and <b>with the partner stoichiometry as part of the specification</b> &mdash; because a P450 expressed at
+    target level with no reductase is not a functional catalyst, and a titre figure that ignores the partner
+    describes an inactive protein.
+  </div>
+
+  <h3 class="sub">7.2 &mdash; And two formats the rate family cannot express</h3>
+  <table>
+    <tr><th style="width:17%">Addition</th><th style="width:30%">What it covers</th><th>Why the existing members cannot</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-105f</b></td><td class="lab"><b>Consortium targets with no isolable single enzyme</b> &mdash; specified as a <b>community rate and composition stability</b> rather than as a titre</td><td><b><code>TGT-10</code>'s register entry says &ldquo;enriched consortium &mdash; not engineered&rdquo;.</b> There is no protein to titre. <code>SPEC-120</code>'s 15% composition-drift tolerance is the closest existing specification and it governs <i>stability</i>, not <i>capability</i> &mdash; so the target currently has a drift limit and no performance floor</td></tr>
+    <tr class="hard"><td class="id"><b>SPEC-114d</b></td><td class="lab"><b>Bioelectrochemical formats</b> &mdash; specific rate per unit <b>electrode area</b>, with current density and coulombic efficiency declared</td><td><b><code>TGT-05</code>'s own Section E entry names a biocathode.</b> A biocathode's catalyst inventory is neither a suspended biomass (<code>114a</code>, <code>114b</code>) nor an immobilised catalyst mass (<code>114c</code>) &mdash; its natural denominator is area, and the electron supply is an input the other three members do not have. <b>The volumetric parent <code>SPEC-114</code> still applies and <code>SPEC-110</code>'s retention check becomes a retention-and-connectivity check</b></td></tr>
+    <tr class="total"><td colspan="3"><b>Three additions, affecting four of twelve targets</b> &mdash; and all three were found by attempting the allocation rather than by reviewing the families. <b>Both families were created at Rev 1.1 to fix exactly this class of defect, and neither was tested against the portfolio it was written for</b></td></tr>
+  </table>
+
+  <h3 class="sub">7.3 &mdash; A smaller one worth fixing in the same pass</h3>
+  <div class="note warn">
+    <b><code>TGT-06</code>'s titre specification depends on whether the enzyme is expressed secreted or
+    intracellularly</b>, and the two targets differ by roughly a factor of thirty in the quantity they demand.
+    Phosphotriesterases are tractable either way. <b>Nothing requires the expression route to be declared before
+    the specification is attached</b>, so a dossier could be opened, progressed and assessed against whichever
+    target happened to be assumed.
+    <br><br>
+    <span class="hi">This is <code>SPEC-155</code>'s requirement &mdash; class assignment before a slot is
+    committed &mdash; needed one level up, at the dossier rather than at the candidate.</span> Folded into the
+    dossier opening conditions in &sect;8.1 rather than raised separately.
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <div class="shead"><span class="num">8</span><h2>The Dossier and the Kill-Gates</h2><span class="tag">What Opens A Target And What Closes One</span></div>
+
+  <h3 class="sub">8.1 &mdash; Dossier template, and the conditions for opening one</h3>
+  <p class="intro">
+    Each of <code>03-01</code> onward is one target's dossier. The template below is binding on all of them, and
+    the first four sections are <b>opening conditions</b> &mdash; a dossier may not be opened until they are
+    complete, because each of them determines how the rest of the work is specified and assessed.
+  </p>
+
+  <table>
+    <tr><th style="width:7%">&nbsp;</th><th style="width:21%">Section</th><th class="c" style="width:13%">Opening condition?</th><th>Content, and the chapter it draws from</th></tr>
+    <tr class="hard"><td class="id">D1</td><td class="lab"><b>Gates</b></td><td class="c neg"><b>Yes</b></td><td>Buyer route B1/B2/B3 with its evidence; access position with its <code>RV</code> dependencies; discovery route <code>RT-1</code>&ndash;<code>RT-5</code> and readout status. <b>Tier follows from these and is stated, not chosen</b></td></tr>
+    <tr class="hard"><td class="id">D2</td><td class="lab"><b>Specification allocation</b></td><td class="c neg"><b>Yes</b></td><td>The applicable <code>SPEC-105x</code>, <code>SPEC-114x</code>, <code>SPEC-106x</code> matrix envelopes and <code>SPEC-110x</code> retention member. <b>Including the expression-route declaration of &sect;7.3</b></td></tr>
+    <tr class="hard"><td class="id">D3</td><td class="lab"><b>The kill question</b></td><td class="c neg"><b>Yes</b></td><td>Section E already records a gating question for every target. <b>Restated here as a falsifier with a measurement and a date</b> &mdash; &sect;8.2</td></tr>
+    <tr class="hard"><td class="id">D4</td><td class="lab"><b>Resource ceiling</b></td><td class="c neg"><b>Yes</b></td><td>From &sect;6.1, with its denominator declared per <code>DR-1</code></td></tr>
+    <tr><td class="id">D5</td><td class="lab">Chemistry and mechanism</td><td class="c">No</td><td>The reaction, the mechanism class, the cofactor requirement, the catalytic motif complement that validates a candidate (<code>Vol II-04</code> &sect;3)</td></tr>
+    <tr><td class="id">D6</td><td class="lab">Matrices and operating envelope</td><td class="c">No</td><td>Which of M1&ndash;M5 and their variants the target must survive; the <code>SPEC-106a&ndash;e</code> envelope; sulphide exposure under <code>SPEC-109</code></td></tr>
+    <tr><td class="id">D7</td><td class="lab">Candidate set and its provenance</td><td class="c">No</td><td><code>FA</code> &times; <code>UE</code> position per candidate; stratum provenance; allele spectrum; the <code>SPEC-168</code> traversal to a collection event</td></tr>
+    <tr><td class="id">D8</td><td class="lab">Evidence plan</td><td class="c">No</td><td>Which <code>UE</code> tier is achievable; SIP applicability per <code>SPEC-159</code>; the <code>MC-1</code>&ndash;<code>MC-5</code> challenge design where <code>UE-3</code> is needed</td></tr>
+    <tr><td class="id">D9</td><td class="lab">Attribution and verification plan</td><td class="c">No</td><td>The <code>AT</code> tier the target's claims will rest on; the <code>CR</code> claim rules that bind its reporting; <code>SPEC-140</code> abiotic controls where relevant</td></tr>
+    <tr><td class="id">D10</td><td class="lab">Claim position</td><td class="c">No</td><td>Composition, apparatus and process claims available; prior-art position per <code>SPEC-154</code>; embargo status per <code>SPEC-150</code></td></tr>
+    <tr class="total"><td class="id">D11</td><td><b>Deployment and economics</b></td><td class="c">No</td><td>Format, reactor implication via <code>SPEC-110</code>, &#8377;/kL contribution toward <code>SPEC-139</code>, and the benefit-sharing position per <code>SPEC-167</code></td></tr>
+  </table>
+
+  <div class="note gold">
+    <b>The opening conditions are the finding behind <code>SPEC-174</code>.</b> A dossier whose gates, specification
+    allocation, kill question and ceiling are all declared before work begins is one whose failure can be
+    recognised. <b>A dossier opened on enthusiasm and specified afterwards cannot fail</b> &mdash; because at every
+    review the specification can be restated to match what was achieved, the tier can be argued, and the kill
+    question can be rephrased. <span class="hi">Nothing in the register currently requires any of the four to exist
+    before resources are committed, which means the programme's twelve kill-gates are currently twelve
+    intentions.</span>
+  </div>
+
+  <h3 class="sub">8.2 &mdash; Kill-gate definitions</h3>
+  <p class="intro">
+    Section E records a gating question per target &mdash; whether the aromatic amines are fully mineralised,
+    whether peroxide supply is affordable, whether pre-treatment energy is smaller than the recovered value, and so
+    on. <b>A question becomes a kill-gate when it acquires three things it does not currently have.</b>
+  </p>
+  <table>
+    <tr><th style="width:17%">Component</th><th style="width:30%">Requirement</th><th>Why the question alone is insufficient</th></tr>
+    <tr class="hard"><td class="lab"><b>A measurement</b></td><td>The specific quantity, method, matrix tier and acceptance threshold that answers it</td><td><b>&ldquo;Are the amines mineralised?&rdquo; is answerable at <code>AT-1</code> and at <code>AT-4</code> with opposite conclusions.</b> Without the tier and the method the question is rhetorical</td></tr>
+    <tr class="hard"><td class="lab"><b>A date</b></td><td>The phase gate at which it is answered, and the consequence of arriving without an answer</td><td><b>An undated kill question is never failed, only deferred</b> &mdash; and deferral is the characteristic way a portfolio accumulates lines that cannot be killed</td></tr>
+    <tr class="hard"><td class="lab"><b>A pre-committed consequence</b></td><td>Stop, re-scope to a stated narrower target, or continue &mdash; <b>decided before the result is known</b></td><td><b>A consequence chosen after the data is a negotiation.</b> This is the pre-registration discipline of <code>G3-14</code> and <code>SPEC-124</code> applied to a portfolio decision instead of an experiment</td></tr>
+    <tr class="total"><td><b>And one exemption</b></td><td colspan="2"><b><code>PT-3</code> kill-gates may not be re-scoped</b>, only passed or stopped. A target that fails two gates and is permitted to re-scope on failure is a target with no kill-gate at all, which defeats the cap</td></tr>
+  </table>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+  <div class="shead"><span class="num">9</span><h2>Findings Raised By This Chapter</h2><span class="tag">Six Defects &middot; Two Against Rev 1.1's Own Repairs</span></div>
+
+  <p class="intro">
+    Raised and not carried. <b>Two of the six are against specification families created at Rev 1.1 to fix exactly
+    the class of defect now found in them</b>, and one is against a declaration rule created in the same window.
+    That is worth noting without embarrassment: it is what happens when a repair is written and not then tested
+    against the thing it was written for.
+  </p>
+
+  <h3 class="sub">9.1 &mdash; Finding 1 &middot; The tier structure exists and has no name</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-171</b><br><small>NEW</small></td><td class="lab"><b>Portfolio tiers <code>PT-1</code>&ndash;<code>PT-3</code>, assigned by gate outcome rather than chosen.</b> <code>PT-2</code> may not exceed its ceiling until a <b>named</b> counterparty closes B3, and <b>may not appear in any revenue projection</b>. <code>PT-3</code> carries a hard cap and a kill-gate that may be passed or stopped but <b>not re-scoped</b>. <b>A declared ceiling on the combined un-driven tier</b>, set by the board rather than emerging from per-target annotations</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;2, &sect;5. <b>The Rev 1.1 annotations in <a href="00-01-executive-summary.html"><code>Vol 0-01</code></a> &sect;5 already behave as though tiers exist</b> &mdash; a named-counterparty condition on TGT-08, &ldquo;must not be oversold&rdquo; on TGT-11, &ldquo;not a deliverable&rdquo; on TGT-12 &mdash; written one target at a time by a chapter that had seen the problem and had no structure for it. <b>Naming the tiers adds no judgement and makes the judgements enforceable</b>, and it bounds a share that was previously unbounded in principle: nothing stopped a fourth no-buyer target being added</td></tr>
+  </table>
+
+  <h3 class="sub">9.2 &mdash; Finding 2 &middot; Two owed axes are one axis, and adding both would double-penalise</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-172</b><br><small>NEW</small></td><td class="lab"><b>The portfolio is assessed as three gates and three scores, not as a product.</b> Buyer, access and route are gates; tractability, patentability and load are scores applied only to what passes. <b>The compliance driver and the attribution driver are one gate with three routes to satisfaction (B1, B2, B3) and are counted once.</b> Route is a resource modifier, not a value axis; <code>FA</code> &times; <code>UE</code> and SIP applicability are candidate-level and belong in the dossier</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;2, &sect;3. The brief's multiplication implies a weak buyer is compensable by strong science and <b>it is not &mdash; a target with no buyer has no revenue at any level of scientific excellence</b>. And <code>Vol I-05</code> &sect;7.1 said in terms that the two drivers are &ldquo;one axis seen twice&rdquo;; <b>the register nonetheless records both as separate items owed here, and the double penalty would fall on TGT-08, TGT-11 and TGT-12 &mdash; the frontier, high-patent-value end</b>, quietly converting a re-weighting recommendation into the re-scoping <code>Vol I-04</code> &sect;8 said it was not</td></tr>
+  </table>
+
+  <h3 class="sub">9.3 &mdash; Finding 3 &middot; The ceilings violate <code>DR-1</code></h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-173</b><br><small>NEW</small></td><td class="lab"><b>Every portfolio ceiling declares its denominator.</b> Declared here as the <b>target-directed R&amp;D envelope</b> &mdash; the share of <code>SPEC-141</code> allocated to target work, exclusive of platform, infrastructure, campus and corporate heads. <b>That envelope's value as a fraction of &#8377;600 crore is owed to <span class="pend-ref">Vol X-06</span> and is not invented here</b>, so the ceilings are proportions and not sums until it exists</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;6. <code>Vol 0-01</code> &sect;5 records ceilings of 11%, 9% and below 2% <b>of an unstated quantity</b>, and the plausible readings differ by a large factor. <span class="hi">This is <code>DR-1</code>, the declared-denominator rule, being violated by the portfolio table &mdash; in a document where <code>DR-1</code> is binding and was created at Rev 1.1 precisely because <code>SPEC-114</code> stated a quantity without saying what it was divided by.</span> <b>The same defect, in the same amendment window, in a different table, and nobody checked the other tables</b></td></tr>
+  </table>
+
+  <h3 class="sub">9.4 &mdash; Finding 4 &middot; <code>SPEC-105a&ndash;d</code> reproduces the error it was written to fix</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-105e</b><br><small>NEW</small></td><td class="lab"><b>Expression class for membrane-associated and redox-partner-dependent enzymes</b> &mdash; specified on the fraction of the relevant cellular fraction rather than of total soluble protein, <b>with partner stoichiometry as part of the specification</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;7.1. Cytochrome P450s are not secreted and are not simply intracellular soluble protein: they require a reductase in matched stoichiometry and are frequently membrane-associated, so <b><code>SPEC-105d</code>'s &ldquo;percentage of total soluble protein&rdquo; may be measuring a fraction the enzyme is not in</b>. <span class="hi">That is the original <code>SPEC-105</code> defect reproduced exactly &mdash; a quantity specified in a denominator the enzyme does not occupy.</span> It affects <b>TGT-08, the highest-patent-value target, and TGT-09, the platform enabler whose output serves other lines</b>, so the gap propagates. <b>And a titre figure that ignores the partner describes an inactive protein</b></td></tr>
+    <tr class="hard"><td class="id"><b>SPEC-105f</b><br><small>NEW</small></td><td class="lab"><b>Class for consortium targets with no isolable single enzyme</b> &mdash; specified as community rate and composition stability rather than titre</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;7.2. <b>TGT-10's own register entry reads &ldquo;enriched consortium &mdash; not engineered&rdquo;</b>, so there is no protein to titre. <code>SPEC-120</code>'s 15% drift tolerance is the nearest existing specification and it governs <i>stability</i>, not <i>capability</i> &mdash; <b>so the target currently has a drift limit and no performance floor</b></td></tr>
+  </table>
+
+  <h3 class="sub">9.5 &mdash; Finding 5 &middot; <code>SPEC-114</code> cannot express a format the register names</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-114d</b><br><small>NEW</small></td><td class="lab"><b>Specific rate member for bioelectrochemical formats</b> &mdash; per unit electrode area, with current density and coulombic efficiency declared. <b>The volumetric parent <code>SPEC-114</code> continues to apply, and <code>SPEC-110</code>'s retention check becomes a retention-and-connectivity check</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;7.2. <b>TGT-05's Section E entry names a biocathode</b>, and a biocathode's catalyst inventory is neither suspended biomass nor immobilised catalyst mass &mdash; its natural denominator is area, and it has an electron supply the other three members do not contemplate. <b>Both <code>SPEC-105</code> and <code>SPEC-114</code> were created at Rev 1.1 to fix exactly this class of defect, and neither was tested against the portfolio it was written for</b></td></tr>
+  </table>
+
+  <h3 class="sub">9.6 &mdash; Finding 6 &middot; Nothing must be true before a dossier opens</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-174</b><br><small>NEW</small></td><td class="lab"><b>Four opening conditions before a target dossier is opened and resources committed:</b> gates and resulting tier declared; specification allocation declared including the expression route; <b>kill question restated as a falsifier with a measurement, a matrix tier, a date and a pre-committed consequence</b>; and the resource ceiling declared with its denominator</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;8. Section E records a gating question per target and <b>a question is not a kill-gate until it has a measurement, a date and a consequence fixed in advance</b>. <span class="hi">A dossier opened on enthusiasm and specified afterwards cannot fail</span> &mdash; at every review the specification can be restated to match what was achieved, the tier argued and the question rephrased. <b>So the programme's twelve kill-gates are currently twelve intentions.</b> The pre-committed consequence is <code>G3-14</code>'s and <code>SPEC-124</code>'s pre-registration discipline applied to a portfolio decision rather than an experiment</td></tr>
+  </table>
+
+  <h3 class="sub">9.7 &mdash; Summary of register additions owed</h3>
+  <table>
+    <tr><th style="width:17%">Addition</th><th style="width:11%">Class</th><th style="width:30%">Closes</th><th>Owed to</th></tr>
+    <tr class="hard"><td class="id">SPEC-171 &middot; PT scheme</td><td class="c" style="color:var(--rose)">1 hard</td><td>Tier structure implicit and unenforced; un-driven share unbounded</td><td>Section F; <a href="00-01-executive-summary.html"><code>Vol 0-01</code></a> &sect;5 to adopt the tiers; <a href="00-03-glossary-nomenclature.html"><code>Vol 0-03</code></a></td></tr>
+    <tr class="hard"><td class="id">SPEC-172</td><td class="c" style="color:var(--rose)">1 hard</td><td>Gates modelled as scores; two owed axes that are one axis</td><td>Section F; <b>Section E to carry the gate columns</b></td></tr>
+    <tr class="hard"><td class="id">SPEC-173</td><td class="c" style="color:var(--rose)">1 hard</td><td>Portfolio ceilings with no declared denominator &mdash; a <code>DR-1</code> violation</td><td>Section F; <code>Vol 0-01</code> &sect;5; <span class="pend-ref">Vol X-06</span> for the envelope</td></tr>
+    <tr class="hard"><td class="id">SPEC-105e &middot; 105f</td><td class="c" style="color:var(--rose)">2 hard</td><td>No class for membrane-associated or partner-dependent enzymes; none for consortium targets</td><td>Section F &mdash; <b>extends the Rev 1.1 <code>SPEC-105</code> split</b></td></tr>
+    <tr class="hard"><td class="id">SPEC-114d</td><td class="c" style="color:var(--rose)">1 hard</td><td>No rate member for a bioelectrochemical format the register itself names</td><td>Section F; <span class="pend-ref">Vol VIII-04</span> reactor engineering</td></tr>
+    <tr class="total"><td class="id">SPEC-174</td><td class="c" style="color:var(--rose)">1 hard</td><td>No opening conditions; twelve kill questions that are not kill-gates</td><td>Section F; binding on <code>03-01</code> onward</td></tr>
+  </table>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <div class="shead"><span class="num">10</span><h2>Handover</h2><span class="tag">What The Reserve Is Released To, And What Volume III Does Next</span></div>
+
+  <h3 class="sub">10.1 &mdash; <code>G0-17</code>'s adaptive reserve, released</h3>
+  <p class="intro">
+    <a href="02-01-sampling-design.html"><code>Vol II-01</code></a> &sect;9.1 held 25% of the seasons 2&ndash;4
+    sequencing-library budget uncommitted until this chapter fixed the portfolio, protected by
+    <code>G0-17</code> because an uncommitted budget under schedule pressure gets spent. <b>This is the output
+    Volume II has been waiting on.</b>
+  </p>
+  <table>
+    <tr><th style="width:15%">Compartment</th><th style="width:21%">Serves</th><th class="c" style="width:13%">Reserve share</th><th>Basis</th></tr>
+    <tr class="ok"><td class="id"><b>CP-2</b><br><small>biofilm, oxic</small></td><td class="lab">TGT-03, TGT-04, TGT-08</td><td class="c pos"><b>Largest</b></td><td><b>Three targets including the only doubly-qualified one</b>, and the compartment that does not wash out. Also the priority compartment for undepleted deep RNA under <code>Vol II-02</code> &sect;8.1, so the reserve and the expression work reinforce</td></tr>
+    <tr class="ok"><td class="id"><b>CP-5</b><br><small>anoxic subsurface</small></td><td class="lab">TGT-02, TGT-05, TGT-07</td><td class="c pos"><b>Large</b></td><td>Three <code>PT-1</code> targets on reductive chemistry, two of them <code>RT-3</code> &mdash; so the material supports both the sequence route and the functional-sort route</td></tr>
+    <tr><td class="id"><b>CP-4</b><br><small>redox transition</small></td><td class="lab">TGT-05</td><td class="c amb">Moderate</td><td>The only horizon where Cr(VI) and a biological reductant reliably co-occur, and therefore the only one where selection for enzymatic rather than abiotic reduction is plausible</td></tr>
+    <tr class="total"><td><b>CP-1 &middot; CP-3 &middot; CP-6</b></td><td>Baseline and the attenuation budget</td><td class="c">Unchanged</td><td>No reserve release. <b>These compartments serve the contrast and the <code>DG-11</code> counterfactual rather than a specific target</b></td></tr>
+  </table>
+
+  <div class="note gold">
+    <b>And the direction is the one the portfolio predicts: the reserve goes to the oxic biofilm and the anoxic
+    subsurface, which between them carry six of the nine <code>PT-1</code> targets.</b> Neither
+    <code>PT-2</code> target receives a reserve release &mdash; <code>TGT-08</code> shares
+    <code>CP-2</code> with the dye lines and is served incidentally, and <code>TGT-11</code>'s substrate is
+    collected waste rather than river sediment. <span class="hi">A reserve that was held for a portfolio decision
+    and then allocated by that decision is the irreversibility principle working as designed</span>, and it is the
+    first time in this document that a held option has been exercised rather than created.
+  </div>
+
+  <h3 class="sub">10.2 &mdash; What <code>03-01</code> onward must do</h3>
+  <ul class="spec">
+    <li><b>Each dossier opens only on <code>SPEC-174</code>'s four conditions</b>, and states its tier rather than
+    arguing it</li>
+    <li><b>Four dossiers cannot open yet.</b> <code>TGT-05</code>, <code>TGT-08</code> and
+    <code>TGT-12</code> are <code>RT-3</code> or <code>RT-4</code> and <b>need a sort-compatible readout from
+    <span class="pend-ref">Vol V-07</span> before their route gate opens</b>; <code>TGT-02</code>'s readout exists
+    in principle because decolourisation is visible. <b>That is a sequencing consequence of this chapter, and it
+    means Volume III cannot be written in target order</b></li>
+    <li><b>Three dossiers are blocked on specification additions</b> &mdash; <code>TGT-05</code> on
+    <code>SPEC-114d</code>, <code>TGT-08</code> and <code>TGT-09</code> on <code>SPEC-105e</code>,
+    <code>TGT-10</code> on <code>SPEC-105f</code>. <b>They may be written with the gap declared, which is this
+    document's standing practice, but they may not be <i>assessed</i> against a specification that does not
+    exist</b></li>
+    <li><b>Every dossier's access cell reads <i>open</i>, not passed</b>, until <code>RV-12</code> and
+    <code>RV-14</code> are answered. <b>No dossier may claim a commercial position before then</b></li>
+    <li><b>And the order that follows:</b> the dossiers that can open fully are the <code>RT-1</code> lines with
+    assignable specifications &mdash; <code>TGT-03</code>, <code>TGT-04</code>, <code>TGT-06</code>,
+    <code>TGT-07</code>, <code>TGT-11</code> &mdash; plus <code>TGT-01</code> on <code>RT-2</code>.
+    <b><code>TGT-03</code> first</b>, as the only target passing every gate with the strongest buyer route and the
+    best-conditioned discovery route</li>
+  </ul>
+
+  <div class="note rose big">
+    <b>Fifty-three defects have now been found in this register.</b>
+    <br><br>
+    This window's distinguishing feature is that <b>two of its six findings are against repairs made in the first
+    amendment window, and a third is against a declaration rule created in that same window.</b>
+    <code>SPEC-105a&ndash;d</code> was written to stop a titre being specified in a denominator the enzyme does not
+    occupy, and it specifies a P450's titre in a denominator the enzyme may not occupy.
+    <code>SPEC-114a/b/c</code> was written to give a rate its denominator, and it has no denominator for a format
+    the same register names three sections earlier. <code>DR-1</code> was written to require declared denominators,
+    and the portfolio ceilings are percentages of nothing stated.
+    <br><br>
+    <span class="hi">The lesson is not that the Rev 1.1 repairs were wrong. It is that a repair is a specification
+    like any other, and this document's own finding stands: no specification is validated until a chapter has been
+    written that depends on it.</span> <b>The repairs were never depended upon until this chapter tried to allocate
+    them across twelve targets</b> &mdash; which is the first time anybody asked them to cover the portfolio they
+    were written for.
+    <br><br>
+    <b>Consequence for change control, raised as a process item.</b> An amendment window currently produces
+    specifications and closes. <b>It should also produce a <i>coverage test</i>: for every new or revised
+    specification family, an explicit check that every member of the relevant register maps to a member of the
+    family.</b> Three of this chapter's six findings would have been caught by one such pass, in an afternoon,
+    nine months earlier. Owed to <a href="00-02-programme-logic-gates.html"><code>Vol 0-02</code></a> change
+    control, alongside the cross-chapter interaction review already owed from
+    <a href="02-03-assembly-binning-mags.html"><code>Vol II-03</code></a> &sect;8.2.
+  </div>
+</section>
+
+<div class="sources">
+  <b>SOURCES &amp; BASIS FOR THIS CHAPTER</b> &mdash; <b>This chapter is a portfolio architecture. No target has
+  been developed, no candidate expressed and no ceiling spent.</b> Its inputs are this document's own earlier
+  chapters and nothing else: the twelve-target register and its enzyme families, EC assignments, formats, phase
+  ratings, science-risk ratings, compliance-driver ratings and gating questions are quoted as published in
+  <a href="index.html">index.html</a> Section E and
+  <a href="00-01-executive-summary.html"><span class="mono">Vol 0-01</span></a> &sect;5 at Rev 1.1;
+  <b>the three resource ceilings of 11%, 9% and below 2% are the values recorded there and are not re-derived</b>;
+  the compliance-driver analysis and its six selling mechanisms are
+  <a href="01-04-discharge-standards.html"><span class="mono">Vol I-04</span></a> &sect;8; the attribution-driver
+  argument is <a href="01-05-incumbent-failure-analysis.html"><span class="mono">Vol I-05</span></a> &sect;7.1; the
+  discovery routes are <a href="02-04-functional-annotation.html"><span class="mono">Vol II-04</span></a> &sect;4;
+  the readout requirement is <a href="02-06-culturomics-strain-bank.html"><span class="mono">Vol II-06</span></a>
+  &sect;3.1; the access-terms axis is
+  <a href="02-07-abs-compliance.html"><span class="mono">Vol II-07</span></a> &sect;4; and the specification
+  families allocated in Section 7 are as published in Section F. <b>The EC assignments in Section E carry no
+  verification tier and are themselves subject to the <span class="mono">EV-01</span> series raised by
+  <span class="mono">Vol II-04</span> &sect;9.1; this chapter takes no position on any of them.</b>
+  <br><br>
+  <b>The nine derived ceilings in &sect;6.1 are a declared promoter judgement and not a calculation.</b> &sect;6.2
+  states this explicitly, together with the three factors the allocation is most sensitive to and the fact that any
+  of the nine may move two or three points without the tier structure changing. <b>No scoring function with
+  numeric weights is used, deliberately</b>: the inputs are qualitative ratings, and a weighted product over them
+  would convert a judgement into a false precision &mdash; which is the defect this document's own findings
+  repeatedly identify, and &sect;9.3 finds an instance of it in the ceilings themselves. The tier placements in
+  &sect;5.1 follow from the gate assessments and are reproducible by the reader from them. <b>Every access cell
+  reads <i>open</i> rather than <i>passed</i>, because <span class="mono">RV-12</span> and
+  <span class="mono">RV-14</span> are unanswered</b>, and &sect;4.1 records that this is materially different from
+  assuming the gate passes. <b>The six findings of Section 9 are raised and not carried</b>, so
+  <span class="mono">SPEC-105a&ndash;d</span> and <span class="mono">SPEC-114a/b/c</span> stand as published
+  notwithstanding the demonstration in Section 7 that four of twelve targets cannot be assigned within them, and
+  this chapter is the disclosure of that.
+  <br><br>
+  <b>BASIS OF ESTIMATES</b> &mdash; All ceilings, shares, tier placements, gate assessments and allocation
+  reasoning in this chapter are <b>forward-looking planning values and judgements prepared by the promoter</b>.
+  They are not measurements, commitments, quotations or approvals, and <b>no value in this chapter may be used in a
+  budget approval, an investment representation, a licence discussion or any external claim</b>. The percentages
+  are proportions of a <b>target-directed R&amp;D envelope whose own value is owed to
+  <span class="pend-ref">Vol X-06</span> and is not stated anywhere in this document</b>, so they are ratios rather
+  than sums. <span class="mono">SPEC-171</span>&ndash;<span class="mono">174</span>,
+  <span class="mono">SPEC-105e</span>, <span class="mono">SPEC-105f</span>,
+  <span class="mono">SPEC-114d</span>, the <span class="mono">PT</span> scheme and the change-control coverage-test
+  item are <b>proposals owed into the next amendment window and are not yet binding</b>; they become binding only
+  on adoption into <a href="index.html">index.html</a> Sections E and F,
+  <a href="00-02-programme-logic-gates.html"><span class="mono">Vol 0-02</span></a>,
+  <a href="00-03-glossary-nomenclature.html"><span class="mono">Vol 0-03</span></a> and
+  <span class="mono">Vol 0-01</span> &sect;5 through change control.
+</div>
+
+<div class="authorblock">
+  <div class="a-l">
+    <div class="a-k">Author</div>
+    <div class="a-n">Mainaksh NP Singh</div>
+    <div class="a-d">M.Tech &mdash; National University of Singapore</div>
+    <a class="a-e" href="mailto:mainaksh@u.nus.edu">mainaksh@u.nus.edu</a>
+  </div>
+  <div class="a-r">
+    <div class="a-k">Document</div>
+    <div class="a-d">BGH-DPR-03-00 &middot; Rev 1.0 &middot; 10 December 2026</div>
+    <div class="a-d">Volume III, Chapter 00 &mdash; Target Portfolio Architecture</div>
+    <div class="a-d">Project BHAGIRATH &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Kannauj, Uttar Pradesh</div>
+    <div class="a-d">3 Gates &middot; 3 Tiers &middot; 6 Findings &middot; Releases the G0-17 Reserve</div>
+  </div>
+</div>
+
+<div class="foot">
+  <span>Project Bhagirath &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Volume III &middot; Chapter 00 &middot; Target Portfolio Architecture</span>
+  <span class="r">Confidential &mdash; Not For Circulation</span>
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BHAGIRATH DPR 03-09 &#8212; TGT-09 P450s &amp; Reductase Scaffolds</title>
+<style>
+:root{
+  --bg:#050d08; --panel:#0a1811; --panel2:#0d1f15; --panel3:#081510;
+  --line:#1b3a28; --line2:#24503590;
+  --green:#6ee7a0; --green-dim:#3f9c68; --mint:#a9e9c2;
+  --gold:#d8b96a; --amber:#e0a44f; --cyan:#6fd4d0; --violet:#a894e0; --rose:#e08a8a;
+  --text:#c2d4c8; --muted:#7c9687; --faint:#55705f;
+  --mono:"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Helvetica Neue",Arial,"Segoe UI",sans-serif;font-size:13px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.sheet{max-width:1240px;margin:0 auto;padding:0 34px 70px}
+h1,h2,h3,h4,h5{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+a{color:var(--green);text-decoration:none;border-bottom:1px solid var(--line)}
+a:hover{border-bottom-color:var(--green)}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding:13px 0;margin-bottom:14px;font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--green-dim)}
+.topbar .dot{color:var(--green)} .topbar .r{color:var(--faint);text-align:right}
+.backnav{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:28px;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase}
+.backnav a{border:1px solid var(--line);background:var(--panel);border-radius:2px;padding:6px 10px;color:var(--muted)}
+.backnav a:hover{color:var(--green);border-color:var(--green-dim)}
+.backnav .pend{border:1px solid var(--line);background:var(--panel3);border-radius:2px;padding:6px 10px;color:var(--faint);opacity:.72}
+.backnav .pend:after{content:" \00B7 pending";color:var(--faint);letter-spacing:.1em}
+.pend-ref{color:var(--faint);border-bottom:1px dotted var(--line2);font-family:var(--mono);font-size:.94em}
+.pend-ref:after{content:"\00A0\00B7\00A0pend";font-size:.78em;letter-spacing:.08em;color:var(--faint);opacity:.8}
+.backnav a.home{color:var(--gold);border-color:#3d3217}
+
+.crumb{font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.crumb i{color:var(--faint);font-style:normal;padding:0 10px}
+.chapno{font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:.14em;margin-bottom:10px}
+h1.word{font-size:52px;line-height:1.04;letter-spacing:-.02em;color:var(--green);margin-bottom:10px}
+.doctitle{font-family:Georgia,serif;font-size:21px;color:var(--mint);margin:0 0 18px;line-height:1.35}
+.lede{font-size:15px;line-height:1.72;max-width:930px;margin-bottom:26px}
+.lede b{color:var(--mint);font-weight:600}
+.lede em{color:var(--gold);font-style:normal;font-weight:600}
+.lede code{font-family:var(--mono);font-size:12px;color:var(--cyan)}
+
+.strip{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);background:var(--panel);border-radius:3px;overflow:hidden;margin-bottom:30px}
+.strip div{padding:14px 15px;border-right:1px solid var(--line)}
+.strip div:last-child{border-right:0}
+.strip .k{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+.strip .v{font-size:13px;color:var(--mint);font-weight:600}
+.strip .v.g{color:var(--green)} .strip .v.gold{color:var(--gold)} .strip .v.cy{color:var(--cyan)} .strip .v.ro{color:var(--rose)}
+
+.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:30px}
+.nav a{display:block;border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:9px 11px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.nav a:hover{color:var(--green);background:var(--panel2);border-color:var(--green-dim)}
+.nav a span{display:block;font-family:var(--mono);font-size:8px;color:var(--faint);margin-bottom:3px}
+
+section{margin-bottom:44px;scroll-margin-top:16px}
+.shead{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:18px}
+.num{font-family:var(--mono);font-size:9px;color:var(--green);border:1px solid var(--line);border-radius:2px;padding:4px 7px;letter-spacing:.08em;white-space:nowrap}
+.shead h2{font-size:26px;color:var(--mint);letter-spacing:-.01em;flex:1}
+.tag{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.intro{max-width:1020px;margin-bottom:18px}
+.intro b{color:var(--mint);font-weight:600}
+.intro code{font-family:var(--mono);font-size:11px;color:var(--cyan)}
+h3.sub{font-size:16px;color:var(--mint);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line2)}
+
+.cards{display:grid;gap:12px}
+.m4{grid-template-columns:repeat(4,1fr)} .m3{grid-template-columns:repeat(3,1fr)} .m2{grid-template-columns:repeat(2,1fr)}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:15px 16px}
+.chip{display:inline-block;font-size:7.5px;letter-spacing:.17em;text-transform:uppercase;border:1px solid var(--line);border-radius:2px;padding:3px 7px;margin-bottom:10px;color:var(--green);background:#0e2418}
+.chip.gold{color:var(--gold);border-color:#3d3217;background:#1c1609}
+.chip.cyan{color:var(--cyan);border-color:#17403e;background:#08201f}
+.chip.violet{color:var(--violet);border-color:#2e2545;background:#140f22}
+.chip.rose{color:var(--rose);border-color:#412424;background:#1e1010}
+.card h4{font-size:14.5px;color:var(--mint);margin-bottom:8px}
+.card p{font-size:11.2px;color:var(--muted);line-height:1.62}
+.card p+p{margin-top:8px}
+.card b{color:var(--text);font-weight:600}
+.card .hi{color:var(--green)}
+.card code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+
+.spec{list-style:none;margin-top:9px}
+.spec li{font-size:10.5px;color:var(--muted);line-height:1.55;padding:4px 0 4px 13px;border-top:1px solid var(--line2);position:relative}
+.spec li:first-child{border-top:0}
+.spec li:before{content:"\25B8";position:absolute;left:0;color:var(--green-dim);font-size:8px;top:5px}
+.spec li b{color:var(--text);font-weight:600}
+.spec li code{font-family:var(--mono);font-size:9.5px;color:var(--cyan)}
+
+table{width:100%;border-collapse:collapse;border:1px solid var(--line);background:var(--panel);border-radius:3px}
+th{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);text-align:left;padding:10px 12px;background:var(--panel2);border-bottom:1px solid var(--line);font-weight:400}
+td{padding:8px 12px;border-bottom:1px solid var(--line2);font-size:11.2px;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-family:var(--mono);font-size:10.6px;color:var(--mint)}
+th.n{text-align:right}
+td.c{text-align:center;font-family:var(--mono);font-size:10.4px;color:var(--cyan)}
+th.c{text-align:center}
+td.lab{color:var(--text)}
+td small{display:block;color:var(--faint);font-size:9.8px;margin-top:3px;line-height:1.45}
+tr.total td{background:var(--panel2);color:var(--gold);font-weight:600;border-top:1px solid var(--line)}
+tr.total td.n{color:var(--gold)}
+tr.sub td{background:var(--panel3);color:var(--mint);font-size:10.3px;letter-spacing:.06em;text-transform:uppercase}
+tr.sub td.n,tr.sub td.c{color:var(--mint)}
+tr.hard td{background:#140d0d}
+tr.ok td{background:#0c1d14}
+.pos{color:var(--green)} .neg{color:var(--rose)} .amb{color:var(--amber)}
+.mono{font-family:var(--mono);font-size:10.2px;color:var(--cyan)}
+.id{font-family:var(--mono);font-size:10px;color:var(--gold);white-space:nowrap}
+.vc{font-family:var(--mono);font-size:8.6px;letter-spacing:.08em;white-space:nowrap;text-transform:uppercase}
+.vc.v1{color:var(--cyan)} .vc.v2{color:var(--amber)} .vc.v3{color:var(--rose)}
+
+.note{border-left:2px solid var(--green-dim);background:#07140d;padding:11px 15px;margin-top:15px;font-size:10.5px;color:var(--muted);line-height:1.65}
+.note b{color:var(--mint);font-weight:600}
+.note code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+.note.warn{border-left-color:var(--amber)} .note.warn b{color:var(--amber)}
+.note.gold{border-left-color:var(--gold)} .note.gold b{color:var(--gold)}
+.note.rose{border-left-color:var(--rose)} .note.rose b{color:var(--rose)}
+.note.big{border-left-width:3px;font-size:11px;padding:14px 18px}
+
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}
+.two-eq{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+
+.eq{font-family:var(--mono);font-size:11px;color:var(--cyan);background:var(--panel3);border:1px solid var(--line);border-radius:3px;padding:11px 13px;margin:11px 0;overflow-x:auto;line-height:1.85;white-space:pre}
+.eq i{color:var(--mint);font-style:normal}
+.eq span.cm{color:var(--faint)}
+.eq b{color:var(--gold);font-weight:400}
+.eq u{color:var(--rose);text-decoration:none}
+
+.sources{font-size:9px;color:var(--faint);line-height:1.75;border-top:1px solid var(--line);padding-top:16px;margin-top:40px}
+.sources b{color:var(--muted);font-weight:600}
+.authorblock{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;
+  border:1px solid var(--line);border-left:2px solid var(--gold);background:var(--panel);
+  border-radius:3px;padding:18px 22px;margin-top:26px}
+.authorblock .a-k{font-size:7.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.authorblock .a-n{font-family:Georgia,serif;font-size:19px;color:var(--mint);margin-bottom:5px}
+.authorblock .a-d{font-size:11px;color:var(--muted);line-height:1.6}
+.authorblock .a-e{display:inline-block;margin-top:7px;font-size:11px;color:var(--green)}
+.authorblock .a-r{text-align:right}
+@media (max-width:1000px){.authorblock .a-r{text-align:left}}
+.foot{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:20px;padding-top:14px;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.foot .r{color:var(--gold)}
+
+@media (max-width:1100px){
+  .strip,.m4,.m3,.m2,.two,.two-eq,.nav{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr!important}
+  h1.word{font-size:34px}
+  .sheet{padding:0 18px 50px}
+  table{font-size:10px}
+}
+@media print{body{background:#fff} section{break-inside:avoid}}
+</style>
+<body>
+<div class="sheet">
+
+<div class="topbar">
+  <span><span class="dot">&#9679;</span> &nbsp;Detailed Project Report &middot; Volume III &middot; Dossier 09</span>
+  <span class="r">BGH-DPR-03-09 &middot; Rev 1.0 &middot; Confidential</span>
+</div>
+
+<div class="backnav">
+  <a class="home" href="index.html">&larr; Master Index</a>
+  <a href="03-08-tgt-pharma-amr.html">&larr; 03-08 TGT-08 Pharma &amp; AMR</a>
+  <a href="03-04-tgt-dyp-upo.html">03-04 &sect;4.3 In Situ Peroxide</a>
+  <a href="03-07-tgt-triazine-dehalogenase.html">03-07 &sect;4 Proteome Cost</a>
+  <a href="03-00-target-portfolio.html">03-00 &sect;7.1 The GAP</a>
+  <span class="pend">03-10 TGT-10 Nutrients &rarr;</span>
+</div>
+
+<div class="crumb">BHAGIRATH <i>/</i> &#2349;&#2327;&#2368;&#2352;&#2341; <i>/</i> Volume III &mdash; Target Dossiers &middot; The Enzyme Development Core</div>
+<div class="chapno">DOSSIER 03-09 &middot; TGT-09</div>
+<h1 class="word">P450s &amp;<br>Reductase Scaffolds</h1>
+<div class="doctitle">The platform enabler, the only target whose buyer is the rest of the portfolio, and the first dossier in this series whose job is to fill a gap the register declared rather than to find one it did not</div>
+
+<p class="lede">
+<b>The register marked this target's specification allocation <code>GAP</code> and its rate member
+<i>&ldquo;n/a yet&rdquo;</i>, and called it <b>&ldquo;the least assignable target in the portfolio&rdquo;</b>.</b>
+It recorded the buyer gate as <b>internal</b> &mdash; <i>&ldquo;the scaffold library's customer is the rest of the
+portfolio &hellip; its value is realised through other targets, so it is never ranked against them&rdquo;</i>
+&mdash; and charged the 10% <i>&ldquo;here rather than distributed, so its total is visible&rdquo;</i>. Its gating
+question is <b>&ldquo;can redox-partner dependence be removed or made cheap?&rdquo;</b>
+<br><br>
+<span class="hi"><b>Which confirms the hypothesis
+<a href="03-08-tgt-pharma-amr.html"><code>Vol III-08</code></a> &sect;7.2 put in place of the refuted one, and
+confirms it on the target that chapter nominated as the test.</b></span> Four judgments were required of this
+entry &mdash; what kind of buyer, where to charge the spend, what format to declare, and what to ask &mdash; and
+all four were made and recorded. <b>Every number was left blank, and the register said so in its own words.</b>
+<br><br>
+<b>So this dossier's job is to produce them, and &sect;6 produces the one the gating question asks for.</b>
+<span class="hi">Redox-partner dependence should be <i>removed</i> rather than made cheap &mdash; and the reason is
+not the reagent bill, which &sect;5 prices at a few tenths of a rupee per kilolitre either way.
+<b>It is the proteome.</b> A regenerating P450 system is three or four expressed proteins in declared ratio; a
+peroxygenase-converted one is a single protein and a peroxide supply that
+<a href="03-04-tgt-dyp-upo.html"><code>Vol III-04</code></a> &sect;4.3 already costed from Faraday's
+constant.</span>
+<br><br>
+And &sect;3 finds that <code>SPEC-105e</code> &mdash; written <i>for</i> this target, while allocating
+specifications to another &mdash; <b>needs to describe up to four components rather than two.</b> Of the four
+enzyme classes Section E names, <b>one needs no partner, one needs two, and one is not a redox enzyme at
+all.</b>
+</p>
+
+<div class="strip">
+  <div><div class="k">Tier</div><div class="v g">PT-1</div></div>
+  <div><div class="k">Ceiling</div><div class="v gold">10% &middot; platform spend</div></div>
+  <div><div class="k">Buyer</div><div class="v cy">Internal</div></div>
+  <div><div class="k">Allocation</div><div class="v ro">GAP &mdash; declared</div></div>
+  <div><div class="k">Answer</div><div class="v ro">Remove, not cheapen</div></div>
+  <div><div class="k">Raised</div><div class="v ro">7 findings &middot; 8 hard</div></div>
+</div>
+
+<div class="nav">
+  <a href="#s1"><span>1</span>Opening Conditions</a>
+  <a href="#s2"><span>2</span>The Gating Question</a>
+  <a href="#s3"><span>3</span>Not An Enzyme</a>
+  <a href="#s4"><span>4</span>Uncoupling</a>
+  <a href="#s5"><span>5</span>Cofactor Economics</a>
+  <a href="#s6"><span>6</span>Remove Or Cheapen</a>
+  <a href="#s7"><span>7</span>The SDR Half</a>
+  <a href="#s8"><span>8</span>Library &amp; Claims</a>
+  <a href="#s9"><span>9</span>Findings</a>
+  <a href="#s10"><span>10</span>Handover</a>
+</div>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <div class="shead"><span class="num">1</span><h2>Opening Conditions</h2><span class="tag">D1 to D4 &middot; Four Judgments Made, Every Number Blank</span></div>
+
+  <h3 class="sub">1.1 &mdash; D1 &middot; Gates</h3>
+  <table>
+    <tr><th style="width:13%">Gate</th><th class="c" style="width:17%">Status</th><th style="width:19%">Route</th><th>Evidence and dependency</th></tr>
+    <tr class="ok"><td class="lab"><b>Buyer</b></td><td class="c pos"><b>Passes &mdash; internal</b></td><td class="lab">The rest of the portfolio</td><td><b>A fourth buyer category, created for this target and nowhere else.</b> <code>Vol III-00</code> &sect;5.1: <i>&ldquo;the scaffold library's customer is the rest of the portfolio. Its value is realised through other targets, <b>so it is never ranked against them</b>&rdquo;</i>. <span class="hi">Which is the correct treatment and it has one consequence nobody drew: a target that is never ranked against the others also has no mechanism for being found <i>over</i>-funded</span> &mdash; &sect;9.7</td></tr>
+    <tr><td class="lab">Access</td><td class="c amb"><b>Open &mdash; unassessed</b></td><td class="lab">&mdash;</td><td><code>RV-12</code>, <code>RV-14</code>. <b>And this is the target where the <code>Vol II-07</code> provenance question bites hardest</b>, because a <i>library</i> is the broadest possible claim on a provider country's genetic resources</td></tr>
+    <tr class="hard"><td class="lab"><b>Route</b></td><td class="c amb"><b>Open &mdash; RT-2</b></td><td class="lab">Screening on the matrix: helpful, not required</td><td><b><code>Vol III-00</code> &sect;4 defines <code>RT-2</code> as open, with <i>&ldquo;annotation defines the pool and <code>SPEC-153</code>'s provenance and diversity criteria rank it&rdquo;</i>.</b> <span class="hi">For a library target those two criteria pull in opposite directions &mdash; provenance-matching narrows the pool to where the duty is, and a scaffold library's whole value is breadth</span> &mdash; &sect;9.6</td></tr>
+    <tr class="total"><td><b>Tier</b></td><td class="c pos"><b>PT-1</b></td><td colspan="2"><b>Ceiling 10%, derived: <i>&ldquo;platform spend serving several targets. Charged here rather than distributed, so its total is visible.&rdquo;</i></b> <span class="hi">A deliberate accounting choice, correctly reasoned &mdash; and &sect;9.7 finds the statement it is missing: <i>which</i> targets, in what proportion</span></td></tr>
+  </table>
+
+  <h3 class="sub">1.2 &mdash; D2 &middot; The allocation the register marked <code>GAP</code></h3>
+  <table>
+    <tr><th style="width:13%">Spec</th><th style="width:23%">Status as published</th><th class="c" style="width:11%">This dossier</th><th>Note</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-105e</b></td><td class="lab"><b>Created for this target</b> &mdash; the fraction of the relevant cellular fraction, <b>with partner stoichiometry as part of the specification</b></td><td class="c neg"><b>Applied, and found short</b></td><td><b><code>Vol III-00</code> &sect;7.1 found the gap while allocating specifications to <code>TGT-08</code> and wrote the member for the enzyme class it had just failed to place. It has never been applied to the target it was written for.</b> <span class="hi">&sect;3 applies it: <i>&ldquo;enzyme plus reductase&rdquo;</i> covers one of the four classes Section E names, and the third instance recorded at <code>Vol III-02</code> had already asked it to generalise to <i>a declared assembly</i></span> &mdash; &sect;9.1</td></tr>
+    <tr class="hard"><td class="id"><b>SPEC-114</b> family</td><td class="lab"><b><i>&ldquo;n/a yet&rdquo;</i></b> &mdash; <i>&ldquo;scaffold library &mdash; no deployment format&rdquo;</i></td><td class="c amb"><b>Correct, and resolvable</b></td><td><b>A library has no reactor, so no rate member applies &mdash; which is honest rather than defective.</b> <span class="hi">What can be specified now is the <i>handover</i> criterion: what a scaffold must demonstrate before it is released to a deployment target, which is the platform's actual product specification</span> &mdash; &sect;8.3</td></tr>
+    <tr class="hard"><td class="id"><b>SPEC-181</b></td><td class="lab">Declared co-substrate utilisation</td><td class="c neg"><b>Hardest member in the family</b></td><td><b>NAD(P)H is a co-substrate with a utilisation efficiency, a turnover number of its own, a regenerating enzyme and a sacrificial substrate</b> &mdash; <span class="hi">four quantities where the mediator had one and peroxide had one. &sect;4 and &sect;5 produce them</span></td></tr>
+    <tr><td class="id">SPEC-183</td><td class="lab">Per-step capacity margin, for pathway targets</td><td class="c pos"><b>Applies to a partner pair</b></td><td><b><code>Vol III-07</code> &sect;9.2 wrote it for sequential steps; <code>Vol III-08</code> &sect;10.1 predicted it would apply to a partner&ndash;enzyme pair</b>, and &sect;3.2 confirms it &mdash; electron delivery must match turnover or one of the two components idles</td></tr>
+    <tr><td class="id">SPEC-153</td><td class="lab">Provenance and diversity criteria, ranking the pool</td><td class="c neg"><b>Internally opposed here</b></td><td><b>Found wrong for a municipal target at <code>Vol III-01</code> &sect;9.4 and right for a dyehouse target at <code>Vol III-03</code> &sect;7.1.</b> <span class="hi">For a library it is both at once and the register does not say which governs</span></td></tr>
+    <tr class="total"><td class="id"><b>Section D</b> scope line</td><td class="lab"><i>&ldquo;P450 and SDR families &hellip; <b>redox-partner engineering</b>, peroxygenase conversion, cofactor economics&rdquo;</i></td><td class="c neg"><b>Wrong about one of four</b></td><td><b>Nitrile hydratase has no redox partner and performs no redox chemistry.</b> <span class="hi">Second instance of the defect <code>Vol III-06</code> &sect;9.4 found in <code>TGT-06</code>'s scope line &mdash; and the first repeat of a finding class in this series, which argues for adopting that chapter's scaffold declaration rather than extending it</span> &mdash; &sect;9.4</td></tr>
+  </table>
+
+  <h3 class="sub">1.3 &mdash; D3 &middot; Kill-gates, and why a platform's are different</h3>
+  <table>
+    <tr><th style="width:11%">Line</th><th style="width:27%">Kill question</th><th class="c" style="width:11%">By</th><th>Pre-committed consequence</th></tr>
+    <tr class="hard"><td class="id"><b>A</b><br><small>the gating question</small></td><td class="lab"><b>Can a recovered P450 be run at a declared coupling efficiency and a declared cofactor turnover inside the <code>SPEC-139</code> allowance, <i>or</i> converted to peroxide-driven operation?</b></td><td class="c" style="color:var(--rose)"><b>Phase 2 bench</b></td><td><span class="hi"><b>Failure of <i>both</i> routes does not kill the platform &mdash; it removes the P450 from it and leaves the SDR, monooxygenase and hydratase scaffolds standing.</b></span> <b>Which is the structural advantage of a library: it has no single point of failure, and no deployment target's kill-gate depends on all of it</b></td></tr>
+    <tr><td class="id">B</td><td class="lab">Does the library deliver a scaffold that a deployment target accepts under the handover criterion of &sect;8.3?</td><td class="c">Continuous</td><td><b>The only kill-gate that matters commercially, because the internal buyer gate means the customer is a sibling chapter</b> &mdash; and it can be assessed at every handover rather than once</td></tr>
+    <tr class="total"><td class="id">C</td><td class="lab">Is the platform's spend proportionate to the targets it actually serves?</td><td class="c amb"><b>No mechanism</b></td><td><b>Per &sect;1.1, a target never ranked against the others cannot be found over-funded.</b> <span class="hi">Listed as a gate with no instrument, which is the honest way to record it</span></td></tr>
+  </table>
+
+  <div class="note warn">
+    <b>D4 &middot; Phase 1&ndash;3, science risk Moderate &mdash; the widest phase span in the register, and
+    correctly so.</b> <span class="hi">A library is built continuously from the first collection event and consumed
+    by targets at every phase, so a platform's phase is a range by nature rather than a stage.</span>
+    <b>This is the one target where the phase-information problem <code>Vol III-04</code> &sect;9.2 raised cannot
+    arise</b>, because the platform has no downstream to be out of order with &mdash; everything downstream is its
+    customer.
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <div class="shead"><span class="num">2</span><h2>The Gating Question</h2><span class="tag">A Question With An Arithmetic Answer, Asked Correctly</span></div>
+
+  <p class="intro">
+    <b><i>&ldquo;Can redox-partner dependence be removed or made cheap?&rdquo;</i></b> &mdash; a disjunction, with
+    both branches real, and the register asks it of the right component.
+  </p>
+
+  <table>
+    <tr><th style="width:21%">Branch</th><th class="c" style="width:17%">Answer</th><th>Where</th></tr>
+    <tr class="ok"><td class="lab"><b>Made cheap</b></td><td class="c pos"><b>Yes &mdash; &#8377;0.2&ndash;1.0/kL</b></td><td><b>Cofactor regeneration against a sacrificial substrate, with formate decisively better than glucose on chemical-oxygen-demand grounds rather than on price.</b> <span class="hi">&sect;5 costs it, and the cofactor's own turnover requirement comes out at order 10<sup>2</sup>&ndash;10<sup>3</sup> &mdash; two orders <i>below</i> <code>Vol III-03</code>'s mediator requirement, because a cofactor is not destroyed by the chemistry it enables</span></td></tr>
+    <tr class="ok"><td class="lab"><b>Removed</b></td><td class="c pos"><b>Yes &mdash; and this is the answer</b></td><td><b>Peroxygenase conversion drives the catalytic cycle from hydrogen peroxide directly, bypassing the partner and the cofactor entirely.</b> <b>&sect;6 finds the reagent costs comparable and the <i>component count</i> decisive</b></td></tr>
+    <tr class="total"><td colspan="3"><b>So both branches work and the question's framing &mdash; <i>or</i> &mdash; implies a choice on cost, which is not where the choice lies.</b> <span class="hi"><b>A regenerating system is three or four expressed proteins in declared ratio; a converted one is a single protein. <code>Vol III-07</code> &sect;4 established that proteome allocation is a real cost that scales with enzyme count, and it is the only term that separates these two routes.</b></span> <b>The eighth distinct outcome from the drafting rule, and the first where the gating question is answered <i>yes to both</i> and the discriminator is a quantity the question does not mention</b></td></tr>
+  </table>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <div class="shead"><span class="num">3</span><h2>Not An Enzyme</h2><span class="tag">Three Targets Converge On One Chemical Object</span></div>
+
+  <h3 class="sub">3.1 &mdash; The convergence, and what it says about the conversion</h3>
+  <div class="eq">
+<span class="cm">The P450 cycle, by mechanism. Note step 1 &mdash; it is the gate that stops the
+enzyme spending electrons on an empty active site:</span>
+
+  1.  substrate binds, displaces the axial water, shifts the spin state and
+      <b>raises the iron's reduction potential</b>
+  2.  first electron from the partner      &rarr;  ferrous
+  3.  O&#8322; binds                            &rarr;  ferrous-dioxy
+  4.  second electron                      &rarr;  peroxo
+  5.  protonation                          &rarr;  hydroperoxo
+  6.  second protonation, O&ndash;O scission    &rarr;  <b>Compound I</b>  +  H&#8322;O
+  7.  hydrogen abstraction, oxygen rebound &rarr;  product
+
+<u>per turnover: 1 O&#8322;, 2 electrons from NAD(P)H via a partner, 2 protons &mdash; six
+steps and three to four proteins to reach an intermediate that a peroxidase
+reaches from hydrogen peroxide in one.</u>
+  </div>
+
+  <div class="note gold big">
+    <b>Compound I is the same oxo-ferryl porphyrin cation radical
+    <a href="03-04-tgt-dyp-upo.html"><code>Vol III-04</code></a> &sect;3.1 derived for the DyP peroxidases and the
+    unspecific peroxygenases.</b>
+    <br><br>
+    <span class="hi"><b>So three targets converge on one chemical object, and they differ only in how they reach
+    it:</b> <code>TGT-04</code> from hydrogen peroxide in a single step; <code>TGT-08</code>'s haem route the same
+    way, which is why &sect;4 of that dossier found the haem families pay no quenching tax; and
+    <code>TGT-09</code> from molecular oxygen and NAD(P)H in six steps with a partner protein.</span>
+    <br><br>
+    <b>Which states the case for peroxygenase conversion in one sentence: it is the realisation that a P450 can
+    reach its own Compound I by the peroxidase's route.</b> <b>The conversion is not a new chemistry bolted onto a
+    P450 &mdash; it is a shorter path to the intermediate the enzyme already uses.</b>
+    <br><br>
+    <b>And it is the three-way convergence <code>Vol III-08</code> &sect;10.1 flagged, with the common object now
+    named.</b> <span class="hi">The adjacency register proposed across <code>Vol III-04</code> to
+    <code>Vol III-07</code> has no entry for three targets sharing a reactive intermediate &mdash; which is a
+    stronger relation than a shared duty, a shared stream or a shared scaffold, because <b>an engineering advance on
+    Compound I's reactivity or lifetime serves all three at once</b></span> &mdash; &sect;9.7.
+  </div>
+
+  <h3 class="sub">3.2 &mdash; Four classes, four assembly architectures</h3>
+  <table>
+    <tr><th style="width:9%">&nbsp;</th><th style="width:19%">Class</th><th class="c" style="width:13%">Partners</th><th class="c" style="width:13%">Fraction</th><th>Assembly and consequence</th></tr>
+    <tr class="hard"><td class="id">S1</td><td class="lab"><b>Cytochrome P450</b><br><small>EC 1.14.14.1</small></td><td class="c neg"><b>One or two</b></td><td class="c amb">Soluble or membrane-associated</td><td><b>Haem&ndash;thiolate. Electron delivery is by a single diflavin reductase, or by a ferredoxin plus a ferredoxin reductase, or by a reductase fused to the catalytic domain &mdash; three architectures within one EC number.</b> <span class="hi">A fused, self-sufficient form satisfies <code>SPEC-105e</code>'s partner-stoichiometry requirement not by measuring a ratio but by making it structurally 1:1</span> &mdash; which is the cleanest way a specification can be met, and a composition claim</td></tr>
+    <tr class="ok"><td class="id">S2</td><td class="lab"><b>SDR superfamily</b></td><td class="c pos"><b>None</b></td><td class="c pos">Soluble</td><td><b>Rossmann fold, no metal, a catalytic tyrosine&ndash;lysine&ndash;serine arrangement, and NAD(P)(H) bound directly.</b> <span class="hi">The simplest architecture in the entire portfolio &mdash; and &sect;7 finds it is a candidate <i>supplier</i> of the cofactor the P450 consumes</span></td></tr>
+    <tr class="hard"><td class="id">S3</td><td class="lab"><b>Alkane monooxygenase</b><br><small>EC 1.14.15.3</small></td><td class="c neg"><b>Two</b></td><td class="c neg"><b>Integral membrane</b></td><td><b>Non-haem di-iron, integral to the membrane, with electrons arriving through a rubredoxin and a rubredoxin reductase.</b> <span class="hi">So <code>SPEC-105d</code>'s <i>&ldquo;percentage of total soluble protein&rdquo;</i> does not merely mismeasure this enzyme &mdash; the enzyme is not in that fraction at all, which is the defect <code>SPEC-105e</code> was written to fix, in its most literal form</span></td></tr>
+    <tr class="hard"><td class="id">S4</td><td class="lab"><b>Nitrile hydratase</b><br><small>EC 4.2.1.84</small></td><td class="c pos"><b>None in catalysis</b></td><td class="c">Soluble</td><td><b>A lyase, not an oxidoreductase &mdash; it hydrates a nitrile to an amide and performs no redox chemistry.</b> Its metal centre carries post-translationally modified cysteine ligands and <b>requires a dedicated activator protein for metal incorporation</b>. <span class="hi">So it needs no cofactor and no redox partner, and it needs a second protein to exist in active form &mdash; an assembly requirement <code>SPEC-105e</code>'s wording does not contemplate</span></td></tr>
+    <tr class="total"><td colspan="5"><b>Partner count of nought, one or two; soluble or membrane; cofactor-dependent or not; and one class that needs a chaperone to be active at all.</b> <span class="hi"><b><code>SPEC-105e</code> says <i>&ldquo;enzyme plus reductase&rdquo;</i> and <i>&ldquo;the fraction of the relevant cellular fraction&rdquo;</i>. Both are right and neither reaches a two-partner system or an activator protein</b> &mdash; and the third instance recorded against this member had already asked it to generalise from a pair to <i>a declared assembly</i></span> &mdash; &sect;9.1</td></tr>
+  </table>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <div class="shead"><span class="num">4</span><h2>Uncoupling</h2><span class="tag">The Number The Register Left Blank, And Why It Is The Engineerable One</span></div>
+
+  <div class="eq">
+<span class="cm">The cycle of section 3.1 can short-circuit at three points, each wasting a
+different number of electrons and returning the enzyme to ferric:</span>
+
+  <b>autoxidation shunt</b>   ferrous-dioxy decays, releases superoxide     <b>1 e&#8315; lost</b>
+  <b>peroxide shunt</b>       hydroperoxo releases H&#8322;O&#8322;                    <b>2 e&#8315; lost</b>
+  <b>oxidase shunt</b>        Compound I reduced to water, substrate
+                      untouched                                   <b>4 e&#8315; lost</b>
+
+  <b>NAD(P)H consumed per product  =  1 / coupling efficiency</b>
+
+<u>&rarr; a P450 can consume its cofactor and deliver nothing. For a non-native
+   substrate the coupling efficiency is frequently a few per cent, which
+   is the quantity "cofactor economics" turns on and the one nothing in
+   this register names.</u>
+  </div>
+
+  <h3 class="sub">4.1 &mdash; Which completes <code>SPEC-181</code>, and splits it in two</h3>
+  <table>
+    <tr><th style="width:17%">Member</th><th style="width:21%">Requirement, now quantified</th><th class="c" style="width:15%">Kind</th><th>Where set</th></tr>
+    <tr><td class="lab">Mediator turnover<br><small><code>TGT-03</code></small></td><td class="lab"><b>Order 10<sup>3</sup>&ndash;10<sup>4</sup></b></td><td class="c neg"><b>A constraint</b></td><td><b>Bounded by chemistry.</b> <code>Vol III-03</code> &sect;4: a radical strong enough to oxidise a difficult substrate is strong enough to attack its own structure, <b>so potential and stability pull against each other and the programme cannot engineer past it</b></td></tr>
+    <tr><td class="lab">Peroxide utilisation<br><small><code>TGT-04</code></small></td><td class="lab"><b>&eta; &gt; 0.8</b></td><td class="c neg"><b>A constraint</b></td><td><b>Set by the matrix</b> &mdash; catalase and iron in the effluent, per <code>Vol III-04</code> &sect;4.2. <b>The programme can change the supply route and not the losses</b></td></tr>
+    <tr class="ok"><td class="lab"><b>Coupling efficiency</b><br><small><code>TGT-09</code></small></td><td class="lab"><b>The reciprocal of the cofactor bill</b></td><td class="c pos"><b>A property</b></td><td><span class="hi"><b>Set by active-site geometry and substrate fit &mdash; which is exactly what protein engineering does.</b></span> <b>The only member of this family the programme can improve rather than design around</b></td></tr>
+    <tr class="total"><td colspan="4"><b>So the family <code>Vol III-04</code> &sect;9.1 created, <code>Vol III-05</code> &sect;6.1 tested and <code>Vol III-08</code> &sect;4.1 found taxed is now complete &mdash; and it divides into constraints to be designed around and properties to be engineered.</b> <span class="hi">That distinction belongs in the member itself: <b>a declared co-substrate efficiency should state whether it is improvable, because a constraint sets the architecture and a property sets the work programme</b></span></td></tr>
+  </table>
+
+  <h3 class="sub">4.2 &mdash; And the principal failure mode is the conversion route</h3>
+  <div class="note rose big">
+    <b>The peroxide shunt is uncoupling: the hydroperoxo intermediate releases hydrogen peroxide and the enzyme
+    returns to ferric having spent two electrons for nothing.</b>
+    <br><br>
+    <span class="hi"><b>Peroxygenase conversion supplies hydrogen peroxide and runs that same step backwards.</b>
+    The engineering target for the conversion is the shunt that is, in a native P450, the principal thing going
+    wrong.</span>
+    <br><br>
+    <b>Which is worth stating plainly because it changes what the engineering is <i>for</i>.</b> A programme aimed
+    at raising coupling efficiency is suppressing the peroxide shunt. A programme aimed at conversion is
+    <i>promoting</i> it and then supplying the peroxide. <b>The two objectives are opposite, they act on the same
+    structural feature, and a single variant cannot serve both</b> &mdash; so the library must declare which of the
+    two it is building toward for any given scaffold, and &sect;6 recommends which.
+    <br><br>
+    <b>And one more specification reaches this target without being routed to it.</b>
+    <code>SPEC-182</code> &mdash; raised at <code>Vol III-05</code> &sect;9.7 for the one-electron chromate fork,
+    and found not to bind on <code>TGT-07</code> because that target is hydrolytic &mdash; <b>binds here:
+    autoxidation and the peroxide shunt release superoxide and hydrogen peroxide, so a declared coupling efficiency
+    is a reactive-oxygen declaration as well as an economic one.</b> <span class="hi">Which is the second target
+    that member applies to and the second time it was not routed there &mdash; the argument for adopting it as a
+    general rule rather than a per-target addition</span>.
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <div class="shead"><span class="num">5</span><h2>Cofactor Economics</h2><span class="tag">Costed &mdash; And The Discriminator Is Not Price</span></div>
+
+  <div class="eq">
+<span class="cm">Basis: the hard pharmaceutical analytes of M5 at 4.92 &micro;mol/L, from Vol III-08
+section 4.1 &mdash; TGT-08 being one of this platform's internal customers.
+One monooxygenation consumes one NAD(P)H at perfect coupling:</span>
+
+  coupling 100%   &rarr;    4.92 &micro;mol/L NAD(P)H
+  coupling  50%   &rarr;    9.8
+  coupling  10%   &rarr;   49.2
+  coupling   2%   &rarr;  246
+
+<span class="cm">Sacrificial substrate, 1:1 with the cofactor cycle:</span>
+
+                     at 10% coupling        at 2% coupling
+  sodium formate     3.3 mg/L  &#8377;0.20/kL    16.7 mg/L  &#8377;1.00/kL
+                     <b>+0.8 mg/L COD</b>          <b>+3.9 mg/L COD</b>
+  glucose            8.9 mg/L  &#8377;0.27/kL    44.3 mg/L  &#8377;1.33/kL
+                     <b>+9.5 mg/L COD</b>          <b>+47 mg/L COD</b>
+
+<span class="cm">And the cofactor itself, as a catalyst with a turnover number of its own:</span>
+
+  TTN 10&sup3;  &rarr;  &#8377;0.011/kL      TTN 10&sup2;  &rarr;  &#8377;0.11/kL
+  TTN 10   &rarr;  &#8377;1.1/kL        stoichiometric  &rarr;  <b>&#8377;11/kL</b>
+  </div>
+
+  <div class="note rose big">
+    <b>Three results, and the first two are the answer to <i>&ldquo;made cheap&rdquo;</i>.</b>
+    <br><br>
+    <b>One. The cofactor turnover requirement is of order 10<sup>2</sup></b> to stay inside a tenth of the
+    <code>SPEC-139</code> allowance, and <b>stoichiometric use is excluded by an order of magnitude</b>.
+    <span class="hi">Which makes it the <i>easiest</i> of <code>SPEC-181</code>'s three members &mdash; two orders
+    below <code>Vol III-03</code>'s mediator requirement &mdash; for a clean mechanistic reason: <b>a cofactor is
+    not consumed by the chemistry it enables, only by hydrolysis and oxidation, where a mediator carries the
+    reactive radical itself.</b></span>
+    <br><br>
+    <b>Two. Formate and glucose differ by a factor of 1.4 in price and a factor of twelve in chemical oxygen
+    demand.</b> <b>At 2% coupling glucose adds 47 mg/L of COD against M5's own 120 mg/L</b> &mdash; a 39% increase
+    in the load the next stage must carry, <b>which is handed to <code>TGT-01</code></b>. Formate adds under four.
+    <span class="hi"><b>So the sacrificial-substrate choice is a COD decision and not a price decision, and
+    &ldquo;cofactor economics&rdquo; turns out to be about handing a problem to another target rather than about
+    money.</b></span> <b>Precisely the cross-target consequence the adjacency register was proposed for, and the
+    first instance where a platform decision loads a deployment target</b>.
+    <br><br>
+    <b>Three. None of it is expensive.</b> At any plausible coupling efficiency the regenerating route costs
+    <b>&#8377;0.2 to &#8377;2.1 per kilolitre in reagents</b> against a &#8377;4&ndash;9 allowance.
+    <span class="hi">So the gating question's <i>&ldquo;or made cheap&rdquo;</i> branch succeeds on cost &mdash;
+    and &sect;6 finds that cost is not what separates the two branches.</span>
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <div class="shead"><span class="num">6</span><h2>Remove Or Cheapen</h2><span class="tag">Both Work &middot; The Discriminator Is The Proteome</span></div>
+
+  <table>
+    <tr><th style="width:21%">Term</th><th class="c" style="width:21%">Regenerate</th><th class="c" style="width:21%">Convert</th><th>Assessment</th></tr>
+    <tr class="hard"><td class="lab"><b>Expressed proteins</b></td><td class="c neg"><b>Three or four</b><br><small>P450 + partner(s) + regenerating enzyme</small></td><td class="c pos"><b>One</b></td><td><span class="hi"><b>The whole decision.</b></span> <b><code>Vol III-07</code> &sect;4 established that proteome allocation is a real cost which scales with enzyme count and which no specification prices, and <code>SPEC-183</code> requires a declared capacity margin per component</b> &mdash; so three or four components means three or four ratios to hold under a single expression budget</td></tr>
+    <tr><td class="lab">Reagent cost</td><td class="c amb">&#8377;0.2&ndash;2.1/kL</td><td class="c amb">&#8377;0.6&ndash;1.0/kL</td><td><b>Comparable, and &sect;5 shows the regenerating route can be the cheaper of the two.</b> <span class="hi">The branch the gating question's framing implies would decide it does not decide it</span></td></tr>
+    <tr class="ok"><td class="lab"><b>COD handed downstream</b></td><td class="c neg"><b>Up to 47 mg/L</b></td><td class="c pos"><b>None</b></td><td>&sect;5. <b>The converted route consumes peroxide and water and adds no organic load at all</b></td></tr>
+    <tr><td class="lab">Oxidant supply</td><td class="c pos">Ambient O<sub>2</sub></td><td class="c amb">In&nbsp;situ H<sub>2</sub>O<sub>2</sub></td><td><b>The one term favouring regeneration</b> &mdash; oxygen is free and a cathode is capital, per <code>Vol III-04</code> &sect;4.4's chloride and membrane problems</td></tr>
+    <tr><td class="lab">Inherited problem</td><td class="c neg">Uncoupling, which is unsolved</td><td class="c amb"><b>Compound III inactivation, which is analysed</b></td><td><b>A converted P450 inherits <code>Vol III-04</code> &sect;5's suicide pathway entire &mdash; the peroxide-to-substrate <i>ratio</i> dependence, the outlet-first bed failure and the staged-dosing answer.</b> <span class="hi">Which is an advantage: it imports a characterised problem with a designed solution in place of an open one</span></td></tr>
+    <tr class="total"><td><b>Verdict</b></td><td class="c neg"><b>Viable</b></td><td class="c pos"><b>Recommended</b></td><td><b>Remove, do not cheapen &mdash; and the reason is the proteome, the chemical oxygen demand and an inherited solution, not the reagent bill.</b> <b>The register asked the right question and the discriminator is a quantity the question does not mention</b></td></tr>
+  </table>
+
+  <h3 class="sub">6.1 &mdash; Which resolves a finding raised five dossiers ago</h3>
+  <div class="note gold big">
+    <b><a href="03-04-tgt-dyp-upo.html"><code>Vol III-04</code></a> &sect;9.5 found that <code>TGT-04B</code> and
+    this target address one chemistry from opposite directions, declared their ceilings non-additive, and required
+    this target to state <i>what a converted P450 reaches that a native peroxygenase cannot</i>. It noted a real
+    answer existed and that the register did not state it.</b>
+    <br><br>
+    <b>Stated: substrate range and regioselectivity.</b> <span class="hi">The P450 superfamily has been diversified
+    by natural selection across a far larger sequence space, against a far wider range of substrates, than the
+    peroxygenase families have. <b>So a converted P450 is a peroxygenase's simplicity with a P450's substrate
+    range</b> &mdash; which is a distinct product and not a duplicate one.</span>
+    <br><br>
+    <b>And the resolution holds in both outcomes, for opposite reasons.</b>
+    <b>If the conversion succeeds</b>, the two targets <i>partition</i> the duty &mdash; <code>TGT-04B</code>
+    covers what native peroxygenases reach, this platform covers the remainder at the cost of a conversion.
+    <b>If it fails</b>, this target's P450 line collapses to the four-component system &sect;6 has just rejected on
+    proteome grounds, and <code>TGT-04B</code> covers the whole duty alone.
+    <span class="hi"><b>In neither case do the ceilings add &mdash; which is what that finding asserted, now with
+    a mechanism under it rather than a suspicion.</b></span>
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <div class="shead"><span class="num">7</span><h2>The SDR Half</h2><span class="tag">Partners Or Competitors, Depending Which Way Each Is Run</span></div>
+
+  <div class="note gold big">
+    <b>An SDR is the simplest architecture in the portfolio &mdash; a Rossmann fold, no metal, no partner, the
+    cofactor bound directly &mdash; and its <i>direction</i> is set by the ratio of oxidised to reduced
+    cofactor.</b>
+    <br><br>
+    <span class="hi"><b>Run as an oxidase it <i>generates</i> NAD(P)H. Run as a reductase it consumes it.</b></span>
+    <br><br>
+    <b>So the library's second family is a candidate regenerating enzyme for its first &mdash; and if the substrate
+    it oxidises is already in the effluent, the sacrificial substrate costs nothing and adds no chemical oxygen
+    demand, because <i>it is the pollutant</i>.</b> <b>That removes &sect;5's entire COD penalty and the whole of its
+    reagent bill in one move</b>, and it is the only route in this dossier that improves the regenerating branch
+    rather than replacing it.
+    <br><br>
+    <b>Three conditions, stated honestly, and all three are measurable:</b> the SDR must accept a substrate the
+    matrix actually contains; the two enzymes' cofactor preferences and redox potentials must be compatible; and
+    the coupled fluxes must balance, <b>or the pair stalls in one direction or the other</b>.
+    <br><br>
+    <b>And run the wrong way the same pair competes.</b> <span class="hi">Two reductases drawing on one cofactor
+    pool are rivals, not partners &mdash; so <b>this pair is a partnership or a competition depending on the
+    direction each is operated, and Section E bundles them in one row without saying which</b>.</span>
+  </div>
+
+  <h3 class="sub">7.1 &mdash; A third kind of relation between two enzymes</h3>
+  <table>
+    <tr><th style="width:21%">Relation</th><th style="width:21%">Where established</th><th>What the capacity margin means</th></tr>
+    <tr><td class="lab"><b>Sequential</b></td><td class="c"><code>Vol III-07</code> &sect;4 &mdash; <code>SPEC-183</code></td><td>One enzyme's product is the next one's substrate. <b>The margin holds an intermediate below a threshold</b></td></tr>
+    <tr><td class="lab"><b>Partner</b></td><td class="c">&sect;3.2, predicted by <code>Vol III-08</code> &sect;10.1</td><td>One enzyme delivers electrons to another. <b>The margin matches delivery to turnover, or one component idles while the other autoxidises</b></td></tr>
+    <tr class="hard"><td class="lab"><b>Shared resource</b></td><td class="c" style="color:var(--rose)"><b>This section</b></td><td><b>Two enzymes draw on one cofactor pool, and the sign of their interaction depends on the direction each is run.</b> <span class="hi">The margin is on the <i>pool</i> rather than on either enzyme, and the relation can be positive or negative for the same two proteins</span></td></tr>
+    <tr class="total"><td colspan="3"><b>So the declaration proposed across four dossiers &mdash; adjacency, mechanism class, scaffold, unit &mdash; needs a <i>relation</i> column with three values, not merely a list of which targets touch which.</b> <b>And <code>SPEC-183</code>'s capacity margin, written for the first of the three, applies to all of them with a different object in each case</b></td></tr>
+  </table>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <div class="shead"><span class="num">8</span><h2>Library and Claims</h2><span class="tag">D7 to D11 &middot; What A Platform Delivers, And When</span></div>
+
+  <h3 class="sub">8.1 &mdash; Discovery, and the criterion that opposes itself</h3>
+  <div class="note rose big">
+    <b><code>Vol III-00</code> &sect;4 defines this target's route as <code>RT-2</code>, open, with
+    <i>&ldquo;annotation defines the pool and <code>SPEC-153</code>'s provenance and diversity criteria rank
+    it&rdquo;</i>.</b>
+    <br><br>
+    <span class="hi"><b>For a library those two criteria pull in opposite directions.</b> Provenance-matching ranks
+    a candidate by how closely its source resembles the duty's matrix &mdash; which is right for a deployment
+    target and narrows the pool. <b>A scaffold library's entire value is breadth: the sequences worth having are
+    the ones no current target's provenance would have selected.</b></span>
+    <br><br>
+    <b>The criterion was found wrong for a municipal target at
+    <a href="03-01-tgt-hydrolases-bod-cod.html"><code>Vol III-01</code></a> &sect;9.4 and right for a dyehouse
+    target at <a href="03-03-tgt-laccase-mediator.html"><code>Vol III-03</code></a> &sect;7.1.</b> <b>Here it is
+    both at once and the register does not say which governs</b> &mdash; so the platform would be built by ranking
+    diversity on a provenance scale. &sect;9.6.
+    <br><br>
+    <b>The fix is small and the consequence is not:</b> <span class="hi">a library target declares <b>diversity</b>
+    as its ranking criterion and <b>provenance</b> as a recorded attribute rather than a rank &mdash; so that a
+    scaffold can be handed to a deployment target whose provenance criterion then applies at handover, where it
+    belongs.</span>
+  </div>
+
+  <h3 class="sub">8.2 &mdash; Evidence</h3>
+  <table>
+    <tr><th style="width:17%">Instrument</th><th class="c" style="width:15%">Applicable?</th><th>Note</th></tr>
+    <tr class="hard"><td class="lab"><b>Partner recovery</b><br><small><code>AQ-11</code></small></td><td class="c amb"><b>Desirable, substitutable</b></td><td><b>A bacterial P450 and its reductase are frequently not adjacent in the genome, so recovering the catalytic gene does not recover a working system</b> &mdash; the problem <code>Vol III-07</code> &sect;6.1 found for the triazine operon, in a milder form. <span class="hi"><b>Milder because a P450 will often accept a heterologous reductase, where a pathway requires every step.</b> So <code>AQ-11</code> is load-bearing here for a sixth time and is not a route gate &mdash; which is worth recording precisely, because a sixth commitment that can tolerate failure is different from a fifth that cannot</span></td></tr>
+    <tr class="ok"><td class="lab">Annotation and motif filtering</td><td class="c pos"><b>Strong</b></td><td><b>All four families carry recognisable signatures &mdash; the haem-thiolate cysteine, the Rossmann motif, the di-iron carboxylate cluster, the modified-cysteine metal site.</b> <code>Vol II-04</code>'s filter does real work on each, <b>and the four signatures are mutually exclusive, so the pool partitions cleanly into the four classes</b></td></tr>
+    <tr><td class="lab">Expression screening</td><td class="c neg"><b>The real bottleneck</b></td><td><b>&sect;3.2: a membrane enzyme, a two-partner system and an activator-dependent metal centre each fail in a standard soluble-expression screen for a different reason.</b> <span class="hi">So the library's throughput is limited by expression format and not by sequence recovery, which is the opposite of every deployment target assessed</span> &mdash; and it is <span class="pend-ref">Vol V-02</span>'s problem rather than Volume II's</td></tr>
+    <tr class="total"><td>Functional screening</td><td class="c amb">Per class, not per library</td><td><b>Four chemistries means four readouts</b> &mdash; a monooxygenation, a cofactor-coupled carbonyl reduction, an alkane oxidation and a nitrile hydration share no assay. <b>Which is the honest reason this target's <code>RT-2</code> rating says screening is <i>helpful</i> rather than required</b></td></tr>
+  </table>
+
+  <h3 class="sub">8.3 &mdash; The handover criterion the register marked <i>&ldquo;n/a yet&rdquo;</i></h3>
+  <div class="note gold big">
+    <b>A library has no reactor, so no rate member applies and the register was right to say so. What it can be
+    specified on is its product &mdash; and a platform's product is a scaffold released to a deployment
+    target.</b>
+    <br><br>
+    <b>So the handover criterion, stated as five declarations rather than a number:</b>
+    <span class="hi"><b>the assembly</b> (every protein component, its cellular fraction, its stoichiometry to the
+    catalytic subunit, and any activator required for the active form &mdash; &sect;3.2);
+    <b>the catalytic efficiency against a declared substrate</b>, per <code>Vol III-06</code> &sect;9.1's analyte
+    rule; <b>the gating property</b>, per <code>SPEC-180</code> as <code>Vol III-06</code> &sect;9.5 generalised it;
+    <b>the co-substrate efficiency and whether it is a constraint or a property</b>, per &sect;4.1; and
+    <b>the expression format that produced the active enzyme</b>, since &sect;8.2 finds that is the
+    bottleneck.</span>
+    <br><br>
+    <b>Which is a specification the platform can be held to from Phase 1, and the only one it needs.</b>
+    <span class="hi">Note what it is not: it contains no rate, no cost, no envelope and no yield &mdash; because
+    those are properties of a deployment, and the platform does not deploy. <b>Every one of them becomes the
+    receiving target's responsibility at the moment of handover, which is exactly what an internal buyer gate
+    means.</b></span>
+  </div>
+
+  <h3 class="sub">8.4 &mdash; Claims, and the one the architecture suggests</h3>
+  <table>
+    <tr><th style="width:21%">Claim type</th><th class="c" style="width:15%">Availability</th><th>Assessment</th></tr>
+    <tr class="ok"><td class="lab"><b>Composition &mdash; a self-sufficient fusion</b></td><td class="c pos"><b>Strong</b></td><td><b>&sect;3.2: fusing the reductase to the catalytic domain makes the partner stoichiometry structurally 1:1.</b> <span class="hi">Which satisfies <code>SPEC-105e</code> by construction rather than by measurement, removes one of the three or four proteins &sect;6 counted against the regenerating route, and is a composition of matter</span></td></tr>
+    <tr class="ok"><td class="lab"><b>Composition &mdash; a converted peroxygenase</b></td><td class="c pos"><b>Strong, and the recommended one</b></td><td><b>&sect;6's verdict, and &sect;6.1's distinction from <code>TGT-04B</code>: a peroxygenase's simplicity with a P450's substrate range.</b> <b>And &sect;4.2 names the structural feature the claim sits on</b> &mdash; promotion of the peroxide shunt, which is the opposite of what a coupling-efficiency programme does to the same feature</td></tr>
+    <tr><td class="lab">The library itself</td><td class="c amb"><b>Not a claim</b></td><td><b>A collection of recovered natural sequences is not an invention</b>, and <code>Vol II-07</code>'s benefit-sharing framework governs it as a genetic resource. <span class="hi">So the platform's protectable output is what it <i>makes</i> from the library and never the library &mdash; which is a reason to keep the handover criterion of &sect;8.3 tight, since a scaffold handed over unengineered carries no position with it</span></td></tr>
+    <tr class="total"><td><b>Process &mdash; the expression formats</b></td><td class="c amb">Moderate, and portfolio-wide</td><td><b>&sect;8.2 makes expression the bottleneck, and a format that reliably produces an active membrane monooxygenase or an activator-dependent metal centre is a real position</b> &mdash; <b>and one that serves every metalloenzyme in the portfolio, not only this target</b>. <span class="pend-ref">Vol V-02</span></td></tr>
+  </table>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+  <div class="shead"><span class="num">9</span><h2>Findings Raised By This Dossier</h2><span class="tag">Seven &middot; Eight Hard Additions &middot; The Lowest Count In The Volume</span></div>
+
+  <p class="intro">
+    <b>Eight hard additions against the fourteen and fifteen of two dossiers ago, and that is the result.</b>
+    <span class="hi">The register marked this target's allocation <code>GAP</code> and its rate member
+    <i>&ldquo;n/a yet&rdquo;</i>, so most of this chapter is a deliverable the register asked for rather than a
+    defect it concealed. <b>A gap that has been declared is not a defect; it is a work item</b></span> &mdash;
+    &sect;10.2.
+  </p>
+
+  <h3 class="sub">9.1 &mdash; Finding 1 &middot; <code>SPEC-105e</code> applied to the target it was written for</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-105e</b><br><small>generalised</small></td><td class="lab"><b>The member specifies a <i>declared assembly</i>: every protein component, its cellular fraction, its stoichiometry relative to the catalytic subunit, and any activator required for the active form &mdash; with the metric stated as active, assembled enzyme by active-site titration</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;3.2. <b><code>SPEC-105e</code> says <i>&ldquo;enzyme plus reductase&rdquo;</i>, and of the four classes Section E names here: the SDR needs no partner, the P450 needs one or two depending on architecture, <b>the alkane monooxygenase needs two and is integral to the membrane</b>, and <b>the nitrile hydratase needs an activator protein to exist in active form</b>.</b> <span class="hi">The third instance recorded against this member had already asked it to generalise from a pair to an assembly. <b>And the metric closes the holo-versus-apo chain: fourth family after <code>SPEC-106c</code>'s object, <code>SPEC-105c</code>'s haem occupancy and <code>SPEC-105g</code>'s metal loading.</b></span></td></tr>
+    <tr class="total"><td class="id"><b>SPEC-183</b><br><small>three relation kinds</small></td><td class="lab"><b>The capacity margin is declared for three kinds of inter-enzyme relation &mdash; sequential, partner and shared-resource &mdash; with the object of the margin stated in each case</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;7.1. <b>Written at <code>Vol III-07</code> &sect;9.2 for sequential steps, where the margin holds an intermediate below a threshold; predicted at <code>Vol III-08</code> &sect;10.1 to apply to a partner pair, where it matches electron delivery to turnover.</b> <span class="hi">&sect;7 finds a third: two enzymes drawing on one cofactor pool, <b>where the margin is on the pool rather than on either enzyme and the sign of the interaction depends on the direction each is run</b></span></td></tr>
+  </table>
+
+  <h3 class="sub">9.2 &mdash; Finding 2 &middot; <code>SPEC-181</code> completed, and divided</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-181</b><br><small>cofactor member</small></td><td class="lab"><b>The cofactor member is stated: coupling efficiency declared; cofactor total turnover of order 10<sup>2</sup> minimum, stoichiometric use excluded; sacrificial substrate declared with its COD contribution. <b>And each member of the family states whether its efficiency is a constraint to design around or a property to be engineered.</b></b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;4 and &sect;5. <b>The three members now have numbers &mdash; mediator turnover of order 10<sup>3</sup>&ndash;10<sup>4</sup>, peroxide utilisation above 0.8, cofactor turnover of order 10<sup>2</sup> &mdash; and the cofactor is the easiest of the three because <i>it is not consumed by the chemistry it enables</i>, only by hydrolysis and oxidation.</b> <span class="hi">And the division matters more than the numbers: <b>mediator turnover is bounded by the potential&ndash;stability conflict, peroxide utilisation is set by the matrix's catalase and iron, and coupling efficiency is set by active-site geometry &mdash; the only member the programme can improve rather than design around</b>. A constraint sets the architecture; a property sets the work programme.</span></td></tr>
+  </table>
+
+  <h3 class="sub">9.3 &mdash; Finding 3 &middot; The gating question answered, and a platform decision that loads a deployment target</h3>
+  <table>
+    <tr><th style="width:12%">Item</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>Architecture</b><br><small>Section E, recorded answer</small></td><td class="lab"><b>Redox-partner dependence is <i>removed</i> by peroxygenase conversion rather than made cheap by regeneration, and the reason is recorded: proteome, chemical oxygen demand and an inherited solution &mdash; not reagent cost</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;6. <b>Both branches of the question succeed on cost: &#8377;0.2&ndash;2.1/kL regenerating against &#8377;0.6&ndash;1.0/kL converted, within a &#8377;4&ndash;9 allowance.</b> <span class="hi">The discriminator is <b>three or four expressed proteins in declared ratio against one</b> &mdash; a cost <code>Vol III-07</code> &sect;4 established and no specification prices &mdash; plus up to 47 mg/L of COD handed downstream, against none. <b>And the converted route inherits <code>Vol III-04</code> &sect;5's Compound III inactivation, which is a characterised problem with a designed answer, in place of uncoupling, which is open.</b></span> <b>The register asked the right question and the answer turns on a quantity the question does not mention</b></td></tr>
+    <tr class="total"><td class="id"><b>Adjacency</b><br><small>platform&rarr;target load</small></td><td class="lab"><b>A platform decision that imposes a load on a deployment target is recorded in the adjacency register as a directed relation</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;5. <b>Glucose as the sacrificial substrate adds up to 47 mg/L of COD against M5's own 120 mg/L &mdash; a 39% increase in the load the next stage carries, handed to <code>TGT-01</code>.</b> <span class="hi">So <i>&ldquo;cofactor economics&rdquo;</i> resolves into a decision about which target absorbs a problem rather than about money &mdash; <b>the first instance in the series of a platform choice loading a deployment target, and the directed case the adjacency register's undirected list cannot hold</b></span></td></tr>
+  </table>
+
+  <h3 class="sub">9.4 &mdash; Finding 4 &middot; The scope line, wrong about one of four &mdash; for the second time</h3>
+  <table>
+    <tr><th style="width:12%">Item</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>Section D</b><br><small>correction &middot; and adoption</small></td><td class="lab"><b>The scope line's <i>&ldquo;redox-partner engineering&rdquo;</i> is corrected to cover three of its four named classes, and <code>Vol III-06</code> &sect;9.4's scaffold declaration is <b>adopted</b> rather than extended a second time</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;3.2. <b>Nitrile hydratase has no redox partner and performs no redox chemistry &mdash; it hydrates a nitrile to an amide, and EC 4.2.1.84 places it among the lyases.</b> <span class="hi"><b>Second instance of the defect <code>Vol III-06</code> &sect;9.4 found in <code>TGT-06</code>'s scope line, which asserted a binuclear metal centre that one of its three named enzymes does not have. <b>The first repeat of a finding class in this series</b></span> &mdash; and a repeat is the point at which a proposed declaration should be adopted instead of being proposed again</b></td></tr>
+  </table>
+
+  <h3 class="sub">9.5 &mdash; Finding 5 &middot; <code>SPEC-182</code> reaches a second target without being routed to it</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="total"><td class="id"><b>SPEC-182</b><br><small>general adoption</small></td><td class="lab"><b>The declared electron-coupling member is adopted as a general rule for every target whose electron transfer can release reactive oxygen, not as a per-target addition</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;4.2. <b>Raised at <code>Vol III-05</code> &sect;9.7 for the one-electron chromate fork and its Cr(V) intermediate; found not to bind on <code>TGT-07</code> because that target is hydrolytic throughout.</b> <span class="hi"><b>It binds here: autoxidation releases superoxide and the peroxide shunt releases hydrogen peroxide, so a declared coupling efficiency is a reactive-oxygen declaration as well as an economic one</b> &mdash; and nothing routed it to this target.</span> <b>Second target, second failure to route, which is the argument for a general rule</b></td></tr>
+  </table>
+
+  <h3 class="sub">9.6 &mdash; Finding 6 &middot; A ranking criterion that opposes itself on a library</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-153</b><br><small>library scope</small></td><td class="lab"><b>A library target ranks its pool on <i>diversity</i>, with provenance recorded as an attribute rather than applied as a rank &mdash; and the provenance criterion applies at handover, where the receiving target's duty is known</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;8.1. <b><code>Vol III-00</code> &sect;4 ranks this target's <code>RT-2</code> pool on <i>&ldquo;provenance <b>and</b> diversity criteria&rdquo;</i>, and for a scaffold library those pull in opposite directions</b> &mdash; provenance-matching narrows to where a current duty is, and <span class="hi">a library's value is precisely the sequences no current target's provenance would have selected</span>. <b>The criterion was found wrong for a municipal target at <code>Vol III-01</code> &sect;9.4 and right for a dyehouse target at <code>Vol III-03</code> &sect;7.1; here it is both at once, so the platform would be built by ranking diversity on a provenance scale</b></td></tr>
+  </table>
+
+  <h3 class="sub">9.7 &mdash; Finding 7 &middot; What an internal buyer gate cannot do, and a relation the register cannot hold</h3>
+  <table>
+    <tr><th style="width:12%">Item</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>Service declaration</b><br><small><code>Vol III-00</code> &sect;6.1</small></td><td class="lab"><b>The platform declares which targets it serves and in what proportion, and carries a periodic proportionality review in place of a ranking</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;1.1. <b>The accounting choice is correct and deliberate &mdash; <i>&ldquo;charged here rather than distributed, so its total is visible&rdquo;</i>.</b> <span class="hi">Its consequence is that a target <i>&ldquo;never ranked against them&rdquo;</i> also has no mechanism by which it can be found <b>over</b>-funded: 10% is charged in one place against <i>&ldquo;several targets&rdquo;</i> with no statement of which or how much, <b>so nobody can tell whether the platform is adequately funded or generously funded</b></span></td></tr>
+    <tr class="total"><td class="id"><b>Shared-intermediate relation</b></td><td class="lab"><b>The adjacency register carries a shared-reactive-intermediate relation, and a <i>directed</i> form for platform-to-target loads</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;3.1. <b><code>TGT-04</code>, <code>TGT-08</code> and this target all reach the same oxo-ferryl porphyrin cation radical, differing only in the route to it.</b> <span class="hi">That is a stronger relation than a shared duty, a shared stream or a shared scaffold, <b>because an advance on that intermediate's reactivity or lifetime serves all three at once</b> &mdash; and the register has no entry for a three-way convergence, nor for the directed load of &sect;9.3</span></td></tr>
+  </table>
+
+  <h3 class="sub">9.8 &mdash; Summary</h3>
+  <table>
+    <tr><th style="width:17%">Addition</th><th style="width:11%">Class</th><th style="width:30%">Closes</th><th>Owed to</th></tr>
+    <tr class="hard"><td class="id">SPEC-105e generalised &middot; SPEC-183 three kinds</td><td class="c" style="color:var(--rose)">2 hard</td><td>A member written for a pair, applied to a two-partner system and an activator-dependent metal centre; and a capacity margin with three objects</td><td>Section F; <span class="pend-ref">Vol V-02</span></td></tr>
+    <tr class="hard"><td class="id">SPEC-181 cofactor member &middot; constraint-or-property</td><td class="c" style="color:var(--rose)">1 hard</td><td>The last unquantified member of the family, and the distinction between what can be engineered and what must be designed around</td><td>Section F; completes the <code>Vol III-04</code> family</td></tr>
+    <tr class="hard"><td class="id">Architecture answer &middot; directed adjacency</td><td class="c" style="color:var(--rose)">2 hard</td><td>The gating question, answered on proteome rather than price; and the first platform decision that loads a deployment target</td><td>Section E; <code>Vol III-00</code> &sect;6.1; <code>TGT-01</code></td></tr>
+    <tr class="hard"><td class="id">Section D correction &middot; scaffold declaration adopted</td><td class="c" style="color:var(--rose)">1 hard</td><td>A scope line wrong about one of four named enzymes &mdash; second instance of the same defect class</td><td>Sections D and E</td></tr>
+    <tr class="hard"><td class="id">SPEC-182 general adoption</td><td class="c" style="color:var(--rose)">1 hard</td><td>A member that reaches a second target and was routed to neither</td><td>Section F</td></tr>
+    <tr class="hard"><td class="id">SPEC-153 library scope</td><td class="c" style="color:var(--rose)">1 hard</td><td>A ranking criterion whose two halves oppose each other on a library target</td><td>Section F; <code>Vol III-00</code> &sect;4</td></tr>
+    <tr class="total"><td class="id">Service declaration &middot; shared intermediate</td><td class="c" style="color:var(--rose)">2 hard</td><td>Platform spend with no proportionality instrument; and a three-way convergence the adjacency list cannot hold</td><td><code>Vol III-00</code> &sect;6.1; the adjacency register</td></tr>
+  </table>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <div class="shead"><span class="num">10</span><h2>Handover</h2><span class="tag">A Declared Gap Is Not A Defect</span></div>
+
+  <h3 class="sub">10.1 &mdash; What <code>03-10</code> inherits</h3>
+  <ul class="spec">
+    <li><b>A second test of the replacement hypothesis, and a sharper one than this was.</b>
+    <span class="hi"><code>TGT-10</code> is the other <code>B2</code> recovered-value target, with science risk
+    <b>Low</b> &mdash; the lowest in the register &mdash; Phase 3&ndash;4, and a format Section E describes as
+    <i>&ldquo;enriched consortium &mdash; not engineered&rdquo;</i>.</span> <b>So it poses almost no judgments and
+    almost nothing but numbers: a consortium has no titre, no turnover and no single catalyst, and its gating
+    question &mdash; <i>&ldquo;does recovered product sell at a price that closes the process
+    economics?&rdquo;</i> &mdash; is a number with a market behind it</b></li>
+    <li><b>And the question <code>Vol III-05</code> &sect;9.5 owed it directly.</b> That dossier found
+    <code>TGT-05</code>'s <code>B2</code> value attached to the chromium fraction the incumbent already recovers,
+    and required that <b><code>TGT-10</code> be tested the same way: whether the recovered material it counts on is
+    the material its chemistry actually reaches</b>. <span class="hi">Struvite precipitation and anammox nitrogen
+    removal reach different products with different buyers, and Section E lists both in one row</span></li>
+    <li><b><code>SPEC-105f</code>, which was created alongside <code>105e</code> for consortium targets and has
+    never been applied either.</b> The Rev 1.1 split's finding recorded <i>&ldquo;no class for membrane-associated
+    or partner-dependent enzymes; none for consortium targets&rdquo;</i> &mdash; <b>and
+    <code>TGT-10</code> is the consortium target</b></li>
+    <li><b>Plus the growth-coupling classification, where it will read <i>available and already in use</i></b>
+    &mdash; an enriched consortium <i>is</i> a growth-coupled selection, run continuously. <span class="hi">Which
+    makes <code>TGT-10</code> the only target in the portfolio whose deployment format and whose selection method
+    are the same object</span></li>
+  </ul>
+
+  <h3 class="sub">10.2 &mdash; Nine dossiers, and the difference between a gap and a defect</h3>
+  <div class="note gold big">
+    <b>This dossier raised the fewest hard additions in the volume, and the reason is visible in the register's own
+    words.</b>
+    <br><br>
+    <b>It marked this target's specification allocation <code>GAP</code>, its rate member <i>&ldquo;n/a
+    yet&rdquo;</i>, and called it <i>&ldquo;the least assignable target in the portfolio&rdquo;</i>.</b>
+    <span class="hi"><b>A gap that has been declared is not a defect. It is a work item, and most of this chapter
+    is that work done rather than a concealment exposed</b> &mdash; the coupling efficiency, the cofactor turnover,
+    the sacrificial-substrate comparison, the component count, the handover criterion.</span>
+    <br><br>
+    <b>Which confirms <code>Vol III-08</code> &sect;7.2 on the target it nominated, and confirms it in the strongest
+    available form.</b> Four judgments were required here &mdash; what kind of buyer a platform has, where to charge
+    its spend, what format to declare for a library, and what to ask of it &mdash; <b>and all four were made,
+    reasoned in prose, and recorded</b>: an internal buyer gate created for this target alone, a deliberate
+    accounting choice with its rationale attached, an honest <code>GAP</code>, and the sharpest economic question in
+    Section E. <b>Every number was blank, and the register said so.</b>
+    <br><br>
+    <span class="hi"><b>So the standing conclusion holds with a clause added: the register is strong where a
+    judgment had to be made, weak where a number had to be carried &mdash; and <i>honest</i> where a number could
+    not yet be produced.</b></span> <b>The second of those is the defect class; the third is a work queue, and
+    confusing them would overstate what these nine dossiers have found.</b>
+  </div>
+
+  <div class="note rose">
+    <b>One hundred and forty-four defects have now been found in this register.</b>
+    <b>This dossier's distinguishing contribution is &sect;3.1: three targets reach the same reactive
+    intermediate.</b> <span class="hi"><code>TGT-04</code> reaches Compound I from hydrogen peroxide in one step,
+    <code>TGT-08</code>'s viable route the same way, and <code>TGT-09</code> from oxygen and NAD(P)H in six &mdash;
+    <b>so peroxygenase conversion is not a new chemistry bolted onto a P450 but a shorter path to the intermediate
+    it already uses</b>, and an advance on that intermediate's reactivity or lifetime serves all three targets at
+    once.</span> <b>Which is the strongest relation the adjacency register has been asked to hold, and the first
+    that would change three ceilings rather than two.</b>
+  </div>
+</section>
+
+<div class="sources">
+  <b>SOURCES &amp; BASIS FOR THIS DOSSIER</b> &mdash; <b>This is a target dossier, not a report of results. No
+  P450 has been expressed, no coupling efficiency measured, no conversion attempted and no library built.</b> Its
+  inputs are this document's own chapters. The target definition, the four enzyme classes with their EC
+  assignments, <b>the <i>&ldquo;scaffold library &mdash; serves several targets&rdquo;</i> format</b>, Phase
+  1&ndash;3, the Moderate science risk, <b>the compliance driver recorded as <i>&ldquo;n/a &mdash;
+  enabler&rdquo;</i></b> and the gating question are quoted as published in
+  <a href="index.html">index.html</a> Section E at Rev 1.1, and the <i>&ldquo;redox-partner engineering,
+  peroxygenase conversion, cofactor economics&rdquo;</i> scope line is Section D. <b>The internal buyer gate with
+  its reasoning, the <code>RT-2</code> definition and its <code>SPEC-153</code> ranking, the <code>PT-1</code>
+  tier, the 10% ceiling as platform spend <i>&ldquo;charged here rather than distributed&rdquo;</i>, the
+  <code>GAP</code> allocation with <i>&ldquo;no deployment format&rdquo;</i> and <i>&ldquo;n/a yet&rdquo;</i>, the
+  <i>&ldquo;least assignable target in the portfolio&rdquo;</i> note and the full text of
+  <code>SPEC-105e</code></b> are <a href="03-00-target-portfolio.html"><span class="mono">Vol III-00</span></a>
+  &sect;&sect;4, 5.1, 6.1 and 7.1. The M5 analyte load carrying &sect;5's basis is
+  <a href="03-08-tgt-pharma-amr.html"><span class="mono">Vol III-08</span></a> &sect;4.1, from
+  <a href="01-03-reference-matrices.html"><span class="mono">Vol I-03</span></a> &sect;8; the in&nbsp;situ peroxide
+  price is <a href="03-04-tgt-dyp-upo.html"><span class="mono">Vol III-04</span></a> &sect;4.3; the proteome-cost
+  argument is <a href="03-07-tgt-triazine-dehalogenase.html"><span class="mono">Vol III-07</span></a> &sect;4.
+  <br><br>
+  <b>The structural biology and enzymology in Sections 3, 4 and 7 are the author's working knowledge, stated by
+  mechanism rather than by citation, and they carry the dossier's conclusions.</b> The P450 catalytic cycle and the
+  substrate-binding spin shift that gates it; the identity of its Compound I with the peroxidase and peroxygenase
+  intermediate; the three uncoupling shunts and the electrons each wastes; <b>that the peroxide shunt run backwards
+  is the peroxygenase conversion</b>; the three P450 redox-partner architectures including the fused self-sufficient
+  form; the Rossmann fold and catalytic tetrad of the SDR superfamily and the dependence of its direction on the
+  cofactor ratio; the non-haem di-iron, membrane-integral character of the alkane monooxygenase and its two partner
+  proteins; and that nitrile hydratase is a lyase whose modified-cysteine metal centre requires a dedicated
+  activator protein. <b>No enzyme variant, organism, host, supplier, specific rate constant or coupling efficiency
+  from the literature is named anywhere</b>; &sect;4 asserts only that coupling for a non-native substrate is
+  frequently a few per cent, which is why &sect;5 brackets the cost across two orders of magnitude of coupling
+  rather than assuming a value.
+  <br><br>
+  <b>The arithmetic in Section 5 is exact given its inputs and reproducible by the reader.</b>
+  <span class="hi">The cofactor demand follows from the one-to-one stoichiometry and the coupling efficiency and
+  contains no assumption beyond the analyte load, which is published.</span> <b>Molar masses are standard; the
+  sodium formate, glucose and cofactor unit prices and the chemical-oxygen-demand factors are illustrative
+  planning values</b>, and <span class="hi">the load-bearing claims are the two <i>ratios</i> &mdash; that formate
+  and glucose differ by about 1.4 in price and about twelve in COD, and that stoichiometric cofactor use exceeds a
+  turnover-supported pool by an order of magnitude &mdash; both of which hold across any plausible choice of those
+  prices</span>. <b>The component counts in &sect;6 are structural facts, not estimates, and they are what the
+  recommendation rests on.</b> <b>Cathode capital, expression yield, library size, screening throughput and every
+  commercial figure are not estimated at all</b>, and &sect;8.3 states the handover criterion as five declarations
+  precisely because a platform has no deployment numbers to quote.
+  <br><br>
+  <b>BASIS OF ESTIMATES</b> &mdash; All efficiencies, turnover requirements, costs, component counts, architecture
+  recommendations and handover criteria in this dossier are <b>forward-looking planning values prepared by the
+  promoter</b>. They are not measurements, commitments, quotations or approvals, and <b>no value may be used in a
+  design freeze, a procurement specification, a licence discussion or any external claim</b>. <b>The access gate
+  reads <i>open</i> rather than <i>passed</i></b> pending <span class="mono">RV-12</span> and
+  <span class="mono">RV-14</span>, <b>and for a library target the access question is the broadest in the
+  portfolio</b>, since the resource claimed is a collection rather than a sequence &mdash; <span class="mono">Vol
+  II-07</span> governs it and &sect;8.4 records that the library itself is not a protectable output.
+  <b>No scaffold may be released to a deployment target except against the five declarations of &sect;8.3</b>, and
+  <b>no performance figure from this platform may be quoted as a deployment figure</b>, because the platform does
+  not deploy. The <span class="mono">SPEC-105e</span> generalisation, the <span class="mono">SPEC-183</span>
+  relation kinds, the <span class="mono">SPEC-181</span> cofactor member and its constraint-or-property division,
+  the recorded architecture answer, the directed adjacency relation, the Section D correction with the adoption of
+  the scaffold declaration, the general adoption of <span class="mono">SPEC-182</span>, the
+  <span class="mono">SPEC-153</span> library scope, the service declaration and the shared-intermediate relation are
+  <b>proposals owed into the next amendment window and are not yet binding</b>; they become binding only on
+  adoption into <a href="index.html">index.html</a> Sections D, E and F and
+  <span class="mono">Vol III-00</span> &sect;&sect;4, 6.1 and 7.1 through change control.
+  <b>Until the architecture answer of &sect;6 is adopted, both branches of the gating question remain open and the
+  library should not commit a P450 scaffold to either, because &sect;4.2 establishes that the two objectives act on
+  the same structural feature in opposite directions and a single variant cannot serve both.</b>
+</div>
+
+<div class="authorblock">
+  <div class="a-l">
+    <div class="a-k">Author</div>
+    <div class="a-n">Mainaksh NP Singh</div>
+    <div class="a-d">M.Tech &mdash; National University of Singapore</div>
+    <a class="a-e" href="mailto:mainaksh@u.nus.edu">mainaksh@u.nus.edu</a>
+  </div>
+  <div class="a-r">
+    <div class="a-k">Document</div>
+    <div class="a-d">BGH-DPR-03-09 &middot; Rev 1.0 &middot; 19 December 2026</div>
+    <div class="a-d">Volume III, Dossier 09 &mdash; TGT-09 &middot; P450s &amp; Reductase Scaffolds</div>
+    <div class="a-d">Project BHAGIRATH &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Kannauj, Uttar Pradesh</div>
+    <div class="a-d">PT-1 &middot; 10% Platform &middot; Buyer Internal &middot; 7 Findings &middot; Eight Hard</div>
+  </div>
+</div>
+
+<div class="foot">
+  <span>Project Bhagirath &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Volume III &middot; Dossier 09 &middot; TGT-09 P450s &amp; Reductase Scaffolds</span>
+  <span class="r">Confidential &mdash; Not For Circulation</span>
+</div>
+
+</div>
+</body>
+</html>

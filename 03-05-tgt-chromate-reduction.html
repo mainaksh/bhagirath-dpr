@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BHAGIRATH DPR 03-05 &#8212; TGT-05 Chromate Reduction &amp; Cr Recovery</title>
+<style>
+:root{
+  --bg:#050d08; --panel:#0a1811; --panel2:#0d1f15; --panel3:#081510;
+  --line:#1b3a28; --line2:#24503590;
+  --green:#6ee7a0; --green-dim:#3f9c68; --mint:#a9e9c2;
+  --gold:#d8b96a; --amber:#e0a44f; --cyan:#6fd4d0; --violet:#a894e0; --rose:#e08a8a;
+  --text:#c2d4c8; --muted:#7c9687; --faint:#55705f;
+  --mono:"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Helvetica Neue",Arial,"Segoe UI",sans-serif;font-size:13px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.sheet{max-width:1240px;margin:0 auto;padding:0 34px 70px}
+h1,h2,h3,h4,h5{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+a{color:var(--green);text-decoration:none;border-bottom:1px solid var(--line)}
+a:hover{border-bottom-color:var(--green)}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding:13px 0;margin-bottom:14px;font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--green-dim)}
+.topbar .dot{color:var(--green)} .topbar .r{color:var(--faint);text-align:right}
+.backnav{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:28px;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase}
+.backnav a{border:1px solid var(--line);background:var(--panel);border-radius:2px;padding:6px 10px;color:var(--muted)}
+.backnav a:hover{color:var(--green);border-color:var(--green-dim)}
+.backnav .pend{border:1px solid var(--line);background:var(--panel3);border-radius:2px;padding:6px 10px;color:var(--faint);opacity:.72}
+.backnav .pend:after{content:" \00B7 pending";color:var(--faint);letter-spacing:.1em}
+.pend-ref{color:var(--faint);border-bottom:1px dotted var(--line2);font-family:var(--mono);font-size:.94em}
+.pend-ref:after{content:"\00A0\00B7\00A0pend";font-size:.78em;letter-spacing:.08em;color:var(--faint);opacity:.8}
+.backnav a.home{color:var(--gold);border-color:#3d3217}
+
+.crumb{font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.crumb i{color:var(--faint);font-style:normal;padding:0 10px}
+.chapno{font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:.14em;margin-bottom:10px}
+h1.word{font-size:52px;line-height:1.04;letter-spacing:-.02em;color:var(--green);margin-bottom:10px}
+.doctitle{font-family:Georgia,serif;font-size:21px;color:var(--mint);margin:0 0 18px;line-height:1.35}
+.lede{font-size:15px;line-height:1.72;max-width:930px;margin-bottom:26px}
+.lede b{color:var(--mint);font-weight:600}
+.lede em{color:var(--gold);font-style:normal;font-weight:600}
+.lede code{font-family:var(--mono);font-size:12px;color:var(--cyan)}
+
+.strip{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);background:var(--panel);border-radius:3px;overflow:hidden;margin-bottom:30px}
+.strip div{padding:14px 15px;border-right:1px solid var(--line)}
+.strip div:last-child{border-right:0}
+.strip .k{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+.strip .v{font-size:13px;color:var(--mint);font-weight:600}
+.strip .v.g{color:var(--green)} .strip .v.gold{color:var(--gold)} .strip .v.cy{color:var(--cyan)} .strip .v.ro{color:var(--rose)}
+
+.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:30px}
+.nav a{display:block;border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:9px 11px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.nav a:hover{color:var(--green);background:var(--panel2);border-color:var(--green-dim)}
+.nav a span{display:block;font-family:var(--mono);font-size:8px;color:var(--faint);margin-bottom:3px}
+
+section{margin-bottom:44px;scroll-margin-top:16px}
+.shead{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:18px}
+.num{font-family:var(--mono);font-size:9px;color:var(--green);border:1px solid var(--line);border-radius:2px;padding:4px 7px;letter-spacing:.08em;white-space:nowrap}
+.shead h2{font-size:26px;color:var(--mint);letter-spacing:-.01em;flex:1}
+.tag{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.intro{max-width:1020px;margin-bottom:18px}
+.intro b{color:var(--mint);font-weight:600}
+.intro code{font-family:var(--mono);font-size:11px;color:var(--cyan)}
+h3.sub{font-size:16px;color:var(--mint);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line2)}
+
+.cards{display:grid;gap:12px}
+.m4{grid-template-columns:repeat(4,1fr)} .m3{grid-template-columns:repeat(3,1fr)} .m2{grid-template-columns:repeat(2,1fr)}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:15px 16px}
+.chip{display:inline-block;font-size:7.5px;letter-spacing:.17em;text-transform:uppercase;border:1px solid var(--line);border-radius:2px;padding:3px 7px;margin-bottom:10px;color:var(--green);background:#0e2418}
+.chip.gold{color:var(--gold);border-color:#3d3217;background:#1c1609}
+.chip.cyan{color:var(--cyan);border-color:#17403e;background:#08201f}
+.chip.violet{color:var(--violet);border-color:#2e2545;background:#140f22}
+.chip.rose{color:var(--rose);border-color:#412424;background:#1e1010}
+.card h4{font-size:14.5px;color:var(--mint);margin-bottom:8px}
+.card p{font-size:11.2px;color:var(--muted);line-height:1.62}
+.card p+p{margin-top:8px}
+.card b{color:var(--text);font-weight:600}
+.card .hi{color:var(--green)}
+.card code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+
+.spec{list-style:none;margin-top:9px}
+.spec li{font-size:10.5px;color:var(--muted);line-height:1.55;padding:4px 0 4px 13px;border-top:1px solid var(--line2);position:relative}
+.spec li:first-child{border-top:0}
+.spec li:before{content:"\25B8";position:absolute;left:0;color:var(--green-dim);font-size:8px;top:5px}
+.spec li b{color:var(--text);font-weight:600}
+.spec li code{font-family:var(--mono);font-size:9.5px;color:var(--cyan)}
+
+table{width:100%;border-collapse:collapse;border:1px solid var(--line);background:var(--panel);border-radius:3px}
+th{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);text-align:left;padding:10px 12px;background:var(--panel2);border-bottom:1px solid var(--line);font-weight:400}
+td{padding:8px 12px;border-bottom:1px solid var(--line2);font-size:11.2px;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-family:var(--mono);font-size:10.6px;color:var(--mint)}
+th.n{text-align:right}
+td.c{text-align:center;font-family:var(--mono);font-size:10.4px;color:var(--cyan)}
+th.c{text-align:center}
+td.lab{color:var(--text)}
+td small{display:block;color:var(--faint);font-size:9.8px;margin-top:3px;line-height:1.45}
+tr.total td{background:var(--panel2);color:var(--gold);font-weight:600;border-top:1px solid var(--line)}
+tr.total td.n{color:var(--gold)}
+tr.sub td{background:var(--panel3);color:var(--mint);font-size:10.3px;letter-spacing:.06em;text-transform:uppercase}
+tr.sub td.n,tr.sub td.c{color:var(--mint)}
+tr.hard td{background:#140d0d}
+tr.ok td{background:#0c1d14}
+.pos{color:var(--green)} .neg{color:var(--rose)} .amb{color:var(--amber)}
+.mono{font-family:var(--mono);font-size:10.2px;color:var(--cyan)}
+.id{font-family:var(--mono);font-size:10px;color:var(--gold);white-space:nowrap}
+.vc{font-family:var(--mono);font-size:8.6px;letter-spacing:.08em;white-space:nowrap;text-transform:uppercase}
+.vc.v1{color:var(--cyan)} .vc.v2{color:var(--amber)} .vc.v3{color:var(--rose)}
+
+.note{border-left:2px solid var(--green-dim);background:#07140d;padding:11px 15px;margin-top:15px;font-size:10.5px;color:var(--muted);line-height:1.65}
+.note b{color:var(--mint);font-weight:600}
+.note code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+.note.warn{border-left-color:var(--amber)} .note.warn b{color:var(--amber)}
+.note.gold{border-left-color:var(--gold)} .note.gold b{color:var(--gold)}
+.note.rose{border-left-color:var(--rose)} .note.rose b{color:var(--rose)}
+.note.big{border-left-width:3px;font-size:11px;padding:14px 18px}
+
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}
+.two-eq{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+
+.eq{font-family:var(--mono);font-size:11px;color:var(--cyan);background:var(--panel3);border:1px solid var(--line);border-radius:3px;padding:11px 13px;margin:11px 0;overflow-x:auto;line-height:1.85;white-space:pre}
+.eq i{color:var(--mint);font-style:normal}
+.eq span.cm{color:var(--faint)}
+.eq b{color:var(--gold);font-weight:400}
+.eq u{color:var(--rose);text-decoration:none}
+
+.sources{font-size:9px;color:var(--faint);line-height:1.75;border-top:1px solid var(--line);padding-top:16px;margin-top:40px}
+.sources b{color:var(--muted);font-weight:600}
+.authorblock{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;
+  border:1px solid var(--line);border-left:2px solid var(--gold);background:var(--panel);
+  border-radius:3px;padding:18px 22px;margin-top:26px}
+.authorblock .a-k{font-size:7.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.authorblock .a-n{font-family:Georgia,serif;font-size:19px;color:var(--mint);margin-bottom:5px}
+.authorblock .a-d{font-size:11px;color:var(--muted);line-height:1.6}
+.authorblock .a-e{display:inline-block;margin-top:7px;font-size:11px;color:var(--green)}
+.authorblock .a-r{text-align:right}
+@media (max-width:1000px){.authorblock .a-r{text-align:left}}
+.foot{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:20px;padding-top:14px;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.foot .r{color:var(--gold)}
+
+@media (max-width:1100px){
+  .strip,.m4,.m3,.m2,.two,.two-eq,.nav{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr!important}
+  h1.word{font-size:34px}
+  .sheet{padding:0 18px 50px}
+  table{font-size:10px}
+}
+@media print{body{background:#fff} section{break-inside:avoid}}
+</style>
+<body>
+<div class="sheet">
+
+<div class="topbar">
+  <span><span class="dot">&#9679;</span> &nbsp;Detailed Project Report &middot; Volume III &middot; Dossier 05</span>
+  <span class="r">BGH-DPR-03-05 &middot; Rev 1.0 &middot; Confidential</span>
+</div>
+
+<div class="backnav">
+  <a class="home" href="index.html">&larr; Master Index</a>
+  <a href="03-04-tgt-dyp-upo.html">&larr; 03-04 TGT-04 DyP &amp; UPO</a>
+  <a href="01-03-reference-matrices.html">01-03 &sect;6.3 M3 &amp; The Control Set</a>
+  <a href="01-04-discharge-standards.html">01-04 &sect;8 Cr Limits</a>
+  <a href="03-00-target-portfolio.html">03-00 &sect;7.2 SPEC-114d</a>
+  <span class="pend">03-06 TGT-06 OPH &rarr;</span>
+</div>
+
+<div class="crumb">BHAGIRATH <i>/</i> &#2349;&#2327;&#2368;&#2352;&#2341; <i>/</i> Volume III &mdash; Target Dossiers &middot; The Enzyme Development Core</div>
+<div class="chapno">DOSSIER 03-05 &middot; TGT-05</div>
+<h1 class="word">Chromate Reduction<br>&amp; Cr Recovery</h1>
+<div class="doctitle">The first commercial target, the hardest matrix in the set, and the only target where the chemistry the attribution controls exist to exclude is also listed as two of its three delivery routes</div>
+
+<p class="lede">
+<b>Section E asks three questions of this target, and all three are the right ones:</b>
+<i>&ldquo;Where does the chromium end up, is it recoverable, and is the rate attributable after the sulphide
+control set?&rdquo;</i> The register has done more preparatory work here than on any other target &mdash;
+<code>SPEC-133</code> restated as <code>133a</code>/<code>133b</code>, <code>SPEC-109</code> created for sulphide,
+<code>SPEC-140</code> and <code>MR-04</code> marked universal, the M3/M3-H/M3-H0 control triple formulated, and
+<code>SPEC-114d</code> drafted at <a href="03-00-target-portfolio.html"><code>Vol III-00</code></a> &sect;7.2 for
+the biocathode format.
+<br><br>
+<b>So this dossier is the first in the programme whose job is mostly to <i>test</i> work already done</b>, and
+&sect;3 finds what the preparation missed. <b><code>SPEC-140</code> instructs that the biocatalytic rate be
+reported as a difference against the abiotic control. Section E lists four reductants for this target and three of
+them are abiotic</b> &mdash; exogenous sulphide, which the register correctly treats as the artefact; <b>biogenic
+sulphide from the sulphate-reducing consortia it lists as a delivery route</b>; and <b>the electrode in the
+biocathode format it also lists</b>, which reduces chromate unaided at a sufficiently negative potential.
+<span class="hi">The control architecture would record two of this target's three routes as artefacts and subtract
+them out.</span>
+<br><br>
+And &sect;5 finds something about the business. <b><code>Vol I-03</code> verifies the base M3 matrix at total
+chromium 85 mg/L, all trivalent, with Cr(VI) below 0.05 mg/L</b> &mdash; which is already
+<code>SPEC-133a</code>'s target, with no catalyst present. <b>The 25 mg/L the assay matrix works at is a dichromate
+spike, and amendment F records that it was chosen to sit inside the specification's declared envelope.</b>
+</p>
+
+<div class="strip">
+  <div><div class="k">Tier</div><div class="v g">PT-1</div></div>
+  <div><div class="k">Ceiling</div><div class="v gold">10%</div></div>
+  <div><div class="k">Buyer</div><div class="v cy">B2 &middot; and it should be B1</div></div>
+  <div><div class="k">Route</div><div class="v ro">RT-3 &middot; conditional</div></div>
+  <div><div class="k">Reductants</div><div class="v ro">4 &middot; three abiotic</div></div>
+  <div><div class="k">Raised</div><div class="v ro">7 findings &middot; 1 new spec</div></div>
+</div>
+
+<div class="nav">
+  <a href="#s1"><span>1</span>Opening Conditions</a>
+  <a href="#s2"><span>2</span>The Gating Question</a>
+  <a href="#s3"><span>3</span>Four Reductants</a>
+  <a href="#s4"><span>4</span>The Electron Fork</a>
+  <a href="#s5"><span>5</span>Which Fraction</a>
+  <a href="#s6"><span>6</span>Rate, Area, Potential</a>
+  <a href="#s7"><span>7</span>Where It Ends Up</a>
+  <a href="#s8"><span>8</span>Candidates &amp; Claims</a>
+  <a href="#s9"><span>9</span>Findings</a>
+  <a href="#s10"><span>10</span>Handover</a>
+</div>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <div class="shead"><span class="num">1</span><h2>Opening Conditions</h2><span class="tag">D1 to D4</span></div>
+
+  <h3 class="sub">1.1 &mdash; D1 &middot; Gates, and the fraction each one attaches to</h3>
+  <table>
+    <tr><th style="width:13%">Gate</th><th class="c" style="width:17%">Status</th><th style="width:19%">Route</th><th>Evidence and dependency</th></tr>
+    <tr class="hard"><td class="lab"><b>Buyer</b></td><td class="c amb"><b>Passed &mdash; B2</b><br><small>and it is the weaker of two</small></td><td class="lab">Recovered-product value</td><td><b><code>Vol III-00</code> &sect;3 defines <code>B2</code> as the mechanism where <i>&ldquo;the recovered material pays independently of any obligation&rdquo;</i>, applying to this target and <code>TGT-10</code> only, and calls it <b>the strongest mechanism where it applies because it needs no regulator at all</b>. <span class="hi">It attaches to the 85 mg/L of continuous trivalent chromium that the deployed chrome recovery units at the cluster already precipitate with alkali, and not to the Cr(VI) this target reduces.</span> <b>The <code>B1</code> on Cr(VI) is the stronger position and the register's own <code>Vol I-04</code> &sect;8 says why</b> &mdash; &sect;5, &sect;9.5</td></tr>
+    <tr><td class="lab">Access</td><td class="c amb"><b>Open &mdash; unassessed</b></td><td class="lab">&mdash;</td><td><code>RV-12</code>, <code>RV-14</code>. <b>And <code>RV-11</code> is a siting prerequisite here rather than a consent</b>: a reactor that cannot lawfully dispose of chromium-bearing residue cannot operate &mdash; <code>Vol I-02</code> &sect;7, and &sect;7.3</td></tr>
+    <tr class="hard"><td class="lab"><b>Route</b></td><td class="c neg"><b>Conditionally open &mdash; RT-3</b></td><td class="lab">Pooled functional screening</td><td><b>The only target in the portfolio on a conditional route gate.</b> <code>Vol III-00</code> &sect;4 found that without a readout there is neither a sequence route nor a functional one, and owed the readout to <span class="pend-ref">Vol V-07</span>. <b>&sect;8.1 adds the part that makes it harder: the obvious readout is decolourisation of chromate, and sulphide decolourises chromate without any enzyme</b> &mdash; <span class="hi">so the screen only works in M3-H0, which <code>Vol I-03</code> states does not represent the real stream</span></td></tr>
+    <tr class="total"><td><b>Tier</b></td><td class="c pos"><b>PT-1</b></td><td colspan="2"><b>Ceiling 10%, derived, carrying a route-gate cost.</b> Third largest allocation after the 17% azo product and <code>TGT-03</code>'s 11%, <b>and the register names it the first commercial target in the hardest matrix in the set</b></td></tr>
+  </table>
+
+  <h3 class="sub">1.2 &mdash; D2 &middot; Specification allocation &mdash; the densest in the portfolio</h3>
+  <table>
+    <tr><th style="width:13%">Spec</th><th style="width:23%">Requirement</th><th class="c" style="width:11%">Fit</th><th>Note</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-133a</b></td><td class="lab">Residual Cr(VI) &lt;0.05 mg/L from inlet &le;30 mg/L; &equiv; &ge;99.8% reduction</td><td class="c neg"><b>No duty cycle</b></td><td><b>The Rev 1.1 repair, and it is correct about everything it addresses.</b> F.6-E replaced a percentage with a concentration plus a declared inlet because <i>&ldquo;a percentage without an inlet is unfalsifiable&rdquo;</i>. <span class="hi">A concentration with an inlet envelope and no duty cycle is unfalsifiable for an episodic contaminant</span> &mdash; and &sect;5.1 shows Cr(VI) here is a transient, not a baseline. &sect;9.3</td></tr>
+    <tr><td class="id">SPEC-133b</td><td class="lab">Chromium mass balance &ge;95% accounted &mdash; inlet, outlet, sludge, recovered</td><td class="c pos"><b>Exactly right</b></td><td><b>The best-constructed criterion in the register for this target.</b> Chromium is an element, so the balance genuinely closes by ICP-MS &mdash; <b>and closing it is what reveals that the process concentrates rather than destroys</b>. &sect;7</td></tr>
+    <tr class="hard"><td class="id"><b>SPEC-114d</b><br><small>drafted, not adopted</small></td><td class="lab">Areal rate, with current density and coulombic efficiency declared</td><td class="c neg"><b>Omits the potential</b></td><td><b>Drafted at <code>Vol III-00</code> &sect;7.2 for this target's biocathode format, and this is the first chapter to test it against the target it was written for.</b> <span class="hi">It declares three quantities and not the one that decides whether the biology contributes anything</span> &mdash; &sect;6.2, &sect;9.2</td></tr>
+    <tr><td class="id">SPEC-109</td><td class="lab">&ge;60% activity at 150 mg/L S<sup>2&#8315;</sup>, metal-centre retention verified</td><td class="c pos">Correct and necessary</td><td>M3 carries 120 mg/L S<sup>2&#8315;</sup>, sixty-fold above the 2.0 mg/L discharge limit. <b>Created at Rev 1.1 because no sulphide criterion existed anywhere</b> &mdash; F.6-C</td></tr>
+    <tr><td class="id">SPEC-105d &middot; 114b</td><td class="lab">&ge;25% TSP intracellular; <i>q</i> &ge;0.8 g&middot;g DW&#8315;&sup1;&middot;h&#8315;&sup1;</td><td class="c amb"><b>One route of three</b></td><td><b>Both are written for a cytoplasmic NAD(P)H-dependent enzyme in a whole cell.</b> Neither applies to a sulphate-reducing consortium or to a biosorption matrix, <b>and Section E lists all three under &ldquo;enzyme classes&rdquo;</b> &mdash; &sect;3.1, &sect;9.6</td></tr>
+    <tr class="hard"><td class="id"><b>SPEC-140 &middot; MR-04</b></td><td class="lab">Full control set; two independent estimates agree; <b>marked universal for this target</b></td><td class="c neg"><b>Category failure</b></td><td><b>It subtracts abiotic chemistry, and two of this target's three routes <i>are</i> abiotic chemistry.</b> <span class="hi">A functioning sulphate-reducing bioreactor would be reported as an artefact and removed</span> &mdash; &sect;3, &sect;9.1</td></tr>
+    <tr><td class="id">SPEC-106d</td><td class="lab">pH 7.5&ndash;9, &le;2.5% NaCl</td><td class="c amb">Correct, and it forecloses something</td><td><b>Cr(OH)<sub>3</sub> is amphoteric and sits at minimum solubility across almost exactly this window</b>, so the declared envelope is the pH band in which the product precipitates onto the catalyst &mdash; &sect;7.2</td></tr>
+    <tr class="total"><td class="id">SPEC-134</td><td class="lab">EC<sub>50</sub> improved &ge;5&times;, acute battery</td><td class="c neg"><b>Wrong endpoint</b></td><td><b>Crustacean immobilisation and bacterial luminescence are acute assays. Chromium is regulated at 0.1 mg/L because it is a carcinogen</b>, and the one-electron route of &sect;4 generates a transient genotoxic species &mdash; &sect;9.7</td></tr>
+  </table>
+
+  <h3 class="sub">1.3 &mdash; D3 &middot; Kill-gates, per line</h3>
+  <table>
+    <tr><th style="width:11%">Line</th><th style="width:27%">Kill question</th><th class="c" style="width:11%">By</th><th>Pre-committed consequence</th></tr>
+    <tr class="hard"><td class="id"><b>A</b><br><small>enzymatic</small></td><td class="lab"><b>Does a declared enzymatic route reach <code>SPEC-133a</code> in M3-H, with the rate attributable against a control set that discriminates it from exogenous sulphide, biogenic sulphide and the electrode?</b></td><td class="c" style="color:var(--rose)"><b>Phase 2 bench</b></td><td><b>Failure does not kill the target &mdash; it converts it into a bioreactor-design project with no enzyme in it</b>, which is a real business and not this programme's. <span class="hi">The honest statement of what is at stake</span></td></tr>
+    <tr><td class="id">B</td><td class="lab">Is the <b>field</b> Cr(VI) concentration and frequency in the PS-A composite sufficient to carry a 10% ceiling?</td><td class="c" style="color:var(--rose)"><b>First sampling event &mdash; no remedy afterwards for this season</b></td><td><b>Not currently in the data-gap register at all, and the sampling design is closed</b> &mdash; &sect;5.1, &sect;9.4. <b>Failure re-scopes the target to a different source cluster or a different stream</b></td></tr>
+    <tr class="total"><td class="id">C</td><td class="lab">Is there a lawful residue route for chromium-bearing sludge and spent catalyst?</td><td class="c">Before siting</td><td><b><code>RV-11</code>. Failure stops the target absolutely and no catalyst performance compensates</b> &mdash; <code>Vol I-02</code> &sect;7</td></tr>
+  </table>
+
+  <div class="note warn">
+    <b>D4 &middot; Phase 2&ndash;3, and the register calls this the first commercial target.</b> Those two
+    statements are in tension and the tension is informative: <b>the target is first commercially because the
+    customer is bounded and identified, and it is Phase 2&ndash;3 scientifically because its route gate is
+    conditional on a readout that does not exist.</b> <span class="hi">The commercial clarity and the scientific
+    readiness point in opposite directions, which is the reverse of <code>TGT-01</code>, where the science was easy
+    and the buyer was the problem.</span>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <div class="shead"><span class="num">2</span><h2>The Gating Question</h2><span class="tag">Three Parts, All Correct, And The Third Is The Programme's Hardest</span></div>
+
+  <table>
+    <tr><th style="width:23%">Part</th><th style="width:23%">Status as a prior finding</th><th>What this dossier adds</th></tr>
+    <tr><td class="lab"><b>Where does the chromium end up?</b></td><td class="c pos"><b>Already answered</b></td><td><code>Vol I-04</code> &sect;8: <i>&ldquo;Reduction converts species; it does not remove chromium.&rdquo;</i> <b>&sect;7 adds the consequence nobody drew: if the reduction happens in or on the catalyst, the catalyst becomes the chromium-bearing solid</b> &mdash; so the catalyst and the product are the same object, and <code>RV-11</code> makes it a hazardous waste</td></tr>
+    <tr><td class="lab"><b>Is it recoverable?</b></td><td class="c amb">Asserted, not costed</td><td><code>Vol III-00</code> &sect;3 requires <i>&ldquo;a costed recovery case&rdquo;</i> for a <code>B2</code> gate and <b>none has been produced</b>. <b>&sect;5 finds that the recoverable mass and the enzymatic capability attach to different fractions of the same stream</b></td></tr>
+    <tr class="hard"><td class="lab"><b>Is the rate attributable after the sulphide control set?</b></td><td class="c neg"><b>The right question, and narrower than the problem</b></td><td><b>The register asks about sulphide because sulphide is the artefact it identified at Rev 1.1.</b> <span class="hi">&sect;3 finds four reductants, three of them abiotic, and two of the three are listed as this target's own delivery routes</span> &mdash; so the control set must discriminate not only biology from chemistry, but <b>the chemistry that is the artefact from the chemistry that is the deliverable</b></td></tr>
+    <tr class="total"><td colspan="3"><b>So the drafting rule holds for a fourth time, with a new wrinkle.</b> Reading the gating question as a prior finding resolves two parts immediately. <span class="hi">The third part is correct and under-scoped &mdash; which is a different outcome from the three dossiers before it, where the gating question resolved <i>further</i> than expected. Here it resolves <i>wider</i>.</span></td></tr>
+  </table>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <div class="shead"><span class="num">3</span><h2>Four Reductants</h2><span class="tag">Three Of Them Abiotic &middot; Two Of Those Are Delivery Routes</span></div>
+
+  <h3 class="sub">3.1 &mdash; What Section E actually lists under &ldquo;enzyme classes&rdquo;</h3>
+  <table>
+    <tr><th style="width:9%">&nbsp;</th><th style="width:21%">Reductant</th><th class="c" style="width:11%">Mechanism</th><th class="c" style="width:11%">Status</th><th>What the register says and what follows</th></tr>
+    <tr class="ok"><td class="id">R1</td><td class="lab"><b>Flavin-dependent reductases</b><br><small>ChrR / YieF / NfsA</small></td><td class="c pos"><b>Enzymatic</b></td><td class="c pos"><b>Deliverable</b></td><td><b>The only one of the four this programme can engineer.</b> <code>SPEC-105d</code>'s intracellular titre, <code>SPEC-101</code>'s efficiency and <code>SPEC-114b</code>'s specific rate are all written for it, <b>and for it alone</b></td></tr>
+    <tr class="hard"><td class="id">R2</td><td class="lab"><b>Exogenous sulphide</b></td><td class="c neg"><b>Chemical</b></td><td class="c neg"><b>Artefact</b></td><td><b>2 CrO<sub>4</sub><sup>2&#8315;</sup> + 3 HS&#8315; + 7 H&#8314; &rarr; 2 Cr(OH)<sub>3</sub> + 3 S&#8304; + 2 H<sub>2</sub>O</b>, at 120 mg/L S<sup>2&#8315;</sup> in M3. <b>The register found this at Rev 1.1, created <code>SPEC-140</code> for it, formulated M3-H0 to exclude it and marked <code>MR-04</code> universal for this target.</b> Handled correctly and completely</td></tr>
+    <tr class="hard"><td class="id">R3</td><td class="lab"><b>Biogenic sulphide</b><br><small>from the sulphate-reducing consortia Section E lists</small></td><td class="c neg"><b>Chemical</b></td><td class="c pos"><b>Deliverable</b></td><td><b>A sulphate-reducing consortium does not carry a chromate reductase doing the work. It makes sulphide, and the sulphide does <code>R2</code>'s reaction.</b> <span class="hi">So one of this target's three listed routes is the artefact, generated on purpose</span> &mdash; biologically mediated, chemically executed. <b>There is no enzyme to engineer, no gene to express, no titre and no <i>k</i><sub>cat</sub>/<i>K</i><sub>M</sub>: it is bioreactor design, and a killed culture with its sulphide still in it reduces chromate perfectly well</b></td></tr>
+    <tr class="hard"><td class="id">R4</td><td class="lab"><b>The electrode</b><br><small>in the biocathode format Section E names</small></td><td class="c neg"><b>Electrochemical</b></td><td class="c pos"><b>Deliverable hardware</b></td><td><b>Chromate reduces directly at a cathode held sufficiently negative, with no biology present</b> &mdash; which is how electrochemical chromium treatment has always worked. <span class="hi">So the biocathode format supplies its own abiotic reductant, and the thing being attributed and the thing it must be attributed against are the same vessel</span> &mdash; &sect;6.2</td></tr>
+    <tr class="total"><td class="id"><b>R5</b></td><td><b>Biosorption matrices</b><br><small>also listed in the same cell</small></td><td class="c" style="color:var(--gold)"><b>Physical</b></td><td class="c pos"><b>Deliverable</b></td><td><b>Not a reductant at all.</b> Adsorption onto biomass moves chromium onto a solid <b>without changing its oxidation state</b>, so it satisfies no part of <code>SPEC-133a</code> and the whole of <code>SPEC-133b</code>. <span class="hi">Section E's &ldquo;enzyme classes&rdquo; cell for this target contains an enzyme, a chemical process driven by a microbial product, and a physical adsorption process</span> &mdash; &sect;9.6</td></tr>
+  </table>
+
+  <h3 class="sub">3.2 &mdash; Which breaks <code>SPEC-140</code> as a category, not as a detail</h3>
+  <div class="note rose big">
+    <b><code>SPEC-140</code> requires that <i>&ldquo;wherever abiotic chemistry could produce the observed effect
+    &hellip; the biocatalytic rate is reported as a difference&rdquo;</i>, and it is marked universal for this
+    target.</b>
+    <br><br>
+    <b>Applied to <code>R3</code>, it reports a functioning sulphate-reducing bioreactor as an artefact and
+    subtracts it out. Applied to <code>R4</code>, it reports a working biocathode's electrode contribution as an
+    artefact and subtracts that out too.</b> <span class="hi">The control architecture cannot distinguish the
+    abiotic chemistry it exists to exclude from the abiotic chemistry that is the product.</span>
+    <br><br>
+    <b>And this is a third class of attribution problem in three dossiers.</b>
+    <code>Vol III-04</code> &sect;9.3 found the <b>reagent-borne</b> kind, where peroxide with the matrix's iron
+    generates the effect and the vehicle-only control is therefore the artefact. Rev 1.1 found the
+    <b>matrix-borne</b> kind, which is <code>R2</code>. <b>This is the <b>deliverable-borne</b> kind, and it is the
+    one the architecture has no way to express</b>, because every arm of the control set is defined by what it
+    omits and here the thing to omit is the thing being sold.
+    <br><br>
+    <b>The fix is small and the omission is not: the control set subtracts what is not the <i>declared mechanism of
+    record</i> for the route under test.</b> For <code>R1</code> the control omits the enzyme. For
+    <code>R3</code> the declared mechanism <i>is</i> chemical reduction by a biologically generated reductant, so
+    the control omits the inoculum and <b>a sulphide-free arm is meaningless rather than mandatory</b>. For
+    <code>R4</code> the control is a sterile electrode at the same declared potential. &sect;9.1.
+  </div>
+
+  <h3 class="sub">3.3 &mdash; And the same reaction appears a third time, in the sample bottle</h3>
+  <div class="note rose big">
+    <b><code>SPEC-133a</code> is a hard criterion at 0.05 mg/L, speciated by HPLC-ICP-MS, and it says nothing about
+    sample preservation.</b>
+    <br><br>
+    <b>A sample drawn from this reactor's exit contains sulphide and may contain Cr(VI). The reaction of
+    <code>R2</code> does not stop when the sample leaves the vessel</b> &mdash; it continues in the bottle, through
+    transport, until analysis. <span class="hi">So the measured Cr(VI) is lower than the Cr(VI) that left the
+    reactor, and the hard criterion reads in the flattering direction.</span>
+    <br><br>
+    <b>The register has thought about this with real care in one place and not at all in the other.</b>
+    <code>Vol I-03</code> &sect;9 sets M3 and M3-H shelf life at <i>hours, sulphide- and Cr(VI)-limited</i>,
+    mandates fresh addition from same-day stocks and specifies a mandatory order of addition because <i>&ldquo;adding
+    chromium before alkali, or sulphide before pH adjustment, gives a different and non-reproducible
+    matrix&rdquo;</i>. <b>All of that governs matrix preparation. Nothing governs sample holding time on the way to
+    the instrument that decides whether the programme's hardest criterion was met.</b>
+    <br><br>
+    <b>So one chemical reaction appears in three roles in this single target:</b> as the artefact in the reactor
+    (<code>R2</code>), as the measurement error in the sample bottle (&sect;3.3), <b>and as a delivery route
+    (<code>R3</code>)</b>. <span class="hi">Which is, in one target, the whole epistemic problem this document was
+    built to handle.</span> &sect;9.1.
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <div class="shead"><span class="num">4</span><h2>The Electron Fork</h2><span class="tag">Where The Rate Specification Rewards The Hazardous Route</span></div>
+
+  <div class="eq">
+<span class="cm">Cr(VI) &rarr; Cr(III) is a three-electron reduction, and how it is divided matters:</span>
+
+<span class="cm">LOOSE coupling &mdash; one electron at a time:</span>
+
+  Cr(VI)  +  e&#8315;   &rarr;   <b>Cr(V)</b>                  <span class="cm">a radical species</span>
+  Cr(V)   +  O&#8322;   &rarr;   Cr(VI)  +  O&#8322;&bull;&#8315;          <span class="cm">redox cycling; superoxide</span>
+  <u>&rarr; Cr(V) accumulates, ROS is produced, and Cr(V) is the species
+     implicated in chromium genotoxicity</u>
+
+<span class="cm">TIGHT coupling &mdash; multi-electron transfer:</span>
+
+  Cr(VI)  +  3e&#8315;  &rarr;   Cr(III)                 <span class="cm">little Cr(V), little ROS</span>
+  <u>&rarr; same product, same stoichiometry, and a different hazard profile</u>
+  </div>
+
+  <table>
+    <tr><th style="width:21%">Consequence</th><th>Assessment</th></tr>
+    <tr class="hard"><td class="lab"><b><code>SPEC-114b</code> is route-indifferent</b></td><td><b>&ge;0.8 g&middot;g DW&#8315;&sup1;&middot;h&#8315;&sup1; can be met by either coupling, and a loose reductase can be the faster of the two.</b> <span class="hi">So the rate specification, read alone, rewards the route that produces a transient genotoxic intermediate and a reactive-oxygen burden</span> &mdash; and nothing in the register names the coupling as a selection criterion. <code>SPEC-182</code>, &sect;9.7</td></tr>
+    <tr><td class="lab">The catalyst poisons itself</td><td><b>ROS generated at the active site damages the cell carrying it, so the whole-cell format's operational stability is a function of which route it uses.</b> <b>Which is turnover-coupled inactivation again</b>, by a mechanism unrelated to <code>TGT-04</code>'s Compound III &mdash; <b>so <code>Vol III-04</code> &sect;9.4's declared-turnover-condition amendment is confirmed from a second, independent direction</b></td></tr>
+    <tr class="ok"><td class="lab"><b>Growth coupling finally helps</b></td><td><b>This is the first target where the programme's central method points the right way.</b> <a href="03-02-tgt-azoreductase.html"><code>Vol III-02</code></a> found that growth-coupled selection selects <i>against</i> cytoplasmic azo reduction, because a futile electron sink costs the cell and returns nothing. <span class="hi">Here the loose route poisons the organism and the tight route detoxifies its environment, so selection under Cr(VI) challenge favours exactly the coupling the programme wants</span> &mdash; <b>select on survival, get tight coupling for free</b></td></tr>
+    <tr><td class="lab">Which validates <code>CP-4</code> twice</td><td><code>Vol III-00</code> &sect;8 chose the redox-transition horizon as <i>&ldquo;the only one where selection for enzymatic rather than abiotic reduction is plausible&rdquo;</i> &mdash; an <i>attribution</i> argument. <b>The selection argument above is a second, independent reason for the same compartment: where Cr(VI) and a biological reductant co-occur over geological time is where tight reductases have been selected for</b></td></tr>
+    <tr class="total"><td class="lab"><b><code>SPEC-134</code> measures the wrong endpoint</b></td><td><b>Crustacean acute immobilisation and luminescent-bacteria inhibition are acute assays. <span class="hi">Chromium is limited at 0.1 mg/L because it is a carcinogen</span></b>, and the hazard of the loose route is a transient genotoxic species that an acute battery is not built to see. <b>So the verification battery does not measure the endpoint the regulation exists to protect</b> &mdash; which is <code>SPEC-180</code>'s defect class transposed from physics to toxicology. &sect;9.7</td></tr>
+  </table>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <div class="shead"><span class="num">5</span><h2>Which Fraction</h2><span class="tag">The Buyer Gate And The Capability Attach To Different Chromium</span></div>
+
+  <h3 class="sub">5.1 &mdash; What the register's own numbers bracket</h3>
+  <div class="eq">
+<span class="cm">From Vol I-03's M3 verification criteria and Vol I-04's limit table:</span>
+
+  total chromium, base M3      =  <b>85 mg/L</b>, &plusmn;10  &mdash;  <b>all Cr(III)</b>
+  Cr(VI), base M3              =  <b>&lt;0.05 mg/L</b>, verified  &mdash; <span class="cm">&ldquo;confirms the base matrix is trivalent&rdquo;</span>
+  Cr(VI), M3-H assay spike     =  <b>25 &plusmn;2 mg/L</b> as potassium dichromate
+
+  discharge limit, Cr(VI)      =  0.1 mg/L          <span class="cm">V1</span>
+  discharge limit, total Cr    =  2.0 mg/L          <span class="cm">V1, twentyfold more permissive</span>
+
+<u>&rarr; the Cr(VI) share of chromium mass is bracketed between &lt;0.06% (base M3,
+   verified) and 23% (if the M3-H spike were a continuous condition).
+   A factor of four hundred, and nothing in this document narrows it.</u>
+  </div>
+
+  <div class="note rose big">
+    <b>And amendment F records how the 25 mg/L was chosen.</b> It states the M3-H spike as <i>&ldquo;25 mg/L
+    Cr(VI) as potassium dichromate &mdash; <b>within <code>SPEC-133a</code>'s declared inlet envelope of &le;30
+    mg/L</b>&rdquo;</i>.
+    <br><br>
+    <span class="hi">So the assay matrix's concentration was set to fit the specification's envelope, and the
+    specification's envelope rests on nothing this document records. The two validate each other and neither is
+    anchored to a field measurement.</span>
+    <br><br>
+    <b>This is not a criticism of either choice.</b> <code>SPEC-133a</code> needed a declared envelope and M3-H
+    needed a number, and both were supplied honestly and recorded transparently &mdash; which is exactly why the
+    circularity is visible. <b>The defect is that the field quantity on which both depend is not in the data-gap
+    register</b>, while eleven regulatory unknowns and ten data gaps are. &sect;9.4.
+  </div>
+
+  <h3 class="sub">5.2 &mdash; And the incumbent already owns the larger fraction</h3>
+  <table>
+    <tr><th style="width:17%">Fraction</th><th class="c" style="width:13%">Mass</th><th class="c" style="width:13%">Character</th><th>Who addresses it</th></tr>
+    <tr class="hard"><td class="lab"><b>Trivalent chromium</b></td><td class="c neg"><b>85 mg/L</b></td><td class="c">Continuous</td><td><b>The deployed chrome recovery units at the cluster.</b> Alkali precipitation of Cr(OH)<sub>3</sub>, redissolution in acid, reuse as tanning liquor &mdash; <b>mature, cheap, and requiring no biology whatever</b>. <span class="hi">This is the mass the <code>B2</code> recovered-product value is proportional to, and the incumbent has it</span></td></tr>
+    <tr class="ok"><td class="lab"><b>Hexavalent chromium</b></td><td class="c amb"><b>Episodic</b></td><td class="c">Transient</td><td><b>Nothing, currently.</b> <span class="hi">Chromate stays soluble through an alkaline precipitation step, so Cr(VI) passes straight through a chrome recovery unit</span> &mdash; and it is limited twentyfold tighter than the chromium the unit does capture. <b>This is the enzymatic niche, and it is precisely the fraction the incumbent leaks</b></td></tr>
+    <tr class="total"><td colspan="4"><b>Which is <code>Vol III-01</code>'s pattern, resolving in this target's favour instead of against it.</b> There the target had been pointed at the duty a cheap mature incumbent performs excellently. <b>Here the incumbent exists, is excellent, and cannot do the one thing this target does</b> &mdash; and <code>Vol I-04</code> &sect;8 had already written the reason down: <i>&ldquo;twentyfold more permissive than the Cr(VI) limit, which is precisely why reduction of Cr(VI) to Cr(III) is a compliance strategy and not merely a scientific one.&rdquo;</i></td></tr>
+  </table>
+
+  <h3 class="sub">5.3 &mdash; So the gate is recorded on the weaker of two available mechanisms</h3>
+  <div class="note rose big">
+    <b><code>B2</code> is robust to nothing and <code>B1</code> is robust to everything that matters here.</b>
+    <br><br>
+    <b>The <code>B2</code> recovery case scales with recovered chromium mass, which &sect;5.1 brackets across a
+    factor of four hundred and &sect;5.2 shows is mostly held by an incumbent.</b> <b>The <code>B1</code>
+    obligation does not scale with mass at all</b> &mdash; a 0.1 mg/L limit must be met whenever Cr(VI) appears,
+    however rarely, and the rarer it is the less plausible it is that a tannery will install a dedicated
+    physico-chemical train for it. <span class="hi">An episodic contaminant with a tight limit is the ideal
+    application for a catalyst that sits in line and costs nothing when idle, which is what an immobilised
+    biocatalyst is and a reagent-dosing plant is not.</span>
+    <br><br>
+    <b>Recommendation: re-read the gate as <code>B1</code> primary with <code>B2</code> as a recovery credit</b>,
+    and note that <code>Vol III-00</code> &sect;3's requirement of <i>&ldquo;a costed recovery case&rdquo;</i> for a
+    <code>B2</code> gate has not been met &mdash; <b>the gate was passed on an asserted mechanism</b>. &sect;9.5.
+    <br><br>
+    <b>And the consequence runs the other way too.</b> <code>Vol III-00</code> &sect;3 called <code>B2</code>
+    <i>&ldquo;the strongest mechanism where it applies because it needs no regulator at all&rdquo;</i>, which is
+    sound reasoning in general. <b>It applies to this target and <code>TGT-10</code> only</b> &mdash; so
+    <span class="pend-ref">Vol III-10</span> should test the same question: <b>whether the recovered material it
+    counts on is the material its chemistry actually reaches</b>.
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <div class="shead"><span class="num">6</span><h2>Rate, Area, Potential</h2><span class="tag">Testing A Specification Against The Target It Was Drafted For</span></div>
+
+  <h3 class="sub">6.1 &mdash; Both formats have a nearly free co-substrate</h3>
+  <div class="eq">
+<span class="cm">WHOLE-CELL route &mdash; NAD(P)H from an organic donor, at the M3-H inlet:</span>
+
+  Cr(VI) 25 mg/L  =  0.481 mmol/L  &times; 3 e&#8315;  =  1.44 mmol/L electrons
+  at 8 g COD per mol of electrons   =  <b>11.5 mg/L COD</b>
+<span class="cm">against M3's own COD in the thousands &mdash; free, and the same conclusion
+Vol III-02 reached for azo reduction at ~16 mg/L.</span>
+
+<span class="cm">BIOCATHODE route &mdash; electrons from the rectifier, per kg of Cr(VI):</span>
+
+  1 kg Cr(VI)  =  19.2 mol  &times; 3 e&#8315;  =  57.7 mol electrons
+               =  5.57 &times; 10&#8310; C  =  1,547 A&middot;h
+  at 0.8 V     =  1.24 kWh      at &#8377;8/kWh  =  <b>&#8377;9.9/kg Cr(VI)</b>
+  at 30% coulombic efficiency   =  <b>&#8377;33/kg Cr(VI)</b>
+  </div>
+
+  <div class="note gold">
+    <b>Which tests <code>SPEC-181</code> usefully, one dossier after it was written.</b>
+    On <code>TGT-04</code> the co-substrate decision dominated the economics and the specification was a cost gate.
+    <span class="hi">Here the co-substrate is nearly free on both formats, and <code>SPEC-181</code>'s coulombic
+    efficiency is still needed &mdash; not to decide whether the target is viable, but to size the rectifier and
+    the electrode area.</span> <b>So the specification holds on a target whose economics it does not gate, which is
+    the right outcome for a family member and worth recording as a positive test rather than a finding.</b>
+    <br><br>
+    <b>And it relocates the constraint.</b> For this target, <b>energy is not the question and area is</b> &mdash;
+    which is exactly why <code>SPEC-114d</code>'s absence blocked a capital estimate at
+    <code>Vol III-04</code> &sect;8.1, and why its content matters more here than anywhere.
+  </div>
+
+  <h3 class="sub">6.2 &mdash; <code>SPEC-114d</code> as drafted would certify a sterile electrode</h3>
+  <div class="note rose big">
+    <b><code>Vol III-00</code> &sect;7.2 drafted it as: <i>specific rate per unit electrode area, with current
+    density and coulombic efficiency declared.</i></b> Three quantities, all correct and all necessary.
+    <br><br>
+    <b>It omits the applied cathode potential, which is the quantity that decides whether the biology contributes
+    anything at all.</b> <span class="hi">Held sufficiently negative, the electrode reduces chromate directly
+    (<code>R4</code>). The areal rate is met, the current density is high, <b>and the coulombic efficiency looks
+    excellent &mdash; because the electrons <i>are</i> going to chromium, just not through an enzyme.</b></span>
+    <br><br>
+    <b>So coulombic efficiency is a performance metric and not an attribution instrument</b>, and a specification
+    built from the three drafted quantities <b>can be fully satisfied by a sterile electrode in a chromate
+    solution</b>.
+    <br><br>
+    <b>The addition is one quantity and one control arm:</b> the applied potential is declared, and the control set
+    carries <b>a sterile electrode at the same declared potential</b> &mdash; which is <code>SPEC-140</code>'s
+    mechanism-of-record arm for <code>R4</code>, per &sect;3.2. <b>With those, <code>SPEC-114d</code> is a good
+    specification and should be adopted.</b> &sect;9.2.
+    <br><br>
+    <span class="hi">And note what has just happened methodologically. <code>SPEC-114d</code> was drafted one
+    chapter after the gap was found, for this target, by a chapter that could see the target's whole entry. It is
+    the most carefully prepared specification in the register. It still had a hole, and the hole was found the
+    first time a chapter tried to use it.</span> <b>Which is the strongest available confirmation of this
+    document's standing conclusion: no specification is validated until a chapter has been written that depends on
+    it &mdash; including specifications written by chapters.</b>
+  </div>
+
+  <h3 class="sub">6.3 &mdash; An episodic load does not size a continuous reactor</h3>
+  <table>
+    <tr><th style="width:21%">Architecture</th><th class="c" style="width:13%">Assessment</th><th>Why</th></tr>
+    <tr class="hard"><td class="lab">Continuous, sized on the peak</td><td class="c neg"><b>Capital wasted</b></td><td><b><i>V</i> = <i>Q</i>&middot;&Delta;[S]/<i>r</i><sub>V</sub> at the peak &Delta;[S], running at near-zero load most of the time.</b> The <code>Q85</code> design percentile of <code>Vol I-01</code> is near zero for an episodic contaminant while the peak is 25 mg/L &mdash; <b>the load-duration curve is the wrong shape for a steady-state relation</b></td></tr>
+    <tr><td class="lab">Continuous, sized on the mean</td><td class="c neg"><b>Does nothing when it matters</b></td><td>Breakthrough at every episode, and <b>an episodic exceedance of a hard limit is still an exceedance</b></td></tr>
+    <tr class="ok"><td class="lab"><b>Buffered batch</b></td><td class="c pos"><b>Correct</b></td><td><b>An equalisation tank catches the Cr(VI) episode and a batch reduction follows, decoupling reactor volume from peak flow</b> and giving contact time for the 99.6% reduction <code>SPEC-133a</code> requires</td></tr>
+    <tr class="total"><td colspan="3"><b>Which is the third dossier in a row to conclude that the deployed format should not be a continuous flow.</b> <code>Vol III-03</code> &sect;5 reached batch contact in a dyebath tank that already exists; <code>Vol III-04</code> &sect;5.4 reached a staged bed with distributed injection; <b>this reaches buffered batch</b>. <span class="hi"><code>SPEC-114</code> is correctly format-agnostic, and the sizing relation it appears in assumes steady state &mdash; so three of the four targets assessed want an operating mode the relation cannot express.</span> &sect;9.3</td></tr>
+  </table>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <div class="shead"><span class="num">7</span><h2>Where It Ends Up</h2><span class="tag">And The Arithmetic That Decides The Format</span></div>
+
+  <h3 class="sub">7.1 &mdash; The only target in the portfolio that concentrates rather than destroys</h3>
+  <p>
+    <code>TGT-01</code> through <code>TGT-04</code> transform organics and the mass leaves as carbon dioxide and
+    water. <b>Chromium is an element. It does not leave</b> &mdash; it changes oxidation state, becomes insoluble
+    and moves to a solid phase. Which has three consequences the register partly anticipates:
+  </p>
+  <ul class="spec">
+    <li><b><code>SPEC-133b</code> is the best-constructed criterion in the register for this target</b>, and it is
+    the one that exposes the liability. A chromium mass balance genuinely closes by ICP-MS &mdash;
+    <b>and closing it produces a number for how much chromium-bearing sludge the process makes</b></li>
+    <li><b><code>RV-11</code> is therefore a siting prerequisite and not a consent.</b> <code>Vol I-02</code>
+    &sect;7: <i>a reactor that cannot lawfully dispose of its residue cannot operate</i>. <b>No catalyst performance
+    compensates for the absence of a residue route</b>, which is why &sect;1.3 carries it as kill-gate C</li>
+    <li><b>And <code>CR-01</code> bites differently here than anywhere else.</b> On the organic targets the
+    prohibition on the word <i>treatment</i> guards against claiming destruction that has not been shown.
+    <span class="hi">Here reduction genuinely is treatment of the water and genuinely is not destruction of the
+    chromium, and both halves of that sentence are true at once</span> &mdash; so the claim language must separate
+    the stream from the element, which <code>SPEC-133a</code> and <code>133b</code> already do by being two
+    criteria instead of one</li>
+  </ul>
+
+  <h3 class="sub">7.2 &mdash; The catalyst and the product are the same object</h3>
+  <div class="eq">
+<span class="cm">SPEC-114b, allocated to this target, requires q &ge; 0.8 g &middot; g DW&#8315;&sup1; &middot; h&#8315;&sup1;.
+Cr(OH)&#8323; is 103 g/mol against chromium's 52, a factor of 1.98:</span>
+
+  substrate reduced   =  0.8 g Cr  per g dry weight  per hour
+  solid produced      =  <b>1.58 g Cr(OH)&#8323;  per g dry weight  per hour</b>
+
+<u>&rarr; at the register's own specified rate, a whole-cell catalyst accumulates about
+   one and a half times its own dry weight of precipitated chromium hydroxide
+   per hour of operation. It is buried by its own product inside an hour.</u>
+
+<span class="cm">And the consequence for SPEC-107, at a kcat of order 1 to 10 per second:</span>
+
+  turnovers achieved before occlusion   &asymp;  3.6 &times; 10&sup3;  to  3.6 &times; 10&#8308;
+  SPEC-107 requirement                  =   10&#8311;
+  <b>shortfall: three to four orders of magnitude</b>
+  </div>
+
+  <div class="note rose big">
+    <b>Which is a third mechanism of catalyst loss, and the specification set has one metric for all three.</b>
+    <br><br>
+    <code>Vol III-01</code>'s hydrolases lose activity <b>thermally</b> &mdash; a function of time.
+    <code>Vol III-04</code>'s peroxidases lose it by <b>turnover-coupled suicide</b> &mdash; a function of the
+    co-substrate ratio, and &sect;4 confirms that class again here through the ROS route.
+    <span class="hi">This is <b>product occlusion</b> &mdash; a function of accumulated product mass, which depends
+    on neither time nor co-substrate, and which <code>SPEC-103</code> cannot express in any form.</span>
+    <br><br>
+    <b>And it is not a nuisance term. It is the binding constraint on the format.</b> Costed as a consumable: if
+    the catalyst is spent at roughly half a gram of chromium per gram of dry weight, <b>one kilogram of Cr(VI)
+    consumes about two kilograms of catalyst, which at <code>SPEC-138</code>'s &#8377;1,400&ndash;2,600/kg is
+    &#8377;2,800&ndash;5,200 per kilogram of chromium &mdash; or &#8377;70&ndash;130/kL at the M3-H inlet, against
+    <code>SPEC-139</code>'s &#8377;4&ndash;9 allowance.</b> <b>Eight to thirty times over, and the catalyst is the
+    whole bill</b> &mdash; where on every other target assessed it has been a minor term.
+  </div>
+
+  <h3 class="sub">7.3 &mdash; So the format is not a choice, and the envelope forecloses the escape</h3>
+  <table>
+    <tr><th style="width:21%">Escape</th><th class="c" style="width:13%">Viable?</th><th>Assessment</th></tr>
+    <tr class="hard"><td class="lab">Keep the Cr(III) soluble and separate it downstream</td><td class="c neg"><b>Foreclosed</b></td><td><b>Cr(OH)<sub>3</sub> is amphoteric and sits at minimum solubility across roughly pH 7 to 9. <code>SPEC-106d</code> declares the envelope as pH 7.5&ndash;9.</b> <span class="hi">The declared operating window is almost exactly the window in which the product precipitates where it is made.</span> Going below ~5 or above ~11 keeps chromium mobile and <b>puts the process outside its own declared envelope</b>, and alkaline conditions also stabilise chromate against reduction</td></tr>
+    <tr class="hard"><td class="lab">Accept the catalyst as a consumable</td><td class="c neg"><b>Fails on cost</b></td><td>&#8377;70&ndash;130/kL per &sect;7.2 &mdash; <b>eight to thirty times the allowance, with the catalyst as the dominant term</b></td></tr>
+    <tr class="ok"><td class="lab"><b>Deposit the product on a surface designed to be harvested</b></td><td class="c pos"><b>This is the answer</b></td><td><b>An electrode carrying a deposit that is periodically stripped is not a failure mode &mdash; it is how electrowinning has always worked</b>, and the stripped deposit <i>is</i> the recovered product the <code>B2</code> case needs. <span class="hi">So the register's <i>&ldquo;whole-cell <b>or</b> biocathode&rdquo;</i> is not an open choice: the occlusion arithmetic decides it, and <code>SPEC-114d</code> is the primary rate member for this target while <code>SPEC-114b</code>'s allocation to it is an error</span></td></tr>
+    <tr class="total"><td colspan="3"><b>Which closes the first of Section E's three questions properly.</b> <i>Where does the chromium end up?</i> <b>On a strippable cathode deposit, as a saleable solid, in a buffered batch</b> &mdash; and that single answer resolves the residue route, the recovery case, the occlusion constraint and the format question together. <b>None of the four could be settled from the others' chapters</b></td></tr>
+  </table>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <div class="shead"><span class="num">8</span><h2>Candidates and Claims</h2><span class="tag">D7 to D11 &middot; The Weakest Evidence Case And The Clearest Customer</span></div>
+
+  <h3 class="sub">8.1 &mdash; Discovery and evidence</h3>
+  <table>
+    <tr><th style="width:17%">Instrument</th><th class="c" style="width:15%">Applicable?</th><th>Note</th></tr>
+    <tr class="hard"><td class="lab"><b>Functional screen</b><br><small>the <code>RT-3</code> gate</small></td><td class="c neg"><b>Confounded</b></td><td><b>The obvious readout is loss of chromate colour, which is droplet-compatible &mdash; and sulphide decolourises chromate with no enzyme present.</b> <span class="hi">So the screen is only valid in M3-H0, which <code>Vol I-03</code> states <i>&ldquo;does not represent the real stream &mdash; its only job is attribution&rdquo;</i>.</span> <b>The target can only be screened in a matrix the register has declared unrepresentative</b>, and the readout work owed to <span class="pend-ref">Vol V-07</span> must deliver discrimination, not just detection</td></tr>
+    <tr><td class="lab">Compartment</td><td class="c pos"><b><code>CP-4</code>, and twice over</b></td><td>The redox transition horizon, chosen by <code>Vol III-00</code> &sect;8 on attribution grounds and reinforced by &sect;4's selection argument. <b>Also <code>CP-5</code> anoxic subsurface, shared with <code>TGT-02</code> and <code>TGT-07</code> &mdash; three <code>PT-1</code> targets on reductive chemistry, two of them <code>RT-3</code></b></td></tr>
+    <tr><td class="lab">SIP</td><td class="c neg">Not applicable</td><td><b>Chromate reduction assimilates no carbon</b>, so the same conclusion as <code>TGT-03</code> and <code>TGT-04</code> &mdash; <code>Vol II-05</code> &sect;7.2. <b>A labelled electron donor would show which organisms consume the donor under Cr(VI) stress, which is suggestive and not attributive</b></td></tr>
+    <tr><td class="lab">Challenge transcriptomics</td><td class="c amb">Moderate</td><td>Cr(VI) is a strong, discrete, dosable stressor, <b>so the challenge is clean to design and the response is the general oxidative-stress programme</b> &mdash; strong and non-specific, as peroxide is for <code>TGT-04</code>. <code>UE-4</code> is the realistic ceiling</td></tr>
+    <tr class="total"><td>Metaproteomics</td><td class="c neg"><b>Unfavourable</b></td><td><b>Cytoplasmic and low-abundance &mdash; the opposite of the secreted enzymes of <code>TGT-03</code> and <code>TGT-04</code></b>, and the hardest case for the dynamic range of <code>Vol II-05</code> &sect;6.2. <span class="hi">So all four instruments are degraded on this target, which has the clearest identified customer in the portfolio. The commercial clarity and the evidential difficulty are at opposite extremes</span></td></tr>
+  </table>
+
+  <h3 class="sub">8.2 &mdash; Claims</h3>
+  <table>
+    <tr><th style="width:21%">Claim type</th><th class="c" style="width:15%">Availability</th><th>Assessment</th></tr>
+    <tr class="ok"><td class="lab"><b>Composition &mdash; tight-coupling variant</b></td><td class="c pos"><b>Strong</b></td><td>The reductase families are described; <b>an engineered variant selected for multi-electron transfer with suppressed Cr(V) and ROS output is a different and much better object</b> &mdash; and &sect;4 makes coupling the primary engineering objective, so the claim and the science point at the same property. <b>As on <code>TGT-03</code>, where the property was potential</b></td></tr>
+    <tr class="ok"><td class="lab"><b>Process &mdash; buffered-batch biocathode with strippable deposit</b></td><td class="c pos"><b>Strong</b></td><td><b>&sect;6.3 and &sect;7.3 converge on one configuration that handles an episodic load, avoids occlusion and produces the recovered product as a harvestable solid</b> &mdash; and the reasoning is not available from any one of the three problems alone</td></tr>
+    <tr class="ok"><td class="lab"><b>Method &mdash; the attribution itself</b></td><td class="c pos"><b>Novel class</b></td><td><span class="hi"><b>A method for demonstrating enzymatic rather than chemical chromate reduction in a sulphide-bearing matrix is a claimable invention</b>, and this is the first target where the verification method is a stronger position than the catalyst.</span> <b><code>Vol I-04</code> &sect;8.1 listed self-imposed verification among the six selling mechanisms; &sect;3 makes it the hardest problem on the target; and the two together make it an asset</b></td></tr>
+    <tr class="total"><td>Biosorption matrices</td><td class="c neg">None</td><td><b>Physical adsorption onto biomass is long-standing art with no reduction and no catalysis</b>, so there is no composition position and no process position this programme can add. <b>It is in Section E's cell and it should not be in this programme's scope</b> &mdash; &sect;9.6</td></tr>
+  </table>
+
+  <h3 class="sub">8.3 &mdash; Cost</h3>
+  <table>
+    <tr><th style="width:21%">Term</th><th class="c" style="width:19%">Magnitude</th><th>Basis</th></tr>
+    <tr class="ok"><td class="lab">Electron donor &middot; whole-cell</td><td class="c pos"><b>~11.5 mg/L COD &mdash; free</b></td><td>&sect;6.1. Mirrors <code>Vol III-02</code>'s ~16 mg/L for azo reduction</td></tr>
+    <tr class="ok"><td class="lab">Electrons &middot; biocathode</td><td class="c pos"><b>&#8377;10&ndash;33/kg Cr(VI)</b></td><td>&sect;6.1, from Faraday's constant. <b>Negligible against any plausible recovered value &mdash; energy is not this target's question</b></td></tr>
+    <tr class="hard"><td class="lab"><b>Catalyst, whole-cell format</b></td><td class="c neg"><b>&#8377;70&ndash;130/kL</b></td><td><b>&sect;7.2's occlusion arithmetic. Eight to thirty times the allowance, and the reason the format is decided rather than chosen</b></td></tr>
+    <tr class="hard"><td class="lab">Electrode area and capital</td><td class="c neg"><b>Cannot be estimated</b></td><td><b><code>SPEC-114d</code> is drafted and not adopted, and &sect;6.2 shows it needs the applied potential before it can be used.</b> <span class="hi">This is the same block <code>Vol III-04</code> &sect;8.1 reported, and it is now on the target the specification was written for</span></td></tr>
+    <tr class="total"><td><b>The recovery credit</b></td><td class="c amb"><b>Owed, not estimated</b></td><td><b><code>Vol III-00</code> &sect;3 requires <i>&ldquo;a costed recovery case&rdquo;</i> for a <code>B2</code> gate and none exists.</b> &sect;7.3 at least makes it costable for the first time, by identifying the recovered product as a strippable cathode deposit rather than a sludge &mdash; <b>and &sect;5 says the mass it is proportional to is the open question</b></td></tr>
+  </table>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+  <div class="shead"><span class="num">9</span><h2>Findings Raised By This Dossier</h2><span class="tag">Seven &middot; Thirteen Hard Additions &middot; On The Best-Prepared Target In The Register</span></div>
+
+  <p class="intro">
+    Raised and not carried. <b>The register did more preparatory work on this target than on any other &mdash; two
+    restated specifications, one created, one drafted, a three-matrix control triple and a universal attribution
+    marking &mdash; and this is the densest findings section so far.</b> &sect;10.2 argues that is the result worth
+    reporting, not an embarrassment.
+  </p>
+
+  <h3 class="sub">9.1 &mdash; Finding 1 &middot; The control set cannot tell the artefact from the deliverable</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-140</b><br><small>amendment</small></td><td class="lab"><b>Each route declares a <i>mechanism of record</i>, and the control set subtracts what is not that mechanism.</b> For an enzymatic route the control omits the enzyme; <b>for a biogenic-reductant route the declared mechanism <i>is</i> chemical reduction by a biologically generated reductant, so the control omits the inoculum and a reductant-free arm is meaningless rather than mandatory</b>; for an electrode route the control is a sterile electrode at the same declared potential</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;3. <b>Section E lists four reductants for this target and three are abiotic</b> &mdash; exogenous sulphide (the artefact, correctly handled at Rev 1.1), <b>biogenic sulphide from the sulphate-reducing consortia listed as a route</b>, and <b>the electrode in the biocathode format also listed</b>. <span class="hi"><code>SPEC-140</code> is marked universal here and would report a functioning sulphate-reducing bioreactor as an artefact and subtract it out.</span> <b>Third class of attribution problem in three dossiers: matrix-borne at Rev 1.1, reagent-borne at <code>Vol III-04</code> &sect;9.3, and <i>deliverable-borne</i> here &mdash; the one the architecture cannot express, because every arm is defined by what it omits and the thing to omit is the thing being sold</b></td></tr>
+    <tr class="hard"><td class="id"><b>SPEC-133a</b><br><small>measurement limb</small><br><small>with <code>MR-04</code></small></td><td class="lab"><b>Field preservation and a declared maximum holding time for every speciation sample, with spike-recovery verification</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;3.3. <b>The sulphide reaction does not stop when the sample leaves the vessel, so measured Cr(VI) is lower than the Cr(VI) that left the reactor &mdash; and the programme's hardest criterion reads in the flattering direction.</b> <span class="hi"><code>Vol I-03</code> &sect;9 sets M3 shelf life at hours and mandates a specific order of addition because the wrong order gives a non-reproducible matrix. All of that governs matrix preparation; nothing governs sample holding time on the way to the instrument that decides whether the criterion was met.</span> <b>Third flattering artefact in three chapters, after the Rev 1.1 sulphide finding and <code>Vol III-04</code>'s BOD suppression</b></td></tr>
+  </table>
+
+  <h3 class="sub">9.2 &mdash; Finding 2 &middot; The <code>SPEC-114</code> family decides this target's format, and both its members need work</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-114b</b><br><small>allocation withdrawn</small></td><td class="lab"><b><code>SPEC-114b</code>'s allocation to this target is withdrawn and <code>SPEC-114d</code> becomes its primary rate member</b>, because meeting <code>114b</code> at the rate it specifies destroys the catalyst it specifies it for</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;7.2. <b>At <i>q</i> &ge;0.8 g&middot;g DW&#8315;&sup1;&middot;h&#8315;&sup1;, and Cr(OH)<sub>3</sub> at 1.98 times chromium's mass, a whole-cell catalyst accumulates about 1.6 times its own dry weight of precipitated product per hour.</b> <span class="hi">It is buried by its own product inside an hour, achieving three to four orders less turnover than <code>SPEC-107</code> requires &mdash; for reasons that are neither kinetic nor stability-related.</span> <b>A third mechanism of catalyst loss &mdash; product occlusion &mdash; after thermal and turnover-coupled, and <code>SPEC-103</code> cannot express it in any form.</b> Costed as a consumable it is &#8377;70&ndash;130/kL against a &#8377;4&ndash;9 allowance. <b>And <code>SPEC-106d</code>'s declared pH 7.5&ndash;9 window is almost exactly Cr(OH)<sub>3</sub>'s minimum-solubility band, so the envelope forecloses the escape</b></td></tr>
+    <tr class="hard"><td class="id"><b>SPEC-114d</b><br><small>pre-adoption amendment</small></td><td class="lab"><b>The applied cathode potential is declared, and the control set carries a sterile electrode at that potential</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;6.2. <code>Vol III-00</code> &sect;7.2 drafted areal rate, current density and coulombic efficiency &mdash; all correct and all necessary. <b>It omits the one quantity that decides whether the biology contributes anything: held sufficiently negative, the electrode reduces chromate directly, the areal rate is met, and the coulombic efficiency looks excellent because the electrons <i>are</i> reaching chromium.</b> <span class="hi">Coulombic efficiency is a performance metric, not an attribution instrument, and the three drafted quantities can be fully satisfied by a sterile electrode in a chromate solution.</span> <b>With the potential and the control arm added, the specification is good and should be adopted</b></td></tr>
+  </table>
+
+  <h3 class="sub">9.3 &mdash; Finding 3 &middot; <code>SPEC-133a</code> reproduced its own defect one level up</h3>
+  <table>
+    <tr><th style="width:12%">Item</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>DR-3</b><br><small>extended</small></td><td class="lab"><b>Where a contaminant is episodic, the declared inlet envelope is accompanied by a declared duty cycle</b> &mdash; frequency, duration and peak &mdash; and the criterion is stated against both</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;1.2, &sect;5.1. <b>Amendment F.6-E replaced <code>SPEC-133</code>'s percentage with a concentration plus a declared inlet because <i>&ldquo;a percentage without an inlet is unfalsifiable&rdquo;</i>. That reasoning is right and it does not stop where the repair stopped.</b> <span class="hi">A concentration with an inlet envelope and no duty cycle is unfalsifiable for an episodic contaminant &mdash; and <code>Vol I-03</code> verifies the base matrix at &lt;0.05 mg/L Cr(VI), which is <code>SPEC-133a</code>'s own target, with no catalyst present.</span> <b>Second instance of a Rev 1.1 repair reproducing the error it was written to fix, after <code>SPEC-105e</code>, and third instance overall of a defective repair after <code>Vol III-04</code> &sect;9.4's F.6-G</b></td></tr>
+    <tr class="hard"><td class="id"><b>Vol I-02 &sect;6</b><br><small>amendment</small></td><td class="lab"><b>The reactor-sizing relation carries a batch form alongside its steady-state form</b>, and each target declares which applies</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;6.3. <b><i>V</i> = <i>Q</i>&middot;&Delta;[S]/<i>r</i><sub>V</sub> assumes steady state, and <code>SPEC-114</code> is correctly format-agnostic.</b> <span class="hi">Three of the four targets assessed so far want an operating mode the relation cannot express: batch contact in an existing dyebath tank, a staged bed with distributed injection, and buffered batch here.</span> <b>The <code>Q85</code> design percentile of <code>Vol I-01</code> is near zero for an episodic contaminant while its peak is 25 mg/L &mdash; the load-duration curve is the wrong shape for the relation</b></td></tr>
+  </table>
+
+  <h3 class="sub">9.4 &mdash; Finding 4 &middot; A load-bearing data gap that is not in the data-gap register</h3>
+  <table>
+    <tr><th style="width:12%">Item</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>DG &mdash; NEW</b><br><small>deadline-bearing</small></td><td class="lab"><b>The field Cr(VI) concentration, frequency and duration in the PS-A composite, field-preserved and speciated, measured at the first sampling event</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;5.1. <b>Amendment F records that M3-H's 25 mg/L spike was chosen as <i>&ldquo;within <code>SPEC-133a</code>'s declared inlet envelope of &le;30 mg/L&rdquo;</i>, and nothing in this document anchors that envelope to a field measurement.</b> <span class="hi">The assay matrix validates the specification and the specification validates the assay matrix. The register's own two statements bracket the Cr(VI) share of chromium mass between under 0.06% and 23% &mdash; a factor of four hundred under a 10% portfolio ceiling.</span> <b>Eleven regulatory unknowns and ten data gaps are registered and this is not one of them</b> &mdash; and the sampling design of <a href="02-01-sampling-design.html"><code>Vol II-01</code></a> is closed, so this joins <code>AQ-11</code>, <code>AQ-3</code> and <code>G0-20</code> as a <b>fourth finding with a deadline rather than an amendment window</b>. <b>Neither choice was an error; both were made honestly and recorded transparently, which is why the circularity is visible at all</b></td></tr>
+  </table>
+
+  <h3 class="sub">9.5 &mdash; Finding 5 &middot; The buyer gate attaches to the chromium this target does not reach</h3>
+  <table>
+    <tr><th style="width:12%">Item</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>Gate re-reading</b><br><small><code>Vol III-00</code> &sect;5.1</small></td><td class="lab"><b>The gate is re-read as <code>B1</code> primary with <code>B2</code> as a recovery credit</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;5. <b><code>B2</code> value scales with recovered chromium mass. The register verifies 85 mg/L of continuous trivalent chromium in base M3, and the deployed chrome recovery units at the cluster already precipitate and resell it with no biology at all.</b> <span class="hi">Chromate stays soluble through an alkaline precipitation step, so Cr(VI) passes straight through a recovery unit &mdash; the enzymatic niche is exactly the fraction the incumbent leaks, and it is limited twentyfold tighter.</span> <b>A 0.1 mg/L obligation does not scale with mass, so the <code>B1</code> position is robust to the &sect;9.4 data gap and the <code>B2</code> position is not</b> &mdash; and the rarer the episode, the less plausible a dedicated physico-chemical train becomes, which is the ideal case for a catalyst that costs nothing when idle</td></tr>
+    <tr class="hard"><td class="id"><b>Costed recovery case</b><br><small>owed, and <code>TGT-10</code> too</small></td><td class="lab"><b>The <code>B2</code> gate's costed recovery case is produced before the gate is treated as passed, and <code>TGT-10</code> is tested the same way</b></td><td class="c" style="color:var(--rose)">Hard</td><td><code>Vol III-00</code> &sect;3 requires <i>&ldquo;a costed recovery case&rdquo;</i> for a <code>B2</code> gate; <b>none exists, and the gate was passed on an asserted mechanism</b>. &sect;7.3 makes it costable for the first time by identifying the recovered product as a strippable cathode deposit rather than a sludge. <b><code>B2</code> applies to this target and <code>TGT-10</code> only, so <span class="pend-ref">Vol III-10</span> must answer the same question: whether the recovered material it counts on is the material its chemistry reaches</b></td></tr>
+  </table>
+
+  <h3 class="sub">9.6 &mdash; Finding 6 &middot; One cell, three mechanism classes</h3>
+  <table>
+    <tr><th style="width:12%">Item</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>Mechanism-class declaration</b><br><small>Section E</small></td><td class="lab"><b>Each route declares its mechanism class &mdash; enzymatic, biologically mediated chemical, electrochemical, or physical &mdash; and the adjacency register of <code>Vol III-04</code> &sect;9.5 carries it as a column</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;3.1. <b>Section E's &ldquo;enzyme classes&rdquo; cell for this target contains an enzyme, a consortium whose mechanism is chemical, and a biosorption matrix that performs no reduction and no catalysis at all.</b> <span class="hi">Physical adsorption does not change oxidation state, so it satisfies no part of <code>SPEC-133a</code> and the whole of <code>SPEC-133b</code>, and it is long-standing art this programme cannot add to.</span> <b>Extends <code>Vol III-04</code> &sect;9.5 from two <i>chemistries</i> under one code to three <i>mechanism classes</i></b></td></tr>
+    <tr class="hard"><td class="id"><b>Applicability map</b><br><small>Section F</small></td><td class="lab"><b>Every specification declares the mechanism classes it applies to</b></td><td class="c" style="color:var(--rose)">Hard</td><td><b><code>SPEC-105d</code>'s intracellular titre, <code>SPEC-101</code>'s catalytic efficiency and <code>SPEC-114b</code>'s specific rate are all written for a cytoplasmic enzyme in a whole cell, and none of them means anything for a sulphate-reducing consortium or a sorbent.</b> <span class="hi">So two of this target's three routes carry no specification at all, while appearing in the same register cell as the one that carries four</span></td></tr>
+  </table>
+
+  <h3 class="sub">9.7 &mdash; Finding 7 &middot; How the three electrons are divided, and what the toxicity battery measures</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-182</b><br><small>NEW</small></td><td class="lab"><b>Where a reductive target's intermediate oxidation states are more hazardous than its substrate, the route declares its electron-transfer coupling and reports intermediate accumulation and reactive-oxygen output alongside rate</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;4. <b>Cr(VI)&rarr;Cr(III) is three electrons, and a loose one-electron route accumulates Cr(V) &mdash; a radical that redox-cycles with oxygen and is the species implicated in chromium genotoxicity.</b> <span class="hi"><code>SPEC-114b</code> is route-indifferent and a loose reductase can be the faster of the two, so the rate specification read alone rewards the hazardous route.</span> <b>And the fix has a free dividend: the loose route poisons its own organism while the tight route detoxifies its environment, so growth-coupled selection under Cr(VI) challenge favours exactly the coupling the programme wants</b> &mdash; the first target where the programme's central method points the right way, against <code>Vol III-02</code>'s finding that it selects <i>against</i> cytoplasmic azo reduction</td></tr>
+    <tr class="total"><td class="id"><b>SPEC-134</b><br><small>endpoint addition</small></td><td class="lab"><b>A genotoxicity endpoint is added to the battery for targets whose regulated hazard is carcinogenic rather than acute</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;4. <b>Crustacean acute immobilisation and luminescent-bacteria inhibition are acute assays. Chromium is limited at 0.1 mg/L because it is a carcinogen</b>, and the hazard of the loose route is a transient genotoxic species an acute battery is not built to see. <span class="hi">The verification battery does not measure the endpoint the regulation exists to protect &mdash; which is <code>SPEC-180</code>'s defect class transposed from physics into toxicology</span></td></tr>
+  </table>
+
+  <h3 class="sub">9.8 &mdash; Summary</h3>
+  <table>
+    <tr><th style="width:17%">Addition</th><th style="width:11%">Class</th><th style="width:30%">Closes</th><th>Owed to</th></tr>
+    <tr class="hard"><td class="id">SPEC-140 amd. &middot; SPEC-133a measurement limb</td><td class="c" style="color:var(--rose)">2 hard</td><td>The control set cannot separate the artefact from the deliverable; and the sample self-reduces before analysis</td><td>Section F; <span class="pend-ref">Vol V-07</span>; <code>MR-04</code></td></tr>
+    <tr class="hard"><td class="id">SPEC-114b withdrawal &middot; SPEC-114d amd.</td><td class="c" style="color:var(--rose)">2 hard</td><td>Product occlusion buries the catalyst in an hour at the specified rate; and the drafted areal member could certify a sterile electrode</td><td>Section F; <code>Vol III-00</code> &sect;7.2; <span class="pend-ref">Vol VIII-03</span></td></tr>
+    <tr class="hard"><td class="id">DR-3 ext. &middot; Vol I-02 &sect;6 amd.</td><td class="c" style="color:var(--rose)">2 hard</td><td>An envelope without a duty cycle is unfalsifiable for an episodic contaminant; and the sizing relation has no batch form</td><td><code>DR-3</code>; <code>Vol I-02</code> &sect;6; <code>Vol I-01</code></td></tr>
+    <tr class="hard"><td class="id">DG &mdash; field Cr(VI) speciation</td><td class="c" style="color:var(--rose)">1 hard</td><td>The specification and the assay matrix validate each other and neither is anchored</td><td><b>Deadline, not a window</b> &mdash; first sampling event; <code>Vol II-01</code></td></tr>
+    <tr class="hard"><td class="id">Gate re-reading &middot; costed recovery case</td><td class="c" style="color:var(--rose)">2 hard</td><td>B2 attaches to the chromium the incumbent recovers; the costed case required by the gate does not exist</td><td><code>Vol III-00</code> &sect;3, &sect;5.1; <span class="pend-ref">Vol III-10</span></td></tr>
+    <tr class="hard"><td class="id">Mechanism-class declaration &middot; applicability map</td><td class="c" style="color:var(--rose)">2 hard</td><td>An enzyme, a chemical process and a sorbent in one register cell; two of three routes carry no specification</td><td>Section E and F; <code>Vol III-04</code> &sect;9.5's adjacency register</td></tr>
+    <tr class="total"><td class="id">SPEC-182 &middot; SPEC-134 endpoint</td><td class="c" style="color:var(--rose)">2 hard</td><td>The rate specification rewards the genotoxic route, and the toxicity battery cannot see the hazard the limit exists for</td><td>Section F; <span class="pend-ref">Vol VIII-06</span>; binding on <code>03-07</code>, <code>03-09</code></td></tr>
+  </table>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <div class="shead"><span class="num">10</span><h2>Handover</h2><span class="tag">What It Means That The Best-Prepared Target Was The Densest</span></div>
+
+  <h3 class="sub">10.1 &mdash; What <code>03-06</code> inherits</h3>
+  <ul class="spec">
+    <li><b><code>SPEC-109</code>'s metal-centre limb, which matters there for a different reason.</b>
+    <code>TGT-06</code>'s phosphotriesterases carry a <b>binuclear metal centre</b>, and <code>SPEC-109</code>
+    requires <i>metal-centre retention verified analytically after exposure</i> &mdash; <b>written for this target's
+    matrix and directly applicable to that target's enzyme class</b></li>
+    <li><b>And a declared-priority conflict for it to resolve.</b> <code>Vol I-03</code> calls this target
+    <i>&ldquo;the first commercial target&rdquo;</i>; Section D calls <code>TGT-06</code> the
+    <i>&ldquo;earliest revenue line&rdquo;</i>. <span class="hi">Both can be true &mdash; first identified customer
+    and first money are different things &mdash; and the register states them in two places without reconciling
+    them.</span> <b>An adjacency-register entry, and <code>03-06</code> is the dossier that should settle which
+    comes first and why</b></li>
+    <li><b><code>SPEC-182</code>'s scope boundary, stated so the new member is not over-applied.</b>
+    Organophosphate hydrolysis is not a redox transformation, <b>so <code>SPEC-182</code> does not bind on
+    <code>TGT-06</code> at all</b> &mdash; it binds on <code>TGT-07</code>'s dehalogenase and
+    <code>TGT-09</code>'s P450 chemistry. <b>Declaring where a new specification does <i>not</i> apply is part of
+    writing it</b>, and no member of the register currently does that</li>
+    <li><b>A portfolio sweep this dossier can scope but not perform: which other targets produce an insoluble
+    product?</b> &sect;7.2's occlusion mechanism needs asking once of all twelve. <b>The organic targets produce
+    soluble and gaseous products and are exempt; <code>TGT-10</code>, as the other recovery target, is the one to
+    check</b></li>
+    <li><b>Plus <code>MR-06</code></b>, which requires kinetics against measured free concentration in sorptive
+    matrices and is mandatory in M4 &mdash; <code>TGT-06</code>'s matrix</li>
+  </ul>
+
+  <h3 class="sub">10.2 &mdash; Five dossiers, and the result this one actually reports</h3>
+  <div class="note gold big">
+    <b>The four before it each found a different level of the same defect: scope, governance, measurement,
+    topology.</b> <b>This one is different in kind, because its job was mostly to test work already done.</b>
+    <br><br>
+    <b>The register prepared this target more carefully than any other.</b> <code>SPEC-133</code> was found
+    internally contradictory and restated as two criteria. <code>SPEC-109</code> was created from nothing because
+    sulphide had no criterion. <code>SPEC-140</code> and <code>MR-04</code> were marked universal here
+    specifically. A three-matrix control triple was formulated with same-day stocks and a mandatory order of
+    addition. <b>And <code>SPEC-114d</code> was drafted one chapter after its gap was found, for this format, by a
+    chapter that could see the whole Section E entry.</b>
+    <br><br>
+    <span class="hi"><b>It is the most carefully prepared target in the register and it produced the densest
+    findings section in the series.</b></span>
+    <br><br>
+    <b>Which is the result, and it is not a criticism of the preparation.</b> Every one of those repairs was
+    correct. <b><code>SPEC-114d</code> still had a hole, and the hole was found the first time a chapter tried to
+    use it.</b> So the standing conclusion of Section F.7 extends by one clause: <b>no specification in this
+    register is validated until a chapter has been written that depends on it &mdash; <i>including specifications
+    written by chapters</i>.</b>
+    <br><br>
+    <b>And the common signature holds a fifth time.</b> Section E asked <i>&ldquo;where does the chromium end up,
+    is it recoverable, and is the rate attributable after the sulphide control set?&rdquo;</i> &mdash; three
+    questions, all correct. <span class="hi">The first had an answer the register had already written down and not
+    applied; the second had a gate requirement nobody met; the third was right and under-scoped by a factor of
+    three reductants.</span>
+  </div>
+
+  <div class="note rose">
+    <b>Ninety-four defects have now been found in this register.</b> <b>And three Rev 1.1 repairs have now been
+    found defective</b> &mdash; <code>SPEC-105a&ndash;d</code>, which <code>SPEC-105e</code> showed reproduced the
+    error it was written to fix; F.6-G, which <code>Vol III-04</code> &sect;9.4 showed mis-instructs for a class it
+    did not contemplate; <b>and <code>SPEC-133a</code>, which reproduced its own reasoning's defect one level of
+    abstraction up.</b> <span class="hi">Two of the three reproduced their own error, which makes it a pattern
+    rather than three incidents: <b>Rev 1.1 fixed the instances and not the reasoning.</b> A percentage without an
+    inlet is unfalsifiable &mdash; and so is a concentration without a duty cycle, a titre without a cofactor
+    state, and a rate without a denominator. <b>The same insight, four times, caught once.</b></span>
+    <b>So the coverage test <code>Vol III-01</code> &sect;9.5 proposed for specifications must run on amendments
+    too, and it needs a second question: does the repair's own reasoning apply anywhere else it was not
+    applied?</b>
+  </div>
+</section>
+
+<div class="sources">
+  <b>SOURCES &amp; BASIS FOR THIS DOSSIER</b> &mdash; <b>This is a target dossier, not a report of results. No
+  reductase has been expressed, no chromate reduced, no electrode built and no recovery costed.</b> Its inputs are
+  this document's own chapters, and this dossier depends on published register values more heavily than any before
+  it. The target definition, the four reductants and the biosorption entry, the whole-cell-or-biocathode format,
+  Phase 2&ndash;3 and the three-part gating question are quoted as published in
+  <a href="index.html">index.html</a> Section E at Rev 1.1; the 10% ceiling, the <code>B2</code> gate and its
+  costed-recovery requirement, the conditional <code>RT-3</code> route gate, the <code>PT-1</code> tier, the
+  <code>CP-4</code> and <code>CP-5</code> compartment rationales and <b>the full drafted text of
+  <code>SPEC-114d</code></b> are <a href="03-00-target-portfolio.html"><span class="mono">Vol III-00</span></a>
+  &sect;&sect;3, 4, 5.1, 6.1, 7.2 and 8. <b>The M3 verification values are quoted exactly and carry this chapter's
+  central argument</b>: total chromium 85 &plusmn;10 mg/L as the trivalent species, Cr(VI) below 0.05 mg/L verified
+  as confirming the base matrix is trivalent, sulphide 120 &plusmn;20 mg/L, the M3-H spike at 25 &plusmn;2 mg/L as
+  potassium dichromate, the hours-long shelf life and the mandatory order of addition &mdash; all
+  <a href="01-03-reference-matrices.html"><span class="mono">Vol I-03</span></a> &sect;&sect;5, 6.3 and 9, with
+  amendment F's statement that the spike was set within <code>SPEC-133a</code>'s declared envelope. The Cr(VI) limit
+  of 0.1 mg/L, the total chromium limit of 2.0 mg/L, the twentyfold asymmetry and its interpretation as a compliance
+  strategy, the sulphide limit of 2.0 mg/L and the <code>RV-11</code> residue-route prerequisite are
+  <a href="01-04-discharge-standards.html"><span class="mono">Vol I-04</span></a> &sect;&sect;4 and 8, at
+  verification tier <span class="mono">V1</span> except the sector instrument at <span class="mono">V2</span>.
+  <br><br>
+  <b>The mechanisms in Sections 3, 4 and 7 are the author's working knowledge of chromium chemistry, stated by
+  mechanism rather than by citation, and they carry the dossier's conclusions.</b> Stoichiometric reduction of
+  chromate by sulphide; the three-electron reduction divided loosely or tightly; Cr(V) as a radical intermediate
+  that redox-cycles with oxygen and is implicated in chromium genotoxicity; direct cathodic reduction of chromate at
+  a sufficiently negative potential; and the amphoteric solubility of Cr(OH)<sub>3</sub> with its minimum across
+  roughly pH 7&ndash;9. <b>No enzyme variant, organism, electrode material, supplier, chelator or potential value is
+  named anywhere.</b> <b>The claim that a sulphate-reducing consortium reduces chromate chemically rather than
+  enzymatically, and that a killed culture retaining its sulphide does so too, is a mechanistic statement and the
+  basis of &sect;9.1</b> &mdash; it is testable directly and should be tested before the finding is adopted.
+  <br><br>
+  <b>The arithmetic in Sections 5, 6 and 7 is exact given its inputs and reproducible by the reader.</b>
+  &sect;5.1's bracket on the Cr(VI) share of chromium mass uses only published register values and <b>is the one
+  calculation here with no assumptions in it at all</b>. &sect;6.1's donor demand and electron cost follow from the
+  stoichiometry, Faraday's constant and an illustrative 0.8 V cell voltage and &#8377;8/kWh tariff. <b>&sect;7.2's
+  occlusion arithmetic uses <code>SPEC-114b</code>'s own specified rate and the molar masses of chromium and its
+  hydroxide; the catalyst-consumable cost additionally assumes occlusion at roughly half a gram of chromium per gram
+  of dry weight and <code>SPEC-138</code>'s manufacturing range, and the turnover shortfall assumes a
+  <i>k</i><sub>cat</sub> of order 1&ndash;10 s&#8315;&sup1;</b> &mdash; <span class="hi">those three are
+  assumptions, and the finding does not rest on their values: at any plausible loading the catalyst is consumed in
+  hours and the cost is an order of magnitude or more above the allowance</span>. <b>Electrode area, cell capital,
+  faradaic efficiency and the recovered-product price are not estimated at all</b>, and &sect;8.3 records that the
+  capital term cannot be estimated until <code>SPEC-114d</code> is amended and adopted rather than estimating it.
+  <b>No price for recovered chromium appears anywhere in this dossier</b>, because the costed recovery case the
+  <code>B2</code> gate requires is owed and is not this chapter's to supply.
+  <br><br>
+  <b>BASIS OF ESTIMATES</b> &mdash; All concentrations, rates, efficiencies, costs, turnover figures, format
+  recommendations and gate re-readings in this dossier are <b>forward-looking planning values prepared by the
+  promoter</b>. They are not measurements, commitments, quotations or approvals, and <b>no value may be used in a
+  design freeze, a procurement specification, a licence discussion or any external claim</b>. <b>The access gate
+  reads <i>open</i> rather than <i>passed</i></b> pending <span class="mono">RV-12</span> and
+  <span class="mono">RV-14</span>, <b>and <span class="mono">RV-11</span> is a siting prerequisite that no catalyst
+  performance can substitute for</b>. <b>No Cr(VI) reduction result from this target may be attributed to
+  biocatalysis</b> except against a control set carrying the mechanism-of-record arm of &sect;9.1, and <b>no
+  speciation figure may be reported from a sample that was not field-preserved within a declared holding
+  time</b>. <span class="mono">SPEC-182</span>, the <span class="mono">SPEC-140</span>,
+  <span class="mono">SPEC-114d</span>, <span class="mono">SPEC-133a</span>, <span class="mono">SPEC-134</span>,
+  <span class="mono">DR-3</span> and <span class="mono">Vol I-02</span> &sect;6 amendments, the
+  <span class="mono">SPEC-114b</span> allocation withdrawal, the new data-gap entry, the gate re-reading, the
+  mechanism-class declaration and the applicability map are <b>proposals owed into the next amendment window and
+  are not yet binding</b>; they become binding only on adoption into <a href="index.html">index.html</a> Sections
+  D, E and F, <span class="mono">Vol I-01</span>, <span class="mono">Vol I-02</span> &sect;6 and
+  <span class="mono">Vol III-00</span> &sect;&sect;3 and 5.1 through change control. <b>Until the
+  <span class="mono">SPEC-114b</span> withdrawal is adopted both rate members formally apply to this target, which
+  is the contradiction &sect;9.2 exists to record.</b> <b>The field Cr(VI) data-gap entry of &sect;9.4 carries a
+  deadline rather than an amendment window: it must enter the sampling design before the first collection event,
+  and after that event no amendment recovers that season's measurement.</b>
+</div>
+
+<div class="authorblock">
+  <div class="a-l">
+    <div class="a-k">Author</div>
+    <div class="a-n">Mainaksh NP Singh</div>
+    <div class="a-d">M.Tech &mdash; National University of Singapore</div>
+    <a class="a-e" href="mailto:mainaksh@u.nus.edu">mainaksh@u.nus.edu</a>
+  </div>
+  <div class="a-r">
+    <div class="a-k">Document</div>
+    <div class="a-d">BGH-DPR-03-05 &middot; Rev 1.0 &middot; 11 December 2026</div>
+    <div class="a-d">Volume III, Dossier 05 &mdash; TGT-05 &middot; Chromate Reduction &amp; Cr Recovery</div>
+    <div class="a-d">Project BHAGIRATH &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Kannauj, Uttar Pradesh</div>
+    <div class="a-d">PT-1 &middot; 10% &middot; Four Reductants &middot; 7 Findings &middot; Thirteen Hard</div>
+  </div>
+</div>
+
+<div class="foot">
+  <span>Project Bhagirath &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Volume III &middot; Dossier 05 &middot; TGT-05 Chromate Reduction &amp; Cr Recovery</span>
+  <span class="r">Confidential &mdash; Not For Circulation</span>
+</div>
+
+</div>
+</body>
+</html>

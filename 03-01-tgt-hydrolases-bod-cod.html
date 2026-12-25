@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BHAGIRATH DPR 03-01 &#8212; TGT-01 Hydrolases for Organic Load</title>
+<style>
+:root{
+  --bg:#050d08; --panel:#0a1811; --panel2:#0d1f15; --panel3:#081510;
+  --line:#1b3a28; --line2:#24503590;
+  --green:#6ee7a0; --green-dim:#3f9c68; --mint:#a9e9c2;
+  --gold:#d8b96a; --amber:#e0a44f; --cyan:#6fd4d0; --violet:#a894e0; --rose:#e08a8a;
+  --text:#c2d4c8; --muted:#7c9687; --faint:#55705f;
+  --mono:"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Helvetica Neue",Arial,"Segoe UI",sans-serif;font-size:13px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.sheet{max-width:1240px;margin:0 auto;padding:0 34px 70px}
+h1,h2,h3,h4,h5{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+a{color:var(--green);text-decoration:none;border-bottom:1px solid var(--line)}
+a:hover{border-bottom-color:var(--green)}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding:13px 0;margin-bottom:14px;font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--green-dim)}
+.topbar .dot{color:var(--green)} .topbar .r{color:var(--faint);text-align:right}
+.backnav{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:28px;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase}
+.backnav a{border:1px solid var(--line);background:var(--panel);border-radius:2px;padding:6px 10px;color:var(--muted)}
+.backnav a:hover{color:var(--green);border-color:var(--green-dim)}
+.backnav .pend{border:1px solid var(--line);background:var(--panel3);border-radius:2px;padding:6px 10px;color:var(--faint);opacity:.72}
+.backnav .pend:after{content:" \00B7 pending";color:var(--faint);letter-spacing:.1em}
+.pend-ref{color:var(--faint);border-bottom:1px dotted var(--line2);font-family:var(--mono);font-size:.94em}
+.pend-ref:after{content:"\00A0\00B7\00A0pend";font-size:.78em;letter-spacing:.08em;color:var(--faint);opacity:.8}
+.backnav a.home{color:var(--gold);border-color:#3d3217}
+
+.crumb{font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.crumb i{color:var(--faint);font-style:normal;padding:0 10px}
+.chapno{font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:.14em;margin-bottom:10px}
+h1.word{font-size:52px;line-height:1.04;letter-spacing:-.02em;color:var(--green);margin-bottom:10px}
+.doctitle{font-family:Georgia,serif;font-size:21px;color:var(--mint);margin:0 0 18px;line-height:1.35}
+.lede{font-size:15px;line-height:1.72;max-width:930px;margin-bottom:26px}
+.lede b{color:var(--mint);font-weight:600}
+.lede em{color:var(--gold);font-style:normal;font-weight:600}
+.lede code{font-family:var(--mono);font-size:12px;color:var(--cyan)}
+
+.strip{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);background:var(--panel);border-radius:3px;overflow:hidden;margin-bottom:30px}
+.strip div{padding:14px 15px;border-right:1px solid var(--line)}
+.strip div:last-child{border-right:0}
+.strip .k{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+.strip .v{font-size:13px;color:var(--mint);font-weight:600}
+.strip .v.g{color:var(--green)} .strip .v.gold{color:var(--gold)} .strip .v.cy{color:var(--cyan)} .strip .v.ro{color:var(--rose)}
+
+.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:30px}
+.nav a{display:block;border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:9px 11px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.nav a:hover{color:var(--green);background:var(--panel2);border-color:var(--green-dim)}
+.nav a span{display:block;font-family:var(--mono);font-size:8px;color:var(--faint);margin-bottom:3px}
+
+section{margin-bottom:44px;scroll-margin-top:16px}
+.shead{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:18px}
+.num{font-family:var(--mono);font-size:9px;color:var(--green);border:1px solid var(--line);border-radius:2px;padding:4px 7px;letter-spacing:.08em;white-space:nowrap}
+.shead h2{font-size:26px;color:var(--mint);letter-spacing:-.01em;flex:1}
+.tag{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.intro{max-width:1020px;margin-bottom:18px}
+.intro b{color:var(--mint);font-weight:600}
+.intro code{font-family:var(--mono);font-size:11px;color:var(--cyan)}
+h3.sub{font-size:16px;color:var(--mint);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line2)}
+
+.cards{display:grid;gap:12px}
+.m4{grid-template-columns:repeat(4,1fr)} .m3{grid-template-columns:repeat(3,1fr)} .m2{grid-template-columns:repeat(2,1fr)}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:15px 16px}
+.chip{display:inline-block;font-size:7.5px;letter-spacing:.17em;text-transform:uppercase;border:1px solid var(--line);border-radius:2px;padding:3px 7px;margin-bottom:10px;color:var(--green);background:#0e2418}
+.chip.gold{color:var(--gold);border-color:#3d3217;background:#1c1609}
+.chip.cyan{color:var(--cyan);border-color:#17403e;background:#08201f}
+.chip.violet{color:var(--violet);border-color:#2e2545;background:#140f22}
+.chip.rose{color:var(--rose);border-color:#412424;background:#1e1010}
+.card h4{font-size:14.5px;color:var(--mint);margin-bottom:8px}
+.card p{font-size:11.2px;color:var(--muted);line-height:1.62}
+.card p+p{margin-top:8px}
+.card b{color:var(--text);font-weight:600}
+.card .hi{color:var(--green)}
+.card code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+
+.spec{list-style:none;margin-top:9px}
+.spec li{font-size:10.5px;color:var(--muted);line-height:1.55;padding:4px 0 4px 13px;border-top:1px solid var(--line2);position:relative}
+.spec li:first-child{border-top:0}
+.spec li:before{content:"\25B8";position:absolute;left:0;color:var(--green-dim);font-size:8px;top:5px}
+.spec li b{color:var(--text);font-weight:600}
+.spec li code{font-family:var(--mono);font-size:9.5px;color:var(--cyan)}
+
+table{width:100%;border-collapse:collapse;border:1px solid var(--line);background:var(--panel);border-radius:3px}
+th{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);text-align:left;padding:10px 12px;background:var(--panel2);border-bottom:1px solid var(--line);font-weight:400}
+td{padding:8px 12px;border-bottom:1px solid var(--line2);font-size:11.2px;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-family:var(--mono);font-size:10.6px;color:var(--mint)}
+th.n{text-align:right}
+td.c{text-align:center;font-family:var(--mono);font-size:10.4px;color:var(--cyan)}
+th.c{text-align:center}
+td.lab{color:var(--text)}
+td small{display:block;color:var(--faint);font-size:9.8px;margin-top:3px;line-height:1.45}
+tr.total td{background:var(--panel2);color:var(--gold);font-weight:600;border-top:1px solid var(--line)}
+tr.total td.n{color:var(--gold)}
+tr.sub td{background:var(--panel3);color:var(--mint);font-size:10.3px;letter-spacing:.06em;text-transform:uppercase}
+tr.sub td.n,tr.sub td.c{color:var(--mint)}
+tr.hard td{background:#140d0d}
+tr.ok td{background:#0c1d14}
+.pos{color:var(--green)} .neg{color:var(--rose)} .amb{color:var(--amber)}
+.mono{font-family:var(--mono);font-size:10.2px;color:var(--cyan)}
+.id{font-family:var(--mono);font-size:10px;color:var(--gold);white-space:nowrap}
+.vc{font-family:var(--mono);font-size:8.6px;letter-spacing:.08em;white-space:nowrap;text-transform:uppercase}
+.vc.v1{color:var(--cyan)} .vc.v2{color:var(--amber)} .vc.v3{color:var(--rose)}
+
+.note{border-left:2px solid var(--green-dim);background:#07140d;padding:11px 15px;margin-top:15px;font-size:10.5px;color:var(--muted);line-height:1.65}
+.note b{color:var(--mint);font-weight:600}
+.note code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+.note.warn{border-left-color:var(--amber)} .note.warn b{color:var(--amber)}
+.note.gold{border-left-color:var(--gold)} .note.gold b{color:var(--gold)}
+.note.rose{border-left-color:var(--rose)} .note.rose b{color:var(--rose)}
+.note.big{border-left-width:3px;font-size:11px;padding:14px 18px}
+
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}
+.two-eq{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+
+.eq{font-family:var(--mono);font-size:11px;color:var(--cyan);background:var(--panel3);border:1px solid var(--line);border-radius:3px;padding:11px 13px;margin:11px 0;overflow-x:auto;line-height:1.85;white-space:pre}
+.eq i{color:var(--mint);font-style:normal}
+.eq span.cm{color:var(--faint)}
+.eq b{color:var(--gold);font-weight:400}
+.eq u{color:var(--rose);text-decoration:none}
+
+.sources{font-size:9px;color:var(--faint);line-height:1.75;border-top:1px solid var(--line);padding-top:16px;margin-top:40px}
+.sources b{color:var(--muted);font-weight:600}
+.authorblock{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;
+  border:1px solid var(--line);border-left:2px solid var(--gold);background:var(--panel);
+  border-radius:3px;padding:18px 22px;margin-top:26px}
+.authorblock .a-k{font-size:7.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.authorblock .a-n{font-family:Georgia,serif;font-size:19px;color:var(--mint);margin-bottom:5px}
+.authorblock .a-d{font-size:11px;color:var(--muted);line-height:1.6}
+.authorblock .a-e{display:inline-block;margin-top:7px;font-size:11px;color:var(--green)}
+.authorblock .a-r{text-align:right}
+@media (max-width:1000px){.authorblock .a-r{text-align:left}}
+.foot{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:20px;padding-top:14px;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.foot .r{color:var(--gold)}
+
+@media (max-width:1100px){
+  .strip,.m4,.m3,.m2,.two,.two-eq,.nav{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr!important}
+  h1.word{font-size:34px}
+  .sheet{padding:0 18px 50px}
+  table{font-size:10px}
+}
+@media print{body{background:#fff} section{break-inside:avoid}}
+</style>
+<body>
+<div class="sheet">
+
+<div class="topbar">
+  <span><span class="dot">&#9679;</span> &nbsp;Detailed Project Report &middot; Volume III &middot; Dossier 01</span>
+  <span class="r">BGH-DPR-03-01 &middot; Rev 1.0 &middot; Confidential</span>
+</div>
+
+<div class="backnav">
+  <a class="home" href="index.html">&larr; Master Index</a>
+  <a href="03-00-target-portfolio.html">&larr; 03-00 Portfolio Architecture</a>
+  <a href="01-02-point-source-inventory.html">01-02 &sect;6 Volume</a>
+  <a href="01-05-incumbent-failure-analysis.html">01-05 &sect;4.1 Reagent Economics</a>
+  <span class="pend">03-03 TGT-03 Laccase &rarr;</span>
+  <span class="pend">05-07 Assay Validation</span>
+</div>
+
+<div class="crumb">BHAGIRATH <i>/</i> &#2349;&#2327;&#2368;&#2352;&#2341; <i>/</i> Volume III &mdash; Target Dossiers &middot; The Enzyme Development Core</div>
+<div class="chapno">DOSSIER 03-01 &middot; TGT-01</div>
+<h1 class="word">Hydrolases<br>for Organic Load</h1>
+<div class="doctitle">The credibility anchor, and the one target whose own gating question it currently fails &mdash; why the catalyst is not the cost, why competing on BOD is competing where the incumbent is strongest, and the two re-scopes that give it a differentiated position and a second buyer route</div>
+
+<p class="lede">
+The register's gating question for this target is blunt: <b>&ldquo;Can &#8377;/kL beat incremental conventional
+capacity? Cheap incumbents compete here.&rdquo;</b> This dossier answers it, and the answer has two parts that
+point in opposite directions. <em>First, the arithmetic is better than expected</em>: at the register's own rate
+and manufacturing-cost specifications, <b>the catalyst contributes between roughly 2% and 40% of the allowable
+&#8377;/kL budget</b> &mdash; so the enzyme is not the expense, and the contest is decided on capital and energy.
+Which is precisely what <a href="01-02-point-source-inventory.html"><code>Vol I-02</code></a> &sect;6's volume
+argument addresses: the rate specification earns its keep by shrinking the reactor, not by saving enzyme.
+<em>Second, the target as scoped still loses.</em> <b>Activated sludge removes readily biodegradable organics
+efficiently and cheaply, and competing on BOD is competing where the incumbent is strongest.</b> &sect;3 and
+&sect;4 therefore re-scope the target twice &mdash; to the <b>residual COD conventional treatment cannot
+reach</b>, and to <b>sludge hydrolysis for digester intensification</b>, which adds a recovered-value buyer route
+that needs no regulator at all.
+<br><br>
+<b>And one finding here is against <a href="03-00-target-portfolio.html"><code>Vol III-00</code></a>, written one
+chapter ago.</b> Its &sect;7 allocated <code>SPEC-114a</code> to this target. <code>SPEC-114a</code> is a
+<i>whole-cell</i> member with volatile suspended solids as its denominator, and this target's format is an
+immobilised cell-free cocktail that has no VSS.
+</p>
+
+<div class="strip">
+  <div><div class="k">Tier</div><div class="v g">PT-1</div></div>
+  <div><div class="k">Ceiling</div><div class="v">12%</div></div>
+  <div><div class="k">Route</div><div class="v cy">RT-2 &middot; saturated</div></div>
+  <div><div class="k">Catalyst Share Of &#8377;/kL</div><div class="v gold">2&ndash;40%</div></div>
+  <div><div class="k">Re-Scopes</div><div class="v ro">2 &middot; one adds B2</div></div>
+  <div><div class="k">Raised</div><div class="v ro">5 findings &middot; 1 self-correction</div></div>
+</div>
+
+<div class="nav">
+  <a href="#s1"><span>1</span>Opening Conditions</a>
+  <a href="#s2"><span>2</span>The &#8377;/kL Question</a>
+  <a href="#s3"><span>3</span>Re-Scope: Residual COD</a>
+  <a href="#s4"><span>4</span>Re-Scope: Sludge</a>
+  <a href="#s5"><span>5</span>The Cocktail</a>
+  <a href="#s6"><span>6</span>Matrices</a>
+  <a href="#s7"><span>7</span>Candidates &amp; Evidence</a>
+  <a href="#s8"><span>8</span>Claims &amp; Economics</a>
+  <a href="#s9"><span>9</span>Findings</a>
+  <a href="#s10"><span>10</span>Handover</a>
+</div>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <div class="shead"><span class="num">1</span><h2>Opening Conditions</h2><span class="tag">D1 to D4 &middot; Declared Before Work Begins</span></div>
+
+  <p class="intro">
+    <a href="03-00-target-portfolio.html"><code>Vol III-00</code></a> &sect;8.1 makes four declarations a condition
+    of opening a dossier, on the reasoning that a dossier specified after the work begins cannot fail. They are
+    stated first and without argument.
+  </p>
+
+  <h3 class="sub">1.1 &mdash; D1 &middot; Gates and tier</h3>
+  <table>
+    <tr><th style="width:13%">Gate</th><th class="c" style="width:13%">Status</th><th style="width:21%">Route</th><th>Evidence and dependency</th></tr>
+    <tr class="ok"><td class="lab"><b>Buyer</b></td><td class="c pos"><b>Passed &mdash; B1</b></td><td class="lab">Regulatory obligation</td><td>BOD and COD are general-standard parameters with limits and consequences. <b>The strongest buyer position in the portfolio and the weakest competitive one</b> &mdash; &sect;2. <b>&sect;4 adds a second route, B2, on recovered value</b></td></tr>
+    <tr><td class="lab">Access</td><td class="c amb"><b>Open &mdash; unassessed</b></td><td class="lab">&mdash;</td><td>Depends on <code>RV-12</code> and <code>RV-14</code>. <b>Open, not passed</b>, per <code>Vol III-00</code> &sect;4.1. <b>No commercial position may be claimed in this dossier until counsel reports</b></td></tr>
+    <tr class="ok"><td class="lab">Route</td><td class="c pos"><b>Open &mdash; RT-2</b></td><td class="lab">Screening or selection on the matrix</td><td><b>Annotation-saturated</b>: it returns tens of thousands of genuine proteases, every one correctly identified, none ranked for rate or stability in M1. <b>Annotation defines the pool and cannot rank it</b> &mdash; ranking passes to <code>SPEC-153</code>'s provenance and diversity criteria. &sect;7</td></tr>
+    <tr class="total"><td><b>Tier</b></td><td class="c pos"><b>PT-1</b></td><td colspan="2"><b>Fundable line.</b> All three gates open or passed, so it is ranked on tractability &times; patentability &times; load within the tier &mdash; and <b>its science risk is the lowest in the portfolio while its commercial position is the most contested</b>, which is an unusual combination and the subject of this dossier</td></tr>
+  </table>
+
+  <h3 class="sub">1.2 &mdash; D2 &middot; Specification allocation</h3>
+  <table>
+    <tr><th style="width:17%">Specification</th><th style="width:21%">Allocated member</th><th>Note</th></tr>
+    <tr class="hard"><td class="lab"><b>Titre &mdash; <code>SPEC-105</code></b></td><td class="c"><b>105a</b> &mdash; secreted hydrolases, &ge;8 g/L</td><td><b>The class fits and the quantity is ambiguous.</b> This is a <i>five-activity cocktail</i>: is &ge;8 g/L the total secreted protein, or each activity? <b>A factor of five, undeclared</b> &mdash; &sect;9.2</td></tr>
+    <tr class="hard"><td class="lab"><b>Specific rate &mdash; <code>SPEC-114</code></b></td><td class="c neg"><b>No member fits</b></td><td><b><code>Vol III-00</code> &sect;7 allocated <code>114a</code>. That allocation is wrong</b> and this dossier corrects it &mdash; &sect;9.1</td></tr>
+    <tr><td class="lab">Volumetric rate &mdash; <code>SPEC-114</code> parent</td><td class="c pos">&ge;450 mg&middot;L&#8315;&sup1;&middot;h&#8315;&sup1;</td><td><b>Applies unchanged and is the member that matters</b>, being format-agnostic and appearing directly in the volume equation</td></tr>
+    <tr><td class="lab">Retention &mdash; <code>SPEC-110</code></td><td class="c pos"><b>110c</b> &mdash; immobilised cell-free leaching</td><td>Proposed in <a href="01-05-incumbent-failure-analysis.html"><code>Vol I-05</code></a> &sect;9.1 and not yet adopted. <b>Measured by active-site titration, not total protein</b></td></tr>
+    <tr><td class="lab">Tolerance envelope &mdash; <code>SPEC-106</code></td><td class="c pos"><b>106a</b> &mdash; M1 / M1-W municipal</td><td>pH 6&ndash;8.5, &le;0.1% NaCl, &le;50 mg/L surfactant, &ge;60% activity retention. <b>The least demanding envelope in the set</b> &mdash; and &sect;4's re-scope leaves it entirely, &sect;9.5</td></tr>
+    <tr><td class="lab">Stability, reuse, turnover</td><td class="c pos"><code>103</code>, <code>104</code>, <code>107</code></td><td>Operational half-life, &ge;80 reuse cycles, &ge;10<sup>7</sup> total turnover. <b>&sect;2.2 shows these are the parameters the economics is actually sensitive to</b></td></tr>
+    <tr class="total"><td><b>Cost</b></td><td class="c"><code>138</code>, <code>139</code></td><td>Manufacturing &#8377;1,400&ndash;2,600/kg; <b>incremental treatment cost &#8377;4&ndash;9/kL against a &#8377;6&ndash;14/kL conventional baseline &mdash; hard, and the gating question</b></td></tr>
+  </table>
+
+  <h3 class="sub">1.3 &mdash; D3 &middot; The kill question, restated as a falsifier</h3>
+  <div class="note rose">
+    <b>Section E asks: &ldquo;Can &#8377;/kL beat incremental conventional capacity?&rdquo;</b> That is a question,
+    not a kill-gate. <code>Vol III-00</code> &sect;8.2 requires a measurement, a matrix tier, a date and a
+    pre-committed consequence.
+    <br><br>
+    <b>Measurement:</b> full incremental operating and amortised capital cost per kilolitre treated, on
+    <b>AUTH</b> matrix at a field installation under <code>G3-14</code>'s attribution requirements, against a
+    concurrently costed incremental conventional-capacity case at the same site. <b>Not a modelled comparison</b>
+    &mdash; <code>SPEC-139</code> is a hard criterion and <code>MR-03</code> forbids a hard criterion from an
+    M-series matrix.
+    <br><br>
+    <b>Threshold:</b> <code>SPEC-139</code>'s &#8377;4&ndash;9/kL, with the conventional baseline measured at the
+    same site rather than taken from the register's &#8377;6&ndash;14/kL range.
+    <br><br>
+    <b>Date:</b> the Phase 3 gate at which <code>G3-02</code> requires a cost basis from field data.
+    <br><br>
+    <b>Pre-committed consequence, decided now:</b> <b>failure on the BOD duty does <i>not</i> stop the target</b>
+    &mdash; it re-scopes it to the &sect;3 residual-COD duty and the &sect;4 sludge duty, both of which are costed
+    separately and neither of which competes with activated sludge on its own ground. <b>Failure on all three
+    stops the target.</b> <span class="hi">Fixing that consequence in advance is what stops a disappointing
+    &#8377;/kL result being argued about rather than acted on.</span>
+  </div>
+
+  <h3 class="sub">1.4 &mdash; D4 &middot; Ceiling</h3>
+  <p class="intro">
+    <b>12% of the target-directed R&amp;D envelope</b>, per <code>Vol III-00</code> &sect;6.1, with the denominator
+    declared under <code>DR-1</code> and the envelope's own value owed to <span class="pend-ref">Vol X-06</span>.
+    The largest single allocation in the portfolio, justified by load, by the strongest buyer gate, and by the fact
+    that <b>a price contest needs volume to win</b>.
+  </p>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <div class="shead"><span class="num">2</span><h2>The &#8377;/kL Question</h2><span class="tag">Where The Money Actually Goes</span></div>
+
+  <h3 class="sub">2.1 &mdash; The catalyst is not the cost</h3>
+  <div class="eq">
+<span class="cm">Catalyst inventory required for a 10 MLD duty at 150 mg/L removable load:</span>
+
+  load  =  10,000 m&sup3;/d &times; 150 g/m&sup3;  =  1,500 kg/d  =  <b>62.5 kg/h</b>
+
+  inventory  =  load / <i>q</i>        <span class="cm">q = specific rate, g substrate per g catalyst per hour</span>
+
+<span class="cm">at the SPEC-114c stretch value q = 2.5 :</span>     62,500 / 2.5    =  <b>25 kg</b>
+<span class="cm">at a conservative q = 0.25 :</span>                  62,500 / 0.25   =  <b>250 kg</b>
+
+<span class="cm">replacement cost per kilolitre, at SPEC-138 manufacturing cost and a 30-day
+operational life before activity falls below the SPEC-104 retention floor:</span>
+
+  <b>&#8377;/kL  =  ( inventory / life ) &times; cost  /  daily volume</b>
+
+  25 kg  &rarr; 0.83 kg/d &rarr; &#8377;1,670/d  &rarr;  <b>&#8377;0.17/kL</b>
+  250 kg &rarr; 8.3 kg/d  &rarr; &#8377;16,700/d &rarr;  <b>&#8377;1.67/kL</b>
+
+<u>&rarr; Against the SPEC-139 allowance of Rs 4-9/kL, the catalyst is 2% to 40% of the
+   budget. It is never the dominant term.</u>
+  </div>
+
+  <div class="note gold big">
+    <b>That result reframes the gating question entirely, and it reframes the rate specification with it.</b>
+    <br><br>
+    If the enzyme were the cost, the programme would win on &#8377;/kL by making cheaper enzyme &mdash; and
+    <code>SPEC-138</code>'s manufacturing target would be the critical specification. <b>It is not.</b> The
+    remaining &#8377;4&ndash;8/kL goes to amortised reactor capital, pumping, aeration where the duty is aerobic,
+    immobilisation carrier, instrumentation and operator time.
+    <br><br>
+    <span class="hi">So the specification that decides this target's economics is not the titre and not the
+    manufacturing cost. It is the volumetric rate, because the volumetric rate sets the reactor volume, and the
+    reactor volume sets the capital.</span>
+    <br><br>
+    <b>Which is exactly <a href="01-02-point-source-inventory.html"><code>Vol I-02</code></a> &sect;6's
+    conclusion arriving from the opposite direction.</b> That chapter derived from
+    <i>V</i> = <i>Q</i>&middot;&Delta;[S]/<i>r</i><sub>V</sub> that a tenfold rate gain does not treat the river
+    tenfold better &mdash; <b>it makes the reactor tenfold smaller</b>. Read as an economic statement rather than a
+    licensing one: <b>the rate specification is a capital-cost specification wearing kinetic units</b>, and on this
+    target it is the only one that matters.
+  </div>
+
+  <h3 class="sub">2.2 &mdash; What the economics is sensitive to</h3>
+  <table>
+    <tr><th style="width:21%">Parameter</th><th style="width:17%">Specification</th><th class="c" style="width:15%">Sensitivity</th><th>Why</th></tr>
+    <tr class="hard"><td class="lab"><b>Volumetric rate</b></td><td class="c"><code>SPEC-114</code> parent</td><td class="c neg"><b>High</b></td><td><b>Sets reactor volume and therefore the dominant cost term.</b> A factor of two here moves &#8377;/kL far more than a factor of two in enzyme price</td></tr>
+    <tr class="hard"><td class="lab"><b>Operational half-life and reuse</b></td><td class="c"><code>103</code>, <code>104</code></td><td class="c neg"><b>High</b></td><td>Replacement frequency scales the catalyst term <i>and</i> the labour and downtime around it. <b>&sect;2.1's 30-day assumption is the single least-supported number in that calculation</b></td></tr>
+    <tr><td class="lab">Catalyst retention</td><td class="c"><code>SPEC-110c</code></td><td class="c amb">Moderate&ndash;high</td><td>Leaching is a continuous cost that looks like a short half-life. <b><code>Vol I-05</code> &sect;9.1's point: a catalyst that leaves with the effluent satisfies every durability specification and treats nothing</b></td></tr>
+    <tr><td class="lab">Manufacturing cost</td><td class="c"><code>SPEC-138</code></td><td class="c">Low&ndash;moderate</td><td>Material only at the conservative end of &sect;2.1. <b>Worth noting because it is where a programme would instinctively optimise</b></td></tr>
+    <tr class="total"><td>Secreted titre</td><td class="c"><code>SPEC-105a</code></td><td class="c">Low, indirectly</td><td>Feeds manufacturing cost and nothing else on this target. <b>The headline expression specification is the least economically consequential one here</b> &mdash; which is worth knowing before a campaign is built around it</td></tr>
+  </table>
+
+  <h3 class="sub">2.3 &mdash; And why the target still loses as scoped</h3>
+  <div class="note rose big">
+    <b>Favourable arithmetic does not make a market. Activated sludge is mature, depreciated at most existing
+    works, universally understood, and it removes readily biodegradable organic load efficiently.</b>
+    <br><br>
+    <code>SPEC-139</code>'s own baseline of &#8377;6&ndash;14/kL is <i>incremental conventional capacity</i>
+    &mdash; and the comparison the gating question actually poses is against the <b>cheap end</b> of that at a site
+    with land, an existing operator and a working process. <b>A new catalyst, a new reactor, a new consumable and a
+    new failure mode must beat it by enough to justify the switching risk</b>, and a plant manager's discount rate
+    on switching risk is high.
+    <br><br>
+    <span class="hi">The register's annotation &mdash; &ldquo;cheap incumbents compete here&rdquo; &mdash; is not a
+    caveat. It is a finding, and the dossier's job is to act on it rather than restate it.</span>
+    <br><br>
+    <b>The way out is not a better price on the same duty.</b> It is to stop competing on the duty activated sludge
+    performs well and to take the duties it performs badly or not at all. There are two, they are both real, and
+    one of them does not need a regulator.
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <div class="shead"><span class="num">3</span><h2>Re-Scope One &mdash; The Residual</h2><span class="tag">Take The Duty The Incumbent Performs Badly</span></div>
+
+  <p class="intro">
+    Activated sludge does not remove organic load uniformly. It removes the <b>readily biodegradable</b> fraction
+    very efficiently &mdash; that is what it was selected to do and what mature operation optimises &mdash; and it
+    removes the recalcitrant fraction poorly, because the organisms in it have no reason to attack a molecule that
+    costs more to metabolise than the easy substrate sitting beside it.
+  </p>
+
+  <div class="eq">
+<span class="cm">The signature of that selectivity, in the ratio the DPR already uses:</span>
+
+  raw municipal sewage        COD : BOD  &asymp;  2 &ndash; 2.5
+  after secondary treatment   COD : BOD  &asymp;  3 &ndash; 10
+
+<u>&rarr; The ratio roughly triples through treatment. Biology ate the biodegradable part.
+   What remains is, BY DEFINITION, the fraction conventional biology could not reach.</u>
+  </div>
+
+  <div class="note gold big">
+    <b>That residual is a differentiated duty rather than a cheaper version of the same one.</b>
+    <br><br>
+    <b>(1) The buyer gate survives.</b> COD is a general-standard parameter, so B1 holds &mdash; and it holds
+    <i>more</i> strongly in the places that matter: <b>reuse standards are tighter than discharge standards, and
+    CETP outlets carry industrial COD that municipal secondary treatment was never designed for</b>. The
+    commercial target therefore points at CETPs and reuse installations rather than at municipal outfalls, which
+    is where the programme's deployment geography already points &mdash; <code>RK-04</code> and the Jajmau
+    cluster.
+    <br><br>
+    <b>(2) The competitive framing inverts.</b> &ldquo;Cheaper than activated sludge at removing BOD&rdquo; is a
+    price fight against a depreciated asset. <b>&ldquo;Removes the COD activated sludge leaves behind&rdquo; is a
+    capability nobody at that site has</b>, and it is sold as an addition rather than a replacement &mdash; which
+    also removes the switching risk that &sect;2.3 identified as the real barrier.
+    <br><br>
+    <b>(3) And it is a shared reactor position, which is the consequence nobody had drawn.</b> The recalcitrant
+    residual is exactly where colour, recalcitrant aromatics and micropollutants live. <span class="hi">A
+    polishing stage on secondary effluent is one reactor position serving four targets &mdash;
+    <code>TGT-01</code> residual COD, <code>TGT-03</code> colour, <code>TGT-04</code> recalcitrant aromatics and
+    <code>TGT-08</code> micropollutants.</span> One installation, one consent, one operator, one capital
+    amortisation, four duties. <b>That changes the economics of all four and it strengthens the
+    <code>PT-2</code> case for <code>TGT-08</code> considerably</b>, because a target with no buyer of its own can
+    ride on an installation a compliance-driven target already justified.
+  </div>
+
+  <h3 class="sub">3.1 &mdash; The honest cost of the re-scope</h3>
+  <table>
+    <tr><th style="width:21%">What changes</th><th style="width:26%">Direction</th><th>Consequence</th></tr>
+    <tr class="hard"><td class="lab"><b>Science risk</b></td><td class="c neg"><b>Low &rarr; Moderate</b></td><td><b>Recalcitrant means slow.</b> The residual fraction resists hydrolysis precisely because its bonds are less accessible, so <code>SPEC-101</code>'s catalytic efficiency on these substrates will be materially worse than on starch or protein. <b>The re-scope buys a commercial position by spending scientific margin</b> &mdash; and Section E's &ldquo;Low&rdquo; rating no longer describes the target</td></tr>
+    <tr><td class="lab">Enzyme classes in scope</td><td class="c amb">Shifts</td><td>Amylase and protease matter less; <b>oxidative chemistry matters more</b>, because much of the recalcitrant residual is aromatic rather than hydrolysable. <b>Which means the re-scoped target partly overlaps <code>TGT-04</code>'s enzyme set rather than its own</b>, and the dossiers must declare the boundary</td></tr>
+    <tr><td class="lab">Matrix</td><td class="c neg"><b>No matrix exists</b></td><td>M1 is <i>raw</i> municipal sewage and M1-W its monsoon variant. <b>Secondary effluent is neither</b> &mdash; lower load, different composition, higher COD:BOD, and it is the feed this duty actually sees. &sect;9.5</td></tr>
+    <tr class="total"><td>Load</td><td class="c neg">Much smaller</td><td>A residual of 50&ndash;150 mg/L COD against a raw load of several hundred. <b>Smaller tonnage, higher value per tonne</b> &mdash; which is the normal shape of a differentiated position and should be reflected in the load axis rather than ignored</td></tr>
+  </table>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <div class="shead"><span class="num">4</span><h2>Re-Scope Two &mdash; Sludge</h2><span class="tag">The Duty That Needs No Regulator</span></div>
+
+  <p class="intro">
+    The second re-scope leaves the water line entirely. In anaerobic digestion of sewage sludge, <b>hydrolysis of
+    particulate and polymeric organic matter is commonly the rate-limiting step</b> &mdash; the subsequent
+    acidogenesis, acetogenesis and methanogenesis are faster than the release of soluble substrate that feeds them.
+    A hydrolase cocktail dosed into a digester attacks exactly that bottleneck.
+  </p>
+
+  <table>
+    <tr><th style="width:21%">Effect</th><th style="width:26%">Mechanism</th><th>Value, and who pays for it</th></tr>
+    <tr class="ok"><td class="lab"><b>Faster and higher biogas yield</b></td><td>Hydrolysis releases soluble substrate sooner, so more of the digestible fraction is converted within the retention time the digester actually has</td><td><b>Energy, sold or self-consumed.</b> <span class="hi">This is a <b>B2</b> buyer route &mdash; recovered-product value, which pays independently of any obligation and needs no regulator at all.</span> <code>Vol I-04</code> &sect;8.1 rates recovered value the strongest mechanism where it applies, and it applies to only two other targets in the portfolio</td></tr>
+    <tr class="ok"><td class="lab"><b>Reduced residual sludge</b></td><td>More of the solids are digested, so less cake leaves the works</td><td><b>Disposal cost avoided</b> &mdash; a real and rising cost at Indian works, and a disposal problem with no good answer. Paid by the operator directly</td></tr>
+    <tr><td class="lab">Shorter retention or higher throughput</td><td>The same digester handles more sludge at the same conversion</td><td><b>Deferred capital</b> &mdash; a works facing sludge growth avoids building a second digester. The same volume argument as <code>Vol I-02</code> &sect;6, on the solids line</td></tr>
+    <tr class="total"><td><b>And an internal use case</b></td><td colspan="2"><b><code>SPEC-143</code> requires &ge;70% captive energy and 100% uninterrupted supply to compute and cold chain.</b> The campus will generate organic waste. <span class="hi">The programme can demonstrate this duty on itself, at its own works, with its own instrumentation &mdash; which is the cheapest possible route to a field dataset and the only one in the portfolio that needs no third-party site.</span> Owed to <span class="pend-ref">Vol X-02</span></td></tr>
+  </table>
+
+  <div class="note rose big">
+    <b>But the re-scope changes almost every specification that applies, and two of them have no member for it.</b>
+    <br><br>
+    <b>(1) No matrix.</b> Digester sludge is high-solids, strictly anaerobic, ammonia-rich, volatile-fatty-acid-rich,
+    and held at mesophilic or thermophilic temperature. <b><code>SPEC-106a</code>'s envelope &mdash; pH 6&ndash;8.5,
+    &le;0.1% NaCl, &le;50 mg/L surfactant &mdash; does not describe it in any respect that matters</b>, and the
+    M-series contains nothing like it. &sect;9.5.
+    <br><br>
+    <b>(2) No cost denominator.</b> <code>SPEC-139</code> is stated in <b>&#8377; per kilolitre of water
+    treated</b>. This duty treats <i>sludge</i>, is paid in <i>biogas and avoided disposal</i>, and its natural
+    basis is &#8377; per tonne of volatile solids destroyed or &#8377; per cubic metre of additional methane.
+    <span class="hi">Applying a per-kilolitre cost specification to a per-tonne duty is the
+    <code>DR-1</code> declared-denominator problem again &mdash; the third instance this document has
+    found.</span>
+    <br><br>
+    <b>(3) And the thermostability specification suddenly matters.</b> <code>SPEC-102</code> targets
+    <i>T</i><sub>m</sub> or <i>T</i><sub>50</sub> &ge;68 &deg;C, which on the water line is a stability margin.
+    <b>On a thermophilic digester it is an operating requirement</b> &mdash; so a specification that reads as
+    conservative headroom for one duty is a hard floor for the other, and nothing records that the same number is
+    doing two different jobs.
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <div class="shead"><span class="num">5</span><h2>The Cocktail</h2><span class="tag">D5 &middot; Five Activities Are Not One Enzyme</span></div>
+
+  <p class="intro">
+    Every other target in the portfolio is one enzyme family. <b>This one is five</b>, and the register's
+    specification set was written for the singular case. Three consequences follow, and the first is arithmetic.
+  </p>
+
+  <h3 class="sub">5.1 &mdash; The titre denominator</h3>
+  <div class="note rose">
+    <b><code>SPEC-105a</code> requires a secreted titre of &ge;8 g/L for hydrolases, against a
+    0.1&ndash;0.5 g/L baseline.</b> For a single enzyme that is unambiguous. For a five-activity cocktail it is
+    two different specifications:
+    <br><br>
+    <b>8 g/L of each activity</b> &rarr; 40 g/L total secreted protein, which is at or beyond the ceiling of what
+    a fed-batch secretion host achieves for anything.
+    <b>8 g/L total</b> &rarr; roughly 1.6 g/L per activity, which is demanding and achievable &mdash; and a
+    <i>fifth</i> of what the specification appears to require.
+    <br><br>
+    <span class="hi">A factor of five, undeclared, in the headline expression specification of the
+    portfolio's largest allocation.</span> And it is not resolvable by reading the specification, because the
+    specification was written before anyone attempted to apply it to a cocktail. &sect;9.2.
+  </div>
+
+  <h3 class="sub">5.2 &mdash; The cascade, and the step that may be missing</h3>
+  <p class="intro">
+    Hydrolases of this kind act <b>in series</b>: polymer to oligomer to monomer. A cocktail's performance is
+    therefore not the sum of its members' performances, and the characteristic failure is <b>product inhibition at
+    an intermediate step</b>.
+  </p>
+  <ul class="spec">
+    <li><b>The canonical instance is cellulose.</b> Complete hydrolysis requires endo-acting and exo-acting
+    activities <i>and</i> a &beta;-glucosidase to clear the disaccharide &mdash; because the disaccharide inhibits
+    the upstream activities. Without the final step the cascade stalls with substrate remaining and the measured
+    rate collapses</li>
+    <li><b>Section E lists cellulase at <code>3.2.1.4</code> and no glucosidase activity.</b> Whether that is a
+    listing shorthand for a cellulase <i>system</i> or an omission <b>cannot be settled from the register</b>, and
+    it is precisely the kind of question the <code>EV-01</code> series raised by
+    <a href="02-04-functional-annotation.html"><code>Vol II-04</code></a> &sect;9.1 exists to answer. <b>Raised as
+    an <code>EV</code> item rather than asserted as an error</b></li>
+    <li><b>The same structure applies to the proteolytic and lipolytic arms</b> &mdash; endo-proteases generate
+    peptides that require exo-activity to reach amino acids, and lipases generate free fatty acids that inhibit
+    them. <b>So the cocktail's design variable is not which activities to include but the <i>ratio</i> between
+    them</b>, and the optimum ratio depends on the substrate composition, which varies by site and season</li>
+    <li><b>Nothing in the register governs that ratio.</b> <code>SPEC-120</code>'s 15% composition-drift tolerance
+    is written for a microbial <i>consortium</i>; an enzyme cocktail is a formulation, not a community, and its
+    tolerance is a manufacturing specification. &sect;9.3</li>
+  </ul>
+
+  <h3 class="sub">5.3 &mdash; And the assignment tier is the lowest member's</h3>
+  <div class="note">
+    <b><a href="02-04-functional-annotation.html"><code>Vol II-04</code></a> &sect;2.1 established that the
+    <code>FA</code> tier of a multi-gene inference is the lowest tier among its inputs. This is that rule's first
+    real application</b>, and it has a practical edge: a cocktail assembled from four <code>FA-2</code> candidates
+    and one <code>FA-4</code> is an <code>FA-4</code> cocktail, so <b>the weakest activity sets the confidence of
+    the whole product</b> &mdash; which is an argument for spending disproportionate validation effort on whichever
+    activity is least well assigned rather than on the most interesting one.
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <div class="shead"><span class="num">6</span><h2>Matrices and Envelope</h2><span class="tag">D6 &middot; One Duty Has A Matrix, Two Do Not</span></div>
+
+  <table>
+    <tr><th style="width:21%">Duty</th><th style="width:17%">Matrix</th><th class="c" style="width:13%">Exists?</th><th>Envelope and gap</th></tr>
+    <tr class="ok"><td class="lab"><b>Raw organic load</b><br><small>the original scope</small></td><td class="c pos"><b>M1 / M1-W</b></td><td class="c pos">Yes</td><td><code>SPEC-106a</code>: pH 6&ndash;8.5, &le;0.1% NaCl, &le;50 mg/L surfactant, &ge;60% activity retention. <b>The least demanding envelope in the set</b>, and M1-W gives the monsoon dilution case</td></tr>
+    <tr class="hard"><td class="lab"><b>Residual COD polishing</b><br><small>&sect;3</small></td><td class="c neg"><b>None</b></td><td class="c neg">No</td><td><b>Secondary effluent is not raw sewage.</b> Lower load, COD:BOD three to ten, different composition, and at a CETP outlet it carries industrial character M1 does not contemplate. <b>Needs a defined matrix before any specification can be assessed on this duty</b></td></tr>
+    <tr class="hard"><td class="lab"><b>Digester sludge hydrolysis</b><br><small>&sect;4</small></td><td class="c neg"><b>None</b></td><td class="c neg">No</td><td><b>High solids, strictly anaerobic, ammonia-rich, VFA-rich, mesophilic or thermophilic.</b> <code>SPEC-106a</code> describes none of it. <b>And the temperature case promotes <code>SPEC-102</code> from a margin to a requirement</b></td></tr>
+    <tr class="total"><td colspan="4"><b>Two of the three duties this dossier proposes have no reference matrix</b>, which under <code>MR-02</code> and <code>MR-03</code> means <b>no <code>SPEC-1xx</code> figure and no hard gate criterion can be generated for them at all</b>. The re-scopes are therefore blocked on <a href="01-03-reference-matrices.html"><code>Vol I-03</code></a> rather than on the laboratory &mdash; &sect;9.5</td></tr>
+  </table>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <div class="shead"><span class="num">7</span><h2>Candidates and Evidence</h2><span class="tag">D7 to D9 &middot; Where Annotation Stops Helping</span></div>
+
+  <h3 class="sub">7.1 &mdash; The provenance criterion points at the wrong stratum</h3>
+  <div class="note rose big">
+    <b><code>SPEC-153</code> directs triage to weight candidates recovered from <code>STR-6</code> and
+    <code>STR-7</code> &mdash; active and legacy industrial outfalls &mdash; over those from reference sediment,
+    on the reasoning that a chronically exposed horizon has been pre-screened for the matrix conditions.</b>
+    <br><br>
+    <b>For this target that is the wrong stratum.</b> The selection pressure for sewage hydrolases is not in a
+    tannery outfall. It is in <b><code>STR-8</code>, the municipal drain network</b> &mdash; chronic, decades-long
+    exposure to exactly the polymeric and particulate organic load this target must hydrolyse, at the temperature
+    and composition the duty operates in. A tannery outfall selects for chromium tolerance and sulphide
+    resistance, neither of which this target needs.
+    <br><br>
+    <span class="hi">So <code>SPEC-153</code>'s provenance criterion is stated with a fixed stratum preference and
+    should be stated relative to the target: weight the stratum in which <i>this target's</i> chemistry is under
+    selection.</span> The principle is right and the instantiation is hard-coded. <b>And the error is not
+    cosmetic: following the specification literally would weight against the single most relevant stratum in the
+    network for the portfolio's largest allocation.</b> &sect;9.4.
+    <br><br>
+    <b>Which also vindicates the <code>STR-8</code> allocation.</b>
+    <a href="02-01-sampling-design.html"><code>Vol II-01</code></a> &sect;3 gave the municipal drain network twelve
+    sites on the reasoning that it is the deployment format itself and the natural home of the
+    <code>DG-11</code> attenuation work. <b>It is also this target's discovery stratum</b>, which no chapter had
+    noticed.
+  </div>
+
+  <h3 class="sub">7.2 &mdash; Evidence plan</h3>
+  <table>
+    <tr><th style="width:17%">Instrument</th><th class="c" style="width:15%">Applicable?</th><th>Note</th></tr>
+    <tr class="ok"><td class="lab"><b>SIP &mdash; carbon-13</b></td><td class="c pos"><b>Yes &mdash; the best case in the portfolio</b></td><td><a href="02-05-expression-evidence.html"><code>Vol II-05</code></a> &sect;7.2 rates this the cleanest SIP target: bulk organics <i>are</i> the carbon source, so assimilation is direct rather than co-metabolic. <b>The earliest-labelled organisms are primary degraders and become cultivation targets</b></td></tr>
+    <tr><td class="lab">Challenge transcriptomics</td><td class="c amb"><b>Limited</b></td><td><b>The community is already growing on the substrate</b>, so a dose of more of it is a weak perturbation and the relevant enzymes are likely constitutive or already induced at baseline. <b><code>UE-4</code> is the realistic ceiling here, not <code>UE-3</code></b> &mdash; and <code>SPEC-156</code>'s rule that usage evidence promotes and never demotes is what makes that acceptable rather than disqualifying</td></tr>
+    <tr><td class="lab">Metaproteomics</td><td class="c pos">Yes, unusually</td><td><b>The exception to <a href="02-05-expression-evidence.html"><code>Vol II-05</code></a> &sect;6.2's dynamic-range problem.</b> Secreted hydrolases in a sewage drain are abundant proteins of abundant organisms &mdash; the one regime where discovery-mode proteomics is in range</td></tr>
+    <tr class="total"><td><b>Activity screening</b></td><td class="c pos"><b>The discriminator</b></td><td><b>This target leans on <span class="pend-ref">Vol V</span> more than on Volume II.</b> Annotation cannot rank (<code>RT-2</code>), induction is uninformative, and the question &mdash; which of ten thousand genuine proteases has the rate and stability in M1 &mdash; is answerable only by assay. <b>Which is why the readout exists and the route gate is open</b></td></tr>
+  </table>
+
+  <h3 class="sub">7.3 &mdash; Attribution plan</h3>
+  <ul class="spec">
+    <li><b>Abiotic attribution is comparatively easy here</b> &mdash; there is no plausible chemical route by which
+    particulate protein or starch hydrolyses spontaneously at ambient pH and temperature on the reactor's
+    timescale. <b><code>SPEC-140</code>'s control set still applies and is expected to show little</b>, which is
+    the correct outcome and should be reported rather than skipped</li>
+    <li><b>The hard attribution problem is the opposite one: separating the catalyst's contribution from the
+    indigenous community's.</b> Sewage organics are degraded continuously by the organisms already present
+    &mdash; the <code>R6</code> route of <a href="01-05-incumbent-failure-analysis.html"><code>Vol I-05</code></a>
+    &sect;4.3. <b>So the killed-inoculum and carrier-only arms are load-bearing on this target in a way they are
+    not on a chromium or dye duty</b>, where the chemistry is distinctive</li>
+    <li><b>Claims bind under <code>CR-03</code>:</b> hydrolysis converts particulate to soluble, which <i>reduces
+    measured particulate load without destroying anything</i>. <b>A hydrolase cocktail can improve every
+    filtered-sample measurement while mineralising nothing at all</b> &mdash; so total and dissolved must both be
+    reported, and the claim is &ldquo;solubilised&rdquo; until mineralisation is demonstrated separately.
+    <span class="hi">On the &sect;4 sludge duty, solubilisation is the <i>point</i> and the claim is correct; on
+    the water line it is a false positive of exactly the kind <code>CR-01</code> was written for.</span> The same
+    measurement, two duties, opposite meanings</li>
+  </ul>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <div class="shead"><span class="num">8</span><h2>Claims and Economics</h2><span class="tag">D10 to D11 &middot; The Purest Test Of The IP Strategy</span></div>
+
+  <table>
+    <tr><th style="width:21%">Claim type</th><th class="c" style="width:15%">Availability</th><th>Assessment</th></tr>
+    <tr class="hard"><td class="lab"><b>Composition of matter</b></td><td class="c neg"><b>Weak</b></td><td><b>Proteases, amylases, lipases, cellulases and esterases are among the most commercially mature and most heavily patented enzyme classes in industry.</b> A novel sequence is obtainable; a novel sequence with a defensible, commercially meaningful claim scope is much harder. <b>This is the target where composition claims are least available in the entire portfolio</b></td></tr>
+    <tr><td class="lab">Cocktail formulation</td><td class="c amb">Moderate</td><td>A specific activity ratio for a specific duty and matrix is claimable, and &sect;5.2 shows the ratio is a genuine design variable rather than an arbitrary one. <b>Narrower than a composition claim and real</b></td></tr>
+    <tr class="ok"><td class="lab"><b>Apparatus and process</b></td><td class="c pos"><b>Strong, and necessary</b></td><td>Immobilisation format, retention architecture, the polishing-stage position of &sect;3, the digester-dosing regime of &sect;4. <b><a href="01-02-point-source-inventory.html"><code>Vol I-02</code></a> &sect;6 argued apparatus and process may outrank composition for this programme as a matter of preference. <span class="hi">On this target it is not a preference &mdash; it is the only position available.</span></b> So <code>TGT-01</code> is the purest test of that strategy, and if the strategy fails here it fails where it was most needed</td></tr>
+    <tr class="total"><td>Disclosure exposure</td><td class="c pos">Low</td><td><b>A consequence of the above that is worth stating as a benefit.</b> With little composition value to protect, the <code>SPEC-150</code> embargo list for this target should be nearly empty &mdash; so its sequences deposit early and freely, which serves the <code>Vol I-05</code> &sect;7.1 evidentiary strategy and the <code>SPEC-169</code> benefit-sharing package at no IP cost</td></tr>
+  </table>
+
+  <h3 class="sub">8.1 &mdash; The three duties, costed on three different bases</h3>
+  <table>
+    <tr><th style="width:21%">Duty</th><th style="width:17%">Cost basis</th><th class="c" style="width:13%">Specification</th><th>Buyer route</th></tr>
+    <tr><td class="lab">Raw organic load</td><td class="lab">&#8377; per kilolitre</td><td class="c pos"><code>SPEC-139</code></td><td><b>B1</b> &mdash; and &sect;2.3 says it loses on price</td></tr>
+    <tr class="ok"><td class="lab"><b>Residual COD polishing</b></td><td class="lab">&#8377; per kilolitre</td><td class="c amb"><code>SPEC-139</code> applies, <b>against a different baseline</b></td><td><b>B1</b> &mdash; and the incumbent comparison is advanced oxidation or activated carbon, <b>both far more expensive than activated sludge</b>, which is what makes this duty winnable</td></tr>
+    <tr class="ok"><td class="lab"><b>Digester hydrolysis</b></td><td class="lab"><b>&#8377; per tonne volatile solids destroyed, or per m&sup3; additional methane</b></td><td class="c neg"><b>No specification</b></td><td><b>B2</b> &mdash; recovered value, no regulator required</td></tr>
+    <tr class="total"><td colspan="4"><b>The re-scoped target competes against activated carbon and advanced oxidation rather than against activated sludge, and in the sludge duty against nothing at all.</b> <span class="hi">That is the whole argument of this dossier in one line: the target was losing because it was pointed at the one duty where a cheap mature incumbent is excellent.</span></td></tr>
+  </table>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+  <div class="shead"><span class="num">9</span><h2>Findings Raised By This Dossier</h2><span class="tag">Five &middot; One Against The Chapter Before It</span></div>
+
+  <p class="intro">
+    Raised and not carried. <b>&sect;9.1 corrects
+    <a href="03-00-target-portfolio.html"><code>Vol III-00</code></a>, issued one chapter earlier</b>, and it is
+    recorded with the same weight as any other finding because a document that catches the register's errors and
+    not its own is not performing the discipline it claims.
+  </p>
+
+  <h3 class="sub">9.1 &mdash; Finding 1 &middot; <code>SPEC-114a</code> is a comparator, not a specification</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-114e</b><br><small>NEW</small></td><td class="lab"><b>Specific rate &mdash; bulk organic load, immobilised cell-free.</b> Numerator in COD units, denominator the total immobilised catalyst including carrier. <b>And <code>SPEC-114a</code> is re-labelled as a <i>comparator against the incumbent whole-cell format</i>, not as an allocatable specification</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;1.2. <b><code>Vol III-00</code> &sect;7 allocated <code>114a</code> to this target and that allocation is wrong</b>: <code>114a</code> is explicitly &ldquo;bulk organic load, <b>whole-cell</b>&rdquo; with volatile suspended solids as its stated denominator, and this target's format is a secreted cocktail on an immobilised bed, <b>which has no VSS</b>. Nor does <code>114c</code> fit: right denominator, but framed and thresholded for a single substrate rather than bulk COD. <span class="hi">The register half-knew &mdash; <code>114a</code> is marked &ldquo;diagnostic, not hard&rdquo; and noted as &ldquo;roughly tenfold conventional activated-sludge utilisation&rdquo;, which is a <i>benchmark against the incumbent</i>. But &ldquo;diagnostic&rdquo; and &ldquo;comparator for someone else's format&rdquo; are different things, and nothing in the family distinguishes them</span> &mdash; which is how a chapter written to allocate the family allocated a comparator as a specification</td></tr>
+  </table>
+
+  <h3 class="sub">9.2 &mdash; Finding 2 &middot; <code>SPEC-105a</code>'s cocktail denominator is undeclared</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-105a</b><br><small>amendment</small></td><td class="lab"><b>The titre basis is declared for multi-activity products:</b> whether <code>SPEC-105a</code>'s &ge;8 g/L is total secreted protein or per activity, and if per activity, the required ratio. <b>Stated per cocktail in the dossier, under <code>DR-1</code></b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;5.1. <b>For a five-activity cocktail the two readings differ by a factor of five</b>, and they sit on opposite sides of what a fed-batch secretion host can achieve: 40 g/L total is at or beyond the ceiling for anything, while 1.6 g/L per activity is demanding and achievable. <b>The specification was written for the singular case and this is the only target in the portfolio that is plural</b>, so the ambiguity was never exercised</td></tr>
+  </table>
+
+  <h3 class="sub">9.3 &mdash; Finding 3 &middot; Nothing governs a cocktail's formulation</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-175</b><br><small>NEW</small></td><td class="lab"><b>Multi-activity products declare their activity ratio, its tolerance, and the cascade dependencies within it</b> &mdash; including which activities are required to clear an inhibitory intermediate. <b>Ratio tolerance is a manufacturing release specification</b>, verified per lot, and a lot outside tolerance is a different product</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;5.2. <b><code>SPEC-120</code>'s 15% composition-drift tolerance is written for a microbial <i>consortium</i>; an enzyme cocktail is a formulation, not a community</b>, and its tolerance is a release criterion rather than a process alarm. And the cascade matters: <b>hydrolases act in series, so a cocktail's performance is not the sum of its members' and the characteristic failure is product inhibition at an intermediate step</b> &mdash; a cellulase without an activity to clear the disaccharide stalls with substrate remaining</td></tr>
+    <tr class="total"><td class="id"><b>EV item</b></td><td class="lab">Whether Section E's cellulase listing at <code>3.2.1.4</code> is shorthand for a cellulase <i>system</i> or omits the glucosidase activity the cascade requires</td><td class="c">&mdash;</td><td>&sect;5.2. <b>Raised as an <code>EV</code> item rather than asserted as an error</b>, on the <code>Vol II-04</code> &sect;9.1 discipline: Section E's EC assignments are literature-derived, carry no tier, and this dossier takes no position on any of them</td></tr>
+  </table>
+
+  <h3 class="sub">9.4 &mdash; Finding 4 &middot; <code>SPEC-153</code>'s provenance criterion is hard-coded to the wrong stratum</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-153</b><br><small>amendment</small></td><td class="lab"><b>The provenance criterion is stated relative to the target:</b> weight candidates from the stratum in which <i>that target's</i> chemistry is under chronic selection, declared per dossier, rather than weighting <code>STR-6</code> and <code>STR-7</code> universally</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;7.1. <b>For this target the selection environment is <code>STR-8</code>, the municipal drain network</b> &mdash; chronic exposure to exactly the polymeric and particulate load the duty must hydrolyse. A tannery outfall selects for chromium tolerance and sulphide resistance, <b>neither of which this target needs</b>. <span class="hi">Following the specification literally would weight <i>against</i> the single most relevant stratum in the network, for the portfolio's largest allocation.</span> The principle is right and the instantiation was fixed at the moment it was written, because the chapter that wrote it was reasoning about industrial chemistry</td></tr>
+  </table>
+
+  <h3 class="sub">9.5 &mdash; Finding 5 &middot; Both re-scopes are blocked on matrices that do not exist</h3>
+  <table>
+    <tr><th style="width:12%">Addition</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>M6</b><br><small>NEW matrix</small></td><td class="lab"><b>Reference matrix for anaerobic digester sludge</b> &mdash; high solids, strictly anaerobic, ammonia-rich, VFA-rich, with mesophilic and thermophilic temperature variants. <b>With its own tolerance envelope member in the <code>SPEC-106</code> family</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;4, &sect;6. <b><code>SPEC-106a</code> describes digester sludge in no respect that matters</b>, and <code>MR-02</code> and <code>MR-03</code> mean that without a defined matrix <b>no <code>SPEC-1xx</code> figure and no hard gate criterion can be generated for this duty at all</b>. <b>Also promotes <code>SPEC-102</code>'s thermostability target from a stability margin to an operating requirement</b>, so the same number does two different jobs and nothing records it</td></tr>
+    <tr class="hard"><td class="id"><b>M1-S</b><br><small>NEW matrix</small></td><td class="lab"><b>Reference matrix for secondary effluent</b> &mdash; the feed the polishing duty actually sees, with a CETP-outlet variant carrying industrial character</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;3, &sect;6. <b>M1 is <i>raw</i> municipal sewage and M1-W its monsoon variant; secondary effluent is neither</b> &mdash; lower load, COD:BOD three to ten, different composition. <b>And this matrix serves four targets, not one</b>, because the polishing-stage position of &sect;3 is shared with <code>TGT-03</code>, <code>TGT-04</code> and <code>TGT-08</code></td></tr>
+    <tr class="total"><td class="id"><b>SPEC-176</b><br><small>NEW</small></td><td class="lab"><b>Cost specifications declare their denominator and their duty.</b> <code>SPEC-139</code>'s &#8377;/kL applies to water-line duties; a solids-line duty is specified in <b>&#8377; per tonne volatile solids destroyed or &#8377; per cubic metre of additional methane</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;4, &sect;8.1. <b>Applying a per-kilolitre cost specification to a per-tonne duty is the <code>DR-1</code> problem a third time</b> &mdash; after <code>SPEC-114</code> at Rev 1.1 and the portfolio ceilings at <code>Vol III-00</code> &sect;9.3. <span class="hi">Three instances in three different families means the declaration rule is not being applied when new specifications are written, only when old ones are found broken.</span></td></tr>
+  </table>
+
+  <h3 class="sub">9.6 &mdash; Summary, and a Section E consequence</h3>
+  <table>
+    <tr><th style="width:17%">Addition</th><th style="width:11%">Class</th><th style="width:30%">Closes</th><th>Owed to</th></tr>
+    <tr class="hard"><td class="id">SPEC-114e</td><td class="c" style="color:var(--rose)">1 hard</td><td><code>114a</code> allocated as a specification when it is a comparator; no member fits a bulk-load cell-free format</td><td>Section F; <b>corrects <a href="03-00-target-portfolio.html"><code>Vol III-00</code></a> &sect;7</b></td></tr>
+    <tr class="hard"><td class="id">SPEC-105a amd.</td><td class="c" style="color:var(--rose)">1 hard</td><td>Titre basis for a multi-activity product undeclared &mdash; a factor of five</td><td>Section F</td></tr>
+    <tr class="hard"><td class="id">SPEC-175</td><td class="c" style="color:var(--rose)">1 hard</td><td>Cocktail ratio, tolerance and cascade dependencies ungoverned</td><td>Section F; <span class="pend-ref">Vol VII-02</span> manufacturing release</td></tr>
+    <tr class="hard"><td class="id">SPEC-153 amd.</td><td class="c" style="color:var(--rose)">1 hard</td><td>Provenance criterion hard-coded to the industrial strata</td><td>Section F</td></tr>
+    <tr class="hard"><td class="id">M6 &middot; M1-S &middot; SPEC-176</td><td class="c" style="color:var(--rose)">3 hard</td><td>Both re-scopes lack a matrix; the solids duty lacks a cost denominator</td><td><a href="01-03-reference-matrices.html"><code>Vol I-03</code></a>; Section F</td></tr>
+    <tr class="total"><td><b>Section E re-scope</b></td><td class="c" style="color:var(--rose)"><b>Register</b></td><td><b>TGT-01 re-scoped to three duties</b> &mdash; raw load, residual-COD polishing, digester hydrolysis. <b>Science risk Low &rarr; Moderate</b> on the polishing duty; <b>buyer route B1 &rarr; B1 + B2</b> on the sludge duty; enzyme classes in scope shift toward oxidative chemistry on the polishing duty, partly overlapping <code>TGT-04</code></td><td><b>Section E</b>; <a href="00-01-executive-summary.html"><code>Vol 0-01</code></a> &sect;5; <code>Vol III-00</code> &sect;5.1 for the gate table</td></tr>
+  </table>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <div class="shead"><span class="num">10</span><h2>Handover</h2><span class="tag">What This Dossier Established, And What It Costs The Portfolio</span></div>
+
+  <h3 class="sub">10.1 &mdash; The three results worth carrying forward</h3>
+  <div class="cards m3">
+    <div class="card">
+      <span class="chip gold">Economic</span>
+      <h4>The rate specification is a capital specification</h4>
+      <p>At the register's own rate and manufacturing-cost values the catalyst is 2&ndash;40% of the
+      <code>SPEC-139</code> allowance. <b>The contest is decided on reactor capital and energy</b>, which is what
+      <code>Vol I-02</code> &sect;6's volume argument addresses.</p>
+      <p><b>So <code>SPEC-114</code>'s parent is the economically load-bearing specification on this target, and
+      the headline titre specification is the least consequential one</b> &mdash; worth knowing before a campaign
+      is built around expression.</p>
+    </div>
+    <div class="card">
+      <span class="chip rose">Commercial</span>
+      <h4>Stop competing where the incumbent is excellent</h4>
+      <p>Activated sludge removes readily biodegradable load cheaply and well. <b>The register's &ldquo;cheap
+      incumbents compete here&rdquo; is a finding, not a caveat.</b></p>
+      <p>Re-scoped, the target competes against <b>activated carbon and advanced oxidation</b> on the polishing
+      duty &mdash; both far more expensive &mdash; and against <b>nothing at all</b> on the sludge duty, which
+      pays in recovered energy and avoided disposal.</p>
+    </div>
+    <div class="card">
+      <span class="chip cyan">Portfolio</span>
+      <h4>One reactor position, four targets</h4>
+      <p>The recalcitrant residual is where colour, recalcitrant aromatics and micropollutants also live. <b>A
+      polishing stage on secondary effluent serves <code>TGT-01</code>, <code>TGT-03</code>, <code>TGT-04</code>
+      and <code>TGT-08</code></b> &mdash; one installation, one consent, one operator, one amortisation.</p>
+      <p><b>Which materially strengthens the <code>PT-2</code> case for <code>TGT-08</code></b>: a target with no
+      buyer of its own can ride on an installation a compliance-driven target already justified.</p>
+    </div>
+  </div>
+
+  <h3 class="sub">10.2 &mdash; What it costs</h3>
+  <ul class="spec">
+    <li><b>Two new reference matrices before either re-scope can be assessed</b> &mdash; <code>M6</code> and
+    <code>M1-S</code>, owed to <a href="01-03-reference-matrices.html"><code>Vol I-03</code></a>. Under
+    <code>MR-02</code> and <code>MR-03</code> the re-scopes are blocked on that chapter rather than on the
+    laboratory, which is a sequencing consequence the volume plan does not currently contain</li>
+    <li><b>A science-risk re-rating from Low to Moderate</b> on the polishing duty, and the dossier says so rather
+    than carrying the old rating forward. <b>The re-scope buys a commercial position by spending scientific
+    margin</b>, and that trade should be visible to whoever approves the ceiling</li>
+    <li><b>An overlap with <code>TGT-04</code>'s enzyme set</b> on the polishing duty, which the two dossiers must
+    bound between them. <b>Scheduled before <code>03-04</code> so the boundary is drawn by the second dossier
+    rather than argued by both</b></li>
+    <li><b>And the correction to <code>Vol III-00</code> &sect;7</b>, which means the portfolio chapter's
+    specification allocation table requires one amendment before the remaining eleven dossiers inherit it</li>
+  </ul>
+
+  <div class="note rose big">
+    <b>Fifty-eight defects have now been found in this register.</b>
+    <br><br>
+    <b>This dossier's distinguishing feature is &sect;9.1: the first finding against a chapter of this document
+    issued in the previous session rather than against the register inherited at the start.</b>
+    <code>Vol III-00</code> was written to allocate two specification families across twelve targets, found three
+    classes missing, and <b>mis-allocated a fourth member in the course of doing it</b> &mdash; assigning a
+    whole-cell comparator to a cell-free format.
+    <br><br>
+    <span class="hi">That is not an argument against the method. It is the method working: the allocation was
+    wrong, the first dossier that depended on it caught it, and the correction cost one section rather than a
+    programme.</span> The alternative &mdash; a portfolio chapter reviewed rather than depended upon &mdash; would
+    have carried the error into eleven further dossiers.
+    <br><br>
+    <b>And it sharpens the coverage-test proposal from <code>Vol III-00</code> &sect;10.2.</b> A coverage test asks
+    whether every register member maps to a family member. <b>It would not have caught this</b>, because
+    <code>114a</code> did map &mdash; incorrectly. <span class="hi">So the coverage test needs a second limb: for
+    every allocation, does the member's declared denominator match the target's declared format?</span> Three of
+    this document's declared-denominator findings would have been caught by that one question, asked once per row.
+  </div>
+</section>
+
+<div class="sources">
+  <b>SOURCES &amp; BASIS FOR THIS DOSSIER</b> &mdash; <b>This is a target dossier, not a report of results. No
+  enzyme has been expressed, no cocktail formulated, no cost measured and no duty demonstrated.</b> Its inputs are
+  this document's own chapters: the target definition, enzyme families, EC assignments, format, phase and science
+  risk ratings, compliance-driver rating and gating question are quoted as published in
+  <a href="index.html">index.html</a> Section E and
+  <a href="00-01-executive-summary.html"><span class="mono">Vol 0-01</span></a> &sect;5 at Rev 1.1; the tier, gate
+  assessment and 12% ceiling are
+  <a href="03-00-target-portfolio.html"><span class="mono">Vol III-00</span></a> &sect;5.1 and &sect;6.1; the
+  specification values are Section F. <b>The Section E EC assignments carry no verification tier and are subject
+  to the <span class="mono">EV-01</span> series raised by
+  <a href="02-04-functional-annotation.html"><span class="mono">Vol II-04</span></a> &sect;9.1; this dossier takes
+  no position on whether any of them is correct, and &sect;5.2's cellulase question is raised as an
+  <span class="mono">EV</span> item for exactly that reason.</b>
+  <br><br>
+  <b>The &#8377;/kL arithmetic in &sect;2.1 is exact given its inputs and reproducible by the reader; the inputs
+  are planning values and one of them is weak.</b> The load, the two specific-rate values and the manufacturing
+  cost are taken from the register (<span class="mono">SPEC-114c</span>,
+  <span class="mono">SPEC-138</span>); the 150 mg/L removable load is the
+  <a href="01-02-point-source-inventory.html"><span class="mono">Vol I-02</span></a> &sect;6 design value;
+  <b>the 30-day operational life before replacement is the author's assumption and is the least-supported number
+  in the calculation</b>, which &sect;2.2 records as a high-sensitivity parameter rather than burying. The 2%
+  to 40% range is the honest span across plausible rate and lifetime assumptions and <b>is offered to establish
+  that the catalyst is never the dominant term, not to size it</b>. COD:BOD ratios in &sect;3 are the author's
+  working ranges for raw and secondary-treated municipal wastewater, <b>stated as ratios rather than as
+  concentrations</b> and used only to establish the direction of the selectivity argument, which does not depend on
+  their precise values. The hydrolysis-limitation argument in &sect;4 and the cascade and product-inhibition
+  arguments in &sect;5.2 are the author's working knowledge of enzymology and anaerobic digestion, <b>stated by
+  mechanism rather than by citation</b>, on this document's standing convention. <b>No reagent, host strain,
+  immobilisation material, supplier or commercial enzyme product is named anywhere.</b>
+  <br><br>
+  <b>BASIS OF ESTIMATES</b> &mdash; All rates, costs, inventories, lifetimes, ratios, risk re-ratings and duty
+  definitions in this dossier are <b>forward-looking planning values prepared by the promoter</b>. They are not
+  measurements, commitments, quotations or approvals, and <b>no value may be used in a design freeze, a
+  procurement specification, a budget approval, a licence discussion or any external claim</b>. <b>The access gate
+  reads <i>open</i> rather than <i>passed</i></b>, because <span class="mono">RV-12</span> and
+  <span class="mono">RV-14</span> are unanswered, and <b>no commercial position in this dossier may be asserted
+  externally before counsel reports</b>. <span class="mono">SPEC-114e</span>,
+  <span class="mono">SPEC-175</span>, <span class="mono">SPEC-176</span>, the
+  <span class="mono">SPEC-105a</span> and <span class="mono">SPEC-153</span> amendments, the
+  <span class="mono">M6</span> and <span class="mono">M1-S</span> matrices, the <span class="mono">EV</span> item
+  and the Section E re-scope are <b>proposals owed into the next amendment window and are not yet binding</b>;
+  they become binding only on adoption into <a href="index.html">index.html</a> Sections E and F,
+  <a href="01-03-reference-matrices.html"><span class="mono">Vol I-03</span></a> and
+  <span class="mono">Vol 0-01</span> &sect;5 through change control. <b>The two re-scoped duties may not be
+  assessed against any specification until <span class="mono">M6</span> and <span class="mono">M1-S</span> exist</b>,
+  under <span class="mono">MR-02</span> and <span class="mono">MR-03</span>.
+</div>
+
+<div class="authorblock">
+  <div class="a-l">
+    <div class="a-k">Author</div>
+    <div class="a-n">Mainaksh NP Singh</div>
+    <div class="a-d">M.Tech &mdash; National University of Singapore</div>
+    <a class="a-e" href="mailto:mainaksh@u.nus.edu">mainaksh@u.nus.edu</a>
+  </div>
+  <div class="a-r">
+    <div class="a-k">Document</div>
+    <div class="a-d">BGH-DPR-03-01 &middot; Rev 1.0 &middot; 10 December 2026</div>
+    <div class="a-d">Volume III, Dossier 01 &mdash; TGT-01 &middot; Hydrolases for Organic Load</div>
+    <div class="a-d">Project BHAGIRATH &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Kannauj, Uttar Pradesh</div>
+    <div class="a-d">PT-1 &middot; 12% Ceiling &middot; 3 Duties &middot; 5 Findings &middot; 1 Self-Correction</div>
+  </div>
+</div>
+
+<div class="foot">
+  <span>Project Bhagirath &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Volume III &middot; Dossier 01 &middot; TGT-01 Hydrolases for Organic Load</span>
+  <span class="r">Confidential &mdash; Not For Circulation</span>
+</div>
+
+</div>
+</body>
+</html>

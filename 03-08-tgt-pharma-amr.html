@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BHAGIRATH DPR 03-08 &#8212; TGT-08 Pharmaceuticals &amp; AMR Reduction</title>
+<style>
+:root{
+  --bg:#050d08; --panel:#0a1811; --panel2:#0d1f15; --panel3:#081510;
+  --line:#1b3a28; --line2:#24503590;
+  --green:#6ee7a0; --green-dim:#3f9c68; --mint:#a9e9c2;
+  --gold:#d8b96a; --amber:#e0a44f; --cyan:#6fd4d0; --violet:#a894e0; --rose:#e08a8a;
+  --text:#c2d4c8; --muted:#7c9687; --faint:#55705f;
+  --mono:"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Helvetica Neue",Arial,"Segoe UI",sans-serif;font-size:13px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.sheet{max-width:1240px;margin:0 auto;padding:0 34px 70px}
+h1,h2,h3,h4,h5{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+a{color:var(--green);text-decoration:none;border-bottom:1px solid var(--line)}
+a:hover{border-bottom-color:var(--green)}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding:13px 0;margin-bottom:14px;font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--green-dim)}
+.topbar .dot{color:var(--green)} .topbar .r{color:var(--faint);text-align:right}
+.backnav{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:28px;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase}
+.backnav a{border:1px solid var(--line);background:var(--panel);border-radius:2px;padding:6px 10px;color:var(--muted)}
+.backnav a:hover{color:var(--green);border-color:var(--green-dim)}
+.backnav .pend{border:1px solid var(--line);background:var(--panel3);border-radius:2px;padding:6px 10px;color:var(--faint);opacity:.72}
+.backnav .pend:after{content:" \00B7 pending";color:var(--faint);letter-spacing:.1em}
+.pend-ref{color:var(--faint);border-bottom:1px dotted var(--line2);font-family:var(--mono);font-size:.94em}
+.pend-ref:after{content:"\00A0\00B7\00A0pend";font-size:.78em;letter-spacing:.08em;color:var(--faint);opacity:.8}
+.backnav a.home{color:var(--gold);border-color:#3d3217}
+
+.crumb{font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.crumb i{color:var(--faint);font-style:normal;padding:0 10px}
+.chapno{font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:.14em;margin-bottom:10px}
+h1.word{font-size:52px;line-height:1.04;letter-spacing:-.02em;color:var(--green);margin-bottom:10px}
+.doctitle{font-family:Georgia,serif;font-size:21px;color:var(--mint);margin:0 0 18px;line-height:1.35}
+.lede{font-size:15px;line-height:1.72;max-width:930px;margin-bottom:26px}
+.lede b{color:var(--mint);font-weight:600}
+.lede em{color:var(--gold);font-style:normal;font-weight:600}
+.lede code{font-family:var(--mono);font-size:12px;color:var(--cyan)}
+
+.strip{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);background:var(--panel);border-radius:3px;overflow:hidden;margin-bottom:30px}
+.strip div{padding:14px 15px;border-right:1px solid var(--line)}
+.strip div:last-child{border-right:0}
+.strip .k{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+.strip .v{font-size:13px;color:var(--mint);font-weight:600}
+.strip .v.g{color:var(--green)} .strip .v.gold{color:var(--gold)} .strip .v.cy{color:var(--cyan)} .strip .v.ro{color:var(--rose)}
+
+.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:30px}
+.nav a{display:block;border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:9px 11px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.nav a:hover{color:var(--green);background:var(--panel2);border-color:var(--green-dim)}
+.nav a span{display:block;font-family:var(--mono);font-size:8px;color:var(--faint);margin-bottom:3px}
+
+section{margin-bottom:44px;scroll-margin-top:16px}
+.shead{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:18px}
+.num{font-family:var(--mono);font-size:9px;color:var(--green);border:1px solid var(--line);border-radius:2px;padding:4px 7px;letter-spacing:.08em;white-space:nowrap}
+.shead h2{font-size:26px;color:var(--mint);letter-spacing:-.01em;flex:1}
+.tag{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.intro{max-width:1020px;margin-bottom:18px}
+.intro b{color:var(--mint);font-weight:600}
+.intro code{font-family:var(--mono);font-size:11px;color:var(--cyan)}
+h3.sub{font-size:16px;color:var(--mint);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line2)}
+
+.cards{display:grid;gap:12px}
+.m4{grid-template-columns:repeat(4,1fr)} .m3{grid-template-columns:repeat(3,1fr)} .m2{grid-template-columns:repeat(2,1fr)}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:15px 16px}
+.chip{display:inline-block;font-size:7.5px;letter-spacing:.17em;text-transform:uppercase;border:1px solid var(--line);border-radius:2px;padding:3px 7px;margin-bottom:10px;color:var(--green);background:#0e2418}
+.chip.gold{color:var(--gold);border-color:#3d3217;background:#1c1609}
+.chip.cyan{color:var(--cyan);border-color:#17403e;background:#08201f}
+.chip.violet{color:var(--violet);border-color:#2e2545;background:#140f22}
+.chip.rose{color:var(--rose);border-color:#412424;background:#1e1010}
+.card h4{font-size:14.5px;color:var(--mint);margin-bottom:8px}
+.card p{font-size:11.2px;color:var(--muted);line-height:1.62}
+.card p+p{margin-top:8px}
+.card b{color:var(--text);font-weight:600}
+.card .hi{color:var(--green)}
+.card code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+
+.spec{list-style:none;margin-top:9px}
+.spec li{font-size:10.5px;color:var(--muted);line-height:1.55;padding:4px 0 4px 13px;border-top:1px solid var(--line2);position:relative}
+.spec li:first-child{border-top:0}
+.spec li:before{content:"\25B8";position:absolute;left:0;color:var(--green-dim);font-size:8px;top:5px}
+.spec li b{color:var(--text);font-weight:600}
+.spec li code{font-family:var(--mono);font-size:9.5px;color:var(--cyan)}
+
+table{width:100%;border-collapse:collapse;border:1px solid var(--line);background:var(--panel);border-radius:3px}
+th{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);text-align:left;padding:10px 12px;background:var(--panel2);border-bottom:1px solid var(--line);font-weight:400}
+td{padding:8px 12px;border-bottom:1px solid var(--line2);font-size:11.2px;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-family:var(--mono);font-size:10.6px;color:var(--mint)}
+th.n{text-align:right}
+td.c{text-align:center;font-family:var(--mono);font-size:10.4px;color:var(--cyan)}
+th.c{text-align:center}
+td.lab{color:var(--text)}
+td small{display:block;color:var(--faint);font-size:9.8px;margin-top:3px;line-height:1.45}
+tr.total td{background:var(--panel2);color:var(--gold);font-weight:600;border-top:1px solid var(--line)}
+tr.total td.n{color:var(--gold)}
+tr.sub td{background:var(--panel3);color:var(--mint);font-size:10.3px;letter-spacing:.06em;text-transform:uppercase}
+tr.sub td.n,tr.sub td.c{color:var(--mint)}
+tr.hard td{background:#140d0d}
+tr.ok td{background:#0c1d14}
+.pos{color:var(--green)} .neg{color:var(--rose)} .amb{color:var(--amber)}
+.mono{font-family:var(--mono);font-size:10.2px;color:var(--cyan)}
+.id{font-family:var(--mono);font-size:10px;color:var(--gold);white-space:nowrap}
+.vc{font-family:var(--mono);font-size:8.6px;letter-spacing:.08em;white-space:nowrap;text-transform:uppercase}
+.vc.v1{color:var(--cyan)} .vc.v2{color:var(--amber)} .vc.v3{color:var(--rose)}
+
+.note{border-left:2px solid var(--green-dim);background:#07140d;padding:11px 15px;margin-top:15px;font-size:10.5px;color:var(--muted);line-height:1.65}
+.note b{color:var(--mint);font-weight:600}
+.note code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+.note.warn{border-left-color:var(--amber)} .note.warn b{color:var(--amber)}
+.note.gold{border-left-color:var(--gold)} .note.gold b{color:var(--gold)}
+.note.rose{border-left-color:var(--rose)} .note.rose b{color:var(--rose)}
+.note.big{border-left-width:3px;font-size:11px;padding:14px 18px}
+
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}
+.two-eq{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+
+.eq{font-family:var(--mono);font-size:11px;color:var(--cyan);background:var(--panel3);border:1px solid var(--line);border-radius:3px;padding:11px 13px;margin:11px 0;overflow-x:auto;line-height:1.85;white-space:pre}
+.eq i{color:var(--mint);font-style:normal}
+.eq span.cm{color:var(--faint)}
+.eq b{color:var(--gold);font-weight:400}
+.eq u{color:var(--rose);text-decoration:none}
+
+.sources{font-size:9px;color:var(--faint);line-height:1.75;border-top:1px solid var(--line);padding-top:16px;margin-top:40px}
+.sources b{color:var(--muted);font-weight:600}
+.authorblock{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;
+  border:1px solid var(--line);border-left:2px solid var(--gold);background:var(--panel);
+  border-radius:3px;padding:18px 22px;margin-top:26px}
+.authorblock .a-k{font-size:7.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.authorblock .a-n{font-family:Georgia,serif;font-size:19px;color:var(--mint);margin-bottom:5px}
+.authorblock .a-d{font-size:11px;color:var(--muted);line-height:1.6}
+.authorblock .a-e{display:inline-block;margin-top:7px;font-size:11px;color:var(--green)}
+.authorblock .a-r{text-align:right}
+@media (max-width:1000px){.authorblock .a-r{text-align:left}}
+.foot{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:20px;padding-top:14px;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.foot .r{color:var(--gold)}
+
+@media (max-width:1100px){
+  .strip,.m4,.m3,.m2,.two,.two-eq,.nav{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr!important}
+  h1.word{font-size:34px}
+  .sheet{padding:0 18px 50px}
+  table{font-size:10px}
+}
+@media print{body{background:#fff} section{break-inside:avoid}}
+</style>
+<body>
+<div class="sheet">
+
+<div class="topbar">
+  <span><span class="dot">&#9679;</span> &nbsp;Detailed Project Report &middot; Volume III &middot; Dossier 08</span>
+  <span class="r">BGH-DPR-03-08 &middot; Rev 1.0 &middot; Confidential</span>
+</div>
+
+<div class="backnav">
+  <a class="home" href="index.html">&larr; Master Index</a>
+  <a href="03-07-tgt-triazine-dehalogenase.html">&larr; 03-07 TGT-07 Triazine</a>
+  <a href="01-04-discharge-standards.html">01-04 &sect;8.1 The Six Mechanisms</a>
+  <a href="03-03-tgt-laccase-mediator.html">03-03 &sect;4 Mediator Turnover</a>
+  <a href="03-00-target-portfolio.html">03-00 &sect;3 SPEC-171</a>
+  <span class="pend">03-09 TGT-09 P450s &rarr;</span>
+</div>
+
+<div class="crumb">BHAGIRATH <i>/</i> &#2349;&#2327;&#2368;&#2352;&#2341; <i>/</i> Volume III &mdash; Target Dossiers &middot; The Enzyme Development Core</div>
+<div class="chapno">DOSSIER 03-08 &middot; TGT-08</div>
+<h1 class="word">Pharmaceuticals &amp;<br>AMR Reduction</h1>
+<div class="doctitle">The target with no compliance driver, the best-governed entry in the register, and a surveillance capability sealed inside a tier that forbids counting it</div>
+
+<p class="lede">
+<b>This dossier was set up as a counter-test and it refutes the hypothesis it was meant to confirm.</b>
+<a href="03-06-tgt-oph.html"><code>Vol III-06</code></a> &sect;10.2 argued that the register's specification work
+followed apparent difficulty rather than real risk, and predicted that a target nobody could sell would have
+attracted the <i>least</i> careful treatment. <span class="hi"><b>The opposite is true. This is the most carefully
+governed target in the register.</b></span> Its buyer gate is recorded as <b>none</b>; Section E states the
+compliance driver as <b>None</b> and asks, in the gating question itself, <i>&ldquo;and who is obliged to buy it&rdquo;</i>;
+<a href="03-00-target-portfolio.html"><code>Vol III-00</code></a> created the <code>PT-2</code> tier and
+<code>SPEC-171</code> around it, fixed the 9% figure as <b>&ldquo;a ceiling, not an allocation&rdquo;</b>, barred it
+from exceeding that ceiling until a <i>named</i> counterparty closes <code>B3</code>, and barred it from appearing
+in <b>any revenue projection</b>.
+<br><br>
+<b>So the findings here are of a different kind, and the first is structural.</b>
+<span class="hi">Section E's format reads <i>&ldquo;immobilised cell-free <b>+ surveillance</b>&rdquo;</i>, and
+resistance-gene surveillance is not a catalyst. It is a query against the dataset Volume II is already building,
+it has no buyer problem of its own, and it could begin at Phase 1 while this target sits at Phase 3&ndash;4
+&mdash; and <code>SPEC-171</code>'s revenue prohibition, which is correct for the catalyst line, has
+accidentally quarantined it.</span>
+<br><br>
+And &sect;4 finds that the matrix is specifically hostile to the first of the three enzyme families Section E
+names. <b>M5's humic fraction <i>quenches mediators</i>, which is the register's own phrase, and quenching
+consumes mediator <i>turnovers</i> &mdash; the one quantity
+<a href="03-03-tgt-laccase-mediator.html"><code>Vol III-03</code></a> &sect;4 found binding and chemically
+bounded.</b> <b>Ciprofloxacin, the most resistance-relevant analyte in the matrix, is a metal chelator</b> &mdash;
+which the register also says &mdash; <b>and the enzyme it threatens is the multi-copper one.</b>
+</p>
+
+<div class="strip">
+  <div><div class="k">Tier</div><div class="v g">PT-2</div></div>
+  <div><div class="k">Ceiling</div><div class="v gold">9% &middot; not an allocation</div></div>
+  <div><div class="k">Driver</div><div class="v ro">None &mdash; declared</div></div>
+  <div><div class="k">Phase</div><div class="v cy">3&ndash;4 &middot; latest</div></div>
+  <div><div class="k">Counter-test</div><div class="v ro">Refuted</div></div>
+  <div><div class="k">Raised</div><div class="v ro">6 findings &middot; 1 new spec</div></div>
+</div>
+
+<div class="nav">
+  <a href="#s1"><span>1</span>Opening Conditions</a>
+  <a href="#s2"><span>2</span>The Gating Question</a>
+  <a href="#s3"><span>3</span>Two Lines, One Quarantined</a>
+  <a href="#s4"><span>4</span>Oxidant And Chelator</a>
+  <a href="#s5"><span>5</span>Degradation Is Not De-Selection</a>
+  <a href="#s6"><span>6</span>One Threshold, Four Orders</a>
+  <a href="#s7"><span>7</span>The Counter-Test</a>
+  <a href="#s8"><span>8</span>Candidates &amp; Claims</a>
+  <a href="#s9"><span>9</span>Findings</a>
+  <a href="#s10"><span>10</span>Handover</a>
+</div>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <div class="shead"><span class="num">1</span><h2>Opening Conditions</h2><span class="tag">D1 to D4 &middot; The Best-Governed Entry In The Register</span></div>
+
+  <h3 class="sub">1.1 &mdash; D1 &middot; Gates, and what the register already did about them</h3>
+  <table>
+    <tr><th style="width:13%">Gate</th><th class="c" style="width:17%">Status</th><th style="width:19%">Route</th><th>Evidence and dependency</th></tr>
+    <tr class="hard"><td class="lab"><b>Buyer</b></td><td class="c neg"><b>None</b></td><td class="lab">&mdash;</td><td><b>Recorded as <i>none</i> in <code>Vol III-00</code> &sect;5.1 and as <i>None</i> in Section E, with no softening anywhere.</b> <span class="hi">The only target in the portfolio whose buyer gate is failed on the register's own face &mdash; and <code>Vol III-00</code> &sect;3 built its whole gate model on the premise that <i>&ldquo;a weak buyer is not compensable by strong science&rdquo;</i>, then applied it here without flinching.</span> <b>Which is the correct outcome and &sect;9.5 finds the one place it was not followed through</b></td></tr>
+    <tr><td class="lab">Access</td><td class="c amb"><b>Open &mdash; unassessed</b></td><td class="lab">&mdash;</td><td><code>RV-12</code>, <code>RV-14</code></td></tr>
+    <tr class="hard"><td class="lab"><b>Route</b></td><td class="c neg"><b>Conditionally open &mdash; RT-3</b></td><td class="lab">Pooled functional screening</td><td><b>The second of the two conditional route gates, with <code>TGT-05</code>.</b> <code>Vol III-00</code> &sect;4: without a readout there is neither a sequence route nor a functional one, and the readout work is owed to <span class="pend-ref">Vol V-07</span>. <span class="hi">And &sect;8.1 finds the readout problem here is harder than <code>TGT-05</code>'s: the endpoint Section E asks about is not a chemical conversion at all</span></td></tr>
+    <tr class="total"><td><b>Tier</b></td><td class="c amb"><b>PT-2</b></td><td colspan="2"><b><i>&ldquo;Highest patent and strategic value; weakest purchase obligation.&rdquo;</i></b> <code>Vol III-00</code> observed that Rev 1.1 had <i>&ldquo;already attached a named-counterparty condition and reduced the ceiling to 9% &mdash; which is exactly a <code>PT-2</code> governance rule written before the tier existed&rdquo;</i>. <span class="hi">So two independent passes over this target reached the same governance, one of them before the mechanism for expressing it existed. That is the strongest evidence in the document that the register's judgment about this target is sound</span></td></tr>
+  </table>
+
+  <h3 class="sub">1.2 &mdash; D2 &middot; Specification allocation</h3>
+  <table>
+    <tr><th style="width:13%">Spec</th><th style="width:23%">Requirement</th><th class="c" style="width:11%">Fit</th><th>Note</th></tr>
+    <tr class="ok"><td class="id"><b>SPEC-171</b></td><td class="lab"><code>PT-2</code>: may not exceed its ceiling until a named counterparty closes <code>B3</code>; <b>may not appear in any revenue projection</b></td><td class="c pos"><b>Exactly right &mdash; for the catalyst</b></td><td><b>The most useful specification in the register for this target, and &sect;3 finds its one unintended effect:</b> <span class="hi">the prohibition covers the whole Section E row, and the row contains a surveillance capability that has no buyer problem at all</span></td></tr>
+    <tr class="hard"><td class="id"><b>SPEC-139</b></td><td class="lab">&#8377;4&ndash;9/kL, <b>Hard</b> &mdash; <i>&ldquo;the commercial gate for every target&rdquo;</i></td><td class="c neg"><b>No allowance to measure against</b></td><td><b>The allowance was derived against conventional treatment at &#8377;6&ndash;14/kL &mdash; that is, against a duty somebody is obliged to perform.</b> <span class="hi">For a target whose driver the register itself records as <i>None</i>, the allowance is not &#8377;4&ndash;9/kL; there is no allowance, and a hard criterion cannot express that.</span> <b><code>SPEC-171</code> governs the ceiling and nothing governs the criteria</b> &mdash; &sect;9.5</td></tr>
+    <tr class="hard"><td class="id"><b>SPEC-135</b></td><td class="lab">&ge;90% of mass accounted, non-target HRMS</td><td class="c neg"><b>Uniform threshold, 67&times; range</b></td><td><b>M5 presents a 200 &micro;g/L parent against 10 mg/L of humic DOC. M4 presents atrazine at 20 mg/L against 15 mg/L.</b> <span class="hi">The analyte-to-background ratio differs by a factor of about 67 between two matrices carrying the same hard threshold &mdash; and on <code>TGT-05</code> chromium closes the balance trivially, because it is an element</span> &mdash; &sect;6, &sect;9.4</td></tr>
+    <tr class="hard"><td class="id"><b>SPEC-134</b></td><td class="lab">EC<sub>50</sub> improved &ge;5&times;, acute battery</td><td class="c neg"><b>Measures the wrong hazard, again</b></td><td><b>Crustacean immobilisation and bacterial luminescence cannot measure selection for resistance</b>, which is the hazard this target is named for. <span class="hi">Third instance of the defect class &mdash; after <code>Vol III-05</code> &sect;9.7's acute battery against a carcinogenic hazard, and the same structure here against a selective one</span> &mdash; <code>SPEC-184</code>, &sect;9.3</td></tr>
+    <tr><td class="id">SPEC-105b &middot; 105c &middot; <b>105e</b></td><td class="lab">Multi-copper oxidase, haem peroxygenase, and the P450 gap</td><td class="c pos"><b>Already repaired</b></td><td><b><code>Vol III-00</code> &sect;7.1 found that <i>&ldquo;two of three families map; the P450 does not&rdquo;</i> and created <code>SPEC-105e</code> for membrane-associated, redox-partner-dependent enzymes</b> &mdash; a GAP found and closed before any dossier existed, and the register's best single act of self-repair</td></tr>
+    <tr><td class="id">SPEC-106e &middot; MR-06</td><td class="lab">pH 6.5&ndash;8, humic present; free-concentration mandatory</td><td class="c pos">Correct and load-bearing</td><td><b>At these concentrations the sorbed fraction is a large share of the total</b>, so <code>MR-06</code> is not a refinement here but the difference between a real figure and a meaningless one</td></tr>
+    <tr class="total"><td class="id">SPEC-178 &middot; <b>SPEC-181</b></td><td class="lab">Mediator turnover; declared co-substrate utilisation</td><td class="c neg"><b>Binds hardest here</b></td><td><b>&sect;4.1 puts the effective mediator turnover requirement an order of magnitude above <code>Vol III-03</code> &sect;4's figure, which that chapter had already shown to be chemically bounded</b></td></tr>
+  </table>
+
+  <h3 class="sub">1.3 &mdash; D3 &middot; Kill-gates, per line</h3>
+  <table>
+    <tr><th style="width:11%">Line</th><th style="width:27%">Kill question</th><th class="c" style="width:11%">By</th><th>Pre-committed consequence</th></tr>
+    <tr class="hard"><td class="id"><b>A</b><br><small>catalyst</small></td><td class="lab"><b>Does a declared architecture degrade the <i>hard</i> analytes of M5 &mdash; resolved per analyte, excluding the control compound &mdash; at an oxidant budget the humic fraction does not consume?</b></td><td class="c" style="color:var(--rose)"><b>Phase 3 bench</b></td><td><b>Failure closes the catalyst line and leaves the patent position intact, because the position is demonstrated in M-series</b> &mdash; which is precisely the distinction <code>Vol I-04</code> &sect;8 drew</td></tr>
+    <tr class="hard"><td class="id"><b>B</b><br><small>the named question</small></td><td class="lab"><b>Does the reactor reduce resistance-gene abundance at exit, with the residual antibiotic concentration reported against the sub-inhibitory selective range?</b></td><td class="c" style="color:var(--rose)"><b>Phase 3&ndash;4</b></td><td><b>Section E's own question, with the clause &sect;5 finds missing.</b> <span class="hi">Failure here is the one outcome that would make the target's name wrong rather than its economics weak</span></td></tr>
+    <tr class="total"><td class="id"><b>C</b><br><small>surveillance</small></td><td class="lab">Can resistance-gene surveillance be delivered as a Volume II function with a declared marginal cost?</td><td class="c pos"><b>Phase 1 &mdash; now</b></td><td><b>Not a kill-gate in the ordinary sense: this line has no failure mode that stops it.</b> <b>It is listed to record that it should not be gated with the catalyst at all</b> &mdash; &sect;3</td></tr>
+  </table>
+
+  <div class="note warn">
+    <b>D4 &middot; Phase 3&ndash;4, science risk High &mdash; both the latest and the highest in the portfolio, and
+    both correct.</b> <span class="hi">And both are correct <i>for the catalyst</i>. The surveillance line is a
+    Phase 1 activity carrying a Phase 4 phase assignment and a High risk rating, because it shares a row with
+    something difficult.</span> <b>Which is the phase-information problem <code>Vol III-04</code> &sect;9.2 raised,
+    arriving from the opposite direction: there a late-phase target carried findings that early phases needed;
+    here a late-phase row contains an activity that could start immediately.</b>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <div class="shead"><span class="num">2</span><h2>The Gating Question</h2><span class="tag">A Register Entry That Asks Whether Its Own Target Has A Customer</span></div>
+
+  <p class="intro">
+    <b><i>&ldquo;Does the reactor reduce resistance-gene abundance at exit? And who is obliged to buy it &mdash;
+    Vol I-04 &sect;8.1&rdquo;</i></b>
+  </p>
+
+  <table>
+    <tr><th style="width:25%">Clause</th><th style="width:21%">Status</th><th>Assessment</th></tr>
+    <tr class="ok"><td class="lab"><b>&ldquo;reduce resistance-gene abundance at exit&rdquo;</b></td><td class="c pos"><b>The right endpoint, named</b></td><td><b>The register asks about the gene and not about the drug</b>, which is the distinction &sect;5 is about and which most framings of this problem miss. <span class="hi">It is the only gating question in Section E whose endpoint is not a property of the catalyst at all</span> &mdash; and &sect;5 finds the one clause it needs to be answerable</td></tr>
+    <tr class="ok"><td class="lab"><b>&ldquo;who is obliged to buy it&rdquo;</b></td><td class="c pos"><b>Unique in the register</b></td><td><b>No other Section E entry asks whether its target has a customer.</b> <span class="hi">The question carries its own cross-reference to the chapter that answers it, and that chapter's answer is <i>nobody</i> &mdash; which is then recorded in the buyer column as <i>None</i>, in the tier as <code>PT-2</code>, in the ceiling as a cap rather than an allocation, and in <code>SPEC-171</code> as a prohibition on revenue projection.</span> <b>Four independent places, all consistent</b></td></tr>
+    <tr class="total"><td colspan="3"><b>So the drafting rule produces a seventh distinct outcome, and the first of this kind.</b> <span class="hi">Reading the gating question as a prior finding usually resolves it further, wider, or into parts. Here it resolves into <i>already acted upon, four times over</i> &mdash; and the dossier's job becomes finding what the action missed rather than what the question missed.</span> <b>&sect;3 is the answer: the governance was applied to a register row, and the row contains two businesses</b></td></tr>
+  </table>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <div class="shead"><span class="num">3</span><h2>Two Lines, One Quarantined</h2><span class="tag">The Governance Was Applied To A Row, And The Row Holds Two Businesses</span></div>
+
+  <h3 class="sub">3.1 &mdash; What surveillance needs, and what Volume II already builds</h3>
+  <table>
+    <tr><th style="width:25%">Requirement</th><th class="c" style="width:17%">Already provided?</th><th>By</th></tr>
+    <tr class="ok"><td class="lab">Sites, strata, compartments, seasons</td><td class="c pos"><b>Yes, in full</b></td><td><a href="02-01-sampling-design.html"><code>Vol II-01</code></a> &mdash; 120 sites, eight strata, six compartments, with the power analysis already done</td></tr>
+    <tr class="ok"><td class="lab">Nucleic-acid recovery at declared yield and integrity</td><td class="c pos"><b>Yes</b></td><td><a href="02-02-extraction-library-prep.html"><code>Vol II-02</code></a> &mdash; <code>IH</code>, <code>EP</code> and <code>AC</code> schemes, PCR-free libraries under <code>SPEC-129</code></td></tr>
+    <tr class="ok"><td class="lab">Assembly, binning, and a confidence framework for gene calls</td><td class="c pos"><b>Yes</b></td><td><a href="02-03-assembly-binning-mags.html"><code>Vol II-03</code></a> and <a href="02-04-functional-annotation.html"><code>Vol II-04</code></a> &mdash; <b>and <code>FA-1</code> to <code>FA-5</code> is a functional-assignment tier scheme, which is exactly what a resistance-gene call needs</b></td></tr>
+    <tr><td class="lab">A curated, versioned resistance-gene reference</td><td class="c amb"><b>Marginal</b></td><td>A database choice and a version-pinning discipline. <b><code>Vol II-04</code>'s <code>RT</code> and <code>S1</code>&ndash;<code>S5</code> schemes already govern reference-dependent calls</b></td></tr>
+    <tr><td class="lab">Absolute quantification rather than relative abundance</td><td class="c amb"><b>Marginal</b></td><td>Targeted qPCR panels with a declared normaliser &mdash; <b>and &sect;5.2 finds the choice of normaliser decides the sign of the answer</b></td></tr>
+    <tr class="total"><td colspan="3"><b>So the surveillance deliverable is substantially already paid for.</b> <span class="hi">What it adds to Volume II is a reference database, a qPCR panel and a longitudinal reporting discipline &mdash; and it inherits the sampling design, the extraction architecture, the assembly pipeline and the confidence framework entire.</span></td></tr>
+  </table>
+
+  <h3 class="sub">3.2 &mdash; And <code>SPEC-171</code> seals it inside the catalyst's tier</h3>
+  <div class="note rose big">
+    <b><code>SPEC-171</code> provides that a <code>PT-2</code> target <i>&ldquo;may not exceed its ceiling until a
+    named counterparty closes <code>B3</code>, and may not appear in any revenue projection&rdquo;</i>. That is
+    correct, and it is correct about a catalyst that nobody is obliged to buy.</b>
+    <br><br>
+    <span class="hi"><b>It applies to a Section E row, and the row's format field reads
+    &ldquo;immobilised cell-free <b>+ surveillance</b>&rdquo;.</b></span>
+    <br><br>
+    <b>So the prohibition covers a capability with no buyer problem of its own.</b> Resistance-gene surveillance
+    needs no treatment plant, no reactor, no catalyst and no discharge consent. <b>Its demand is from public-health
+    bodies, regulators, research funders and basin authorities, and the product is a dataset.</b>
+    <br><br>
+    <b>And the sharpest form of it:</b> <code>Vol III-00</code> &sect;3 defines <code>B3</code> as
+    <i>&ldquo;a named counterparty with a contractual requirement &hellip; a named party, not a category&rdquo;</i>,
+    and <code>Vol I-04</code> &sect;8.1 rates it <i>&ldquo;the most underrated mechanism in its table&rdquo;</i>.
+    <span class="hi"><b>A surveillance contract is far easier to name a counterparty for than a micropollutant
+    reactor is &mdash; so the line most likely to close <code>B3</code> is the one the tier forbids counting, and
+    closing <code>B3</code> is the condition for releasing the tier.</b></span>
+    <br><br>
+    <b>The remedy is a separation, not a relaxation.</b> <span class="hi">The surveillance capability becomes a
+    declared Volume II function with its own marginal cost, available from Phase 1, assessed on its own buyer
+    gate.</span> <b><code>SPEC-171</code> then does exactly the job it was written for, on the catalyst alone, and
+    the 9% ceiling stops covering two things of which one is nearly free.</b> &sect;9.1.
+  </div>
+
+  <h3 class="sub">3.3 &mdash; Which is the mirror image of the error two dossiers ago</h3>
+  <div class="note gold">
+    <b><a href="03-07-tgt-triazine-dehalogenase.html"><code>Vol III-07</code></a> &sect;9.3 found a ceiling
+    <i>discounted</i> for shared infrastructure that turned out not to work.</b> <b>Here a ceiling covers a
+    deliverable that genuinely is already paid for, and nobody credited it.</b>
+    <br><br>
+    <span class="hi">Two targets apart, the same quantity mishandled in opposite directions &mdash; which is the
+    strongest possible support for that chapter's conclusion that <b>shared infrastructure should be allocated once
+    at programme level and never credited or debited against a target's ceiling</b>.</span>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <div class="shead"><span class="num">4</span><h2>Oxidant And Chelator</h2><span class="tag">The Matrix Is Hostile To The First Family Section E Lists</span></div>
+
+  <h3 class="sub">4.1 &mdash; Quenching is a turnover tax, not an equivalents tax</h3>
+  <div class="eq">
+<span class="cm">Vol I-03 states humic acid in M5 as "competes for oxidative equivalents and
+quenches mediators &mdash; the dominant cost driver in micropollutant oxidation".
+Those are two mechanisms and the second is the one that bites.</span>
+
+<span class="cm">Molar load, from the register's own M5 figures:</span>
+
+  ciprofloxacin   500 &micro;g/L  &rarr;  1.51 &micro;mol/L
+  sulfamethoxazole 300        &rarr;  1.19
+  trimethoprim     200        &rarr;  0.69
+  carbamazepine    200        &rarr;  0.85
+  diclofenac       200        &rarr;  0.68
+  <u>hard analytes, subtotal      =  4.92 &micro;mol/L</u>
+  paracetamol     1.0 mg/L   &rarr;  6.62        <span class="cm">the declared control compound</span>
+
+<span class="cm">Humic fraction at 10 mg/L DOC, as oxidisable phenolic sites:</span>
+
+  ~20 mg/L humic acid &times; ~10 meq/g acidity &times; ~1/3 phenolic  &asymp;  <b>67 &micro;mol/L</b>
+
+  <b>encounter ratio, humic sites : hard analytes  &asymp;  14 : 1</b>
+  </div>
+
+  <div class="note rose big">
+    <b>A quencher does not consume oxidising equivalents stoichiometrically. It reduces the oxidised mediator back
+    to its resting state without productive chemistry &mdash; so it consumes mediator <i>turnovers</i>.</b>
+    <br><br>
+    <span class="hi"><b>Which is the one quantity <code>Vol III-03</code> &sect;4 identified as the binding economic
+    constraint on any mediated system, and the one it showed to be chemically bounded</b> &mdash; because a
+    mediator radical strong enough to oxidise a difficult substrate is strong enough to attack its own
+    structure.</span>
+    <br><br>
+    <b>At roughly fourteen humic encounters per target encounter, about fourteen of every fifteen turnovers are
+    spent on the matrix.</b> So the effective requirement rises from that chapter's <b>10<sup>3</sup> to
+    10<sup>4</sup></b> to of order <b>10<sup>4</sup> to 10<sup>5</sup></b> &mdash; <b>past the point where
+    <code>Vol III-03</code> said the chemistry resists.</b>
+    <br><br>
+    <b>So the architecture conclusion is forced rather than preferred.</b>
+    <code>Vol III-03</code> &sect;3.1 recommended <b>A1</b> &mdash; raise the enzyme's own redox potential and
+    dispense with the shuttle &mdash; as the engineering objective, with A2 as a fallback that
+    <a href="03-04-tgt-dyp-upo.html"><code>Vol III-04</code></a> &sect;3.2 then withdrew.
+    <span class="hi"><b>On M5 there is no mediated architecture at all: the two haem families Section E also names
+    carry their oxidising power inside the protein and pay no quenching tax.</b></span>
+    <b>The register lists laccase&ndash;mediator first and the matrix taxes it hardest</b> &mdash; &sect;9.2.
+  </div>
+
+  <h3 class="sub">4.2 &mdash; And the register named the second reason itself</h3>
+  <div class="note rose big">
+    <b><code>Vol I-03</code> &sect;8 describes ciprofloxacin as <i>&ldquo;widely detected, resistance-relevant, and
+    a <b>metal chelator</b> &mdash; which interacts with metalloenzyme catalysts in its own right&rdquo;</i>.</b>
+    <br><br>
+    <b>Which enzyme?</b> <span class="hi">A laccase is a <b>multi-copper</b> oxidase, and its type-1 copper &mdash;
+    the catalytically essential one, and the centre <code>SPEC-180</code> was written about &mdash; is held by
+    histidine side chains and is solvent-accessible. The peroxygenase and P450 families hold iron inside a
+    porphyrin macrocycle with an axial protein ligand, which is a far less labile arrangement.</span>
+    <br><br>
+    <b>So the most resistance-relevant analyte in the matrix is specifically hostile to the multi-copper enzyme and
+    substantially indifferent to the haem enzymes</b> &mdash; and at 1.51 &micro;mol/L it is present at a
+    concentration comparable to or above any plausible reactor enzyme loading.
+    <br><br>
+    <b>Two independent reasons, both taken from register text, to make a haem route primary on this target.</b>
+    <span class="hi">And a third kind of chelation exposure for the family <code>Vol III-06</code> &sect;9.5 asked
+    to have <code>SPEC-109</code> re-scoped around: sulphide <i>displacement</i> in M3, humic <i>chelation</i> in
+    M4, and <b>substrate chelation</b> here &mdash; where the molecule the target exists to destroy is the one that
+    disables the catalyst.</span>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <div class="shead"><span class="num">5</span><h2>Degradation Is Not De-Selection</h2><span class="tag">The Right Endpoint, And The Clause It Needs</span></div>
+
+  <h3 class="sub">5.1 &mdash; Removal moves the residual <i>into</i> the selective range, not out of it</h3>
+  <div class="note rose big">
+    <b>Selection for antibiotic resistance does not require an inhibitory concentration. It operates well below
+    the inhibitory level, across a wide sub-inhibitory range, because a small fitness advantage compounds over many
+    generations.</b>
+    <br><br>
+    <span class="hi"><b>So a reactor achieving 90% removal of ciprofloxacin from 500 &micro;g/L leaves 50
+    &micro;g/L, which is still far above the concentrations at which selection has been demonstrated. Partial
+    degradation moves the stream down <i>into</i> the selective range rather than out of it, and the residual can
+    sit in it for the whole operating life of the plant.</b></span>
+    <br><br>
+    <b>Which makes a removal percentage the wrong thing to report.</b> The quantity that bears on the endpoint
+    Section E asks about is <b>the residual concentration measured against the sub-inhibitory range</b>, together
+    with <b>the antimicrobial activity of the transformation products</b> &mdash; because oxidative transformation
+    does not reliably abolish antimicrobial activity, so parent-compound removal does not even bound the
+    selective pressure.
+    <br><br>
+    <b>And the genes are not consumed by degrading the drug.</b> Resistance determinants sit in the biomass and on
+    mobile elements &mdash; <b>and <code>Vol III-07</code> &sect;6.3 has just established that a mobile element is
+    the one sequence class in this programme with no confident organism of origin</b>, so attributing a change in
+    gene abundance to the reactor rather than to the influent community is harder here than for any other
+    measurement the programme makes.
+  </div>
+
+  <h3 class="sub">5.2 &mdash; And the denominator decides the sign of the answer</h3>
+  <div class="eq">
+<span class="cm">"Reduce resistance-gene abundance at exit" &mdash; abundance per what?</span>
+
+  <b>ARG copies per litre</b>        falls whenever the reactor removes biomass,
+                            whether or not resistance declined
+
+  <b>ARG copies per 16S copy</b>     measures the community's resistance burden,
+                            and is unchanged by removing biomass
+
+<u>&rarr; a reactor that kills cells reduces the first and not the second. The two
+   can move in OPPOSITE directions, so the denominator does not refine the
+   answer &mdash; it determines whether the answer is yes or no.</u>
+  </div>
+
+  <div class="note rose">
+    <b>Which is the fifth form of the <code>DR-1</code> declared-denominator problem, and the first in which the
+    choice reverses the conclusion.</b>
+    <span class="hi"><code>SPEC-114</code> at Rev 1.1 had an <i>undeclared</i> denominator;
+    <code>SPEC-139</code> at <code>Vol III-03</code> &sect;4.1 an <i>ambiguous</i> one differing tenfold;
+    <code>Vol III-06</code> &sect;9.6 found one that did not <i>apply</i>; <code>Vol III-06</code> &sect;9.1 found
+    one that <i>hid</i> a difference inside an aggregate. <b>This one changes a yes into a no.</b></span>
+    <br><br>
+    <b>So <code>SPEC-184</code>: a declared resistance-selection endpoint &mdash; gene abundance against a declared
+    biological denominator, measured inlet against exit; residual parent compound and antimicrobially active
+    transformation products reported against the sub-inhibitory range; and the mobile-element fraction reported
+    separately.</b> &sect;9.3.
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <div class="shead"><span class="num">6</span><h2>One Threshold, Four Orders</h2><span class="tag">And A Composition Artefact Confirmed In A Second Matrix</span></div>
+
+  <h3 class="sub">6.1 &mdash; <code>SPEC-135</code> is uniform and the matrices are not</h3>
+  <table>
+    <tr><th style="width:15%">Matrix</th><th class="n" style="width:15%">Analyte</th><th class="n" style="width:15%">Background</th><th class="c" style="width:11%">Ratio</th><th>Assessment</th></tr>
+    <tr class="ok"><td class="lab">M3-H &middot; TGT-05</td><td class="n">Cr(VI) 25 mg/L</td><td class="n">&mdash;</td><td class="c pos"><b>Element-specific</b></td><td><b>Chromium is an element, so ICP-MS discriminates it absolutely.</b> <code>SPEC-133b</code>'s mass balance closes essentially by construction &mdash; which is why <code>Vol III-05</code> called it the register's best-built criterion</td></tr>
+    <tr><td class="lab">M4 &middot; TGT-07</td><td class="n">Atrazine 20 mg/L</td><td class="n">15 mg/L DOC</td><td class="c amb"><b>1.33</b></td><td>Demanding and routinely done. <b>The analyte exceeds its own background</b></td></tr>
+    <tr class="hard"><td class="lab"><b>M5 &middot; TGT-08</b></td><td class="n neg"><b>200 &micro;g/L parent</b></td><td class="n neg"><b>10 mg/L DOC</b></td><td class="c neg"><b>0.02</b></td><td><b>Unknown transformation products at a fraction of 200 &micro;g/L, against a humic background of thousands of unresolved features at higher abundance.</b> <span class="hi">Hard but not impossible &mdash; and <b>sixty-seven times less favourable than the matrix carrying the same hard threshold one dossier ago</b></span></td></tr>
+    <tr class="total"><td colspan="5"><b>The instruments the register specifies are the right ones</b> &mdash; <code>Vol I-03</code> &sect;9 sets triple-quad LC-MS/MS per analyte for quantitation and HRMS non-target screening as mandatory. <span class="hi"><b>It is the &ge;90% threshold that is uniform across matrices differing by a factor of sixty-seven in analyte-to-background ratio, and absolutely on an element.</b></span> <b>The threshold should be declared per target against that ratio, with the unclosed fraction stated</b> &mdash; &sect;9.4</td></tr>
+  </table>
+
+  <h3 class="sub">6.2 &mdash; And the aggregate flatters, by the same mechanism and in a second matrix</h3>
+  <div class="note rose big">
+    <b>M5's declared verification criterion is <i>&ldquo;total pharmaceutical load ~2.4 mg/L &plusmn;0.3&rdquo;</i>.
+    Paracetamol is 1.0 mg/L of it.</b>
+    <br><br>
+    <span class="hi"><b>That is 42% of the declared load by mass and 58% on a molar basis &mdash; and
+    <code>Vol I-03</code> includes it as the <i>&ldquo;high-concentration, readily degradable control analyte
+    &mdash; distinguishes easy from hard within one assay&rdquo;</i>.</b></span>
+    <br><br>
+    <b>The labelling is correct and the aggregate is the criterion.</b> A composite removal figure on M5 is
+    dominated by the compound included because it is easy, exactly as <code>Vol III-06</code> &sect;4 found a
+    composite figure on M4 to be 62% the compound included for its readout.
+    <br><br>
+    <b>Two matrices, two honest labels, two aggregate criteria, same artefact.</b> <span class="hi">Which confirms
+    the aggregate-resolution rule <code>Vol III-06</code> &sect;9.1 proposed as a standing requirement rather than
+    a repair: <b>a composite performance figure is reported resolved into its components, always</b> &mdash; and the
+    confirmation matters because the rule was proposed from a single instance and a single instance is a
+    coincidence.</span>
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <div class="shead"><span class="num">7</span><h2>The Counter-Test</h2><span class="tag">Refuted &mdash; And The Replacement Is Sharper</span></div>
+
+  <h3 class="sub">7.1 &mdash; The hypothesis and the evidence against it</h3>
+  <p>
+    <a href="03-06-tgt-oph.html"><code>Vol III-06</code></a> &sect;10.2 proposed that the register's specification
+    care had followed <i>apparent difficulty</i> rather than real risk &mdash; that <code>TGT-05</code> got two
+    restated criteria, one created, one drafted and a control triple because its matrix looked dangerous, while
+    <code>TGT-06</code> got defaults because nothing about it did. <b>It predicted that a target nobody could sell
+    would have attracted the least careful treatment of all.</b>
+  </p>
+  <table>
+    <tr><th style="width:31%">What the register did here</th><th>Where</th></tr>
+    <tr class="ok"><td class="lab">Recorded the buyer gate as <b>none</b>, unsoftened</td><td><code>Vol III-00</code> &sect;5.1; Section E's driver column reads <b>None</b></td></tr>
+    <tr class="ok"><td class="lab">Asked, in the gating question itself, <b>who is obliged to buy it</b>, with a cross-reference to the chapter that answers</td><td>Section E &mdash; <b>and no other entry in the register asks this</b></td></tr>
+    <tr class="ok"><td class="lab">Created a <b>tier</b> and a <b>specification</b> for the condition</td><td><code>SPEC-171</code>, <code>PT-1</code>&ndash;<code>PT-3</code>, assigned by gate outcome rather than chosen</td></tr>
+    <tr class="ok"><td class="lab">Fixed the 9% figure as <b>&ldquo;a ceiling, not an allocation&rdquo;</b>, barred from being exceeded until a <b>named</b> counterparty closes <code>B3</code>, and <b>barred from any revenue projection</b></td><td><code>SPEC-171</code>; <code>Vol III-00</code> &sect;6.1</td></tr>
+    <tr class="ok"><td class="lab">Found a <b>specification gap</b> in its enzyme list and closed it before any dossier existed</td><td><code>Vol III-00</code> &sect;7.1: <i>&ldquo;two of three families map; the P450 does not&rdquo;</i> &rarr; <code>SPEC-105e</code></td></tr>
+    <tr class="total"><td colspan="2"><b>And <code>Vol III-00</code> noticed that Rev 1.1 had reached the same governance independently, <i>&ldquo;which is exactly a <code>PT-2</code> governance rule written before the tier existed&rdquo;</i>.</b> <span class="hi">Two separate passes, converging on the same treatment, one of them before the mechanism for expressing it had been invented. <b>The hypothesis is refuted.</b></span></td></tr>
+  </table>
+
+  <h3 class="sub">7.2 &mdash; What actually predicts the defects</h3>
+  <div class="note gold big">
+    <b>The register is strong wherever a <i>judgment</i> had to be made and weak wherever a <i>number</i> had to be
+    carried.</b>
+    <br><br>
+    <b><code>TGT-08</code> posed a judgment</b> &mdash; there is no buyer, what do we do? &mdash; and got a gate, a
+    tier, a ceiling, a prohibition and a named-counterparty condition. <b><code>TGT-06</code> posed numbers</b>
+    &mdash; which analyte, which titre member, which denominator? &mdash; and got portfolio-wide defaults.
+    <b><code>TGT-05</code> posed both</b>, and the judgment half is the register's finest work while the rate
+    member buries its own catalyst in an hour.
+    <br><br>
+    <span class="hi"><b>And the Rev 1.1 amendment record is the proof.</b> All four supersessions were single
+    numbers applied portfolio-wide: <code>SPEC-105</code>'s one titre, <code>SPEC-106</code>'s one envelope,
+    <code>SPEC-114</code>'s one specific rate, <code>SPEC-133</code>'s one percentage. <b>Both creations were
+    omissions &mdash; <code>SPEC-109</code> and <code>SPEC-140</code>.</b> <b>And not one governance structure has
+    been superseded or withdrawn by any dossier in this volume.</b></span>
+    <br><br>
+    <b>Which is a better hypothesis because it predicts the <i>kind</i> of defect and not merely the count:</b>
+    a judgment gets written in prose, argued, and carried into a gate where it is visible; <b>a number gets a
+    portfolio-wide default and is never revisited, because a default looks like a decision</b>.
+    <br><br>
+    <b>And it makes a testable prediction for the four targets remaining:</b> <span class="hi">their defects will
+    sit wherever a per-target number was required and a portfolio value was supplied &mdash; not wherever the
+    science is hardest.</span> <b><code>TGT-09</code> is the immediate test, because
+    <code>SPEC-105e</code> was written for it and has never been applied to it.</b>
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <div class="shead"><span class="num">8</span><h2>Candidates and Claims</h2><span class="tag">D7 to D11 &middot; The Hardest Readout And The Strongest Patent Position</span></div>
+
+  <h3 class="sub">8.1 &mdash; The <code>RT-3</code> readout problem, and why it is worse than <code>TGT-05</code>'s</h3>
+  <div class="note rose">
+    <b><code>Vol III-00</code> &sect;4 put this target and <code>TGT-05</code> on a conditional route gate because
+    <i>&ldquo;without a readout there is neither a sequence route nor a functional one&rdquo;</i>.</b>
+    <span class="hi"><code>TGT-05</code>'s readout problem is that chromate decolourisation is confounded by
+    sulphide &mdash; a <i>discrimination</i> problem with a chemical answer.</span> <b>Here the endpoint Section E
+    asks about is not a chemical conversion at all: resistance-gene abundance cannot be screened in a droplet, and
+    no sorting method operates on it.</b>
+    <br><br>
+    <b>Which splits the route gate.</b> The <i>catalyst</i> can be screened on the analytes &mdash; diclofenac and
+    carbamazepine are oxidisable and measurable &mdash; so a conventional <code>RT-1</code> or <code>RT-3</code>
+    campaign reaches a catalyst. <b>The <i>endpoint</i> can only be measured in a reactor</b>, which makes it a
+    Phase 3&ndash;4 verification and not a screening criterion. <span class="hi">So the target's two halves need two
+    routes, and the conditional gate conflates them &mdash; which is &sect;3's finding arriving at the route gate
+    rather than at the tier.</span>
+  </div>
+
+  <h3 class="sub">8.2 &mdash; Discovery and evidence</h3>
+  <table>
+    <tr><th style="width:17%">Instrument</th><th class="c" style="width:15%">Applicable?</th><th>Note</th></tr>
+    <tr class="ok"><td class="lab"><b>Compartment <code>CP-2</code></b></td><td class="c pos"><b>Well chosen</b></td><td><b>Hard-substrate biofilm, oxic &mdash; shared with <code>TGT-03</code> and <code>TGT-04</code>, the largest share of the <code>G0-17</code> reserve, and the compartment that does not wash out.</b> <span class="hi">All three targets on it are oxidative and two of the three haem families this target names are <code>TGT-04</code>'s</span> &mdash; so the discovery work genuinely is shared here, which is the kind of overlap &sect;3.3 says should be allocated at programme level</td></tr>
+    <tr class="hard"><td class="lab">Growth coupling</td><td class="c neg"><b>Unavailable</b></td><td><b>By the test <a href="03-07-tgt-triazine-dehalogenase.html"><code>Vol III-07</code></a> &sect;5.3 proposed: co-metabolic oxidation at microgram-per-litre concentrations assimilates nothing and could not support growth at any cell density even if it did.</b> <span class="hi">The classification the previous dossier predicted, confirmed &mdash; and this is the clearest case in the portfolio, since the carbon available in the target analytes is four orders below the matrix's own peptone background</span></td></tr>
+    <tr><td class="lab">SIP</td><td class="c neg">Not applicable</td><td>The same reason, and for once the reason is quantitative rather than mechanistic: <b>there is not enough analyte carbon to label a measurable amount of biomass</b></td></tr>
+    <tr><td class="lab">Challenge transcriptomics</td><td class="c amb"><b>Weak</b></td><td><b>Six discrete dosable analytes, which is favourable &mdash; and at microgram-per-litre concentrations they are unlikely to induce anything</b>, since induction responds to concentrations that matter to the cell. <code>UE-4</code> or worse</td></tr>
+    <tr class="total"><td><b>Abiotic and physical controls</b></td><td class="c neg"><b>A sixth artefact kind</b></td><td><b>At these concentrations <i>sorption</i> removes analyte from solution without transforming it</b> &mdash; onto the 50 mg/L of kaolin, the 10 mg/L of humic DOC and the catalyst carrier itself. <span class="hi">The sixth kind of flattering artefact in six chapters, after matrix chemistry, reagent, sample, composition and volatilisation &mdash; and the only one for which the instrument already exists: <b><code>MR-06</code>'s free-concentration determination is exactly this control</b>, which is why <code>Vol I-03</code> made it mandatory in M4 and M5</span></td></tr>
+  </table>
+
+  <h3 class="sub">8.3 &mdash; Claims, and the one thing the register is unambiguous about</h3>
+  <table>
+    <tr><th style="width:21%">Claim type</th><th class="c" style="width:15%">Availability</th><th>Assessment</th></tr>
+    <tr class="ok"><td class="lab"><b>Composition &mdash; high-potential haem variants</b></td><td class="c pos"><b>Strong</b></td><td><b>&sect;4 makes a haem route the only viable architecture on this matrix, and <code>Vol III-03</code> &sect;8 found engineered high-potential variants a real composition position.</b> <span class="hi">And this is the target <code>Vol I-04</code> &sect;8 called <i>&ldquo;highest patent and strategic value&rdquo;</i> &mdash; the register's judgment, and &sect;4 supplies the specific property it should be claimed on</span></td></tr>
+    <tr class="ok"><td class="lab"><b>Demonstrated in M-series, not in AUTH</b></td><td class="c pos"><b>The honest position</b></td><td><b>Patent enablement needs a demonstrated result in a defined medium; it does not need <code>SPEC-135</code>'s mass balance in a humic matrix.</b> <span class="hi">So the patent value survives &sect;6's threshold problem entirely, provided the claim is written on reference-matrix performance and the deployment claim is not made</span> &mdash; which is exactly the distinction <code>Vol I-04</code> &sect;8 drew when it said this line <i>&ldquo;falls on commercial readiness while retaining strategic and patent value&rdquo;</i></td></tr>
+    <tr class="ok"><td class="lab"><b>The surveillance dataset</b></td><td class="c pos"><b>A different asset class</b></td><td><b>Not a patent position at all &mdash; a longitudinal dataset with provenance, which is protected by access and by curation rather than by claims.</b> <b>And the one deliverable in this row with an identifiable counterparty</b> &mdash; &sect;3.2</td></tr>
+    <tr class="total"><td>Process</td><td class="c amb">Weak</td><td><b>A polishing bed on a full flow is not a novel configuration</b>, and <code>Vol III-01</code> &sect;3's shared polishing position means the apparatus would be shared with three other targets rather than owned by this one</td></tr>
+  </table>
+
+  <h3 class="sub">8.4 &mdash; Cost, and the one figure that matters</h3>
+  <table>
+    <tr><th style="width:21%">Term</th><th class="c" style="width:19%">Magnitude</th><th>Basis</th></tr>
+    <tr class="hard"><td class="lab"><b>The allowance</b></td><td class="c neg"><b>Not &#8377;4&ndash;9/kL &mdash; nil</b></td><td><b><code>SPEC-139</code>'s allowance was set against conventional treatment at &#8377;6&ndash;14/kL, which is the cost of a duty somebody is obliged to perform.</b> <span class="hi">The register records this target's driver as <i>None</i>. There is no incumbent cost to displace and no obligation to fund it, so the allowance is not a smaller number &mdash; there is no number, and a hard criterion cannot express that</span> &mdash; &sect;9.5</td></tr>
+    <tr><td class="lab">Mediated architecture</td><td class="c neg"><b>Excluded by &sect;4.1</b></td><td>An effective turnover requirement of order 10<sup>4</sup>&ndash;10<sup>5</sup>, past where <code>Vol III-03</code> found the chemistry resists</td></tr>
+    <tr><td class="lab">Haem architecture &mdash; oxidant</td><td class="c amb">Small in absolute terms</td><td><b>The humic fraction's ~67 &micro;mol/L of oxidisable sites is the dose-setting demand, and at <code>Vol III-04</code> &sect;4.3's in&nbsp;situ electron price it is a fraction of a rupee per kilolitre.</b> <span class="hi">Which corrects the register's attribution: humics dominate the <i>oxidant budget</i> by about fourteen to one, and the oxidant budget is not what dominates the cost</span></td></tr>
+    <tr class="total"><td><b>What does dominate</b></td><td class="c neg"><b>Contacting the whole flow</b></td><td><b>In the second-order regime fractional removal depends on catalyst loading and contact time and <i>not</i> on substrate concentration &mdash; so treating a microgram-per-litre stream costs the same per kilolitre as treating a milligram-per-litre one, and delivers a thousandth of the mass.</b> <span class="hi">The dominant cost driver in micropollutant oxidation is that the entire flow must be contacted to remove a microgram</span> &mdash; which is an argument for the shared polishing bed of <code>Vol III-01</code> &sect;3 and against any dedicated train, <b>and M1-S is still owed before that position can be assessed</b></td></tr>
+  </table>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+  <div class="shead"><span class="num">9</span><h2>Findings Raised By This Dossier</h2><span class="tag">Six &middot; Thirteen Hard Additions &middot; Against The Register's Best Governance</span></div>
+
+  <p class="intro">
+    Raised and not carried. <b>Fewer than the two dossiers before it, and that is the result</b> &mdash; &sect;7
+    and &sect;9.6.
+  </p>
+
+  <h3 class="sub">9.1 &mdash; Finding 1 &middot; A capability sealed inside a tier that forbids counting it</h3>
+  <table>
+    <tr><th style="width:12%">Item</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>Line separation</b><br><small>Section E, <code>SPEC-171</code></small></td><td class="lab"><b>Resistance-gene surveillance is separated from this target and declared as a Volume II function with its own marginal cost, its own buyer gate and availability from Phase 1</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;3. <b>Section E's format reads <i>&ldquo;immobilised cell-free + surveillance&rdquo;</i>, and surveillance is not a catalyst &mdash; it is a query against the dataset Volume II is already building.</b> <span class="hi">It inherits the sampling design, the extraction architecture, the assembly pipeline and <code>Vol II-04</code>'s <code>FA</code> confidence tiers entire; what it adds is a reference database, a qPCR panel and a reporting discipline.</span> <b>And <code>SPEC-171</code>'s prohibition on appearing in any revenue projection &mdash; correct for a catalyst nobody is obliged to buy &mdash; covers the whole row</b></td></tr>
+    <tr class="hard"><td class="id"><b>B3 consequence</b></td><td class="lab"><b>The surveillance line is assessed against <code>B3</code> independently of the catalyst</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;3.2. <b><code>B3</code> requires <i>&ldquo;a named counterparty with a contractual requirement &hellip; a named party, not a category&rdquo;</i>, and <code>Vol I-04</code> &sect;8.1 calls it the most underrated mechanism in its table.</b> <span class="hi">A surveillance contract needs no treatment plant, no reactor and no discharge consent, so it is far easier to name a counterparty for than a micropollutant reactor is &mdash; <b>which means the line most likely to close <code>B3</code> is the one the tier forbids counting, and closing <code>B3</code> is the condition for releasing the tier</b></span></td></tr>
+    <tr class="total"><td class="id"><b>Phase</b></td><td class="lab"><b>The surveillance line carries its own phase</b></td><td class="c" style="color:var(--gold)">Hard</td><td><b>Phase 3&ndash;4 and science risk High are correct for the catalyst and wrong for a Volume II query that could begin at the first collection event.</b> <span class="hi"><code>Vol III-04</code> &sect;9.2's phase-information finding, arriving from the opposite direction: there a late-phase target carried findings early phases needed; here a late-phase row contains an activity that could start now</span></td></tr>
+  </table>
+
+  <h3 class="sub">9.2 &mdash; Finding 2 &middot; The matrix is hostile to the first enzyme family Section E lists</h3>
+  <table>
+    <tr><th style="width:12%">Item</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>Architecture order</b><br><small>Section E</small></td><td class="lab"><b>The haem families are declared primary for this target and the laccase&ndash;mediator family is declared excluded on M5</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;4.1. <b><code>Vol I-03</code> states that M5's humic fraction <i>&ldquo;competes for oxidative equivalents and <b>quenches mediators</b>&rdquo;</i> &mdash; and quenching consumes mediator <i>turnovers</i>, which <code>Vol III-03</code> &sect;4 identified as the binding economic constraint and showed to be chemically bounded.</b> <span class="hi">At roughly fourteen humic encounters per hard-analyte encounter, about fourteen of every fifteen turnovers go to the matrix, so the effective requirement rises from 10<sup>3</sup>&ndash;10<sup>4</sup> to 10<sup>4</sup>&ndash;10<sup>5</sup> &mdash; past where that chapter said the chemistry resists.</span> <b>The two haem families carry their oxidising power inside the protein and pay no quenching tax</b></td></tr>
+    <tr class="hard"><td class="id"><b>SPEC-109</b><br><small>third exposure kind</small></td><td class="lab"><b>The re-scoped metal-centre retention check covers substrate chelation, not only matrix chelation and displacement</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;4.2. <b><code>Vol I-03</code> describes ciprofloxacin as <i>&ldquo;a metal chelator &mdash; which interacts with metalloenzyme catalysts in its own right&rdquo;</i>, at 500 &micro;g/L, which is 1.51 &micro;mol/L.</b> <span class="hi">A laccase's type-1 copper is held by histidine side chains and is solvent-accessible; haem iron sits inside a porphyrin with an axial protein ligand. <b>So the most resistance-relevant analyte in the matrix disables the multi-copper enzyme and not the haem ones &mdash; the molecule the target exists to destroy is the one that stops the catalyst.</b></span> <b>Third kind of exposure for the family <code>Vol III-06</code> &sect;9.5 asked to have re-scoped: displacement in M3, matrix chelation in M4, substrate chelation here</b></td></tr>
+  </table>
+
+  <h3 class="sub">9.3 &mdash; Finding 3 &middot; The right endpoint, and the clauses that make it answerable</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-184</b><br><small>NEW</small></td><td class="lab"><b>A declared resistance-selection endpoint: gene abundance against a declared biological denominator, inlet against exit; residual parent compound <i>and</i> antimicrobially active transformation products reported against the sub-inhibitory range; and the mobile-element fraction reported separately</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;5. <b>Selection for resistance operates well below the inhibitory concentration, so 90% removal from 500 &micro;g/L leaves a residual still far above where selection has been demonstrated</b> &mdash; <span class="hi">partial degradation moves the stream <i>into</i> the selective range rather than out of it, and the residual can sit there for the plant's operating life. <b>And oxidative transformation does not reliably abolish antimicrobial activity, so parent removal does not even bound the selective pressure.</b></span> <b>Section E asks exactly the right question; this is the clause that makes it answerable</b></td></tr>
+    <tr class="hard"><td class="id"><b>DR-1</b><br><small>fifth form</small></td><td class="lab"><b>&ldquo;Abundance&rdquo; declares its denominator, because the two available denominators can move in opposite directions</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;5.2. <b>Gene copies per litre fall whenever the reactor removes biomass, whether or not resistance declined; copies per ribosomal-gene copy measure the community's burden and are unchanged by removing biomass.</b> <span class="hi">Fifth form of the declared-denominator problem, and the first in which the choice <b>reverses the conclusion</b> &mdash; after undeclared, ambiguous, inapplicable, and hidden inside an aggregate</span></td></tr>
+    <tr class="total"><td class="id"><b>SPEC-134</b><br><small>third endpoint instance</small></td><td class="lab"><b>The acute battery is declared insufficient for this target and <code>SPEC-184</code> is the governing criterion</b></td><td class="c" style="color:var(--rose)">Hard</td><td><b>Crustacean immobilisation and bacterial luminescence cannot measure selection for resistance.</b> <span class="hi">Third instance of a battery that does not measure the hazard its target is named for &mdash; after <code>SPEC-180</code>'s wrong physical quantity and <code>Vol III-05</code> &sect;9.7's acute battery against a carcinogenic hazard</span></td></tr>
+  </table>
+
+  <h3 class="sub">9.4 &mdash; Finding 4 &middot; A uniform threshold across matrices that differ sixty-sevenfold</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-135</b><br><small>amendment</small></td><td class="lab"><b>The mass-accounting threshold is declared per target against its matrix's analyte-to-background ratio, with the unclosed fraction stated rather than treated as a failure</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;6.1. <b>Chromium closes absolutely because it is an element. Atrazine at 20 mg/L against 15 mg/L DOC gives a ratio of 1.33. A 200 &micro;g/L pharmaceutical parent against 10 mg/L DOC gives 0.02 &mdash; sixty-seven times less favourable than the matrix carrying the same hard threshold one dossier ago.</b> <span class="hi">The instruments the register specifies are the right ones; it is the &ge;90% figure that is uniform</span></td></tr>
+    <tr class="hard"><td class="id"><b>Aggregate resolution</b><br><small>confirmed</small></td><td class="lab"><b>The rule <code>Vol III-06</code> &sect;9.1 proposed from one instance is confirmed from a second and adopted as standing</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;6.2. <b>M5's declared criterion is <i>&ldquo;total pharmaceutical load ~2.4 mg/L&rdquo;</i> and paracetamol is 1.0 mg/L of it &mdash; 42% by mass, 58% molar &mdash; included as the <i>&ldquo;readily degradable control analyte&rdquo;</i>.</b> <span class="hi">Two matrices, two honest labels, two aggregate criteria, the same artefact. <b>A rule proposed from a single instance is a coincidence; proposed from two by the same mechanism, it is a requirement</b></span></td></tr>
+  </table>
+
+  <h3 class="sub">9.5 &mdash; Finding 5 &middot; A hard cost criterion with no allowance behind it</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-139</b><br><small>applicability</small></td><td class="lab"><b><code>SPEC-139</code> is declared inapplicable to a target whose compliance driver is recorded as <i>None</i>, and such a target's commercial basis is stated separately</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;8.4. <b>The &#8377;4&ndash;9/kL allowance was set against conventional treatment at &#8377;6&ndash;14/kL &mdash; the cost of a duty somebody is obliged to perform. There is no incumbent cost to displace here and no obligation to fund it.</b> <span class="hi">So the allowance is not a smaller number: there is no number, and a hard criterion cannot express that. <b><code>SPEC-171</code> governs the ceiling with real care and nothing governs the criteria</b> &mdash; the gate model knows this target has no buyer and the specification set still measures it as a deployment line.</span> <b>Second applicability finding on this criterion, after <code>Vol III-06</code> &sect;9.6</b></td></tr>
+    <tr class="total"><td class="id"><b>Target class</b><br><small><code>SPEC-171</code> extension</small></td><td class="lab"><b>A capability-and-patent target class is declared, verified in M-series rather than in AUTH, with deployment criteria explicitly not applied</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;8.3. <b><code>Vol I-04</code> &sect;8 said this line <i>&ldquo;falls on commercial readiness while retaining strategic and patent value&rdquo;</i>, which is the right judgment and names a class the specification set has no category for.</b> <span class="hi">Patent enablement needs a demonstrated result in a defined medium; it does not need <code>SPEC-135</code>'s mass balance in a humic matrix &mdash; so the retained value survives &sect;6's threshold problem entirely, provided the claim is written on reference-matrix performance and the deployment claim is not made</span></td></tr>
+  </table>
+
+  <h3 class="sub">9.6 &mdash; Finding 6 &middot; The counter-test is refuted, and the replacement predicts the kind of defect</h3>
+  <table>
+    <tr><th style="width:12%">Item</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>Section F.7</b><br><small>standing conclusion</small></td><td class="lab"><b>The standing conclusion is restated: <i>the register is strong wherever a judgment had to be made and weak wherever a number had to be carried.</i></b> Amendment effort is directed accordingly</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;7. <b><code>Vol III-06</code> &sect;10.2's prediction that a target with no buyer would have the least careful treatment is refuted: this is the best-governed entry in the register</b>, with the buyer gate recorded as <i>none</i>, a gating question that asks its own commercial viability, a tier and a specification created for the condition, a ceiling that is not an allocation, a prohibition on revenue projection, and a specification gap found and closed before any dossier existed. <span class="hi"><b>And Rev 1.1's record is the proof of the replacement: all four supersessions were single numbers applied portfolio-wide &mdash; one titre, one envelope, one specific rate, one percentage. Both creations were omissions. And not one governance structure has been superseded by any dossier in this volume.</b></span> <b>A judgment gets argued in prose and carried into a gate where it stays visible; a number gets a portfolio default and is never revisited, because a default looks like a decision</b></td></tr>
+  </table>
+
+  <h3 class="sub">9.7 &mdash; Summary</h3>
+  <table>
+    <tr><th style="width:17%">Addition</th><th style="width:11%">Class</th><th style="width:30%">Closes</th><th>Owed to</th></tr>
+    <tr class="hard"><td class="id">Line separation &middot; B3 &middot; phase</td><td class="c" style="color:var(--rose)">3 hard</td><td>A Volume II capability, largely already paid for and with its own buyer, sealed inside a tier that forbids counting it</td><td>Section E; <code>SPEC-171</code>; Volume II</td></tr>
+    <tr class="hard"><td class="id">Architecture order &middot; SPEC-109 third kind</td><td class="c" style="color:var(--rose)">2 hard</td><td>The matrix quenches the first family's mediator fourteen to one and its key analyte chelates that family's copper</td><td>Section E; <span class="pend-ref">Vol VI-03</span></td></tr>
+    <tr class="hard"><td class="id">SPEC-184 &middot; DR-1 fifth form &middot; SPEC-134</td><td class="c" style="color:var(--rose)">3 hard</td><td>Degradation is not de-selection; a denominator that reverses the conclusion; an acute battery against a selective hazard</td><td>Section F; <span class="pend-ref">Vol VIII-06</span></td></tr>
+    <tr class="hard"><td class="id">SPEC-135 per-matrix &middot; aggregate resolution</td><td class="c" style="color:var(--rose)">2 hard</td><td>One hard threshold across a sixty-sevenfold range; and the second instance that converts a proposed rule into a requirement</td><td>Section F; document-wide</td></tr>
+    <tr class="hard"><td class="id">SPEC-139 applicability &middot; target class</td><td class="c" style="color:var(--rose)">2 hard</td><td>A hard cost criterion with no allowance behind it, and no category for a capability-and-patent line</td><td>Section F; <code>SPEC-171</code>; <code>Vol 0-01</code> &sect;5</td></tr>
+    <tr class="total"><td class="id">Standing conclusion restated</td><td class="c" style="color:var(--rose)">1 hard</td><td>Amendment effort aimed by apparent difficulty rather than by where the register is actually weak</td><td>Section F.7; all remaining dossiers</td></tr>
+  </table>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <div class="shead"><span class="num">10</span><h2>Handover</h2><span class="tag">The Test The Replacement Hypothesis Makes</span></div>
+
+  <h3 class="sub">10.1 &mdash; What <code>03-09</code> inherits</h3>
+  <ul class="spec">
+    <li><b>The immediate test of &sect;7.2, and it is a clean one.</b>
+    <span class="hi"><code>SPEC-105e</code> was created <i>for</i> <code>TGT-09</code>'s cytochrome P450 &mdash;
+    <code>Vol III-00</code> &sect;7.1 found the gap while allocating specifications to <i>this</i> target &mdash;
+    and it has never been applied to the target it was written for.</span> <b>If the replacement hypothesis holds,
+    <code>TGT-09</code>'s defects will sit in its numbers and not in its governance: the register made a judgment
+    about P450s and recorded it, and <code>105e</code>'s content &mdash; <i>&ldquo;the fraction of the relevant
+    cellular fraction&rdquo;</i>, <i>&ldquo;partner stoichiometry as part of the specification&rdquo;</i> &mdash;
+    is a number nobody has had to produce yet</b></li>
+    <li><b>The haem architecture of &sect;4, and the question it raises there.</b> This dossier concludes that
+    haem oxidation is the only viable route on a humic matrix. <b><code>TGT-09</code>'s own scope is
+    <i>&ldquo;peroxygenase conversion&rdquo;</i> and <i>&ldquo;cofactor economics&rdquo;</i></b> &mdash; and
+    <code>Vol III-04</code> &sect;9.5 already found that <code>TGT-04B</code> and <code>TGT-09</code> address one
+    chemistry from opposite directions with non-additive ceilings. <span class="hi">So three targets now converge on
+    haem oxygen chemistry &mdash; <code>TGT-04</code>, this one, and <code>TGT-09</code> &mdash; and the adjacency
+    register has no entry for a three-way convergence</span></li>
+    <li><b><code>SPEC-181</code>, in its hardest form.</b> A P450 needs NAD(P)H <i>and</i> a redox partner, so its
+    co-substrate specification has two terms and a stoichiometry between them &mdash; <b>and
+    <code>Vol III-07</code> &sect;9.2's <code>SPEC-183</code> capacity-margin logic applies to a
+    partner&ndash;enzyme pair exactly as it applies to a pathway step</b></li>
+    <li><b>And the free-concentration instrument, which is now a six-times-confirmed control.</b>
+    <code>MR-06</code> is mandatory in M4 and M5, and &sect;8.2 finds it is also the control for the sixth kind of
+    flattering artefact</li>
+  </ul>
+
+  <h3 class="sub">10.2 &mdash; Eight dossiers, and the series has found its own weak point</h3>
+  <div class="note gold big">
+    <b>This dossier raised six findings against the two before it, which raised seven each. That is the result and
+    not a slackening.</b>
+    <br><br>
+    <span class="hi"><b>The register's governance has never been found wrong.</b> Eight dossiers have not
+    superseded a single gate, tier, buyer mechanism, attribution architecture or declaration rule. What they have
+    superseded, every time, is a <i>number</i>:</span> one portfolio titre, one tolerance envelope, one specific
+    rate, one reduction percentage, one cost allowance, one assembly threshold, one activity criterion.
+    <br><br>
+    <b>And the mechanism is visible in the artefact.</b> A judgment has to be argued, so it gets written down in
+    prose, cross-referenced, and carried into a gate where anyone can see it and disagree.
+    <b>A number gets a portfolio-wide default</b> &mdash; and a default looks exactly like a decision, carries no
+    argument with it, and is therefore never revisited by a reader who has no reason to doubt it.
+    <span class="hi">Which is why none of the hundred and thirty-six defects was found by reviewing the register,
+    and all of them by writing a chapter that had to divide by one of its numbers.</span>
+    <br><br>
+    <b>So the amendment effort for the remaining four dossiers has a direction:</b> <b>every portfolio-wide number
+    in Section F should be read as a defect until a chapter has had to use it on a specific target.</b> There are
+    not many left &mdash; which is a statement about how much of this register is now load-bearing rather than
+    nominal.
+  </div>
+
+  <div class="note rose">
+    <b>One hundred and thirty-six defects have now been found in this register.</b> <b>This dossier's
+    distinguishing contribution is a negative result, which the series has not produced before.</b>
+    <span class="hi">It was commissioned to confirm that specification care tracks apparent difficulty, and it
+    found the opposite: the target with no buyer, no obligation, the latest phase and the highest science risk in
+    the portfolio is the one the register handled best &mdash; twice over, independently, once before the
+    mechanism for expressing the judgment existed.</span> <b>A findings series that only ever confirms its own
+    method is not measuring anything. This is the first chapter whose main result was that a previous chapter was
+    wrong, and the replacement it offers is narrower, better evidenced, and makes a prediction that
+    <code>03-09</code> will test immediately.</b>
+  </div>
+</section>
+
+<div class="sources">
+  <b>SOURCES &amp; BASIS FOR THIS DOSSIER</b> &mdash; <b>This is a target dossier, not a report of results. No
+  pharmaceutical has been degraded, no resistance gene counted, no mediator turnover measured and no reactor
+  built.</b> Its inputs are this document's own chapters. The target definition, the three enzyme families with
+  their EC assignments, <b>the <i>&ldquo;immobilised cell-free + surveillance&rdquo;</i> format</b>, Phase
+  3&ndash;4, the High science risk, <b>the compliance driver recorded as <i>None</i></b> and the two-clause gating
+  question with its cross-reference are quoted as published in <a href="index.html">index.html</a> Section E at
+  Rev 1.1. The buyer gate recorded as <b>none</b>, the <code>RT-3</code> conditional route with its readout owed to
+  <span class="mono">Vol V-07</span>, the <code>PT-2</code> tier, <b>the 9% figure as <i>&ldquo;a ceiling, not an
+  allocation&rdquo;</i> with its named-counterparty condition</b>, the <code>B3</code> definition and its
+  <i>&ldquo;most underrated mechanism&rdquo;</i> rating, the <code>SPEC-105b + 105c + GAP</code> allocation and the
+  creation of <code>SPEC-105e</code>, the <code>CP-2</code> compartment rationale and the full text of
+  <code>SPEC-171</code> and <code>SPEC-172</code> are
+  <a href="03-00-target-portfolio.html"><span class="mono">Vol III-00</span></a> &sect;&sect;3, 4, 5.1, 6.1, 7.1
+  and 8, with <a href="01-04-discharge-standards.html"><span class="mono">Vol I-04</span></a> &sect;8 and &sect;8.1
+  for the compliance-driver re-weighting and the six selling mechanisms. <b>The M5 values are quoted exactly and
+  three of them carry findings</b>: ciprofloxacin at 500 &micro;g/L <b>with its metal-chelator note</b>,
+  sulfamethoxazole at 300, trimethoprim at 200, carbamazepine at 200, diclofenac at 200, <b>paracetamol at 1.0
+  mg/L with its control-analyte note</b>, <b>humic acid to 10 mg/L DOC with its <i>&ldquo;competes for oxidative
+  equivalents and quenches mediators&rdquo;</i> note</b>, kaolin at 50 mg/L, the declared total pharmaceutical load
+  of ~2.4 mg/L, and the triple-quad LC-MS/MS and mandatory HRMS screening methods &mdash; all
+  <a href="01-03-reference-matrices.html"><span class="mono">Vol I-03</span></a> &sect;&sect;8 and 9.
+  <br><br>
+  <b>The biochemistry and microbiology in Sections 4 and 5 are the author's working knowledge, stated by mechanism
+  rather than by citation, and they carry the dossier's conclusions.</b> The distinction between a stoichiometric
+  competitor for oxidising equivalents and a quencher that consumes mediator turnovers; the solvent accessibility
+  and histidine ligation of a laccase's type-1 copper against the porphyrin and axial ligation of a haem iron; the
+  divalent-metal chelating character of a fluoroquinolone; <b>that selection for antibiotic resistance operates
+  across a wide sub-inhibitory range rather than only at inhibitory concentrations</b>; that oxidative
+  transformation products of antibiotics may retain antimicrobial activity; and that resistance determinants
+  persist on mobile elements independently of the parent compound. <b>No enzyme variant, organism, host, mediator
+  compound, resistance gene, database or supplier is named anywhere, and no concentration at which selection occurs
+  is asserted &mdash; the argument requires only that the range extends well below the inhibitory level, which is
+  the established position.</b>
+  <br><br>
+  <b>The arithmetic is exact given its inputs and reproducible by the reader.</b>
+  <span class="hi">&sect;6.2's aggregate share and &sect;4.1's molar loads use only published M5 values and
+  standard molar masses, and contain no assumptions at all.</span> <b>&sect;4.1's humic site density assumes humic
+  acid at roughly half carbon, a total acidity of order 10 meq/g and a phenolic fraction of about one third</b>
+  &mdash; three assumptions, bracketing an estimate rather than fixing a value; <span class="hi">the load-bearing
+  claim is that the encounter ratio is of order ten to one against the hard analytes, which holds across any
+  plausible choice of all three, and the conclusion is an architecture rather than a number</span>. &sect;6.1's
+  analyte-to-background ratios use published matrix values only. <b>Catalyst loading, bed design, contact time,
+  instrument capital, surveillance marginal cost and every commercial figure are not estimated at all</b>, and
+  &sect;8.4 records that the allowance this target would be measured against does not exist rather than estimating
+  one. <b>No price, market size, recovery value or revenue appears anywhere in this dossier, and under
+  <span class="mono">SPEC-171</span> none may.</b>
+  <br><br>
+  <b>BASIS OF ESTIMATES</b> &mdash; All loads, ratios, turnover requirements, architecture recommendations and
+  gate re-readings in this dossier are <b>forward-looking planning values prepared by the promoter</b>. They are
+  not measurements, commitments, quotations or approvals, and <b>no value may be used in a design freeze, a
+  procurement specification, a licence discussion or any external claim</b>. <b>The access gate reads <i>open</i>
+  rather than <i>passed</i></b> pending <span class="mono">RV-12</span> and <span class="mono">RV-14</span>.
+  <span class="hi"><b>This target is <span class="mono">PT-2</span>: under <span class="mono">SPEC-171</span> its
+  9% figure is a ceiling and not an allocation, it may not be exceeded until a named counterparty closes
+  <span class="mono">B3</span>, and it may not appear in any revenue projection. Nothing in this dossier relaxes
+  that, and &sect;9.1 asks only that the surveillance line be assessed separately under the same
+  discipline.</b></span> <b>No reduction in resistance-gene abundance may be claimed without the declared
+  denominator and the residual-against-range reporting of <span class="mono">SPEC-184</span></b>, and <b>no
+  micropollutant degradation result may be reported as a composite across M5's analytes</b>.
+  <span class="mono">SPEC-184</span>, the <span class="mono">SPEC-109</span>,
+  <span class="mono">SPEC-134</span>, <span class="mono">SPEC-135</span> and
+  <span class="mono">SPEC-139</span> amendments, the architecture ordering, the surveillance line separation, the
+  capability-and-patent target class and the restated standing conclusion are <b>proposals owed into the next
+  amendment window and are not yet binding</b>; they become binding only on adoption into
+  <a href="index.html">index.html</a> Sections E and F, <span class="mono">Vol 0-01</span> &sect;5,
+  <span class="mono">Vol 0-02</span> and <span class="mono">Vol III-00</span> &sect;&sect;3, 5.1 and 6.1 through
+  change control.
+</div>
+
+<div class="authorblock">
+  <div class="a-l">
+    <div class="a-k">Author</div>
+    <div class="a-n">Mainaksh NP Singh</div>
+    <div class="a-d">M.Tech &mdash; National University of Singapore</div>
+    <a class="a-e" href="mailto:mainaksh@u.nus.edu">mainaksh@u.nus.edu</a>
+  </div>
+  <div class="a-r">
+    <div class="a-k">Document</div>
+    <div class="a-d">BGH-DPR-03-08 &middot; Rev 1.0 &middot; 12 December 2026</div>
+    <div class="a-d">Volume III, Dossier 08 &mdash; TGT-08 &middot; Pharmaceuticals &amp; AMR Reduction</div>
+    <div class="a-d">Project BHAGIRATH &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Kannauj, Uttar Pradesh</div>
+    <div class="a-d">PT-2 &middot; 9% Ceiling &middot; Driver None &middot; 6 Findings &middot; Counter-Test Refuted</div>
+  </div>
+</div>
+
+<div class="foot">
+  <span>Project Bhagirath &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Volume III &middot; Dossier 08 &middot; TGT-08 Pharmaceuticals &amp; AMR Reduction</span>
+  <span class="r">Confidential &mdash; Not For Circulation</span>
+</div>
+
+</div>
+</body>
+</html>

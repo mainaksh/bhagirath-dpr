@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BHAGIRATH DPR 03-02 &#8212; TGT-02 Azoreductases</title>
+<style>
+:root{
+  --bg:#050d08; --panel:#0a1811; --panel2:#0d1f15; --panel3:#081510;
+  --line:#1b3a28; --line2:#24503590;
+  --green:#6ee7a0; --green-dim:#3f9c68; --mint:#a9e9c2;
+  --gold:#d8b96a; --amber:#e0a44f; --cyan:#6fd4d0; --violet:#a894e0; --rose:#e08a8a;
+  --text:#c2d4c8; --muted:#7c9687; --faint:#55705f;
+  --mono:"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Helvetica Neue",Arial,"Segoe UI",sans-serif;font-size:13px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.sheet{max-width:1240px;margin:0 auto;padding:0 34px 70px}
+h1,h2,h3,h4,h5{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+a{color:var(--green);text-decoration:none;border-bottom:1px solid var(--line)}
+a:hover{border-bottom-color:var(--green)}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding:13px 0;margin-bottom:14px;font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--green-dim)}
+.topbar .dot{color:var(--green)} .topbar .r{color:var(--faint);text-align:right}
+.backnav{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:28px;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase}
+.backnav a{border:1px solid var(--line);background:var(--panel);border-radius:2px;padding:6px 10px;color:var(--muted)}
+.backnav a:hover{color:var(--green);border-color:var(--green-dim)}
+.backnav .pend{border:1px solid var(--line);background:var(--panel3);border-radius:2px;padding:6px 10px;color:var(--faint);opacity:.72}
+.backnav .pend:after{content:" \00B7 pending";color:var(--faint);letter-spacing:.1em}
+.pend-ref{color:var(--faint);border-bottom:1px dotted var(--line2);font-family:var(--mono);font-size:.94em}
+.pend-ref:after{content:"\00A0\00B7\00A0pend";font-size:.78em;letter-spacing:.08em;color:var(--faint);opacity:.8}
+.backnav a.home{color:var(--gold);border-color:#3d3217}
+
+.crumb{font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.crumb i{color:var(--faint);font-style:normal;padding:0 10px}
+.chapno{font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:.14em;margin-bottom:10px}
+h1.word{font-size:52px;line-height:1.04;letter-spacing:-.02em;color:var(--green);margin-bottom:10px}
+.doctitle{font-family:Georgia,serif;font-size:21px;color:var(--mint);margin:0 0 18px;line-height:1.35}
+.lede{font-size:15px;line-height:1.72;max-width:930px;margin-bottom:26px}
+.lede b{color:var(--mint);font-weight:600}
+.lede em{color:var(--gold);font-style:normal;font-weight:600}
+.lede code{font-family:var(--mono);font-size:12px;color:var(--cyan)}
+
+.strip{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);background:var(--panel);border-radius:3px;overflow:hidden;margin-bottom:30px}
+.strip div{padding:14px 15px;border-right:1px solid var(--line)}
+.strip div:last-child{border-right:0}
+.strip .k{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+.strip .v{font-size:13px;color:var(--mint);font-weight:600}
+.strip .v.g{color:var(--green)} .strip .v.gold{color:var(--gold)} .strip .v.cy{color:var(--cyan)} .strip .v.ro{color:var(--rose)}
+
+.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:30px}
+.nav a{display:block;border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:9px 11px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.nav a:hover{color:var(--green);background:var(--panel2);border-color:var(--green-dim)}
+.nav a span{display:block;font-family:var(--mono);font-size:8px;color:var(--faint);margin-bottom:3px}
+
+section{margin-bottom:44px;scroll-margin-top:16px}
+.shead{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:18px}
+.num{font-family:var(--mono);font-size:9px;color:var(--green);border:1px solid var(--line);border-radius:2px;padding:4px 7px;letter-spacing:.08em;white-space:nowrap}
+.shead h2{font-size:26px;color:var(--mint);letter-spacing:-.01em;flex:1}
+.tag{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.intro{max-width:1020px;margin-bottom:18px}
+.intro b{color:var(--mint);font-weight:600}
+.intro code{font-family:var(--mono);font-size:11px;color:var(--cyan)}
+h3.sub{font-size:16px;color:var(--mint);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line2)}
+
+.cards{display:grid;gap:12px}
+.m4{grid-template-columns:repeat(4,1fr)} .m3{grid-template-columns:repeat(3,1fr)} .m2{grid-template-columns:repeat(2,1fr)}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:15px 16px}
+.chip{display:inline-block;font-size:7.5px;letter-spacing:.17em;text-transform:uppercase;border:1px solid var(--line);border-radius:2px;padding:3px 7px;margin-bottom:10px;color:var(--green);background:#0e2418}
+.chip.gold{color:var(--gold);border-color:#3d3217;background:#1c1609}
+.chip.cyan{color:var(--cyan);border-color:#17403e;background:#08201f}
+.chip.violet{color:var(--violet);border-color:#2e2545;background:#140f22}
+.chip.rose{color:var(--rose);border-color:#412424;background:#1e1010}
+.card h4{font-size:14.5px;color:var(--mint);margin-bottom:8px}
+.card p{font-size:11.2px;color:var(--muted);line-height:1.62}
+.card p+p{margin-top:8px}
+.card b{color:var(--text);font-weight:600}
+.card .hi{color:var(--green)}
+.card code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+
+.spec{list-style:none;margin-top:9px}
+.spec li{font-size:10.5px;color:var(--muted);line-height:1.55;padding:4px 0 4px 13px;border-top:1px solid var(--line2);position:relative}
+.spec li:first-child{border-top:0}
+.spec li:before{content:"\25B8";position:absolute;left:0;color:var(--green-dim);font-size:8px;top:5px}
+.spec li b{color:var(--text);font-weight:600}
+.spec li code{font-family:var(--mono);font-size:9.5px;color:var(--cyan)}
+
+table{width:100%;border-collapse:collapse;border:1px solid var(--line);background:var(--panel);border-radius:3px}
+th{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);text-align:left;padding:10px 12px;background:var(--panel2);border-bottom:1px solid var(--line);font-weight:400}
+td{padding:8px 12px;border-bottom:1px solid var(--line2);font-size:11.2px;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-family:var(--mono);font-size:10.6px;color:var(--mint)}
+th.n{text-align:right}
+td.c{text-align:center;font-family:var(--mono);font-size:10.4px;color:var(--cyan)}
+th.c{text-align:center}
+td.lab{color:var(--text)}
+td small{display:block;color:var(--faint);font-size:9.8px;margin-top:3px;line-height:1.45}
+tr.total td{background:var(--panel2);color:var(--gold);font-weight:600;border-top:1px solid var(--line)}
+tr.total td.n{color:var(--gold)}
+tr.sub td{background:var(--panel3);color:var(--mint);font-size:10.3px;letter-spacing:.06em;text-transform:uppercase}
+tr.sub td.n,tr.sub td.c{color:var(--mint)}
+tr.hard td{background:#140d0d}
+tr.ok td{background:#0c1d14}
+.pos{color:var(--green)} .neg{color:var(--rose)} .amb{color:var(--amber)}
+.mono{font-family:var(--mono);font-size:10.2px;color:var(--cyan)}
+.id{font-family:var(--mono);font-size:10px;color:var(--gold);white-space:nowrap}
+.vc{font-family:var(--mono);font-size:8.6px;letter-spacing:.08em;white-space:nowrap;text-transform:uppercase}
+.vc.v1{color:var(--cyan)} .vc.v2{color:var(--amber)} .vc.v3{color:var(--rose)}
+
+.note{border-left:2px solid var(--green-dim);background:#07140d;padding:11px 15px;margin-top:15px;font-size:10.5px;color:var(--muted);line-height:1.65}
+.note b{color:var(--mint);font-weight:600}
+.note code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+.note.warn{border-left-color:var(--amber)} .note.warn b{color:var(--amber)}
+.note.gold{border-left-color:var(--gold)} .note.gold b{color:var(--gold)}
+.note.rose{border-left-color:var(--rose)} .note.rose b{color:var(--rose)}
+.note.big{border-left-width:3px;font-size:11px;padding:14px 18px}
+
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}
+.two-eq{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+
+.eq{font-family:var(--mono);font-size:11px;color:var(--cyan);background:var(--panel3);border:1px solid var(--line);border-radius:3px;padding:11px 13px;margin:11px 0;overflow-x:auto;line-height:1.85;white-space:pre}
+.eq i{color:var(--mint);font-style:normal}
+.eq span.cm{color:var(--faint)}
+.eq b{color:var(--gold);font-weight:400}
+.eq u{color:var(--rose);text-decoration:none}
+
+.sources{font-size:9px;color:var(--faint);line-height:1.75;border-top:1px solid var(--line);padding-top:16px;margin-top:40px}
+.sources b{color:var(--muted);font-weight:600}
+.authorblock{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;
+  border:1px solid var(--line);border-left:2px solid var(--gold);background:var(--panel);
+  border-radius:3px;padding:18px 22px;margin-top:26px}
+.authorblock .a-k{font-size:7.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.authorblock .a-n{font-family:Georgia,serif;font-size:19px;color:var(--mint);margin-bottom:5px}
+.authorblock .a-d{font-size:11px;color:var(--muted);line-height:1.6}
+.authorblock .a-e{display:inline-block;margin-top:7px;font-size:11px;color:var(--green)}
+.authorblock .a-r{text-align:right}
+@media (max-width:1000px){.authorblock .a-r{text-align:left}}
+.foot{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:20px;padding-top:14px;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.foot .r{color:var(--gold)}
+
+@media (max-width:1100px){
+  .strip,.m4,.m3,.m2,.two,.two-eq,.nav{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr!important}
+  h1.word{font-size:34px}
+  .sheet{padding:0 18px 50px}
+  table{font-size:10px}
+}
+@media print{body{background:#fff} section{break-inside:avoid}}
+</style>
+<body>
+<div class="sheet">
+
+<div class="topbar">
+  <span><span class="dot">&#9679;</span> &nbsp;Detailed Project Report &middot; Volume III &middot; Dossier 02</span>
+  <span class="r">BGH-DPR-03-02 &middot; Rev 1.0 &middot; Confidential</span>
+</div>
+
+<div class="backnav">
+  <a class="home" href="index.html">&larr; Master Index</a>
+  <a href="03-01-tgt-hydrolases-bod-cod.html">&larr; 03-01 TGT-01 Hydrolases</a>
+  <a href="01-05-incumbent-failure-analysis.html">01-05 &sect;4.4 CR-01</a>
+  <a href="01-04-discharge-standards.html">01-04 &sect;8 Self-Imposed Verification</a>
+  <a href="01-03-reference-matrices.html">01-03 &sect;5.3 M2-C</a>
+  <span class="pend">03-04 TGT-04 Peroxidases &rarr;</span>
+</div>
+
+<div class="crumb">BHAGIRATH <i>/</i> &#2349;&#2327;&#2368;&#2352;&#2341; <i>/</i> Volume III &mdash; Target Dossiers &middot; The Enzyme Development Core</div>
+<div class="chapno">DOSSIER 03-02 &middot; TGT-02</div>
+<h1 class="word">Azoreductases</h1>
+<div class="doctitle">The only target in the portfolio whose successful operation, by itself, makes the effluent worse &mdash; why its buyer gate is real and the programme has foreclosed it, why it is one product with TGT-04 and two development programmes, and what the register has no specification class for</div>
+
+<p class="lede">
+<b>Reductive azo cleavage works, is cheap, and produces aromatic amines that are in several classes more toxic and
+more persistent than the dye they came from.</b> So this target is unique in the portfolio: every other target
+improves the effluent when it succeeds, and <b>this one degrades it unless a second stage mineralises what the
+first stage released</b>. The register knows &mdash; its gating question is &ldquo;are the aromatic amines fully
+mineralised downstream?&rdquo; and <code>CR-01</code> exists because of this chemistry. <em>What follows from it
+has not been stated.</em>
+<br><br>
+<b>Colour is regulated, so a buyer for decolourisation genuinely exists.</b> The programme cannot sell to that
+buyer, because <code>SPEC-134</code> &mdash; residual ecotoxicity, EC<sub>50</sub> improved &ge;5&times;, hard
+&mdash; is a standard the programme imposed on <i>itself</i> and that this target alone fails by design.
+<a href="01-04-discharge-standards.html"><code>Vol I-04</code></a> &sect;8 argued that self-imposed verification
+converts <i>&ldquo;nobody requires this&rdquo;</i> into <i>&ldquo;nobody else can prove this&rdquo;</i>.
+<span class="hi">Here it converts <i>&ldquo;we could sell this&rdquo;</i> into <i>&ldquo;we won't&rdquo;</i>
+&mdash; the cost side of the same coin, and no chapter has recorded that the differentiator has one.</span>
+</p>
+
+<div class="strip">
+  <div><div class="k">Tier</div><div class="v g">PT-1</div></div>
+  <div><div class="k">Ceiling</div><div class="v">9%</div></div>
+  <div><div class="k">Buyer Gate</div><div class="v ro">B1 &middot; conditional</div></div>
+  <div><div class="k">Donor Demand</div><div class="v gold">~16 mg/L COD</div></div>
+  <div><div class="k">Matrix</div><div class="v cy">M2 only &mdash; not M2-C</div></div>
+  <div><div class="k">Raised</div><div class="v ro">5 findings &middot; 3 specs</div></div>
+</div>
+
+<div class="nav">
+  <a href="#s1"><span>1</span>Opening Conditions</a>
+  <a href="#s2"><span>2</span>Success Makes It Worse</a>
+  <a href="#s3"><span>3</span>One Product, Two Programmes</a>
+  <a href="#s4"><span>4</span>The Electron Donor</a>
+  <a href="#s5"><span>5</span>Enzymes, Conduits, Mediators</a>
+  <a href="#s6"><span>6</span>Matrices</a>
+  <a href="#s7"><span>7</span>Candidates &amp; Evidence</a>
+  <a href="#s8"><span>8</span>Claims &amp; Economics</a>
+  <a href="#s9"><span>9</span>Findings</a>
+  <a href="#s10"><span>10</span>Handover</a>
+</div>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <div class="shead"><span class="num">1</span><h2>Opening Conditions</h2><span class="tag">D1 to D4 &middot; And A Gate The Table Cannot Express</span></div>
+
+  <h3 class="sub">1.1 &mdash; D1 &middot; Gates and tier</h3>
+  <table>
+    <tr><th style="width:13%">Gate</th><th class="c" style="width:17%">Status</th><th style="width:19%">Route</th><th>Evidence and dependency</th></tr>
+    <tr class="hard"><td class="lab"><b>Buyer</b></td><td class="c neg"><b>B1 &mdash; conditional</b></td><td class="lab">Regulatory obligation on colour</td><td><b>Passes jointly with <code>TGT-04</code>. Fails alone.</b> Colour is regulated in the textile sector standard so the obligation is real &mdash; and <code>SPEC-134</code> forecloses the sale of this stage by itself. <b><a href="03-00-target-portfolio.html"><code>Vol III-00</code></a> &sect;5.1 recorded an unqualified pass and its gate table has no way to express a joint one</b> &mdash; &sect;9.1</td></tr>
+    <tr><td class="lab">Access</td><td class="c amb"><b>Open &mdash; unassessed</b></td><td class="lab">&mdash;</td><td><code>RV-12</code>, <code>RV-14</code>. No commercial position asserted in this dossier</td></tr>
+    <tr class="ok"><td class="lab">Route</td><td class="c pos"><b>Open &mdash; RT-3</b></td><td class="lab">Pooled functional screening or selection</td><td><b>The readout exists and is the easiest in the portfolio</b> &mdash; decolourisation is a visible absorbance change, directly droplet-compatible. <code>Vol III-00</code> &sect;10.2 recorded this as the one <code>RT-3</code> target whose route gate is open without new assay development</td></tr>
+    <tr class="total"><td><b>Tier</b></td><td class="c pos"><b>PT-1</b></td><td colspan="2"><b>Fundable &mdash; as half of a two-stage line.</b> &sect;3 argues that is the correct unit and that the portfolio's treatment of the two stages as independent targets with independent ceilings is right for development and wrong for gating</td></tr>
+  </table>
+
+  <h3 class="sub">1.2 &mdash; D2 &middot; Specification allocation</h3>
+  <table>
+    <tr><th style="width:17%">Specification</th><th style="width:21%">Allocated member</th><th>Note</th></tr>
+    <tr class="hard"><td class="lab"><b>Titre &mdash; <code>SPEC-105</code></b></td><td class="c amb"><b>105d</b> for the azoreductase; <b>no member</b> for the EET conduit</td><td><code>105d</code> &mdash; intracellular, &ge;25% of total soluble protein &mdash; fits an FMN-dependent cytoplasmic azoreductase and <b>does not describe a membrane-spanning electron-transfer conduit at all</b>. <b>Third instance of the <code>SPEC-105e</code> gap, on a second target</b> &mdash; &sect;9.3</td></tr>
+    <tr><td class="lab">Specific rate &mdash; <code>SPEC-114</code></td><td class="c pos"><b>114b</b> &mdash; single substrate, whole-cell</td><td>The register itself allocates <code>114b</code> to this target. <b>Correct: the format is a whole-cell anaerobic stage and the denominator is cell dry weight</b></td></tr>
+    <tr><td class="lab">Volumetric rate</td><td class="c pos"><code>SPEC-114</code> parent</td><td>&ge;450 mg&middot;L&#8315;&sup1;&middot;h&#8315;&sup1;. <b>And <code>SPEC-110a</code> or <code>110b</code> retention applies, since a whole-cell stage at that rate implies a dilution rate no organism outgrows</b></td></tr>
+    <tr><td class="lab">Tolerance envelope</td><td class="c pos"><b>106b</b> &mdash; M2 textile composite</td><td>pH 8&ndash;10.5, &le;1.5% NaCl, &le;200 mg/L surfactant. <b><code>106c</code> &mdash; M2-C concentrated dyebath &mdash; does <i>not</i> apply</b>, &sect;6</td></tr>
+    <tr class="hard"><td class="lab"><b>Verification</b></td><td class="c neg"><b><code>134</code>, <code>135</code> apply to the train, not to this stage</b></td><td><b>Both are written for a reactor <i>exit</i>. This target is an internal interface in a two-stage train</b>, and the register has no specification class for the performance of a stage whose output is worse than its input &mdash; &sect;9.2</td></tr>
+    <tr class="total"><td>Mediator</td><td class="c neg"><b>No specification</b></td><td>Redox mediators accelerate this chemistry substantially and are a consumable. <b>Mediator loss is unspecified here and in <code>TGT-03</code>, whose own gating question is mediator recovery</b> &mdash; &sect;9.4</td></tr>
+  </table>
+
+  <h3 class="sub">1.3 &mdash; D3 &middot; The kill question, restated</h3>
+  <div class="note rose">
+    <b>Section E asks: &ldquo;Are the aromatic amines fully mineralised downstream?&rdquo;</b> Note the word
+    <i>downstream</i>. <b>The register's own kill question for this target is answered in another dossier</b>, which
+    is the clearest possible statement that the two stages are one deliverable.
+    <br><br>
+    <b>Measurement:</b> <code>SPEC-135</code>'s mass balance across the <i>whole train</i> &mdash; &ge;90% of
+    transformation-product mass accounted by high-resolution non-target screening &mdash; together with
+    <code>SPEC-134</code>'s EC<sub>50</sub> improvement at the train exit, on <b>AUTH</b> matrix.
+    <b>Plus, specific to this stage:</b> stoichiometric closure of azo bonds cleaved against amines released, so
+    that the second stage receives a <i>characterised</i> feed rather than an assumed one.
+    <br><br>
+    <b>Date:</b> the Phase 2 gate for stage-level stoichiometric closure; the Phase 3 gate for the train-level
+    ecotoxicity and mass balance.
+    <br><br>
+    <b>Pre-committed consequence, decided now:</b> <b>failure of stage-level stoichiometric closure stops this
+    target</b> &mdash; a reductive stage that cannot account for what it released is not developable, because the
+    second stage cannot be designed against an unknown feed. <b>Failure of train-level ecotoxicity with closure
+    achieved re-scopes the pair to <code>TGT-04</code>-led oxidative-only treatment</b> and stops this target,
+    rather than relaxing <code>SPEC-134</code>. <span class="hi">That consequence is fixed now precisely because
+    the temptation at that gate will be to argue that colour removal is worth having on its own, and
+    &sect;2 is why it is not.</span>
+  </div>
+
+  <h3 class="sub">1.4 &mdash; D4 &middot; Ceiling</h3>
+  <p class="intro">
+    <b>9% of the target-directed R&amp;D envelope</b> per <code>Vol III-00</code> &sect;6.1, with
+    <code>TGT-04</code> at 8% &mdash; <b>17% combined for a single two-stage product</b>, which is the largest
+    effective allocation in the portfolio and is not visible as one anywhere in the register. &sect;3.2.
+  </p>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <div class="shead"><span class="num">2</span><h2>Success Makes It Worse</h2><span class="tag">The Property No Other Target Has</span></div>
+
+  <div class="eq">
+<span class="cm">Reductive cleavage of an azo bond:</span>
+
+  R&mdash;N=N&mdash;R&prime;  +  4[H]   &rarr;   R&mdash;NH<sub>2</sub>  +  R&prime;&mdash;NH<sub>2</sub>
+
+<span class="cm">What is destroyed:</span>  the chromophore. Colour falls, often to below detection.
+<span class="cm">What is produced:</span>  two aromatic amines, several classes of which are
+                   <b>more toxic and more persistent than the parent dye.</b>
+
+<u>&rarr; The measurement improves and the effluent does not. A 95% colour-removal figure
+   is compatible with a net INCREASE in toxicity, and nothing in a colour measurement
+   can distinguish the two cases.</u>
+  </div>
+
+  <div class="note rose big">
+    <b>This is the chemistry <code>CR-01</code> was written for, and this dossier is where the rule costs
+    something.</b>
+    <br><br>
+    <a href="01-05-incumbent-failure-analysis.html"><code>Vol I-05</code></a> &sect;4.4 identified it as the single
+    most consequential measurement artefact in the dye sector, and &sect;9.2 of that chapter turned it into
+    <code>CR-01</code>: <i>a colour measurement supports a colour claim and nothing else; the words degradation,
+    destruction, mineralisation or treatment may not be attached to a result whose only evidence is loss of
+    absorbance.</i>
+    <br><br>
+    <b>Now apply it here.</b> This target's entire output, measured on its own, is loss of absorbance. So
+    <code>CR-01</code> permits it to claim <i>decolourisation</i> and forbids it from claiming <i>treatment</i>.
+    <b>And <code>SPEC-134</code> &mdash; a hard criterion &mdash; requires EC<sub>50</sub> improved
+    &ge;5&times;, which this stage alone cannot deliver and will move the wrong way.</b>
+    <br><br>
+    <span class="hi">So the programme has, by its own rules, made the most commercially straightforward product in
+    the dye sector unsaleable by itself.</span>
+  </div>
+
+  <h3 class="sub">2.1 &mdash; The cost side of the differentiator</h3>
+  <table>
+    <tr><th style="width:26%">Position</th><th style="width:30%">What the incumbent can do</th><th>What this programme can do</th></tr>
+    <tr><td class="lab">Sell decolourisation alone</td><td class="c pos"><b>Yes.</b> Colour is the regulated parameter, colour falls, the consent condition is met, the customer is satisfied and the invoice is paid</td><td class="c neg"><b>No.</b> <code>SPEC-134</code> is a hard gate criterion and <code>CR-01</code> forbids the claim. <b>The programme walks away from a sale the market would have accepted</b></td></tr>
+    <tr class="ok"><td class="lab">Sell verified detoxification</td><td class="c neg"><b>No.</b> It has no ecotoxicity data, no transformation-product screening and no mass balance &mdash; the <code>FM-03</code> position of <code>Vol I-05</code> &sect;4.2</td><td class="c pos"><b>Yes, and nobody else can.</b> <code>Vol I-04</code> &sect;8's inversion: <i>self-imposed verification converts &ldquo;nobody requires this&rdquo; into &ldquo;nobody else can prove this&rdquo;</i></td></tr>
+    <tr class="total"><td><b>Net</b></td><td colspan="2"><b>The same self-imposed standard that is the programme's differentiator is also a constraint on what it may sell.</b> On most targets the constraint binds on nothing, because their chemistry improves the effluent. <b>On this one it forecloses the near-term revenue and defers it until <code>TGT-04</code> is delivered</b> &mdash; which is a real cost of a correct decision, and the register records the benefit and not the cost</td></tr>
+  </table>
+
+  <div class="note gold">
+    <b>Stated so it can be approved rather than discovered.</b> A board reading <code>Vol I-04</code> &sect;8 is
+    told that self-imposed verification is a commercial asset. That is true. <b>A board reading this dossier should
+    also be told that on <code>TGT-02</code> it costs the whole near-term revenue line, and that the programme has
+    accepted that trade.</b> <span class="hi">The decision is right; the asymmetry in how it was documented is
+    not.</span> &sect;9.1 records it as a portfolio-level finding rather than a dossier footnote, because the same
+    question will arise on every target where the easy claim and the honest claim diverge.
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <div class="shead"><span class="num">3</span><h2>One Product, Two Programmes</h2><span class="tag">The Sequential Train</span></div>
+
+  <p class="intro">
+    <a href="00-01-executive-summary.html"><code>Vol 0-01</code></a> &sect;5 already treats <code>TGT-02</code> and
+    <code>TGT-04</code> as a pair &mdash; one row, &ldquo;Dyes&rdquo;, format &ldquo;sequential anaerobic &rarr;
+    aerobic&rdquo;, with the annotation that <b>decolourisation is easy and true detoxification is not, which is
+    exactly why the mandated train carries an ecotoxicity gate</b>. Section E separates them, correctly, because
+    they are different enzymes and different science. <b>The consequence of being both at once has not been worked
+    through.</b>
+  </p>
+
+  <table>
+    <tr><th style="width:17%">Aspect</th><th style="width:26%">Correctly separate</th><th>Correctly joint</th></tr>
+    <tr><td class="lab">Enzymes and science</td><td class="c pos"><b>Separate.</b> FMN-dependent reductases under strict anoxia versus haem peroxidases and peroxygenases under oxygen. Different families, different hosts, different assays, different failure modes</td><td class="c">&mdash;</td></tr>
+    <tr><td class="lab">Development programme</td><td class="c pos"><b>Separate.</b> Two candidate sets, two screening campaigns, two expression problems. Two dossiers is right</td><td class="c">&mdash;</td></tr>
+    <tr class="hard"><td class="lab"><b>Buyer gate</b></td><td class="c neg">&mdash;</td><td class="c neg"><b>Joint.</b> Neither stage is saleable alone &mdash; stage one produces a worse effluent, stage two has nothing to oxidise without stage one's output</td></tr>
+    <tr class="hard"><td class="lab"><b>Kill-gate</b></td><td class="c neg">&mdash;</td><td class="c neg"><b>Joint.</b> The register's own kill question for this target is answered <i>downstream</i>. <b>A kill-gate in another dossier is not a kill-gate</b></td></tr>
+    <tr class="hard"><td class="lab"><b>Verification</b></td><td class="c neg">&mdash;</td><td class="c neg"><b>Joint.</b> <code>SPEC-134</code> and <code>SPEC-135</code> are train-exit criteria. Neither stage can be certified against them alone</td></tr>
+    <tr><td class="lab">Ceiling</td><td class="c amb">Separate &mdash; 9% and 8%</td><td class="c amb"><b>But 17% combined is the largest effective allocation in the portfolio and appears nowhere as one number</b></td></tr>
+    <tr class="total"><td>Reactor</td><td class="c">&mdash;</td><td class="c neg"><b>Joint, and the hard engineering problem</b> &mdash; &sect;3.1</td></tr>
+  </table>
+
+  <h3 class="sub">3.1 &mdash; The redox handover</h3>
+  <ul class="spec">
+    <li><b>Stage one requires strict anoxia.</b> FMN-dependent azoreductases are oxygen-sensitive, and more
+    fundamentally <b>oxygen competes for the reduced nicotinamide cofactor</b> &mdash; aerobic respiration is a
+    better electron sink than a dye, so in the presence of oxygen the cell simply does not reduce the azo bond</li>
+    <li><b>Stage two requires oxygen</b>, and in the peroxygenase case peroxide. Which is <code>TGT-04</code>'s own
+    gating question: whether peroxide supply is affordable</li>
+    <li><b>So the interface is a redox discontinuity in series</b>, and it leaks both ways: anoxic water carried
+    forward consumes stage-two oxygen as a parasitic load, and back-mixed oxygen poisons stage one. <b>The
+    engineering answer &mdash; two reactors with a controlled transfer, or one reactor cycled in time &mdash; is
+    not an enzyme question and is owed to <span class="pend-ref">Vol VIII-04</span></b></li>
+    <li><b>And the retention problem compounds across the interface.</b> <code>SPEC-110</code> requires a retention
+    check per format; a two-stage train has <b>two retention problems and a transfer between them</b>, and
+    biomass carried from the anoxic stage into the aerobic one is both a retention failure and an oxygen
+    demand</li>
+  </ul>
+
+  <h3 class="sub">3.2 &mdash; What the portfolio should record</h3>
+  <div class="note gold big">
+    <b>Two dossiers, two ceilings, two development programmes &mdash; and one gate, one kill-gate, one verification
+    and one reactor.</b>
+    <br><br>
+    <span class="hi">The portfolio architecture has no way to express that.</span>
+    <a href="03-00-target-portfolio.html"><code>Vol III-00</code></a> &sect;5.1's gate table assesses each target
+    independently and passed both of these on B1, which is correct for <code>TGT-04</code> only in the same
+    conditional sense and is unqualified for both in the table.
+    <br><br>
+    <b>Proposed: a <i>linked-target</i> declaration.</b> Where two targets are gated jointly, the gate table
+    records the link, the combined ceiling is stated as well as the parts, <b>and a kill decision on either stops
+    both unless the survivor is independently re-gated</b> &mdash; which is exactly the re-scope consequence
+    &sect;1.3 pre-committed. <b>Without it, the failure mode is specific and foreseeable:</b> stage one succeeds,
+    stage two struggles, and the programme is holding a working decolourisation process it has forbidden itself to
+    sell, with 9% spent and a 17% commitment implied. <b>At that point the pressure to relax
+    <code>SPEC-134</code> is at its maximum and the pre-committed consequence in &sect;1.3 is the only thing
+    standing in the way.</b>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <div class="shead"><span class="num">4</span><h2>The Electron Donor</h2><span class="tag">Trivial Stoichiometrically, And Not The Question</span></div>
+
+  <div class="eq">
+<span class="cm">Reduced-cofactor demand, per azo bond:</span>
+
+  4 electrons per azo bond  &divide;  2 electrons per NAD(P)H  =  <b>2 NAD(P)H per azo bond</b>
+
+<span class="cm">For a disazo reactive dye, nominal molar mass ~800, at 200 mg/L:</span>
+
+  dye        =  0.25 mmol/L
+  azo bonds  =  0.50 mmol/L          <span class="cm">two per molecule</span>
+  electrons  =  2.0 mmol/L
+
+<span class="cm">Expressed as a bulk fermentable donor &mdash; glucose transfers 24 electrons per mole:</span>
+
+  donor  =  2.0 / 24  =  0.083 mmol/L  =  <b>~15 mg/L, or ~16 mg/L as COD</b>
+
+<u>&rarr; Against M2's own organic load of several hundred mg/L COD, the stoichiometric
+   donor demand is about 3-5% of what is already in the water. The donor is free.</u>
+  </div>
+
+  <h3 class="sub">4.1 &mdash; Which is the wrong question, and &sect;4.2 is the right one</h3>
+  <div class="note warn">
+    <b>Two corrections to that comfortable number, and the second is the serious one.</b>
+    <br><br>
+    <b>(1) Total COD is not available COD.</b> What matters is the <i>readily fermentable</i> fraction under
+    anoxia, and textile composite effluent's organic load is partly recalcitrant &mdash; which is
+    <a href="03-01-tgt-hydrolases-bod-cod.html"><code>Vol III-01</code></a> &sect;3's point arriving on a
+    different target. <b>In M2 the fermentable fraction is largely sizing residue, and that is a mill process
+    variable rather than a matrix constant</b>: a starch-sized mill supplies a good donor and a
+    synthetically-sized one supplies much less. <span class="hi">So M2's donor availability should be a declared
+    departure with a stated range, not an assumed property</span> &mdash; owed to
+    <a href="01-03-reference-matrices.html"><code>Vol I-03</code></a> as an annotation on the M2 formulation.
+    <br><br>
+    <b>(2) Stoichiometric demand is a floor, not a forecast.</b> A cell does not direct its reduced cofactor to a
+    dye in preference to everything else it needs it for. The <i>effective</i> donor demand is the stoichiometric
+    demand divided by the fraction of reducing equivalents that actually reach the dye, and <b>that fraction is
+    the real variable</b>. At 10% partitioning the demand is 160 mg/L COD and still comfortable; at 1% it is
+    1,600 mg/L, which exceeds what M2 carries.
+  </div>
+
+  <h3 class="sub">4.2 &mdash; And why that fraction is a mechanism question, not an engineering one</h3>
+
+  <div class="note rose big">
+    <b>Azo reduction by a cytoplasmic azoreductase is an electron <i>sink</i>. The cell gains nothing from it.</b>
+    <br><br>
+    The reaction consumes reduced cofactor the cell produced at metabolic cost and returns no energy, no carbon and
+    no biosynthetic precursor. <b>From the organism's point of view it is a futile reduction</b> &mdash; which is
+    why it is usually understood as incidental promiscuity rather than a selected function, and it is consistent
+    with <a href="02-04-functional-annotation.html"><code>Vol II-04</code></a> &sect;4 placing this target on
+    <code>RT-3</code>: the activity is a side-reaction of flavin chemistry, not a dedicated pathway.
+    <br><br>
+    <b>Extracellular electron transfer is the opposite case.</b> An organism with an EET conduit can use an
+    extracellular oxidant &mdash; including an azo dye &mdash; as a <b>terminal electron acceptor for
+    respiration</b>. There the reduction is energy-yielding: the cell <i>wants</i> to do it, the flux scales with
+    the cell's own benefit, and the partitioning fraction of &sect;4.1 is high by construction.
+    <br><br>
+    <span class="hi">So the two enzyme routes the register lists for this target have <b>opposite</b>
+    relationships to the programme's core method.</span>
+    <br><br>
+    <b>Growth-coupled selection &mdash; <i>select on growth, operate on flux</i> &mdash; works directly on the EET
+    route, because reducing the dye is how the organism makes a living. On the cytoplasmic azoreductase route it
+    works <i>against</i> the activity</b>, because a cell that diverts cofactor to a futile sink grows more slowly
+    than one that does not. <b><code>Vol II-06</code> &sect;4 showed that enrichment selects for growth rate at
+    high dilution and affinity at low dilution. Neither selects for a futile reduction, and both select against
+    it.</b>
+    <br><br>
+    <b>Consequence, which is a departure from the programme's method and must be declared rather than
+    discovered:</b> for the cytoplasmic route, discovery and improvement proceed by <b>screening-based directed
+    evolution</b> &mdash; <code>RT-3</code> pooled functional sorting on the decolourisation readout, then
+    screened rounds &mdash; and <b>not by growth coupling</b>. For the EET route, growth coupling applies in full
+    and is the better bet for exactly that reason. <b><a href="02-06-culturomics-strain-bank.html"><code>Vol II-06</code></a>
+    &sect;9.1 found that the method was stated as a slogan without an implementation; this target shows a case
+    where the method does not apply at all.</b> &sect;9.3.
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <div class="shead"><span class="num">5</span><h2>Enzymes, Conduits and Mediators</h2><span class="tag">D5 &middot; Three Mechanisms In One Register Entry</span></div>
+
+  <table>
+    <tr><th style="width:17%">Mechanism</th><th style="width:21%">What it is</th><th class="c" style="width:13%">SPEC-105</th><th>Assessment</th></tr>
+    <tr><td class="lab"><b>Cytoplasmic azoreductase</b><br><small>FMN-dependent, NAD(P)H</small></td><td>A soluble flavoenzyme. The register's <code>1.7.1.6</code> and the FMN-dependent family</td><td class="c pos"><b>105d</b></td><td>Fits cleanly &mdash; intracellular, soluble, &ge;25% of total soluble protein. <b>But &sect;4.2: a futile sink, so it cannot be improved by growth coupling.</b> Also the route for which the dye must enter the cell, so <b>uptake may be rate-limiting before catalysis is</b> &mdash; and a sulphonated reactive dye is large and charged</td></tr>
+    <tr class="hard"><td class="lab"><b>EET conduit</b></td><td>A membrane-spanning multi-protein electron-transfer assembly reaching an extracellular acceptor</td><td class="c neg"><b>No member</b></td><td><b>Not secreted, not soluble, and not a single protein.</b> <code>105d</code>'s denominator &mdash; total soluble protein &mdash; is a fraction this assembly is not in. <b>Third instance of the <code>SPEC-105e</code> gap</b> raised at <code>Vol III-00</code> &sect;9.4 for P450s, and the first on a <code>PT-1</code> target. <b>Mechanistically the most attractive route and the one with no specification</b></td></tr>
+    <tr class="hard"><td class="lab"><b>Redox mediator</b></td><td>A small shuttle &mdash; quinone or flavin class &mdash; carrying electrons from the cell to the dye extracellularly</td><td class="c neg"><b>Not an enzyme</b></td><td><b>Accelerates the chemistry substantially and is a consumable.</b> It solves the uptake problem of row 1 by moving the reduction outside the cell, and it <b>partially substitutes for an EET conduit</b>. <b>Nothing in the register specifies mediator loss, recovery or replacement</b> &mdash; &sect;5.1</td></tr>
+    <tr class="total"><td colspan="4"><b>One register entry, three mechanisms, three different specification problems.</b> The entry is not wrong &mdash; all three are real routes to the same transformation &mdash; <b>but they are not interchangeable, and the dossier must pick</b>, because they have different specifications, different improvement methods and different consumables</td></tr>
+  </table>
+
+  <h3 class="sub">5.1 &mdash; Mediator recovery, shared with TGT-03 and specified in neither</h3>
+  <div class="note rose">
+    <b>The register's gating question for <code>TGT-03</code> is <i>&ldquo;mediator recovery, and survival in
+    M2-C&rdquo;</i>.</b> So the programme already knows mediator recovery is a gating problem &mdash; on the
+    oxidative target. <b>It is the same problem here, on the reductive one</b>, and neither dossier inherits a
+    specification for it.
+    <br><br>
+    A mediator is a soluble small molecule in a flowing reactor, so <b>its default behaviour is to leave</b>.
+    Unrecovered, it is a continuous consumable cost and a discharge of its own &mdash; a quinone-class mediator in
+    the effluent is a transformation product that <code>SPEC-135</code>'s mass balance must account for and
+    <code>SPEC-134</code>'s ecotoxicity battery will see.
+    <br><br>
+    <span class="hi">So an unrecovered mediator converts a catalytic process into a reagent process and adds a
+    contaminant &mdash; which is <code>Vol I-05</code> &sect;3.3's reagent-economics problem reappearing as a
+    consumable rather than as a catalyst.</span> <b>Raised as <code>SPEC-178</code>: a mediator loss rate, a
+    recovery or immobilisation requirement, and the mediator declared as an analyte in the
+    <code>SPEC-135</code> mass balance.</b> Owed jointly to this dossier and <code>03-03</code>.
+  </div>
+
+  <h3 class="sub">5.2 &mdash; Which route the dossier recommends</h3>
+  <ul class="spec">
+    <li><b>Primary: the EET route</b>, because it is the only one where the organism gains from the reaction, which
+    means the partitioning fraction of &sect;4.1 is favourable by construction and the programme's growth-coupled
+    selection platform applies in full. <b>Cost: no specification class exists for it, so it is blocked on
+    <code>SPEC-105e</code></b></li>
+    <li><b>Secondary: cytoplasmic azoreductase with a mediator</b>, which sidesteps the uptake limitation and
+    recovers some of the rate advantage without the conduit. <b>Cost: a consumable, and the
+    <code>SPEC-178</code> problem</b></li>
+    <li><b>Both run, because they fail differently</b> and because the screening readout is identical &mdash; a
+    droplet sort on absorbance does not care which mechanism decolourised the droplet. <b>That is an unusual
+    economy: one screen, two mechanisms</b></li>
+    <li><b>And the dossier declares its improvement method per route</b> per &sect;9.3 &mdash; growth coupling for
+    EET, screened directed evolution for the cytoplasmic route. <b>Not a preference. A mechanistic
+    constraint</b></li>
+  </ul>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <div class="shead"><span class="num">6</span><h2>Matrices</h2><span class="tag">D6 &middot; M2 Only, And The Register Should Say So</span></div>
+
+  <table>
+    <tr><th style="width:15%">Matrix</th><th class="c" style="width:15%">Applies?</th><th style="width:21%">Envelope</th><th>Basis</th></tr>
+    <tr class="ok"><td class="id"><b>M2</b><br><small>textile composite</small></td><td class="c pos"><b>Yes &mdash; the target matrix</b></td><td class="lab"><code>SPEC-106b</code>: pH 8&ndash;10.5, &le;1.5% NaCl, &le;200 mg/L surfactant</td><td>Carries the organic load that supplies the &sect;4 donor. <b>pH 8&ndash;10.5 is itself demanding for a flavoenzyme</b> and the alkaline end is where the envelope will bind</td></tr>
+    <tr class="hard"><td class="id"><b>M2-C</b><br><small>concentrated dyebath</small></td><td class="c neg"><b>No</b></td><td class="lab"><code>SPEC-106c</code> &mdash; <b>does not apply to this target</b></td><td><b><a href="01-03-reference-matrices.html"><code>Vol I-03</code></a> &sect;5.3 established it:</b> M2-C has no sizing residue, therefore <b>no co-substrate to drive reductive chemistry</b>, therefore it is an oxidative-only matrix mapping to <code>TGT-03</code> alone. <b>Recorded in that chapter's &sect;10.4 matrix&ndash;specification map and nowhere in Section E or in <code>SPEC-106c</code>'s own register row</b></td></tr>
+    <tr class="total"><td colspan="4"><b>A traceability point rather than a defect:</b> the exclusion is correctly derived and correctly recorded, in a map inside another chapter. <b>A reader of Section E or of the <code>SPEC-106</code> family would not find it</b>, and the next dossier to allocate <code>SPEC-106c</code> would have to re-derive it. <b>Carried into Section E as an annotation</b> rather than raised as a finding</td></tr>
+  </table>
+
+  <div class="note">
+    <b>And one consequence of the exclusion worth drawing out.</b> M2-C is the <i>concentrated</i> stream &mdash;
+    the segregated dyebath, where the dye is most concentrated and the treatment value per litre is highest.
+    <b>The reductive route cannot work there and the oxidative route can.</b> So within the dye sector the two
+    stages have <i>different</i> addressable streams: <span class="hi">the train addresses the composite effluent
+    M2, while <code>TGT-03</code> alone addresses the concentrated dyebath M2-C.</span> That strengthens
+    <code>TGT-03</code>'s independent position and it means <b><code>TGT-03</code> is not part of the
+    <code>TGT-02</code>/<code>TGT-04</code> linkage</b> despite sharing the sector &mdash; a distinction the
+    portfolio should hold onto when &sect;9.1's linked-target declaration is drafted.
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <div class="shead"><span class="num">7</span><h2>Candidates and Evidence</h2><span class="tag">D7 to D9 &middot; The Easiest Readout In The Portfolio</span></div>
+
+  <h3 class="sub">7.1 &mdash; Discovery</h3>
+  <ul class="spec">
+    <li><b>Route <code>RT-3</code>, and the route gate is open without new assay development</b> &mdash; the only
+    <code>RT-3</code> target of which that is true. Decolourisation is an absorbance change, visible, continuous
+    and directly compatible with droplet sorting (<code>Vol II-06</code> &sect;3.1)</li>
+    <li><b>Provenance, per the <code>SPEC-153</code> amendment raised at
+    <a href="03-01-tgt-hydrolases-bod-cod.html"><code>Vol III-01</code></a> &sect;9.4:</b> the selection stratum
+    for this target is <code>STR-6</code> dyehouse outfall channels and the <code>STR-7</code> legacy horizons
+    beneath them &mdash; <b>here the industrial strata <i>are</i> the right answer</b>, which is why the hard-coded
+    criterion looked correct until a different target tested it</li>
+    <li><b>Compartment <code>CP-5</code>, anoxic subsurface sediment</b>, which is where the chemistry is possible
+    and where the <code>G0-17</code> reserve released by <code>Vol III-00</code> &sect;10.1 was directed</li>
+    <li><b>And a specific caution on the readout.</b> A droplet that decolourised may have done so by reduction, by
+    sorption to the cell surface, or by abiotic reduction by sulphide &mdash; which <code>CP-5</code> material
+    carries. <b>The <code>SPEC-140</code> abiotic control set is not optional on this target</b>, and a killed-cell
+    droplet population must be sorted alongside the live one</li>
+  </ul>
+
+  <h3 class="sub">7.2 &mdash; Evidence plan</h3>
+  <table>
+    <tr><th style="width:17%">Instrument</th><th class="c" style="width:15%">Applicable?</th><th>Note</th></tr>
+    <tr class="ok"><td class="lab">Challenge transcriptomics</td><td class="c pos"><b>Strong &mdash; UE-3 reachable</b></td><td><b>The ideal case for <code>SPEC-157</code>'s design.</b> The dye is a discrete, dosable, non-native compound, so <code>MC-1</code> to <code>MC-5</code> is clean &mdash; and <b><code>MC-5</code>, killed material plus dye, is load-bearing because sulphide reduces azo bonds abiotically</b> just as it reduces chromate</td></tr>
+    <tr><td class="lab">Metaproteomics</td><td class="c amb">Confirmatory only</td><td>Per <code>Vol II-05</code> &sect;9.3. <b>And the EET conduit is membrane-associated, so it is in the fraction standard preparations lose</b> &mdash; a sample-preparation requirement, not a detection limit</td></tr>
+    <tr class="hard"><td class="lab"><b>SIP &mdash; carbon-13</b></td><td class="c amb"><b>Partly</b></td><td><code>Vol II-05</code> &sect;7.2 rates this target <b>partial</b>: cleavage products may be assimilated, but <b>the reduction itself is a co-metabolic electron-sink reaction with no carbon gain</b> &mdash; which &sect;4.2 now explains mechanistically. <b>So a null SIP result on the reductive step is the expected result and not evidence of absence</b></td></tr>
+    <tr class="total"><td><b>Train-level verification</b></td><td class="c neg"><b>Not available to this stage</b></td><td><code>SPEC-134</code> and <code>SPEC-135</code> are train-exit criteria. <b>This stage's own evidence ceiling is stoichiometric closure</b> &mdash; azo bonds cleaved against amines released &mdash; which is &sect;9.2's missing specification class</td></tr>
+  </table>
+
+  <h3 class="sub">7.3 &mdash; Attribution, and the rule that binds hardest here</h3>
+  <div class="note rose">
+    <b><code>CR-01</code> governs everything this dossier may say.</b> <i>A colour measurement supports a colour
+    claim and nothing else.</i> So this stage's reportable output is <b>decolourisation plus a stoichiometric
+    amine balance</b>, and the words degradation, destruction, mineralisation and treatment are unavailable to it
+    at any tier of evidence.
+    <br><br>
+    <b>And <code>CR-03</code> bites too.</b> Dyes sorb strongly to biomass and to cell surfaces, so a dissolved-phase
+    absorbance reading falls when dye is removed from solution <i>without any bond being broken</i>. <b>Total and
+    dissolved must both be reported, and in a droplet screen the sorption artefact is indistinguishable from
+    catalysis without a killed control</b> &mdash; which is &sect;7.1's last bullet, and it is the same artefact
+    <code>Vol I-05</code> &sect;4.3 listed as route <code>R3</code>.
+    <br><br>
+    <span class="hi">Three independent chapters wrote three rules &mdash; <code>CR-01</code>,
+    <code>CR-03</code>, <code>SPEC-140</code> &mdash; and all three land on this one target simultaneously. It is
+    the most heavily constrained reporting position in the portfolio, and that is appropriate: it is also the one
+    where a true measurement most easily supports a false claim.</span>
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <div class="shead"><span class="num">8</span><h2>Claims and Economics</h2><span class="tag">D10 to D11</span></div>
+
+  <table>
+    <tr><th style="width:21%">Claim type</th><th class="c" style="width:15%">Availability</th><th>Assessment</th></tr>
+    <tr><td class="lab">Composition &mdash; azoreductase</td><td class="c amb"><b>Moderate</b></td><td>FMN-dependent azoreductases are described but far less commercially worked than the hydrolases of <code>TGT-01</code>. <b>A novel high-activity variant from a dyehouse horizon is a credible composition position</b>, and the allele spectrum of <code>SPEC-148</code> is the natural source</td></tr>
+    <tr class="ok"><td class="lab"><b>Composition &mdash; EET conduit</b></td><td class="c pos"><b>Strong</b></td><td>A multi-protein assembly is a richer claim object than a single enzyme, and <b>conduits from a chronically dye-exposed community are the kind of unpredicted find <code>Vol II-05</code> &sect;3's <code>FA-4</code>/<code>UE-2</code> cell was written for</b></td></tr>
+    <tr class="ok"><td class="lab"><b>Process &mdash; the train</b></td><td class="c pos"><b>Strong, and jointly held</b></td><td><b>The sequential anaerobic&ndash;aerobic process with a verified ecotoxicity outcome is the claim that matters</b>, and it belongs to the pair rather than to either stage. <b>Which is a further argument for &sect;9.1's linked-target declaration</b>: the IP position is joint too</td></tr>
+    <tr class="total"><td>Mediator system</td><td class="c amb">Moderate</td><td>A recovered or immobilised mediator system is claimable and is <code>SPEC-178</code>'s subject. <b>Shared with <code>TGT-03</code>, so the claim should be drafted once for both</b></td></tr>
+  </table>
+
+  <h3 class="sub">8.1 &mdash; Economics</h3>
+  <ul class="spec">
+    <li><b>The donor is free in M2</b> (&sect;4) and the stage is anaerobic, so <b>there is no aeration cost on
+    this half of the train</b> &mdash; which is the reverse of the usual position and a genuine economic advantage
+    over oxidative-only treatment of the composite stream</li>
+    <li><b>The cost is the mediator, if one is used, and the reactor volume.</b> At the <code>SPEC-114</code>
+    parent rate the anoxic stage is small; the engineering cost sits in the redox handover of &sect;3.1 rather than
+    in either vessel</li>
+    <li><b>And the revenue is deferred to the train.</b> <code>SPEC-139</code>'s &#8377;/kL applies to the pair, and
+    <b>this dossier cannot produce a standalone cost case that means anything</b> &mdash; which is the economic
+    form of &sect;2's conclusion and the reason the combined 17% ceiling should be visible as one number</li>
+    <li><b>Against what?</b> The incumbent for the composite stream is coagulation plus activated sludge, which
+    decolourises partially and generates chemical sludge. <b>The comparison is favourable on sludge and
+    unfavourable on familiarity</b> &mdash; the same switching-risk problem <code>Vol III-01</code> &sect;2.3
+    identified, in a sector with thinner margins</li>
+  </ul>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+  <div class="shead"><span class="num">9</span><h2>Findings Raised By This Dossier</h2><span class="tag">Five &middot; One Against The Method's Applicability</span></div>
+
+  <p class="intro">
+    Raised and not carried. <b>&sect;9.3 is the sharper successor to
+    <a href="02-06-culturomics-strain-bank.html"><code>Vol II-06</code></a> &sect;9.1</b>: that chapter found the
+    programme's method stated as a slogan without an implementation, and this one finds a target where the method,
+    correctly implemented, would select against the activity it is meant to improve.
+  </p>
+
+  <h3 class="sub">9.1 &mdash; Finding 1 &middot; The buyer gate is joint, and the differentiator has a cost nobody recorded</h3>
+  <table>
+    <tr><th style="width:12%">Addition</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>Linked-target<br>declaration</b><br><small>amends <code>SPEC-172</code></small></td><td class="lab"><b>Where two targets are gated jointly, the gate table records the link.</b> The combined ceiling is stated as well as the parts; verification criteria are assigned to the pair; and <b>a kill decision on either stops both unless the survivor is independently re-gated</b>. <b>And where the programme's own standards foreclose a sale the market would accept, the dossier records the foregone position explicitly</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;1.1, &sect;2, &sect;3.2. <b>Colour is regulated, so a buyer for decolourisation genuinely exists &mdash; and <code>SPEC-134</code> and <code>CR-01</code>, both self-imposed, make this stage unsaleable alone.</b> <a href="03-00-target-portfolio.html"><code>Vol III-00</code></a> &sect;5.1 recorded an unqualified B1 pass and its table cannot express a conditional one. <span class="hi"><code>Vol I-04</code> &sect;8 documented that self-imposed verification converts &ldquo;nobody requires this&rdquo; into &ldquo;nobody else can prove this&rdquo;. On this target it converts &ldquo;we could sell this&rdquo; into &ldquo;we won't&rdquo; &mdash; the cost side of the same coin, recorded nowhere.</span> <b>The decision is right; the asymmetry in how it was documented is not</b>, and the same question recurs on every target where the easy claim and the honest claim diverge. <b>Also: 9% + 8% = 17% for one product, the largest effective allocation in the portfolio, appearing nowhere as one number</b></td></tr>
+  </table>
+
+  <h3 class="sub">9.2 &mdash; Finding 2 &middot; No specification class for an intermediate stage</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-177</b><br><small>NEW</small></td><td class="lab"><b>Intermediate-stage specification class for a stage within a mandated train.</b> Its criterion is <b>stoichiometric closure at the internal interface</b> &mdash; what was converted, what was released, quantified and handed on as a <i>characterised</i> feed &mdash; not improvement in any exit-quality measure. <b>Exit criteria <code>SPEC-134</code> and <code>SPEC-135</code> are assigned to the train and may not be assigned to a stage</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;1.2, &sect;7.2. <b>Every verification specification in the register is written for a reactor <i>exit</i></b>, and a two-stage train has an internal interface. <b>This target's output is by design worse than its input, so no exit-quality criterion can express its success</b> &mdash; and without a stage criterion the stage either inherits a criterion it must fail or has none at all. <b>The second stage cannot be designed against an uncharacterised feed</b>, which is why closure is the right criterion and why &sect;1.3 makes failing it a stop rather than a re-scope</td></tr>
+  </table>
+
+  <h3 class="sub">9.3 &mdash; Finding 3 &middot; Growth coupling selects against the cytoplasmic route</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-179</b><br><small>NEW</small></td><td class="lab"><b>Every dossier declares its improvement route per mechanism, and declares where growth coupling is inapplicable.</b> Growth-coupled selection requires the activity to confer a growth benefit; <b>where the target reaction is a futile sink, improvement proceeds by screened directed evolution instead</b>, and the departure from the programme's core method is recorded with its mechanistic reason</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;4.2. <b>Azo reduction by a cytoplasmic azoreductase consumes reduced cofactor and returns no energy, carbon or precursor &mdash; the cell gains nothing.</b> So a cell diverting cofactor to it grows <i>more slowly</i> than one that does not, and <code>Vol II-06</code> &sect;4's result applies: enrichment selects rate at high dilution and affinity at low dilution, <b>and neither selects for a futile reduction &mdash; both select against it</b>. <span class="hi">The EET route is the opposite case: there the dye is a terminal electron acceptor, the reduction is energy-yielding, and growth coupling works in full. The two routes in one register entry have opposite relationships to the programme's method.</span> <b><code>Vol II-06</code> &sect;9.1 found the method stated without an implementation; this is a target where it does not apply</b></td></tr>
+  </table>
+
+  <h3 class="sub">9.4 &mdash; Finding 4 &middot; <code>SPEC-105e</code>, third instance and first on a PT-1 target</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-105e</b><br><small>confirms <code>Vol III-00</code> &sect;9.4</small></td><td class="lab">The membrane-associated and partner-dependent expression class raised for P450s <b>also covers EET conduits</b>, and the family member must be written to accommodate a <b>multi-protein assembly</b> rather than a single enzyme plus partner</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;5. <b>An EET conduit is membrane-spanning, multi-protein and not in the soluble fraction</b>, so <code>SPEC-105d</code>'s &ldquo;percentage of total soluble protein&rdquo; is a denominator the assembly does not occupy. <b>Third instance of the gap &mdash; after TGT-08 and TGT-09 &mdash; and the first on a <code>PT-1</code> target</b>, which raises its priority: the earlier two are a <code>PT-2</code> line and a platform enabler, <b>and this one blocks the mechanistically preferred route on a fundable line</b>. Also requires the stoichiometry provision to generalise from &ldquo;enzyme plus reductase&rdquo; to a declared assembly composition</td></tr>
+  </table>
+
+  <h3 class="sub">9.5 &mdash; Finding 5 &middot; Mediator loss is unspecified on two targets</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-178</b><br><small>NEW</small></td><td class="lab"><b>Where a redox mediator is used: a declared loss rate, a recovery or immobilisation requirement, and the mediator declared as an analyte in the <code>SPEC-135</code> mass balance and the <code>SPEC-134</code> ecotoxicity battery</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;5.1. <b><code>TGT-03</code>'s own Section E gating question is mediator recovery, so the programme knows it is gating &mdash; and no specification exists for it on either target.</b> A mediator is a soluble small molecule in a flowing reactor, so <b>its default behaviour is to leave</b>: unrecovered it converts a catalytic process into a reagent process, which is <code>Vol I-05</code> &sect;3.3's problem as a consumable rather than as a catalyst, <b>and it adds a transformation product the mass balance must account for and the ecotoxicity battery will see</b></td></tr>
+  </table>
+
+  <h3 class="sub">9.6 &mdash; Summary, and two traceability items</h3>
+  <table>
+    <tr><th style="width:17%">Addition</th><th style="width:11%">Class</th><th style="width:30%">Closes</th><th>Owed to</th></tr>
+    <tr class="hard"><td class="id">Linked-target decl.</td><td class="c" style="color:var(--rose)">1 hard</td><td>Joint gating unexpressible; the foreclosed sale unrecorded; 17% invisible as one number</td><td>Section F; <b>amends <code>SPEC-172</code></b>; <a href="03-00-target-portfolio.html"><code>Vol III-00</code></a> &sect;5.1 gate table</td></tr>
+    <tr class="hard"><td class="id">SPEC-177</td><td class="c" style="color:var(--rose)">1 hard</td><td>No criterion can express the success of a stage whose output is worse than its input</td><td>Section F; <span class="pend-ref">Vol VIII-04</span> for the interface</td></tr>
+    <tr class="hard"><td class="id">SPEC-179</td><td class="c" style="color:var(--rose)">1 hard</td><td>Growth coupling assumed universal; it selects against a futile sink</td><td>Section F; binding on all dossiers; <span class="pend-ref">Vol IV</span></td></tr>
+    <tr class="hard"><td class="id">SPEC-105e</td><td class="c" style="color:var(--rose)">confirms</td><td>Third instance, first on a <code>PT-1</code> line, and must generalise to a multi-protein assembly</td><td>Section F &mdash; raises the priority of <code>Vol III-00</code> &sect;9.4</td></tr>
+    <tr class="hard"><td class="id">SPEC-178</td><td class="c" style="color:var(--rose)">1 hard</td><td>Mediator loss, recovery and fate unspecified on two targets</td><td>Section F; drafted jointly with <code>03-03</code></td></tr>
+    <tr><td class="id">M2-C exclusion</td><td class="c">Traceability</td><td>Correctly derived and recorded in <a href="01-03-reference-matrices.html"><code>Vol I-03</code></a> &sect;10.4 only &mdash; <b>invisible from Section E or the <code>SPEC-106</code> family</b></td><td><b>Section E</b> annotation; <code>SPEC-106c</code> register row</td></tr>
+    <tr class="total"><td class="id">M2 donor fraction</td><td class="c">Annotation</td><td><b>Fermentable donor in M2 comes from sizing residue, which is a mill process variable, not a matrix constant</b> &mdash; a starch-sized mill supplies a good donor and a synthetically-sized one much less</td><td><a href="01-03-reference-matrices.html"><code>Vol I-03</code></a> M2 formulation &mdash; declared departure with a stated range</td></tr>
+  </table>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <div class="shead"><span class="num">10</span><h2>Handover</h2><span class="tag">What 03-04 Inherits, And One Pattern Worth Naming</span></div>
+
+  <h3 class="sub">10.1 &mdash; What <code>03-04</code> inherits</h3>
+  <ul class="spec">
+    <li><b>A characterised feed, or nothing.</b> <code>SPEC-177</code>'s stoichiometric closure is this stage's
+    deliverable <i>to</i> <code>TGT-04</code>, and <code>Vol III-01</code> &sect;1.3's pre-committed consequence
+    makes failing it a stop. <b><code>TGT-04</code>'s oxidative stage cannot be designed against an unknown amine
+    inventory</b> &mdash; which is the real reason closure, not colour, is this dossier's criterion</li>
+    <li><b>The joint gate, the joint kill-gate, the joint verification and the joint process claim</b>, with the
+    linked-target declaration of &sect;9.1 owed before either dossier is certified</li>
+    <li><b>The redox handover as the shared engineering problem</b>, owed to
+    <span class="pend-ref">Vol VIII-04</span> and belonging to neither dossier alone</li>
+    <li><b>And a boundary to draw.</b> <code>Vol III-01</code> &sect;10.2 already owes
+    <code>03-04</code> a boundary against <code>TGT-01</code>'s re-scoped residual-COD duty, because recalcitrant
+    aromatics are where both land. <b><code>03-04</code> now owes two boundaries &mdash; upstream to
+    <code>TGT-02</code>'s amine inventory and sideways to <code>TGT-01</code>'s polishing duty &mdash; and it is
+    the right dossier to draw both, being second to each</b></li>
+  </ul>
+
+  <h3 class="sub">10.2 &mdash; The pattern this dossier names</h3>
+  <div class="note gold big">
+    <b>Two dossiers in, a pattern has appeared that is not about either target.</b>
+    <br><br>
+    <b><code>03-01</code> found that its target was pointed at the duty where a cheap incumbent is excellent, and
+    re-scoped it.</b> <b><code>03-02</code> finds that its target cannot be sold at all without its partner, and
+    that the programme's own standard is what forecloses it.</b> In both cases the <i>chemistry</i> was never in
+    doubt and the <i>commercial framing</i> was wrong &mdash; and in both cases the register had already recorded
+    the problem as an annotation and had not acted on it.
+    <br><br>
+    <span class="hi">Section E's &ldquo;gating question&rdquo; column is doing more work than its name suggests.
+    &ldquo;Cheap incumbents compete here&rdquo; and &ldquo;are the aromatic amines fully mineralised
+    downstream?&rdquo; are not open questions to be answered by research. They are <b>statements that the target
+    as scoped does not work</b>, written by whoever drafted the register, and both dossiers so far have found that
+    the correct response is to re-scope rather than to investigate.</span>
+    <br><br>
+    <b>Which suggests a reading rule for the remaining ten dossiers:</b> treat each gating question as a prior
+    finding rather than as a research question, and ask first whether the target's <i>framing</i> is what fails.
+    <b>Two for two is not a pattern. It is enough to make it the first question each dossier asks</b>, and it is
+    recorded as a drafting instruction for <code>03-03</code> onward rather than as a register finding.
+  </div>
+
+  <div class="note rose">
+    <b>Sixty-three defects have now been found in this register.</b> This dossier's distinguishing feature is
+    &sect;9.3: <b>the first finding that a programme-level method does not apply to a target</b>, for a reason in
+    the chemistry rather than in the specification. <code>Vol II-06</code> &sect;9.1 found &ldquo;select on growth,
+    operate on flux&rdquo; stated as a slogan with no implementation; this dossier finds that on one route of one
+    target, <b>the correctly implemented method would select against the activity it is meant to improve</b>
+    &mdash; and that the <i>other</i> route of the same target is the one where it works best in the whole
+    portfolio. <span class="hi">A method that is right for a programme is not therefore right for every target in
+    it, and nothing in the register asked the question per target.</span>
+  </div>
+</section>
+
+<div class="sources">
+  <b>SOURCES &amp; BASIS FOR THIS DOSSIER</b> &mdash; <b>This is a target dossier, not a report of results. No
+  enzyme has been expressed, no dye decolourised, no amine quantified and no train operated.</b> Its inputs are
+  this document's own chapters: the target definition, enzyme families and EC assignment, format, phase and
+  science-risk ratings, compliance-driver rating and gating question are quoted as published in
+  <a href="index.html">index.html</a> Section E and
+  <a href="00-01-executive-summary.html"><span class="mono">Vol 0-01</span></a> &sect;5 at Rev 1.1; the tier, gate
+  assessment and 9% ceiling are
+  <a href="03-00-target-portfolio.html"><span class="mono">Vol III-00</span></a> &sect;5.1 and &sect;6.1; the M2-C
+  co-substrate exclusion is <a href="01-03-reference-matrices.html"><span class="mono">Vol I-03</span></a>
+  &sect;5.3 and its &sect;10.4 matrix map; <span class="mono">CR-01</span> and <span class="mono">CR-03</span> are
+  <a href="01-05-incumbent-failure-analysis.html"><span class="mono">Vol I-05</span></a> &sect;9.2; the
+  enrichment-selection result is <a href="02-06-culturomics-strain-bank.html"><span class="mono">Vol II-06</span></a>
+  &sect;4. <b>Section E's EC assignment carries no verification tier and is subject to the
+  <span class="mono">EV-01</span> series; this dossier takes no position on it.</b>
+  <br><br>
+  <b>The electron-balance arithmetic in Section 4 is exact given its inputs and reproducible by the reader.</b>
+  Four electrons per azo bond and two per reduced nicotinamide cofactor are stoichiometric; twenty-four electrons
+  per mole of a hexose donor is the full-oxidation figure. <b>The inputs are illustrative planning values</b>: a
+  nominal disazo molar mass of 800, a dye concentration of 200 mg/L, and M2's organic load taken as several hundred
+  mg/L COD from <span class="mono">Vol I-03</span>. <b>The conclusion &mdash; that the stoichiometric donor demand
+  is a small percentage of the load already present &mdash; holds across any plausible setting of those inputs,
+  which is why it is stated as a ratio.</b> &sect;4.1's two corrections are the author's own and are the operative
+  part: <b>the partitioning fraction, not the stoichiometry, is the variable</b>, and no value is asserted for it.
+  The mechanistic arguments of &sect;4.2 &mdash; that cytoplasmic azo reduction is a futile electron sink while
+  extracellular transfer to a dye is energy-yielding respiration &mdash; are the author's working knowledge of
+  microbial physiology, <b>stated by mechanism rather than by citation</b>, and they are the basis of Finding 3.
+  The toxicity relationship between azo dyes and their aromatic amine cleavage products is stated at class level,
+  <b>and no specific amine, dye or toxicity value is named anywhere</b>. <b>No reagent, mediator compound, host
+  strain, supplier or commercial product is named.</b>
+  <br><br>
+  <b>BASIS OF ESTIMATES</b> &mdash; All concentrations, demands, ratios, ceilings and route recommendations in this
+  dossier are <b>forward-looking planning values prepared by the promoter</b>. They are not measurements,
+  commitments, quotations or approvals, and <b>no value may be used in a design freeze, a procurement
+  specification, a licence discussion or any external claim</b>. <b>The access gate reads <i>open</i> rather than
+  <i>passed</i></b> pending <span class="mono">RV-12</span> and <span class="mono">RV-14</span>.
+  <b>Nothing in this dossier may be used to support a decolourisation or colour-removal claim described as
+  treatment, degradation, destruction or mineralisation</b>, under <span class="mono">CR-01</span>.
+  <span class="mono">SPEC-177</span>, <span class="mono">SPEC-178</span>, <span class="mono">SPEC-179</span>, the
+  linked-target declaration, the <span class="mono">SPEC-105e</span> extension and the two traceability
+  annotations are <b>proposals owed into the next amendment window and are not yet binding</b>; they become
+  binding only on adoption into <a href="index.html">index.html</a> Sections E and F,
+  <a href="01-03-reference-matrices.html"><span class="mono">Vol I-03</span></a> and
+  <span class="mono">Vol III-00</span> &sect;5.1 through change control. <b>This target may not be certified
+  against <span class="mono">SPEC-134</span> or <span class="mono">SPEC-135</span> at all</b>, those being
+  train-exit criteria, and the stage criterion <span class="mono">SPEC-177</span> does not yet exist.
+</div>
+
+<div class="authorblock">
+  <div class="a-l">
+    <div class="a-k">Author</div>
+    <div class="a-n">Mainaksh NP Singh</div>
+    <div class="a-d">M.Tech &mdash; National University of Singapore</div>
+    <a class="a-e" href="mailto:mainaksh@u.nus.edu">mainaksh@u.nus.edu</a>
+  </div>
+  <div class="a-r">
+    <div class="a-k">Document</div>
+    <div class="a-d">BGH-DPR-03-02 &middot; Rev 1.0 &middot; 10 December 2026</div>
+    <div class="a-d">Volume III, Dossier 02 &mdash; TGT-02 &middot; Azoreductases</div>
+    <div class="a-d">Project BHAGIRATH &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Kannauj, Uttar Pradesh</div>
+    <div class="a-d">PT-1 &middot; 9% &middot; Conditional Gate &middot; 5 Findings &middot; Linked To TGT-04</div>
+  </div>
+</div>
+
+<div class="foot">
+  <span>Project Bhagirath &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Volume III &middot; Dossier 02 &middot; TGT-02 Azoreductases</span>
+  <span class="r">Confidential &mdash; Not For Circulation</span>
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BHAGIRATH DPR 01-01 — Ganga Pollution Load Characterisation</title>
+<style>
+:root{
+  --bg:#050d08; --panel:#0a1811; --panel2:#0d1f15; --panel3:#081510;
+  --line:#1b3a28; --line2:#24503590;
+  --green:#6ee7a0; --green-dim:#3f9c68; --mint:#a9e9c2;
+  --gold:#d8b96a; --amber:#e0a44f; --cyan:#6fd4d0; --violet:#a894e0; --rose:#e08a8a;
+  --text:#c2d4c8; --muted:#7c9687; --faint:#55705f;
+  --mono:"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Helvetica Neue",Arial,"Segoe UI",sans-serif;font-size:13px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.sheet{max-width:1240px;margin:0 auto;padding:0 34px 70px}
+h1,h2,h3,h4,h5{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+a{color:var(--green);text-decoration:none;border-bottom:1px solid var(--line)}
+a:hover{border-bottom-color:var(--green)}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding:13px 0;margin-bottom:14px;font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--green-dim)}
+.topbar .dot{color:var(--green)} .topbar .r{color:var(--faint);text-align:right}
+.backnav{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:28px;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase}
+.backnav a{border:1px solid var(--line);background:var(--panel);border-radius:2px;padding:6px 10px;color:var(--muted)}
+.backnav a:hover{color:var(--green);border-color:var(--green-dim)}
+.backnav a.home{color:var(--gold);border-color:#3d3217}
+
+.crumb{font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.crumb i{color:var(--faint);font-style:normal;padding:0 10px}
+.chapno{font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:.14em;margin-bottom:10px}
+h1.word{font-size:54px;line-height:1.02;letter-spacing:-.02em;color:var(--green);margin-bottom:10px}
+.doctitle{font-family:Georgia,serif;font-size:21px;color:var(--mint);margin:0 0 18px;line-height:1.35}
+.lede{font-size:15px;line-height:1.72;max-width:930px;margin-bottom:26px}
+.lede b{color:var(--mint);font-weight:600}
+.lede em{color:var(--gold);font-style:normal;font-weight:600}
+.lede code{font-family:var(--mono);font-size:12px;color:var(--cyan)}
+
+.strip{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);background:var(--panel);border-radius:3px;overflow:hidden;margin-bottom:30px}
+.strip div{padding:14px 15px;border-right:1px solid var(--line)}
+.strip div:last-child{border-right:0}
+.strip .k{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+.strip .v{font-size:13px;color:var(--mint);font-weight:600}
+.strip .v.g{color:var(--green)} .strip .v.gold{color:var(--gold)} .strip .v.cy{color:var(--cyan)} .strip .v.ro{color:var(--rose)}
+
+.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:30px}
+.nav a{display:block;border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:9px 11px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.nav a:hover{color:var(--green);background:var(--panel2);border-color:var(--green-dim)}
+.nav a span{display:block;font-family:var(--mono);font-size:8px;color:var(--faint);margin-bottom:3px}
+
+section{margin-bottom:44px;scroll-margin-top:16px}
+.shead{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:18px}
+.num{font-family:var(--mono);font-size:9px;color:var(--green);border:1px solid var(--line);border-radius:2px;padding:4px 7px;letter-spacing:.08em;white-space:nowrap}
+.shead h2{font-size:26px;color:var(--mint);letter-spacing:-.01em;flex:1}
+.tag{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.intro{max-width:1020px;margin-bottom:18px}
+.intro b{color:var(--mint);font-weight:600}
+.intro code{font-family:var(--mono);font-size:11px;color:var(--cyan)}
+h3.sub{font-size:16px;color:var(--mint);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line2)}
+
+.cards{display:grid;gap:12px}
+.m4{grid-template-columns:repeat(4,1fr)} .m3{grid-template-columns:repeat(3,1fr)} .m2{grid-template-columns:repeat(2,1fr)}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:15px 16px}
+.chip{display:inline-block;font-size:7.5px;letter-spacing:.17em;text-transform:uppercase;border:1px solid var(--line);border-radius:2px;padding:3px 7px;margin-bottom:10px;color:var(--green);background:#0e2418}
+.chip.gold{color:var(--gold);border-color:#3d3217;background:#1c1609}
+.chip.cyan{color:var(--cyan);border-color:#17403e;background:#08201f}
+.chip.violet{color:var(--violet);border-color:#2e2545;background:#140f22}
+.chip.rose{color:var(--rose);border-color:#412424;background:#1e1010}
+.card h4{font-size:14.5px;color:var(--mint);margin-bottom:8px}
+.card p{font-size:11.2px;color:var(--muted);line-height:1.62}
+.card p+p{margin-top:8px}
+.card b{color:var(--text);font-weight:600}
+.card .hi{color:var(--green)}
+.card code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+
+.spec{list-style:none;margin-top:9px}
+.spec li{font-size:10.5px;color:var(--muted);line-height:1.55;padding:4px 0 4px 13px;border-top:1px solid var(--line2);position:relative}
+.spec li:first-child{border-top:0}
+.spec li:before{content:"\25B8";position:absolute;left:0;color:var(--green-dim);font-size:8px;top:5px}
+.spec li b{color:var(--text);font-weight:600}
+.spec li code{font-family:var(--mono);font-size:9.5px;color:var(--cyan)}
+
+table{width:100%;border-collapse:collapse;border:1px solid var(--line);background:var(--panel);border-radius:3px}
+th{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);text-align:left;padding:10px 12px;background:var(--panel2);border-bottom:1px solid var(--line);font-weight:400}
+td{padding:8px 12px;border-bottom:1px solid var(--line2);font-size:11.2px;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-family:var(--mono);font-size:10.6px;color:var(--mint)}
+th.n{text-align:right}
+td.c{text-align:center;font-family:var(--mono);font-size:10.4px;color:var(--cyan)}
+th.c{text-align:center}
+td.lab{color:var(--text)}
+td small{display:block;color:var(--faint);font-size:9.8px;margin-top:3px;line-height:1.45}
+tr.total td{background:var(--panel2);color:var(--gold);font-weight:600;border-top:1px solid var(--line)}
+tr.total td.n{color:var(--gold)}
+tr.sub td{background:var(--panel3);color:var(--mint);font-size:10.3px;letter-spacing:.06em;text-transform:uppercase}
+tr.sub td.n,tr.sub td.c{color:var(--mint)}
+tr.hard td{background:#140d0d}
+tr.ok td{background:#0c1d14}
+.pos{color:var(--green)} .neg{color:var(--rose)} .amb{color:var(--amber)}
+.mono{font-family:var(--mono);font-size:10.2px;color:var(--cyan)}
+.id{font-family:var(--mono);font-size:10px;color:var(--gold);white-space:nowrap}
+.conf{font-family:var(--mono);font-size:8.6px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.conf.a{color:var(--green)} .conf.b{color:var(--cyan)} .conf.c{color:var(--amber)} .conf.d{color:var(--rose)}
+
+.note{border-left:2px solid var(--green-dim);background:#07140d;padding:11px 15px;margin-top:15px;font-size:10.5px;color:var(--muted);line-height:1.65}
+.note b{color:var(--mint);font-weight:600}
+.note code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+.note.warn{border-left-color:var(--amber)} .note.warn b{color:var(--amber)}
+.note.gold{border-left-color:var(--gold)} .note.gold b{color:var(--gold)}
+.note.rose{border-left-color:var(--rose)} .note.rose b{color:var(--rose)}
+
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}
+.two-eq{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+
+.eq{font-family:var(--mono);font-size:11px;color:var(--cyan);background:var(--panel3);border:1px solid var(--line);border-radius:3px;padding:11px 13px;margin:11px 0;overflow-x:auto;line-height:1.85;white-space:pre}
+.eq i{color:var(--mint);font-style:normal}
+.eq span.cm{color:var(--faint)}
+.eq b{color:var(--gold);font-weight:400}
+.eq u{color:var(--rose);text-decoration:none}
+
+.reach{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}
+.reach .rbox{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:12px 11px}
+.reach .rbox .rn{font-family:var(--mono);font-size:8.5px;color:var(--green);letter-spacing:.1em;margin-bottom:7px}
+.reach .rbox h5{font-size:12.5px;color:var(--mint);margin-bottom:6px}
+.reach .rbox p{font-size:9.8px;color:var(--muted);line-height:1.5}
+.reach .rbox .out{font-family:var(--mono);font-size:8.5px;color:var(--gold);margin-top:7px;border-top:1px solid var(--line2);padding-top:6px}
+.reach .rbox.here{border-color:var(--gold);border-left:2px solid var(--gold)}
+
+.sources{font-size:9px;color:var(--faint);line-height:1.75;border-top:1px solid var(--line);padding-top:16px;margin-top:40px}
+.sources b{color:var(--muted);font-weight:600}
+.authorblock{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;
+  border:1px solid var(--line);border-left:2px solid var(--gold);background:var(--panel);
+  border-radius:3px;padding:18px 22px;margin-top:26px}
+.authorblock .a-k{font-size:7.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.authorblock .a-n{font-family:Georgia,serif;font-size:19px;color:var(--mint);margin-bottom:5px}
+.authorblock .a-d{font-size:11px;color:var(--muted);line-height:1.6}
+.authorblock .a-e{display:inline-block;margin-top:7px;font-size:11px;color:var(--green)}
+.authorblock .a-r{text-align:right}
+@media (max-width:1000px){.authorblock .a-r{text-align:left}}
+.foot{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:20px;padding-top:14px;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.foot .r{color:var(--gold)}
+
+@media (max-width:1100px){
+  .strip,.m4,.m3,.m2,.two,.two-eq,.nav,.reach{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr!important}
+  h1.word{font-size:36px}
+  .sheet{padding:0 18px 50px}
+  table{font-size:10px}
+}
+@media print{body{background:#fff} section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<div class="topbar">
+  <span><span class="dot">&#9679;</span> &nbsp;Detailed Project Report &middot; Volume I &middot; Chapter 01</span>
+  <span class="r">BGH-DPR-01-01 &middot; Rev 1.0 &middot; Confidential</span>
+</div>
+
+<div class="backnav">
+  <a class="home" href="index.html">&larr; Master Index</a>
+  <a href="00-03-glossary-nomenclature.html">&larr; 00-03 Glossary</a>
+  <a href="01-02-point-source-inventory.html">01-02 Point Sources &rarr;</a>
+  <a href="01-03-reference-matrices.html">01-03 Reference Matrices</a>
+  <a href="02-01-sampling-design.html">02-01 Sampling Design</a>
+  <a href="03-00-target-portfolio.html">03-00 Target Portfolio</a>
+</div>
+
+<div class="crumb">BHAGIRATH <i>/</i> &#2349;&#2327;&#2368;&#2352;&#2341; <i>/</i> Volume I &mdash; Problem Definition, Baseline &amp; Regulatory Envelope</div>
+<div class="chapno">CHAPTER 01-01</div>
+<h1 class="word">Ganga Pollution Load<br>Characterisation</h1>
+<div class="doctitle">The river as it actually is &mdash; hydrology, load inventory, contaminant classes, sediment partitioning &mdash; and the arithmetic that forces every intervention to the point source</div>
+
+<p class="lede">
+This chapter establishes what the river contains, in what quantity, from what sources, and with what seasonal
+variation. It exists for three reasons and <b>not</b> for a fourth: it sets the <b>scientific baseline</b> against
+which any downstream claim is measured; it defines the <b>sediment environment</b> from which the programme's
+catalysts are recovered; and it supplies the <b>dilution arithmetic</b> that determines where treatment can be
+economically performed.
+<em>It does not supply the design concentrations for any reactor. Those come from drains and outfalls, in
+<code>Vol I-02</code>, because the main stem is where pollution ends up, not where it is treatable.</em>
+</p>
+
+<div class="strip">
+  <div><div class="k">Reach of Interest</div><div class="v">Narora &rarr; Allahabad</div></div>
+  <div><div class="k">Campus Reach</div><div class="v gold">Kannauj &middot; RK-02</div></div>
+  <div><div class="k">Contaminant Classes</div><div class="v cy">9 &middot; mapped to 12 targets</div></div>
+  <div><div class="k">Seasonal Flow Ratio</div><div class="v ro">&gt;10:1 typical</div></div>
+  <div><div class="k">In-River Dosing</div><div class="v ro">~43 t/d &middot; infeasible</div></div>
+  <div><div class="k">Data Confidence</div><div class="v">Mostly C &middot; P0 verifies</div></div>
+</div>
+
+<div class="nav">
+  <a href="#s1"><span>1</span>Purpose &amp; Epistemics</a>
+  <a href="#s2"><span>2</span>Reach Definition</a>
+  <a href="#s3"><span>3</span>Hydrology</a>
+  <a href="#s4"><span>4</span>Dilution Arithmetic</a>
+  <a href="#s5"><span>5</span>Load Inventory</a>
+  <a href="#s6"><span>6</span>Contaminant Classes</a>
+  <a href="#s7"><span>7</span>The Kannauj Reach</a>
+  <a href="#s8"><span>8</span>Sediment</a>
+  <a href="#s9"><span>9</span>Data Gaps</a>
+  <a href="#s10"><span>10</span>Consequences</a>
+</div>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <div class="shead"><span class="num">1</span><h2>Purpose and Epistemic Status</h2><span class="tag">What This Chapter Is And Is Not Evidence For</span></div>
+
+  <p class="intro">
+    Every quantitative statement in this chapter carries a <b>confidence class</b>. This is unusual in a project
+    report and it is deliberate: a document whose commercial argument rests on auditability cannot present
+    literature-derived ranges and site-measured values in the same typeface.
+  </p>
+
+  <div class="two">
+    <div>
+      <table>
+        <tr><th class="c" style="width:9%">Class</th><th style="width:25%">Means</th><th>Use permitted in this DPR</th></tr>
+        <tr class="ok"><td class="c"><span class="conf a">A</span></td><td class="lab">Measured by the programme, under its own QA, in authentic matrix</td><td>May support a specification, a gate criterion or an external claim</td></tr>
+        <tr><td class="c"><span class="conf b">B</span></td><td class="lab">Measured by a named accredited third party, method stated</td><td>May support a specification or gate criterion; cited to source</td></tr>
+        <tr><td class="c"><span class="conf c">C</span></td><td class="lab">Published or official-source value, method and sampling not independently verifiable by us</td><td><b>Context and scoping only.</b> May not support a specification, a gate criterion or an external performance claim</td></tr>
+        <tr class="hard"><td class="c"><span class="conf d">D</span></td><td class="lab">Indicative range assembled from heterogeneous literature</td><td><b>Planning and reactor pre-sizing only.</b> Must be replaced by class A or B data before any design freeze. Carries an explicit Phase-0 measurement obligation</td></tr>
+      </table>
+
+      <div class="note rose">
+        <b>Almost everything in this chapter is class C or D, and that is the honest position at Rev 1.0.</b>
+        The programme has not yet sampled anything. Published Ganga water-quality data is extensive but
+        heterogeneous in method, sampling depth, filtration practice, preservation and season; metal values in
+        particular are frequently reported without stating whether they are dissolved, total or acid-extractable,
+        which can change a number by an order of magnitude and makes cross-study pooling unsound.
+        <br><br>
+        <b>The consequence for the reader:</b> use this chapter to understand the shape of the problem and to check
+        that the programme is aimed at the right chemistry. Do <b>not</b> use any number here to size a reactor, set
+        a specification, or value the opportunity. <span class="hi">Section 9 lists exactly what Phase 0 must
+        measure to convert this chapter from class C/D to class A, and that measurement programme is
+        <code>G0-07</code>.</span>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:12px">
+        <span class="chip gold">The Three Uses</span>
+        <h4>Why characterise the river at all, given that we treat drains</h4>
+        <p><b>1 &middot; Baseline and reference.</b> Any claim that a reactor improved a receiving water requires a pre-intervention baseline at defined stations. A baseline established after deployment is not a baseline. Kannauj's position also provides the paired reference reach described in Section 7 &mdash; with the important qualification set out there.</p>
+        <p><b>2 &middot; The discovery substrate.</b> The catalysts are recovered from river sediment and water under genuine pollution stress. <b>Sediment chemistry is therefore not context &mdash; it is the selective environment that produced the enzymes the programme intends to engineer</b>, and the organisms are reported to be most abundant where load is highest. Characterising it is part of the discovery method, not background colour.</p>
+        <p><b>3 &middot; The dilution argument.</b> Section 4 contains the single calculation that determines the entire deployment architecture. It is short, it is robust to wide error in its inputs, and it rules out in-river intervention by four orders of magnitude.</p>
+      </div>
+      <div class="note warn">
+        <b>What this chapter deliberately does not do.</b> It does not estimate the total pollution load of the Ganga
+        and present a fraction of it as the addressable market. That calculation is available, it is flattering, and
+        it is misleading &mdash; because the addressable unit is <b>a drain with a measured flow, a consenting
+        operator and an access agreement</b>, not a tonne of basin-wide BOD. The market is built up from point
+        sources in <code>Vol I-02</code> and from named licensees in <code>Vol X-08</code>.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <div class="shead"><span class="num">2</span><h2>Reach Definition</h2><span class="tag">Five Reaches &middot; Narora To Allahabad</span></div>
+
+  <p class="intro">
+    The programme's operational geography is the <b>middle Ganga in Uttar Pradesh</b>, from the Narora barrage to the
+    Yamuna confluence at Allahabad. This is where main-stem flow is most reduced by upstream abstraction, where the
+    heaviest industrial clusters discharge, and where the campus sits. Reaches are defined by confluence and
+    abstraction nodes rather than by administrative boundary, because <b>hydrology determines dilution and
+    administration does not</b>.
+  </p>
+
+  <div class="reach">
+    <div class="rbox">
+      <div class="rn">RK-01</div>
+      <h5>Narora &rarr; Kali confluence</h5>
+      <p>Below the Narora barrage, where a substantial share of lean-season main-stem flow is diverted into the Lower Ganga Canal system. Predominantly agricultural catchment; the reach in which main-stem discharge is at its most reduced.</p>
+      <div class="out">Upstream reference candidate</div>
+    </div>
+    <div class="rbox here">
+      <div class="rn">RK-02 &middot; CAMPUS</div>
+      <h5>Kali &amp; Ramganga confluences &rarr; Kannauj</h5>
+      <p>Receives the Kali Nadi (East) and the Ramganga, both carrying urban and industrial load from their own catchments. <b>The campus reach &mdash; and not a pristine one.</b> See Section 7.</p>
+      <div class="out">Campus &middot; sampling base</div>
+    </div>
+    <div class="rbox">
+      <div class="rn">RK-03</div>
+      <h5>Kannauj &rarr; Kanpur upstream</h5>
+      <p>Transitional reach. Moderate urban load, limited heavy industry. Provides the paired comparison against RK-04 for load-attribution work.</p>
+      <div class="out">Paired comparison reach</div>
+    </div>
+    <div class="rbox">
+      <div class="rn">RK-04</div>
+      <h5>Kanpur city &amp; Jajmau</h5>
+      <p>The most heavily loaded reach in the programme's geography: large municipal discharge plus the tannery cluster. The primary deployment target and the first licensee environment.</p>
+      <div class="out">Primary deployment target</div>
+    </div>
+    <div class="rbox">
+      <div class="rn">RK-05</div>
+      <h5>Kanpur &rarr; Allahabad</h5>
+      <p>Recovery reach, with further urban inputs and the Yamuna confluence at its downstream limit. Where any downstream effect of intervention would have to be demonstrated.</p>
+      <div class="out">Effect-demonstration reach</div>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>Why the reach scheme matters methodologically.</b> Load attribution requires paired stations across a single
+    input, with flow gauged at both. A station list organised by district cannot do this, because a district boundary
+    is not a mass-balance boundary. Each reach in the scheme above is bounded by nodes at which flow is either gauged
+    or gaugeable, so that <b>the difference between the reach inlet and outlet load can be attributed to inputs within
+    the reach</b> rather than inferred. The station list, transect design and gauging arrangements are specified in
+    <code>Vol II-01</code>; the drain-level inventory within each reach is <code>Vol I-02</code>.
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <div class="shead"><span class="num">3</span><h2>Hydrological Regime</h2><span class="tag">Why Season Dominates Everything</span></div>
+
+  <p class="intro">
+    The middle Ganga is a <b>monsoon-dominated river with heavy upstream abstraction</b>. The combination produces an
+    annual flow range that is extreme by the standards of any river on which treatment infrastructure is designed, and
+    it is the single most consequential physical fact in this chapter.
+  </p>
+
+  <div class="two">
+    <div>
+      <table>
+        <tr><th style="width:30%">Characteristic</th><th style="width:20%">Indicative</th><th class="c" style="width:8%">Conf.</th><th>Consequence for the programme</th></tr>
+        <tr><td class="lab">Share of annual flow in the monsoon and immediate post-monsoon period</td><td class="n">~75&ndash;85%</td><td class="c"><span class="conf c">C</span></td><td>The river is effectively two different rivers. Any annual-average water-quality statistic conceals both of them</td></tr>
+        <tr><td class="lab">Monsoon-to-lean main-stem discharge ratio, middle Ganga</td><td class="n">&gt;10:1</td><td class="c"><span class="conf c">C</span></td><td><b>Dilution capacity collapses in the lean season, exactly when concentrations peak</b></td></tr>
+        <tr><td class="lab">Upstream abstraction</td><td class="n">major</td><td class="c"><span class="conf c">C</span></td><td>Barrage diversion into the Upper and Lower Ganga Canal systems removes a large share of lean-season main-stem flow for irrigation. <b>The lean-season river in this reach is substantially an engineered flow, not a natural one</b></td></tr>
+        <tr><td class="lab">Lean-season period</td><td class="n">~Nov&ndash;Jun</td><td class="c"><span class="conf c">C</span></td><td>Eight months of the year are the low-dilution condition. The design condition is the lean season, not the mean</td></tr>
+        <tr><td class="lab">Water temperature range</td><td class="n">~12&ndash;32 &deg;C</td><td class="c"><span class="conf d">D</span></td><td><b>Directly sets the enzyme operating envelope.</b> A catalyst optimised at 37 &deg;C is operating 25 &deg;C above the winter condition, where rates fall by roughly an order of magnitude</td></tr>
+        <tr><td class="lab">Turbidity and suspended solids, monsoon</td><td class="n">very high</td><td class="c"><span class="conf d">D</span></td><td>Fouling, light attenuation, and sorptive loss of catalyst and substrate onto particulates. A monsoon reactor is a different unit operation from a lean-season one</td></tr>
+        <tr class="total"><td>Design implication</td><td class="n">&mdash;</td><td class="c">&mdash;</td><td>Reactors are sized and specified for the <b>lean-season condition</b> and verified for monsoon survivability, not the reverse</td></tr>
+      </table>
+
+      <div class="note warn">
+        <b>The temperature point is underrated and is a genuine engineering constraint.</b> Most published enzyme
+        kinetics for the target families is measured at 25&ndash;37 &deg;C because that is where assay kits and
+        incubators live. A drain-side reactor in this reach operates between roughly 12 &deg;C in January and
+        32 &deg;C in May. Applying a typical temperature coefficient, <b>a rate measured at 30 &deg;C may fall two-
+        to three-fold by 15 &deg;C</b> &mdash; which means a catalyst that exactly meets <code>SPEC-114</code> in a
+        May trial can fail it in January without anything being wrong with it.
+        <br><br>
+        <b>Programme consequence:</b> <code>SPEC-106</code> requires activity retention across the ambient envelope,
+        and <code>Vol VI-03</code> mandates that the tolerance envelope be mapped as a surface over pH and
+        temperature rather than reported at a single optimum. <span class="hi">Cold-active variants are an explicit
+        engineering objective, not an afterthought.</span>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:12px">
+        <span class="chip cyan">Self-Purification</span>
+        <h4>The classical model, and why it argues for source interception</h4>
+        <div class="eq">
+<span class="cm">Oxygen-sag (Streeter&ndash;Phelps form):</span>
+
+d<i>D</i>/d<i>t</i> = <i>k</i><sub>d</sub><i>L</i> &minus; <i>k</i><sub>2</sub><i>D</i>
+
+  <i>D</i>  oxygen deficit        [mg/L]
+  <i>L</i>  carbonaceous BOD remaining  [mg/L]
+  <i>k</i><sub>d</sub> deoxygenation rate   [d&#8315;&sup1;]
+  <i>k</i><sub>2</sub> reaeration rate      [d&#8315;&sup1;]
+
+<span class="cm">Assimilative capacity scales with k&#8322; and with
+flow. In the lean season both are low:</span>
+
+<b>low Q</b>  &rarr;  less dilution of L
+<b>low depth, low velocity</b> &rarr; k&#8322; not compensating
+<b>high T</b>  &rarr;  k<sub>d</sub> up, O&#8322; solubility down
+
+<u>&rarr; assimilative capacity approaches zero
+   precisely when load is highest</u>
+        </div>
+        <p style="margin-top:9px">This is textbook sanitary engineering and it is included for one reason: it is the formal statement of why <b>a river in this condition cannot be treated by adding anything to it</b>. The capacity to process load is a property of flow and reaeration, both of which are low when it matters. <span class="hi">The only available lever is to reduce <i>L</i> before it enters &mdash; which is interception, conveyance, conventional treatment, and the polishing layer this programme supplies.</span></p>
+      </div>
+      <div class="note">
+        <b>Stated plainly, and it bears repeating from <code>Vol 0-01</code>:</b> nothing in this programme substitutes
+        for sewage interception and treatment capacity. The dominant determinant of water quality in this reach is how
+        much untreated sewage reaches the channel. Biocatalysis addresses what conventional treatment does poorly
+        &mdash; colour, specific toxicants, micropollutants, metals speciation &mdash; and does so <b>inside the
+        collection system</b>. A DPR that implied otherwise would be contradicted by the equation above.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <div class="shead"><span class="num">4</span><h2>The Dilution Arithmetic</h2><span class="tag">The Calculation That Decides The Architecture</span></div>
+
+  <p class="intro">
+    One calculation determines where this programme can operate. It is arithmetically trivial, robust to large errors
+    in its inputs, and it eliminates in-river dosing as a serious option by roughly four orders of magnitude. It is
+    placed early and prominently because <b>a reader who accepts it needs no further persuasion about the
+    point-source architecture</b>, and a reader who rejects it should stop reading.
+  </p>
+
+  <div class="two-eq">
+    <div>
+      <div class="eq">
+<span class="cm">Catalyst mass required to achieve a working
+concentration C in a flowing stream of discharge Q:</span>
+
+<i>m</i> = <i>Q</i> &times; <i>C</i>          <span class="cm">per unit time</span>
+
+<span class="cm">CASE 1 &mdash; main stem, modest lean-season flow</span>
+
+<i>Q</i> = 500 m&sup3;/s = 4.32 &times; 10&#8311; m&sup3;/d
+<i>C</i> = 1 mg/L = 1 g/m&sup3;
+
+<i>m</i> = 4.32 &times; 10&#8311; g/d = <u>43.2 tonnes per day</u>
+
+   at &#8377;2,000/kg  &rarr;  <u>&#8377;8.6 crore per day</u>
+   annualised       &rarr;  <u>&gt;&#8377;3,100 crore per year</u>
+
+<span class="cm">&mdash; and the catalyst is unrecoverable, works once,
+   and is swept downstream within hours.</span>
+
+<span class="cm">CASE 2 &mdash; a single 10 MLD drain, contained reactor</span>
+
+<i>Q</i> = 10 MLD = 1.0 &times; 10&#8308; m&sup3;/d
+<i>C</i> = 1 mg/L, with catalyst <b>retained</b>
+
+<i>m</i> = 1.0 &times; 10&#8308; g/d = <u>10 kg/day</u>  (single-pass)
+   with &ge;80 reuse cycles (<b>SPEC-104</b>)
+                        &rarr; <u>~0.125 kg/day effective</u>
+
+<b>ratio, Case 1 : Case 2  &asymp;  4,300 : 1</b>
+<b>with reuse               &asymp;  345,000 : 1</b>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:12px">
+        <span class="chip rose">What The Number Means</span>
+        <h4>Three independent reasons in-river dosing fails</h4>
+        <p><b>1 &middot; Mass.</b> Forty-three tonnes of enzyme per day exceeds the output of a substantial industrial fermentation plant, to treat one reach of one river for one day, with no recovery. The programme's entire 2,000 L demonstration train would supply this for a fraction of a day.</p>
+        <p><b>2 &middot; Residence time.</b> Even if the mass were free, the catalyst is advected downstream. Contact time between catalyst and substrate is set by river velocity, not by design, and is typically hours against the many hours of residence a reactor provides. <b>A reaction that needs six hours cannot be given six hours in a moving river.</b></p>
+        <p><b>3 &middot; Irrecoverability.</b> <code>SPEC-104</code> requires &ge;80 reuse cycles because reuse is what converts the enzyme from a consumable into capital equipment. An open-water dose is inherently single-pass, which removes the one economic lever the programme has.</p>
+        <p><span class="hi">Dilution is not a difficulty to be engineered around. It is a thermodynamic and economic boundary, and the programme is designed on the correct side of it.</span></p>
+      </div>
+      <div class="note gold">
+        <b>Why the calculation is robust.</b> Change the flow assumption by a factor of five, the working
+        concentration by a factor of ten, and the catalyst price by a factor of three in the favourable direction
+        simultaneously, and in-river dosing is still roughly <b>two orders of magnitude</b> away from viability.
+        No plausible combination of improvements in titre, cost or activity closes a 4,300-fold gap.
+        <b>This is the rare case where an order-of-magnitude argument is stronger than a precise one</b>, which is
+        why it survives in a chapter whose other numbers are class C and D.
+      </div>
+      <div class="note warn">
+        <b>The honest corollary, which cuts against the programme's own marketing temptation.</b> The same arithmetic
+        that rules out in-river dosing also means <b>the programme's direct effect on main-stem water quality is
+        bounded by the fraction of total load that passes through reactors it treats</b>. Eight field reactors on
+        drains do not clean a river. They demonstrate a technology, generate the dataset, and prove the unit
+        economics that licensees then replicate at scale. <span class="hi">The river-scale benefit, if it ever comes,
+        comes from licensees &mdash; and from sewerage.</span> Any BHAGIRATH communication implying otherwise breaches
+        <code>Vol 0-03</code> &sect;6.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <div class="shead"><span class="num">5</span><h2>Load Inventory Framework</h2><span class="tag">Source Classes &middot; Structure, Not Totals</span></div>
+
+  <p class="intro">
+    Load is the product of flow and concentration, and both must be measured at the same place at the same time for
+    the product to mean anything. This section sets out the <b>source-class framework</b> the programme uses and the
+    arithmetic by which load is attributed. Reach- and drain-level totals are populated in <code>Vol I-02</code> from
+    Phase-0 measurement, not asserted here.
+  </p>
+
+  <div class="eq">
+<i>L</i> = <i>Q</i> &times; <i>C</i> &times; <i>f</i>        <span class="cm">L load [kg/d] &middot; Q flow [MLD] &middot; C concentration [mg/L] &middot; f = 1 for these units</span>
+
+<span class="cm">Worked: a 10 MLD drain at 180 mg/L BOD &rarr; L = 10 &times; 180 = 1,800 kg BOD/d</span>
+
+<span class="cm">Reach attribution, mass balance across reach boundaries:</span>
+
+<i>L</i><sub>inputs</sub> = <i>L</i><sub>out</sub> &minus; <i>L</i><sub>in</sub> + <i>L</i><sub>decay</sub> + <i>L</i><sub>settled</sub> &minus; <i>L</i><sub>resuspended</sub>
+
+<u>The last three terms are why a two-station difference is not an input inventory.</u>
+<span class="cm">They are estimated, not measured, and the uncertainty they carry is the reason
+drain-by-drain gauging (Vol I-02) is the design basis rather than reach differencing.</span>
+  </div>
+
+  <table style="margin-top:14px">
+    <tr><th style="width:17%">Source class</th><th style="width:24%">Character</th><th class="c" style="width:9%">Treatable here?</th><th style="width:16%">Maps to</th><th>Programme relevance</th></tr>
+    <tr class="ok"><td class="lab"><b>Municipal sewage, collected</b></td><td>High flow, moderate strength, high faecal load, diurnal pattern. Reaches a drain or an interceptor</td><td class="c pos">Yes</td><td class="mono">TGT-01, TGT-10</td><td><b>The dominant load by volume and the dominant BOD source.</b> Treatable because it is collected and therefore has a measurable, bounded point of discharge</td></tr>
+    <tr><td class="lab">Municipal sewage, uncollected</td><td>Dispersed, unconveyed, enters by overland flow and open defecation</td><td class="c neg">No</td><td class="mono">&mdash;</td><td><b>Not addressable by any reactor technology.</b> Addressed only by sewerage. Named here so that the programme's bound is explicit</td></tr>
+    <tr class="ok"><td class="lab"><b>Tannery &mdash; Jajmau cluster</b></td><td>High chromium, high TDS and chloride, sulphide, high COD, variable pH</td><td class="c pos">Yes</td><td class="mono">TGT-05, TGT-01</td><td>Discharges to a common effluent treatment plant: <b>a single bounded interface serving many units</b>, which is the ideal commercial unit for licensing</td></tr>
+    <tr class="ok"><td class="lab"><b>Textile &amp; dyeing</b></td><td>Intense colour, high COD-to-BOD ratio, salt, surfactant, alkaline, shock-loaded by batch dyeing</td><td class="c pos">Yes</td><td class="mono">TGT-02, 03, 04</td><td>Colour is the visible, regulated and commercially saleable endpoint. Batch operation means <b>shock load is the normal condition, not an exception</b></td></tr>
+    <tr class="ok"><td class="lab"><b>Pulp, paper, distillery, sugar</b></td><td>Very high organic strength, strongly seasonal for sugar and distillery</td><td class="c pos">Yes</td><td class="mono">TGT-01</td><td>Among the largest industrial organic loads in the basin. Seasonal campaign operation suits a licensed, portable treatment stage</td></tr>
+    <tr><td class="lab">Pharmaceutical manufacture &amp; hospital effluent</td><td>Low volume, high specific concern: active residues, resistance selection pressure</td><td class="c pos">Yes</td><td class="mono">TGT-08</td><td><b>Highest strategic value per litre in the portfolio</b>, and the only line whose central claim is about resistance genes rather than concentration</td></tr>
+    <tr><td class="lab">Electroplating, metal finishing, brass</td><td>Metals, cyanide, acid. Often small-scale and dispersed</td><td class="c amb">Partly</td><td class="mono">TGT-05</td><td>Chemistry is addressable; the commercial difficulty is unit size &mdash; many small dischargers rather than one cluster interface</td></tr>
+    <tr><td class="lab">Agricultural runoff</td><td>Diffuse, event-driven, carries nutrients and pesticide residues</td><td class="c neg">No</td><td class="mono">TGT-06, 07</td><td><b>Diffuse load is not treatable at a point source.</b> The agrochemical enzyme lines are commercially independent of river deployment and are sold into industrial and remediation applications instead</td></tr>
+    <tr class="total"><td>Solid waste &amp; in-channel dumping</td><td>Macro and micro plastics, ash, construction debris</td><td class="c neg">No</td><td class="mono">TGT-11</td><td>The polyester line operates on <b>collected</b> waste in a contained reactor, explicitly not in-channel &mdash; <code>Vol III-11</code></td></tr>
+  </table>
+
+  <div class="note gold">
+    <b>The structural observation that shapes the whole commercial model.</b> Read the &ldquo;treatable here&rdquo;
+    column: the addressable load is exactly the load that is <b>already collected into a bounded conveyance</b>
+    &mdash; a drain, a sewer, a CETP inlet, a factory outfall. That is not a coincidence, it is the definition of a
+    point source. Two consequences follow and both are commercially favourable.
+    <b>(1)</b> The programme's customers are entities that already own collection infrastructure and already have a
+    compliance obligation &mdash; municipalities, CETP operators, industrial units. <b>They are findable, countable
+    and already spending money.</b>
+    <b>(2)</b> Every rupee spent on sewerage in the basin <i>expands</i> the programme's addressable market, by
+    converting uncollected load into collected load. <span class="hi">The programme is complementary to conventional
+    infrastructure, not competitive with it &mdash; which is also why it should never be sold as an alternative to
+    it.</span>
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <div class="shead"><span class="num">6</span><h2>Contaminant Classes</h2><span class="tag">Nine Classes &middot; Indicative Ranges &middot; Target Mapping</span></div>
+
+  <p class="intro">
+    <b>Every range in this table is class C or D and is for scoping only.</b> They are given to show the orders of
+    magnitude the programme's chemistry must operate across &mdash; which span roughly nine orders, from mg/L organic
+    load to ng/L pharmaceutical residues &mdash; and to anchor the reference matrix compositions in
+    <code>Vol I-03</code>. They are not design values.
+  </p>
+
+  <table>
+    <tr><th style="width:15%">Class</th><th style="width:19%">Key analytes</th><th style="width:14%">Main stem, indicative</th><th style="width:16%">Point source, indicative</th><th class="c" style="width:7%">Conf.</th><th>Target &amp; analytical note</th></tr>
+
+    <tr><td class="lab"><b>Organic load</b></td><td>BOD&#8325;, COD, TOC</td><td class="n">BOD ~2&ndash;20 mg/L</td><td class="n">BOD 50&ndash;400 mg/L<br>COD 150&ndash;2,000 mg/L</td><td class="c"><span class="conf d">D</span></td><td><code>TGT-01</code>. COD:BOD ratio is the useful discriminator &mdash; a high ratio indicates recalcitrant or inhibitory organics rather than more of the same</td></tr>
+
+    <tr><td class="lab"><b>Oxygen status</b></td><td>DO, temperature</td><td class="n">DO ~3&ndash;9 mg/L</td><td class="n">often ~0</td><td class="c"><span class="conf c">C</span></td><td>Not a target but the governing variable for every aerobic reactor stage and for aeration cost, which dominates OPEX</td></tr>
+
+    <tr><td class="lab"><b>Solids</b></td><td>TSS, turbidity</td><td class="n">highly variable,<br>monsoon-dominated</td><td class="n">TSS 100&ndash;1,000 mg/L</td><td class="c"><span class="conf d">D</span></td><td>Fouling, abrasion and sorptive loss. Determines pre-treatment requirement ahead of any immobilised bed</td></tr>
+
+    <tr class="ok"><td class="lab"><b>Colour</b></td><td>Pt&ndash;Co or ADMI, spectral scan</td><td class="n">locally visible<br>below dye outfalls</td><td class="n">500&ndash;3,000 Pt&ndash;Co</td><td class="c"><span class="conf d">D</span></td><td><code>TGT-02/03/04</code>. <b>Measured as a spectrum, not a single number</b> &mdash; a shift in hue from partial reduction can lower a colour index while producing a worse stream</td></tr>
+
+    <tr class="ok"><td class="lab"><b>Chromium</b></td><td>Cr(VI), Cr(III), total Cr</td><td class="n">low, but sediment-<br>enriched (Section 8)</td><td class="n">raw tannery:<br>total Cr 10&ndash;250 mg/L</td><td class="c"><span class="conf d">D</span></td><td><code>TGT-05</code>. <b>Speciation is mandatory.</b> A total-chromium figure cannot distinguish the carcinogenic mobile species from the immobilised one and is therefore useless for this programme &mdash; hence HPLC-ICP-MS in <code>SPEC-133</code></td></tr>
+
+    <tr><td class="lab"><b>Other metals</b></td><td>Ni, Zn, Cu, Pb, Cd, Hg, As</td><td class="n">mostly low in<br>dissolved phase</td><td class="n">source-specific,<br>wide range</td><td class="c"><span class="conf d">D</span></td><td>Matters chiefly as <b>enzyme inhibitors</b> rather than as targets. Inhibition constants against the dominant metals are a required field in every dossier &mdash; <code>Vol VI-02</code></td></tr>
+
+    <tr><td class="lab"><b>Nutrients</b></td><td>NH&#8324;&#8314;-N, NO&#8323;&#8315;-N, total P</td><td class="n">elevated below<br>urban inputs</td><td class="n">NH&#8324;-N 20&ndash;80 mg/L</td><td class="c"><span class="conf d">D</span></td><td><code>TGT-10</code>. Also the nitrogen-limitation lever used to suppress growth while sustaining catabolism &mdash; the <i>q</i>-at-low-<i>Y</i><sub>x/s</sub> operating strategy</td></tr>
+
+    <tr><td class="lab"><b>Micropollutants</b></td><td>Pharmaceuticals, PPCPs, pesticides, ARGs</td><td class="n">ng/L to low &micro;g/L</td><td class="n">&micro;g/L to mg/L at<br>manufacturing outfalls</td><td class="c"><span class="conf d">D</span></td><td><code>TGT-06/07/08</code>. <b>Requires triple-quadrupole quantitation at ng/L and high-resolution non-target screening for products</b> &mdash; which is why both instruments are in the Phase-0 order</td></tr>
+
+    <tr class="total"><td>Microbiological</td><td>Faecal indicators, pathogens</td><td class="n">routinely the<br>parameter in<br>greatest exceedance</td><td class="n">very high</td><td class="c"><span class="conf c">C</span></td><td><b>Explicitly not a programme target.</b> Disinfection is a solved problem with established technology. Named so that no reader infers a claim the programme does not make</td></tr>
+  </table>
+
+  <div class="note rose">
+    <b>Two analytical commitments follow from this table and are specification-level, not preference.</b>
+    <br><br>
+    <b>Speciation over totals.</b> For chromium the distinction between Cr(VI) and Cr(III) <i>is</i> the entire
+    result: the programme's claim is conversion of a mobile carcinogen into a less mobile species followed by
+    immobilisation and recovery. A total-chromium measurement is compatible with having achieved nothing.
+    <b>Any chromium result in this DPR without speciation is void.</b>
+    <br><br>
+    <b>Spectra over indices for colour.</b> Reductive azo cleavage changes the absorbance spectrum in ways that can
+    reduce a single-wavelength or colour-index reading while generating aromatic amines of greater toxicity. The
+    full spectral scan plus the ecotoxicity gate at <code>SPEC-134</code> are what prevent this from being reported
+    as success. <span class="hi">The incumbent industry's reliance on percent-colour-removal as its headline metric
+    is precisely the measurement weakness this programme is positioned against.</span>
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <div class="shead"><span class="num">7</span><h2>The Kannauj Reach</h2><span class="tag">An Honest Correction To The Siting Argument</span></div>
+
+  <div class="two">
+    <div>
+      <div class="note warn" style="margin-top:0">
+        <b>Correction to Rev 0.9.</b> The earlier proposal described the campus position as
+        &ldquo;upstream of Kanpur, providing a genuine low-load reference baseline against the heavily loaded stretch
+        below.&rdquo; <b>That statement is half right and the half that is wrong matters scientifically.</b>
+        <br><br>
+        Kannauj is upstream of Kanpur &mdash; so the comparison against the Jajmau and Kanpur municipal load is real,
+        and reach RK-03 against RK-04 is a legitimate paired design. But Kannauj is <b>downstream of the Kali Nadi
+        (East) and Ramganga confluences</b>, both of which drain catchments carrying substantial urban and industrial
+        load from their own basins. <span class="hi">The campus reach is therefore not a low-load reference reach.
+        It is a moderately loaded reach with a different load signature from Kanpur's.</span>
+        <br><br>
+        <b>Rev 1.0 position:</b> the true low-load reference for this programme is <b>reach RK-01, above the Kali
+        confluence</b>, and the sampling design in <code>Vol II-01</code> must include stations there. Describing
+        Kannauj itself as a clean baseline would have produced a flawed experimental design and, eventually, a
+        contradicted claim.
+      </div>
+
+      <div class="note gold">
+        <b>And the siting argument survives the correction &mdash; in fact it improves.</b> A campus on a reach that
+        receives two polluted tributaries and sits above a major industrial cluster has, within a short radius:
+        a <b>low-load reference reach</b> upstream (RK-01), a <b>tributary-mixing reach</b> with industrial signature
+        at the campus itself (RK-02), a <b>transitional reach</b> (RK-03), the <b>most heavily loaded reach</b> in the
+        middle Ganga 84 km away (RK-04), and a <b>recovery reach</b> below it (RK-05).
+        <br><br>
+        <b>That is a complete load gradient inside a two-hour drive</b> &mdash; which is a better scientific asset
+        than a pristine site would have been, because the programme's premise is that the organisms it wants are
+        most abundant where load is highest. A clean-water institute would have to travel to its own subject matter.
+      </div>
+    </div>
+    <div>
+      <table>
+        <tr><th colspan="2">Campus reach &mdash; RK-02, characterisation obligations</th></tr>
+        <tr><td class="lab">Position</td><td>Middle Ganga, downstream of Kali Nadi (East) and Ramganga confluences, upstream of Kanpur</td></tr>
+        <tr><td class="lab">Load character</td><td>Mixed urban and industrial from tributary catchments; <b>distinct signature from Kanpur's tannery-plus-municipal profile</b></td></tr>
+        <tr><td class="lab">Reference value</td><td>Not a low-load reference. <b>Serves as the tributary-mixing station</b></td></tr>
+        <tr><td class="lab">True reference reach</td><td class="mono">RK-01, above Kali confluence</td></tr>
+        <tr><td class="lab">Sampling implication</td><td>Stations required on the Ganga above and below <b>each</b> tributary confluence, plus stations on the Kali and Ramganga themselves, to attribute load rather than observe it</td></tr>
+        <tr><td class="lab">Local industrial target</td><td>The district's fragrance and essential-oil sector &mdash; distillation and solvent-extraction effluent, a captive first deployment target not dependent on municipal consent</td></tr>
+        <tr><td class="lab">Field-reactor access</td><td>Local drains and attar-unit outfalls within the campus catchment, enabling reactor trials without a 84 km logistics chain</td></tr>
+        <tr class="total"><td>Phase-0 obligation</td><td>Characterise RK-01 to RK-05 across four seasons before any siting or reference claim is published. <code>G0-07</code>, <code>G1-08</code></td></tr>
+      </table>
+
+      <div class="note">
+        <b>Why this correction is in the DPR rather than quietly fixed.</b> The revision history in
+        <a href="index.html">index.html</a> records that Rev 1.0 inverted the document from a persuasive one with a
+        technical spine to a technical one from which the commercial case is derived. <b>This is what that inversion
+        looks like in practice:</b> a siting claim that read well has been narrowed to what the hydrology supports,
+        the experimental design has changed as a result, and the change is recorded where a reviewer will find it.
+        A reviewer who discovers the Ramganga confluence independently and finds it unacknowledged would reasonably
+        discount everything else in the document.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <div class="shead"><span class="num">8</span><h2>Sediment</h2><span class="tag">Sink, Secondary Source, And The Discovery Substrate</span></div>
+
+  <p class="intro">
+    Sediment is where this programme's raw material lives. It is also where a large share of the metal and
+    hydrophobic organic load accumulates, which is the same fact seen from two directions: <b>the sediment is
+    enriched in the contaminants, and therefore enriched in the organisms that have evolved to tolerate and
+    metabolise them.</b>
+  </p>
+
+  <div class="two-eq">
+    <div>
+      <div class="eq">
+<span class="cm">Solid&ndash;water partitioning:</span>
+
+<i>K</i><sub>d</sub> = <i>C</i><sub>s</sub> / <i>C</i><sub>w</sub>      <span class="cm">[L/kg]</span>
+
+  <i>C</i><sub>s</sub>  concentration on sediment  [mg/kg]
+  <i>C</i><sub>w</sub>  dissolved concentration    [mg/L]
+
+<span class="cm">For many metals and hydrophobic organics in
+river systems K<sub>d</sub> is 10&sup2;&ndash;10&#8309; L/kg, so:</span>
+
+<u>sediment concentrations run 2&ndash;5 orders of
+magnitude above the water column</u>
+
+<span class="cm">Consequences, both of which matter here:</span>
+
+<b>1.</b> A water-column measurement understates
+   total reach inventory, sometimes greatly.
+
+<b>2.</b> Sediment is a <b>secondary source</b>: a
+   monsoon resuspension event can release
+   decades of accumulated load in days.
+
+<span class="cm">And for discovery:</span>
+
+<b>3.</b> The selective pressure that produced the
+   target enzymes has acted at sediment
+   concentrations, not water concentrations.
+      </div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:12px">
+        <span class="chip violet">Discovery Consequence</span>
+        <h4>Why sampling is sediment-first</h4>
+        <p>If the organisms of interest have been selected under sediment-phase concentrations two to five orders of magnitude above the dissolved phase, then <b>sediment is the correct place to look for catalysts that tolerate industrial concentrations</b> &mdash; which is exactly the property <code>SPEC-106</code> demands and the property laboratory strains conspicuously lack.</p>
+        <p>This is consistent with the foundational survey the programme builds on, which classified bioremediation-capable bacteria and fungi from <b>sediment</b> at multiple Ganga and Yamuna stations, and reported several named species as <b>more dominant in the highly polluted stretch than the less polluted one</b>. The same work recovered cytochrome P450 and short-chain dehydrogenase/reductase sequences directly from sediment metagenomes &mdash; the oxidative and reductive scaffolds the programme needs, already present and already sequenced.</p>
+        <p><span class="hi">Phase 0 is therefore not a search for whether the scaffolds exist. It is a search for the best variants of enzymes already known to be there.</span> Full treatment in <code>Vol II</code> and <code>Vol III-09</code>.</p>
+      </div>
+      <div class="note warn">
+        <b>The sampling difficulty this creates, stated because it is a real cost.</b> Sediment from this river is
+        humic-rich, clay-bearing and metal-loaded &mdash; which is close to a worst case for nucleic-acid extraction.
+        Humic substances co-purify with DNA and inhibit polymerases and ligases; clay binds DNA; metals interfere
+        with enzymatic library preparation. <b>Standard soil kits will not reliably give high-molecular-weight DNA
+        from this matrix</b>, and long-read assembly needs exactly that.
+        <br><br>
+        <code>Vol II-02</code> therefore specifies extraction as a developed method with its own acceptance criteria
+        rather than a purchased protocol, and the Phase-0 plan allows for method development on real sediment before
+        the main campaigns. <span class="hi">Underestimating this step is a common way for metagenomics programmes to
+        lose a season.</span>
+      </div>
+    </div>
+  </div>
+
+  <table style="margin-top:14px">
+    <tr><th style="width:24%">Sediment parameter</th><th style="width:16%">Why measured</th><th class="c" style="width:8%">Conf.</th><th>Role in the programme</th></tr>
+    <tr><td class="lab">Total and speciated metals, with extraction scheme stated</td><td>Selective pressure; inhibitor inventory</td><td class="c"><span class="conf d">D</span></td><td>Sequential extraction distinguishes bioavailable from residual fractions. <b>A total-digest metal number tells you about the rock, not about what the organisms experienced</b></td></tr>
+    <tr><td class="lab">Organic carbon content and quality</td><td>Partitioning; energy availability</td><td class="c"><span class="conf d">D</span></td><td>Governs <i>K</i><sub>d</sub> for hydrophobic organics and the baseline heterotrophic activity against which SIP labelling is detected</td></tr>
+    <tr><td class="lab">Grain size distribution</td><td>Surface area; sorption capacity</td><td class="c"><span class="conf d">D</span></td><td>Controls both contaminant inventory and extraction difficulty. Fines carry the load and the clay problem</td></tr>
+    <tr><td class="lab">Redox profile with depth</td><td>Defines the niche</td><td class="c"><span class="conf d">D</span></td><td><b>Directly relevant to target routing:</b> the anaerobic zone is where reductive azo and chromate chemistry occurs naturally, and therefore where those organisms are</td></tr>
+    <tr><td class="lab">Hydrophobic organics and micropollutant residues</td><td>Historical load record</td><td class="c"><span class="conf d">D</span></td><td>Sediment integrates over years, so it records exposures the water column no longer shows &mdash; including legacy pesticides relevant to <code>TGT-07</code></td></tr>
+    <tr class="total"><td>Community composition and function</td><td>The discovery substrate itself</td><td class="c"><span class="conf d">D</span></td><td>Long-read metagenomics, Hi-C host linkage, metatranscriptomics, metaproteomics and DNA-SIP &mdash; the full Stage 01 programme, <code>Vol II</code></td></tr>
+  </table>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+  <div class="shead"><span class="num">9</span><h2>Data Gaps</h2><span class="tag">What Phase 0 Must Measure</span></div>
+
+  <p class="intro">
+    This is the operative section of the chapter. Everything above is class C or D; the table below converts each gap
+    into a Phase-0 measurement obligation with the chapter that owns it. <b>A DPR that lists its own data gaps is
+    more useful than one that conceals them behind confident ranges</b>, and this list is the specification for the
+    characterisation programme under <code>G0-07</code>.
+  </p>
+
+  <table>
+    <tr><th style="width:7%">Gap</th><th style="width:24%">What is not known</th><th class="c" style="width:7%">Priority</th><th style="width:18%">How Phase 0 closes it</th><th>Why it matters</th></tr>
+
+    <tr class="hard"><td class="id">DG-01</td><td class="lab"><b>Gauged flow at each reach boundary, by season</b></td><td class="c" style="color:var(--rose)">Critical</td><td>Own gauging plus official records at defined stations; four seasons</td><td><b>Without paired flow, no concentration measurement becomes a load.</b> Every load figure in <code>Vol I-02</code> depends on this, and so does every reactor sizing</td></tr>
+
+    <tr class="hard"><td class="id">DG-02</td><td class="lab"><b>Drain-by-drain flow and composition in the target reaches</b></td><td class="c" style="color:var(--rose)">Critical</td><td>Direct gauging and composite sampling at each candidate drain</td><td><b>This is the design basis</b>, and it does not exist at the resolution required. Reactor sizing, HRT and the ₹/kL model all resolve against it &mdash; <code>Vol I-02</code></td></tr>
+
+    <tr class="hard"><td class="id">DG-03</td><td class="lab"><b>Diurnal and event variability at candidate reactor sites</b></td><td class="c" style="color:var(--rose)">Critical</td><td>Continuous or high-frequency monitoring over ≥14-day windows per site</td><td>A reactor is sized on peaks and shock loads, not means. <b>Spot samples cannot reveal the condition the reactor must survive</b>, and TRL 6 is defined by performance under exactly that variation</td></tr>
+
+    <tr><td class="id">DG-04</td><td class="lab">Chromium speciation in water and sediment, with extraction scheme</td><td class="c amb">High</td><td>HPLC-ICP-MS on own samples; sequential extraction on sediment</td><td>Published totals cannot support the <code>TGT-05</code> design or the <code>SPEC-133</code> mass balance</td></tr>
+
+    <tr><td class="id">DG-05</td><td class="lab">Micropollutant and resistance-gene baseline at reactor sites</td><td class="c amb">High</td><td>Triple-quadrupole quantitation and digital PCR on paired inlet/outlet</td><td>The <code>SPEC-136</code> claim is a <b>change</b> across the reactor, which is unmeasurable without a pre-deployment baseline</td></tr>
+
+    <tr><td class="id">DG-06</td><td class="lab">Full-spectrum colour and transformation-product inventory on dye streams</td><td class="c amb">High</td><td>Spectral scanning plus high-resolution non-target screening</td><td>Prevents the single-wavelength artefact described in Section 6, and populates the <code>SPEC-135</code> mass-accounting requirement</td></tr>
+
+    <tr><td class="id">DG-07</td><td class="lab">Sediment extraction performance on this specific matrix</td><td class="c amb">High</td><td>Method development on real sediment before the main campaigns</td><td>Humic, clay and metal interference. <b>A failed extraction protocol costs a sampling season that cannot be recovered</b> &mdash; the absolute-zero-float risk in <code>Vol 0-02</code> &sect;7</td></tr>
+
+    <tr><td class="id">DG-08</td><td class="lab">Ambient temperature and dissolved-oxygen regime at reactor sites</td><td class="c">Medium</td><td>Continuous logging through a full annual cycle</td><td>Sets the enzyme operating envelope in <code>SPEC-106</code> and the aeration-energy term in the ₹/kL model</td></tr>
+
+    <tr><td class="id">DG-09</td><td class="lab">Inhibitor inventory &mdash; which matrix components actually inhibit the target enzymes</td><td class="c">Medium</td><td>Systematic inhibition screening against authentic matrix fractions</td><td><b>Possibly the most undervalued gap on this list.</b> Programmes usually discover their inhibitors by failing, and <i>K</i><sub>i</sub> against the real matrix is a required dossier field precisely to prevent that</td></tr>
+
+    <tr class="total"><td class="id">DG-10</td><td>Upstream reference-reach characterisation (RK-01)</td><td class="c">Medium</td><td>Station establishment above the Kali confluence, four seasons</td><td>Follows from the Section 7 correction. <b>Without it the programme has no low-load comparison at all</b></td></tr>
+  </table>
+
+  <div class="note rose">
+    <b>The gap that would quietly damage the programme most is DG-09.</b> The other nine are gaps in knowledge about
+    the river. DG-09 is a gap in knowledge about <b>our own catalysts in the river</b>, and it is the mechanism of
+    falsifier <code>F1</code> &mdash; the matrix wall &mdash; in <code>Vol 0-02</code> &sect;9. A variant that gains
+    tenfold in buffer and loses it in authentic effluent has almost always met a specific inhibitor: a surfactant
+    that denatures it, a chloride concentration that shifts its pH optimum, a sulphide that poisons a metal centre,
+    or a competing metal that displaces a cofactor.
+    <br><br>
+    <b>These are identifiable and engineerable &mdash; but only if they are identified.</b> Screening the inhibitor
+    inventory systematically in Phase 0, against matrix fractions rather than whole effluent, is how a fatal
+    surprise in Phase 1 becomes a design constraint in Phase 0. <span class="hi">It is the cheapest risk reduction
+    available to the programme and it costs a few months of one scientist's time.</span>
+  </div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <div class="shead"><span class="num">10</span><h2>Consequences For The Programme</h2><span class="tag">What This Chapter Determines</span></div>
+
+  <table>
+    <tr><th style="width:26%">Finding</th><th style="width:30%">Consequence</th><th>Where it is implemented</th></tr>
+    <tr><td class="lab">Dilution makes in-river dosing infeasible by ~4 orders of magnitude</td><td><b>All biology operates in contained reactors on captured effluent at point sources.</b> No open-water release at any stage</td><td class="mono">Architecture-wide; Vol VIII-04, Vol VIII-05</td></tr>
+    <tr><td class="lab">Lean-season assimilative capacity approaches zero</td><td>Reactors are sized and specified for the <b>lean-season condition</b>; monsoon is a survivability case</td><td class="mono">Vol VIII-04; SPEC-114, SPEC-139</td></tr>
+    <tr><td class="lab">Ambient temperature spans ~12&ndash;32 &deg;C</td><td>Tolerance envelope mapped as a pH&ndash;temperature surface; <b>cold-active variants an explicit objective</b></td><td class="mono">SPEC-106; Vol VI-03, Vol IV-05</td></tr>
+    <tr><td class="lab">Addressable load is exactly the collected load</td><td>Customers are entities that already own collection infrastructure and a compliance obligation. <b>Sewerage investment expands the market</b></td><td class="mono">Vol I-02; Vol X-08</td></tr>
+    <tr><td class="lab">Chromium requires speciation, colour requires spectra</td><td>Totals and single-wavelength indices are void as results. Instruments ordered accordingly in Phase 0</td><td class="mono">SPEC-133, SPEC-135; Vol X-03</td></tr>
+    <tr><td class="lab">Sediment carries the load and the organisms</td><td>Sampling is sediment-first; extraction is a <b>developed method with acceptance criteria</b>, not a purchased kit</td><td class="mono">Vol II-01, Vol II-02</td></tr>
+    <tr><td class="lab">Kannauj is not a low-load reference reach</td><td>Reference stations established at RK-01 above the Kali confluence; paired design across five reaches</td><td class="mono">Vol II-01; DG-10</td></tr>
+    <tr><td class="lab">Nine orders of magnitude of analyte concentration</td><td>Analytical scope spans ng/L quantitation to mg/L process monitoring, with non-target screening for unknowns</td><td class="mono">Vol X-03; Vol IX-01</td></tr>
+    <tr class="total"><td>Almost all data here is class C or D</td><td><b>No number in this chapter may support a specification, a gate criterion or an external claim</b> until replaced by class A or B</td><td class="mono">G0-07; DG-01 to DG-10</td></tr>
+  </table>
+
+  <div class="note gold">
+    <b>What this chapter settles, and what it leaves open.</b> It settles the architecture: the dilution arithmetic in
+    Section 4 is the one calculation in the DPR that is robust enough to decide something on its own, and it decides
+    that the programme treats point sources in contained reactors or it does not exist. It settles the analytical
+    commitments, the sampling strategy, and the operating envelope the catalysts must survive.
+    <br><br>
+    <b>It leaves open every quantity that a reactor is actually sized on.</b> That is not a deficiency of the chapter
+    &mdash; it is the correct state of knowledge before any sampling has been done, and pretending otherwise would be
+    the first of the failures that <code>Vol 0-03</code> &sect;6 prohibits. <span class="hi">The design basis is
+    built in <code>Vol I-02</code> from gauged drains, and the medium every bench measurement is made in is defined in
+    <code>Vol I-03</code>.</span> Those two chapters, not this one, are what a process engineer works from.
+  </div>
+</section>
+
+<div class="sources">
+  <b>SOURCES &amp; BASIS FOR THIS CHAPTER</b> &mdash; <b>Every quantitative statement in this chapter carries a
+  confidence class per Section 1, and the great majority are class C or D.</b> Hydrological characteristics
+  &mdash; monsoon dominance of annual flow, the magnitude of seasonal discharge variation in the middle Ganga, and
+  the effect of barrage diversion into the Upper and Lower Ganga Canal systems on lean-season main-stem flow
+  &mdash; are stated at the level of regime and order of magnitude from official hydrological and water-resources
+  publications, and are to be replaced with gauged values at the programme's own stations under
+  <span class="mono">DG-01</span>. Water-quality and effluent concentration ranges are indicative only, assembled
+  from heterogeneous published and official monitoring sources whose sampling, filtration, preservation and
+  analytical methods are not uniformly stated; <b>metal values in particular are frequently reported without
+  specifying dissolved, total or extractable basis, which precludes sound cross-study pooling</b>, and they are
+  therefore marked class D and carry Phase-0 measurement obligations. Designated-best-use classification and
+  primary water-quality criteria, the priority-drain inventory, the grossly-polluting-industry inventory, and the
+  Jajmau tannery cluster treatment scope are from Central Pollution Control Board and National Mission for Clean
+  Ganga publications and National Green Tribunal filings, cited inline in <span class="mono">Vol I-02</span>,
+  <span class="mono">Vol I-04</span> and <span class="mono">Vol I-05</span> where they are relied upon. Native
+  Ganga sediment microbiome composition, the reported greater dominance of named bioremediation-capable species in
+  the highly polluted stretch relative to the less polluted one, and the recovery of cytochrome P450 and short-chain
+  dehydrogenase/reductase sequences from sediment metagenomes are from the foundational ICAR-CIFRI sediment
+  metagenomics work, cited in full in <span class="mono">Vol II</span> and <span class="mono">Vol III-09</span>.
+  The oxygen-sag formulation and the solid&ndash;water partitioning relationship are standard sanitary and
+  environmental engineering, given here in their textbook form; rate and partition coefficients are not asserted
+  for this reach and are to be determined where required. Reach boundaries, confluence positions and the
+  identification of the Kali Nadi (East) and Ramganga confluences upstream of Kannauj are from public hydrographic
+  and topographic sources and are to be confirmed by survey in Phase 0.
+  <b>The dilution calculation in Section 4 uses explicitly stated assumed inputs and is presented as an
+  order-of-magnitude argument</b>, deliberately robust to large errors in those inputs; it is not a measurement and
+  is not sensitive to one.
+  <br><br>
+  <b>BASIS OF ESTIMATES</b> &mdash; All concentration ranges, flow characteristics, temperature ranges, partition
+  magnitudes and derived quantities in this chapter are <b>indicative planning values prepared by the promoter for
+  scoping and pre-sizing only</b>. They are not measurements, quotations, commitments or guarantees, and under
+  Section 1 of this chapter they may not support a specification, a gate criterion, or any external performance
+  claim. They are to be replaced by class A or B data from the Phase-0 characterisation programme specified in
+  Section 9. Where this chapter and a later measurement differ, <b>the measurement governs and this chapter is to be
+  corrected at the next revision</b>.
+</div>
+
+<div class="authorblock">
+  <div class="a-l">
+    <div class="a-k">Author</div>
+    <div class="a-n">Mainaksh NP Singh</div>
+    <div class="a-d">M.Tech &mdash; National University of Singapore</div>
+    <a class="a-e" href="mailto:mainaksh@u.nus.edu">mainaksh@u.nus.edu</a>
+  </div>
+  <div class="a-r">
+    <div class="a-k">Document</div>
+    <div class="a-d">BGH-DPR-01-01 &middot; Rev 1.0 &middot; 09 December 2026</div>
+    <div class="a-d">Volume I, Chapter 01 &mdash; Ganga Pollution Load Characterisation</div>
+    <div class="a-d">Project BHAGIRATH &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Kannauj, Uttar Pradesh</div>
+    <div class="a-d">5 Reaches &middot; 9 Contaminant Classes &middot; 10 Data Gaps</div>
+  </div>
+</div>
+
+<div class="foot">
+  <span>Project Bhagirath &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Volume I &middot; Chapter 01 &middot; Ganga Pollution Load Characterisation</span>
+  <span class="r">Confidential &mdash; Not For Circulation</span>
+</div>
+
+</div>
+</body>
+</html>

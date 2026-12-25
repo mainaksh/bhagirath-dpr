@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BHAGIRATH DPR 02-05 &#8212; Metatranscriptomics, Metaproteomics &amp; SIP</title>
+<style>
+:root{
+  --bg:#050d08; --panel:#0a1811; --panel2:#0d1f15; --panel3:#081510;
+  --line:#1b3a28; --line2:#24503590;
+  --green:#6ee7a0; --green-dim:#3f9c68; --mint:#a9e9c2;
+  --gold:#d8b96a; --amber:#e0a44f; --cyan:#6fd4d0; --violet:#a894e0; --rose:#e08a8a;
+  --text:#c2d4c8; --muted:#7c9687; --faint:#55705f;
+  --mono:"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Helvetica Neue",Arial,"Segoe UI",sans-serif;font-size:13px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.sheet{max-width:1240px;margin:0 auto;padding:0 34px 70px}
+h1,h2,h3,h4,h5{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+a{color:var(--green);text-decoration:none;border-bottom:1px solid var(--line)}
+a:hover{border-bottom-color:var(--green)}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding:13px 0;margin-bottom:14px;font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--green-dim)}
+.topbar .dot{color:var(--green)} .topbar .r{color:var(--faint);text-align:right}
+.backnav{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:28px;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase}
+.backnav a{border:1px solid var(--line);background:var(--panel);border-radius:2px;padding:6px 10px;color:var(--muted)}
+.backnav a:hover{color:var(--green);border-color:var(--green-dim)}
+.backnav .pend{border:1px solid var(--line);background:var(--panel3);border-radius:2px;padding:6px 10px;color:var(--faint);opacity:.72}
+.backnav .pend:after{content:" \00B7 pending";color:var(--faint);letter-spacing:.1em}
+.pend-ref{color:var(--faint);border-bottom:1px dotted var(--line2);font-family:var(--mono);font-size:.94em}
+.pend-ref:after{content:"\00A0\00B7\00A0pend";font-size:.78em;letter-spacing:.08em;color:var(--faint);opacity:.8}
+.backnav a.home{color:var(--gold);border-color:#3d3217}
+
+.crumb{font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.crumb i{color:var(--faint);font-style:normal;padding:0 10px}
+.chapno{font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:.14em;margin-bottom:10px}
+h1.word{font-size:52px;line-height:1.04;letter-spacing:-.02em;color:var(--green);margin-bottom:10px}
+.doctitle{font-family:Georgia,serif;font-size:21px;color:var(--mint);margin:0 0 18px;line-height:1.35}
+.lede{font-size:15px;line-height:1.72;max-width:930px;margin-bottom:26px}
+.lede b{color:var(--mint);font-weight:600}
+.lede em{color:var(--gold);font-style:normal;font-weight:600}
+.lede code{font-family:var(--mono);font-size:12px;color:var(--cyan)}
+
+.strip{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);background:var(--panel);border-radius:3px;overflow:hidden;margin-bottom:30px}
+.strip div{padding:14px 15px;border-right:1px solid var(--line)}
+.strip div:last-child{border-right:0}
+.strip .k{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+.strip .v{font-size:13px;color:var(--mint);font-weight:600}
+.strip .v.g{color:var(--green)} .strip .v.gold{color:var(--gold)} .strip .v.cy{color:var(--cyan)} .strip .v.ro{color:var(--rose)}
+
+.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:30px}
+.nav a{display:block;border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:9px 11px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.nav a:hover{color:var(--green);background:var(--panel2);border-color:var(--green-dim)}
+.nav a span{display:block;font-family:var(--mono);font-size:8px;color:var(--faint);margin-bottom:3px}
+
+section{margin-bottom:44px;scroll-margin-top:16px}
+.shead{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:18px}
+.num{font-family:var(--mono);font-size:9px;color:var(--green);border:1px solid var(--line);border-radius:2px;padding:4px 7px;letter-spacing:.08em;white-space:nowrap}
+.shead h2{font-size:26px;color:var(--mint);letter-spacing:-.01em;flex:1}
+.tag{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.intro{max-width:1020px;margin-bottom:18px}
+.intro b{color:var(--mint);font-weight:600}
+.intro code{font-family:var(--mono);font-size:11px;color:var(--cyan)}
+h3.sub{font-size:16px;color:var(--mint);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line2)}
+
+.cards{display:grid;gap:12px}
+.m4{grid-template-columns:repeat(4,1fr)} .m3{grid-template-columns:repeat(3,1fr)} .m2{grid-template-columns:repeat(2,1fr)}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:15px 16px}
+.chip{display:inline-block;font-size:7.5px;letter-spacing:.17em;text-transform:uppercase;border:1px solid var(--line);border-radius:2px;padding:3px 7px;margin-bottom:10px;color:var(--green);background:#0e2418}
+.chip.gold{color:var(--gold);border-color:#3d3217;background:#1c1609}
+.chip.cyan{color:var(--cyan);border-color:#17403e;background:#08201f}
+.chip.violet{color:var(--violet);border-color:#2e2545;background:#140f22}
+.chip.rose{color:var(--rose);border-color:#412424;background:#1e1010}
+.card h4{font-size:14.5px;color:var(--mint);margin-bottom:8px}
+.card p{font-size:11.2px;color:var(--muted);line-height:1.62}
+.card p+p{margin-top:8px}
+.card b{color:var(--text);font-weight:600}
+.card .hi{color:var(--green)}
+.card code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+
+.spec{list-style:none;margin-top:9px}
+.spec li{font-size:10.5px;color:var(--muted);line-height:1.55;padding:4px 0 4px 13px;border-top:1px solid var(--line2);position:relative}
+.spec li:first-child{border-top:0}
+.spec li:before{content:"\25B8";position:absolute;left:0;color:var(--green-dim);font-size:8px;top:5px}
+.spec li b{color:var(--text);font-weight:600}
+.spec li code{font-family:var(--mono);font-size:9.5px;color:var(--cyan)}
+
+table{width:100%;border-collapse:collapse;border:1px solid var(--line);background:var(--panel);border-radius:3px}
+th{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);text-align:left;padding:10px 12px;background:var(--panel2);border-bottom:1px solid var(--line);font-weight:400}
+td{padding:8px 12px;border-bottom:1px solid var(--line2);font-size:11.2px;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-family:var(--mono);font-size:10.6px;color:var(--mint)}
+th.n{text-align:right}
+td.c{text-align:center;font-family:var(--mono);font-size:10.4px;color:var(--cyan)}
+th.c{text-align:center}
+td.lab{color:var(--text)}
+td small{display:block;color:var(--faint);font-size:9.8px;margin-top:3px;line-height:1.45}
+tr.total td{background:var(--panel2);color:var(--gold);font-weight:600;border-top:1px solid var(--line)}
+tr.total td.n{color:var(--gold)}
+tr.sub td{background:var(--panel3);color:var(--mint);font-size:10.3px;letter-spacing:.06em;text-transform:uppercase}
+tr.sub td.n,tr.sub td.c{color:var(--mint)}
+tr.hard td{background:#140d0d}
+tr.ok td{background:#0c1d14}
+.pos{color:var(--green)} .neg{color:var(--rose)} .amb{color:var(--amber)}
+.mono{font-family:var(--mono);font-size:10.2px;color:var(--cyan)}
+.id{font-family:var(--mono);font-size:10px;color:var(--gold);white-space:nowrap}
+.vc{font-family:var(--mono);font-size:8.6px;letter-spacing:.08em;white-space:nowrap;text-transform:uppercase}
+.vc.v1{color:var(--cyan)} .vc.v2{color:var(--amber)} .vc.v3{color:var(--rose)}
+
+.note{border-left:2px solid var(--green-dim);background:#07140d;padding:11px 15px;margin-top:15px;font-size:10.5px;color:var(--muted);line-height:1.65}
+.note b{color:var(--mint);font-weight:600}
+.note code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+.note.warn{border-left-color:var(--amber)} .note.warn b{color:var(--amber)}
+.note.gold{border-left-color:var(--gold)} .note.gold b{color:var(--gold)}
+.note.rose{border-left-color:var(--rose)} .note.rose b{color:var(--rose)}
+.note.big{border-left-width:3px;font-size:11px;padding:14px 18px}
+
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}
+.two-eq{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+
+.eq{font-family:var(--mono);font-size:11px;color:var(--cyan);background:var(--panel3);border:1px solid var(--line);border-radius:3px;padding:11px 13px;margin:11px 0;overflow-x:auto;line-height:1.85;white-space:pre}
+.eq i{color:var(--mint);font-style:normal}
+.eq span.cm{color:var(--faint)}
+.eq b{color:var(--gold);font-weight:400}
+.eq u{color:var(--rose);text-decoration:none}
+
+.sources{font-size:9px;color:var(--faint);line-height:1.75;border-top:1px solid var(--line);padding-top:16px;margin-top:40px}
+.sources b{color:var(--muted);font-weight:600}
+.authorblock{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;
+  border:1px solid var(--line);border-left:2px solid var(--gold);background:var(--panel);
+  border-radius:3px;padding:18px 22px;margin-top:26px}
+.authorblock .a-k{font-size:7.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.authorblock .a-n{font-family:Georgia,serif;font-size:19px;color:var(--mint);margin-bottom:5px}
+.authorblock .a-d{font-size:11px;color:var(--muted);line-height:1.6}
+.authorblock .a-e{display:inline-block;margin-top:7px;font-size:11px;color:var(--green)}
+.authorblock .a-r{text-align:right}
+@media (max-width:1000px){.authorblock .a-r{text-align:left}}
+.foot{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:20px;padding-top:14px;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.foot .r{color:var(--gold)}
+
+@media (max-width:1100px){
+  .strip,.m4,.m3,.m2,.two,.two-eq,.nav{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr!important}
+  h1.word{font-size:34px}
+  .sheet{padding:0 18px 50px}
+  table{font-size:10px}
+}
+@media print{body{background:#fff} section{break-inside:avoid}}
+</style>
+<body>
+<div class="sheet">
+
+<div class="topbar">
+  <span><span class="dot">&#9679;</span> &nbsp;Detailed Project Report &middot; Volume II &middot; Chapter 05</span>
+  <span class="r">BGH-DPR-02-05 &middot; Rev 1.0 &middot; Confidential</span>
+</div>
+
+<div class="backnav">
+  <a class="home" href="index.html">&larr; Master Index</a>
+  <a href="02-04-functional-annotation.html">&larr; 02-04 Annotation &amp; Mining</a>
+  <a href="02-02-extraction-library-prep.html">02-02 &sect;8 RNA</a>
+  <a href="01-05-incumbent-failure-analysis.html">01-05 &sect;4.3 Attribution</a>
+  <span class="pend">02-06 Culturomics &rarr;</span>
+  <span class="pend">03-00 Target Portfolio</span>
+</div>
+
+<div class="crumb">BHAGIRATH <i>/</i> &#2349;&#2327;&#2368;&#2352;&#2341; <i>/</i> Volume II &mdash; Bioprospecting, Metagenomics &amp; Strain Resources</div>
+<div class="chapno">CHAPTER 02-05</div>
+<h1 class="word">Metatranscriptomics,<br>Metaproteomics &amp; SIP</h1>
+<div class="doctitle">Evidence that a gene is used rather than merely present &mdash; four methods that prove four different things, the controlled challenge that is the only one of them capable of attribution, and the usage axis that makes a weakly-assigned induced gene a better lead than a confidently-assigned silent one</div>
+
+<p class="lede">
+<a href="02-04-functional-annotation.html"><code>Vol II-04</code></a> established that a family assignment is a
+statement about ancestry. This chapter supplies the independent evidence, and the first thing to be clear about is
+that <b>the three methods in its title prove three different propositions, none of which is &ldquo;this enzyme
+performs this reaction&rdquo;</b>. Transcription shows regulation; protein shows the product exists; isotope
+probing shows carbon moved. <em>Each can be true while the enzyme does nothing, and each can be absent while it
+works.</em> &sect;3 therefore adds a second axis to the assignment tiers &mdash; usage evidence, independent of
+sequence confidence &mdash; and the axis produces a result worth the chapter on its own: <b>an
+<code>FA-4</code> candidate that a community demonstrably induces in response to the pollutant is a better lead
+than an <code>FA-2</code> candidate it never expresses.</b> Which is exactly what the four targets where annotation
+failed require, because <span class="hi">transcriptional induction is the organism's own annotation of a gene's
+function, and it is evidence of a kind that sequence cannot supply.</span>
+</p>
+
+<div class="strip">
+  <div><div class="k">Usage Tiers</div><div class="v cy">5 &middot; UE-1&ndash;UE-5</div></div>
+  <div><div class="k">Challenge Arms</div><div class="v g">5 &middot; MC-1&ndash;MC-5</div></div>
+  <div><div class="k">Transcript Window</div><div class="v">&le;180 min</div></div>
+  <div><div class="k">Proteome Floor</div><div class="v ro">= assembly floor</div></div>
+  <div><div class="k">SIP Applicable</div><div class="v gold">6 of 12 targets</div></div>
+  <div><div class="k">Raised</div><div class="v ro">5 findings &middot; 5 specs</div></div>
+</div>
+
+<div class="nav">
+  <a href="#s1"><span>1</span>Four Propositions</a>
+  <a href="#s2"><span>2</span>Usage Tiers UE-1&ndash;5</a>
+  <a href="#s3"><span>3</span>The FA &times; UE Matrix</a>
+  <a href="#s4"><span>4</span>The Challenge Design</a>
+  <a href="#s5"><span>5</span>Transcriptomics</a>
+  <a href="#s6"><span>6</span>Proteomics</a>
+  <a href="#s7"><span>7</span>SIP</a>
+  <a href="#s8"><span>8</span>Where It Matters Most</a>
+  <a href="#s9"><span>9</span>Findings</a>
+  <a href="#s10"><span>10</span>Handover</a>
+</div>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <div class="shead"><span class="num">1</span><h2>Four Methods, Four Propositions</h2><span class="tag">None Of Them The One You Want</span></div>
+
+  <table>
+    <tr><th style="width:13%">Evidence</th><th style="width:28%">What it establishes</th><th style="width:24%">What it does not establish</th><th>Failure direction</th></tr>
+    <tr><td class="lab">DNA presence</td><td>The gene exists in some organism in the community</td><td>Anything about use</td><td>The <code>UE-5</code> baseline. <b>Everything in <a href="02-03-assembly-binning-mags.html"><code>Vol II-03</code></a> and <a href="02-04-functional-annotation.html"><code>Vol II-04</code></a> sits here</b></td></tr>
+    <tr class="ok"><td class="lab"><b>Transcript</b></td><td><b>The organism regulates the gene</b> &mdash; and, under a challenge design, regulates it <i>in response to the target compound</i></td><td>That the protein is made. Transcript and protein abundance correlate only modestly in microbial systems</td><td><b>False positive:</b> transcription without translation, or a transcript induced by a general stress response rather than by the compound. <b>False negative:</b> a constitutively expressed enzyme shows no induction and works perfectly</td></tr>
+    <tr class="ok"><td class="lab"><b>Protein</b></td><td>The gene product exists in the sample, at a detectable abundance</td><td>That it is folded, cofactor-loaded, uninhibited or active</td><td><b>False positive:</b> apo-enzyme without its copper or haem is detected as protein and has no activity &mdash; which is precisely the <code>SPEC-105b</code> cofactor problem seen from the other end. <b>False negative:</b> dynamic range &mdash; &sect;6.2</td></tr>
+    <tr class="hard"><td class="lab"><b>Isotope probing</b></td><td><b>Carbon from the labelled compound entered an organism's nucleic acid</b> &mdash; the organism grew on it, or on its products</td><td><b>Which gene did it.</b> SIP attributes flux to an <i>organism</i>, never to an enzyme</td><td><b>False positive:</b> cross-feeding &mdash; label reaches secondary consumers that never touched the parent compound. <b>False negative:</b> co-metabolism, where the enzyme transforms the compound and the organism assimilates none of its carbon</td></tr>
+    <tr class="total"><td colspan="4"><b>The proposition none of them establishes: that this protein catalyses this reaction at a useful rate in this matrix.</b> That is <code>FA-1</code>, it requires a purified protein and an assay, and it is <a href="index.html"><code>Vol V</code></a>'s business. <b>What this chapter supplies is a far better prior than sequence alone, and the honesty to say that is what it is</b></td></tr>
+  </table>
+
+  <div class="note rose big">
+    <b>And the structural observation, which is now the third instance of the same problem in three different
+    domains.</b>
+    <br><br>
+    <a href="01-05-incumbent-failure-analysis.html"><code>Vol I-05</code></a> &sect;4.3 showed that in an open
+    drain, a measured change cannot be attributed to a dosed agent without a concurrent control and a killed arm.
+    <a href="02-02-extraction-library-prep.html"><code>Vol II-02</code></a> &sect;6 showed that in the laboratory,
+    a measured abundance cannot be attributed to the community without an internal standard. <b>Here, a detected
+    transcript or protein cannot be attributed to the target compound without a challenge design carrying a
+    vehicle-only arm and a killed arm</b> &mdash; the same two controls, three scales apart.
+    <br><br>
+    <span class="hi">Attribution is not a field-trial problem that this programme happened to inherit from the
+    incumbent industry. It is the programme's recurring structural problem, and it reappears at every scale at
+    which a measurement is made.</span> &sect;4 is this chapter's instance, and the controls it specifies are
+    recognisably the same controls <code>SPEC-140</code> and <code>MR-04</code> already require at the bench and
+    <code>G3-14</code> proposes for the field.
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <div class="shead"><span class="num">2</span><h2>Usage Evidence Tiers</h2><span class="tag">UE-1 to UE-5 &middot; A Second Axis, Not A Taller Ladder</span></div>
+
+  <p class="intro">
+    Usage evidence is <b>orthogonal to assignment confidence</b>, not an extension of it. A gene can be
+    confidently assigned and never expressed; it can be poorly assigned and strongly induced. Folding the two into
+    one scale would destroy exactly the information this chapter exists to add, so <code>UE</code> is a separate
+    axis and &sect;3 is the matrix they form.
+  </p>
+
+  <table>
+    <tr><th style="width:8%">Tier</th><th style="width:30%">Evidence required</th><th style="width:17%">Method</th><th>What it licenses</th></tr>
+    <tr class="ok"><td class="id"><b>UE-1</b></td><td class="lab"><b>Flux-attributed and expressed</b> &mdash; isotopic label from the target compound incorporated into an organism carrying the gene, <i>and</i> the protein detected, <i>and</i> the transcript responsive to challenge</td><td class="c">SIP + proteomics + challenge</td><td><b>The strongest usage claim available without a pure culture.</b> Available only for targets where SIP applies &mdash; &sect;7.2</td></tr>
+    <tr class="ok"><td class="id"><b>UE-2</b></td><td class="lab"><b>Protein detected and transcript responsive to the target compound</b> under a valid challenge design</td><td class="c">Proteomics + challenge</td><td>That the organism makes the product and makes more of it when the compound appears. <b>The practical working tier for a strong lead</b></td></tr>
+    <tr class="ok"><td class="id"><b>UE-3</b></td><td class="lab"><b>Transcript responsive to the target compound</b> &mdash; differential expression under <code>MC-1</code>&ndash;<code>MC-5</code>, with <code>SPEC-124</code> replication and the minimum detectable effect reported</td><td class="c">Challenge transcriptomics</td><td><b>The organism's own functional annotation of the gene.</b> The tier that rescues <code>RT-3</code> candidates &mdash; &sect;8</td></tr>
+    <tr><td class="id"><b>UE-4</b></td><td class="lab">Transcript detected, no demonstrated response to the compound</td><td class="c">In situ transcriptomics</td><td>That the gene is transcribed somewhere in the community. <b>Consistent with a constitutively expressed, fully functional enzyme &mdash; so this tier is weak evidence and not negative evidence</b></td></tr>
+    <tr class="hard"><td class="id"><b>UE-5</b></td><td class="lab">DNA only</td><td class="c">&mdash;</td><td><b>Nothing about use.</b> The default state of every candidate arriving from <code>Vol II-04</code>, including every candidate from the <code>STR-7</code> legacy horizons, which are palaeo-community material with <b>no transcriptome available in principle</b></td></tr>
+  </table>
+
+  <div class="note warn">
+    <b>Two asymmetries worth fixing in the reader's mind before &sect;3.</b>
+    <b>(1) Absence of usage evidence is not evidence of absence.</b> A constitutive enzyme, an enzyme expressed
+    only in a condition not sampled, and an enzyme whose organism is too rare for proteomics all present as
+    <code>UE-4</code> or <code>UE-5</code>. <b>Demoting a candidate for low <code>UE</code> would discard the rare
+    tail a second time</b>, having already been warned against it in
+    <a href="02-03-assembly-binning-mags.html"><code>Vol II-03</code></a> &sect;6.2.
+    <b>(2) <code>UE</code> is strong positive evidence and weak negative evidence</b>, and must be used
+    accordingly: it promotes candidates and does not demote them. The register's existing discipline on this is
+    <code>CR-04</code> and <code>SPEC-124</code> &mdash; a null result reported without its detection limit is not
+    a finding &mdash; and it applies here in full.
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <div class="shead"><span class="num">3</span><h2>The FA &times; UE Matrix</h2><span class="tag">Where The Counterintuitive Rule Lives</span></div>
+
+  <table>
+    <tr><th style="width:13%">&nbsp;</th><th class="c" style="width:17%">UE-1 / UE-2<br><small>expressed &amp; responsive</small></th><th class="c" style="width:17%">UE-3<br><small>responsive</small></th><th class="c" style="width:17%">UE-4<br><small>transcribed</small></th><th class="c">UE-5<br><small>DNA only</small></th></tr>
+    <tr><td class="lab"><b>FA-2</b><br><small>homologue characterised</small></td><td class="c pos"><b>Priority lead</b><br><small>express immediately</small></td><td class="c pos"><b>Priority lead</b></td><td class="c amb">Strong candidate</td><td class="c amb"><b>Strong candidate</b><br><small>&mdash; but see the rule below</small></td></tr>
+    <tr><td class="lab"><b>FA-3</b><br><small>family + motif + context</small></td><td class="c pos"><b>Priority lead</b></td><td class="c pos">Strong candidate</td><td class="c amb">Candidate</td><td class="c">Queue</td></tr>
+    <tr class="ok"><td class="lab"><b>FA-4</b><br><small>family, motif incomplete</small></td><td class="c pos"><b>Priority lead</b><br><small>and scientifically the most interesting cell in the table</small></td><td class="c pos"><b>Strong candidate</b></td><td class="c">Low</td><td class="c neg">Not pursued</td></tr>
+    <tr><td class="lab"><b>FA-5</b><br><small>remote similarity only</small></td><td class="c amb"><b>Candidate</b> &mdash; worth sequencing attention precisely <i>because</i> nothing predicted it</td><td class="c">Low</td><td class="c neg">Not pursued</td><td class="c neg">Not pursued</td></tr>
+  </table>
+
+  <div class="note gold big">
+    <b>The rule: an <code>FA-4</code> candidate at <code>UE-2</code> outranks an <code>FA-2</code> candidate at
+    <code>UE-5</code>.</b>
+    <br><br>
+    It looks wrong and it is right. The <code>FA-2</code>/<code>UE-5</code> candidate has a well-characterised
+    relative and no evidence that any organism in this environment has ever found it worth expressing. The
+    <code>FA-4</code>/<code>UE-2</code> candidate has an incomplete canonical motif &mdash; and a community that
+    makes its protein and makes more of it when the pollutant arrives.
+    <br><br>
+    <b>And the incomplete motif is the interesting part rather than the disqualifying one.</b>
+    <a href="02-04-functional-annotation.html"><code>Vol II-04</code></a> &sect;2 already noted that a missing
+    canonical residue occasionally marks a <b>novel mechanism</b> rather than a dead protein. A novel mechanism
+    that the environment demonstrably uses is <span class="hi">the single most valuable thing this entire volume
+    could produce</span>: it is novel by definition, so it is patentable; it is unpredicted, so no competitor's
+    sequence search will have found it; and it comes with field evidence of function in the matrix.
+    <br><br>
+    <b>The corollary is a warning about the pipeline's own shape.</b> A filter that discards <code>FA-4</code>
+    before expression evidence is gathered discards that cell of the matrix. So the order matters: <b>usage
+    evidence must be collected across the <code>FA-3</code>&ndash;<code>FA-5</code> range, not only on the
+    candidates annotation already liked</b>. Which is cheap, because transcriptomics and proteomics are
+    community-wide measurements &mdash; they cost the same whether or not one looks at the unassigned genes in
+    them.
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <div class="shead"><span class="num">4</span><h2>The Challenge Design</h2><span class="tag">MC-1 to MC-5 &middot; The Only Design That Attributes</span></div>
+
+  <p class="intro">
+    <code>UE-3</code> requires that a transcript respond <i>to the target compound</i>. Two designs could in
+    principle establish that, and only one of them does.
+  </p>
+
+  <table>
+    <tr><th style="width:21%">Design</th><th style="width:30%">What varies</th><th>Verdict</th></tr>
+    <tr class="hard"><td class="lab"><b>In situ gradient</b> &mdash; compare transcriptomes across <code>STR-6</code> and <code>STR-1</code></td><td>The target compound &mdash; <b>and salinity, pH, redox, temperature, organic load, sulphide, metals, community composition and season</b></td><td><b>Cannot attribute.</b> This is the <code>R2</code> inlet-non-stationarity route of <a href="01-05-incumbent-failure-analysis.html"><code>Vol I-05</code></a> &sect;4.3, reappearing as a transcriptomic comparison. Valuable as a description of what the exposed community expresses; <b>not evidence that the compound caused it</b></td></tr>
+    <tr class="ok"><td class="lab"><b>Controlled challenge</b> &mdash; split one homogenate, dose one arm</td><td><b>The target compound, and nothing else</b></td><td><b>Attributes.</b> The arms share community, matrix, handling, temperature and time. <b>Mandatory for any <code>UE-3</code> claim</b> &mdash; the in situ gradient is supporting evidence and is not sufficient</td></tr>
+  </table>
+
+  <h3 class="sub">4.1 &mdash; The five arms</h3>
+  <table>
+    <tr><th style="width:9%">&nbsp;</th><th style="width:23%">Arm</th><th style="width:26%">Controls for</th><th>Note</th></tr>
+    <tr class="ok"><td class="id">MC-1</td><td class="lab"><b>Target compound at environmental concentration</b></td><td>&mdash;</td><td>The arm of interest. <b>May produce no measurable response at environmental concentration</b>, which is a result and not a failure</td></tr>
+    <tr><td class="id">MC-2</td><td class="lab">Target compound at elevated concentration</td><td>Sensitivity</td><td><b>A response only at elevated dose is informative about the gene's regulon and weak evidence about environmental relevance.</b> The dose is reported with every result &mdash; a <code>DR-1</code>-style declared-basis requirement</td></tr>
+    <tr class="hard"><td class="id">MC-3</td><td class="lab"><b>Vehicle only</b> &mdash; the solvent or carrier used to deliver the compound</td><td><b>The delivery system</b></td><td>Many of these compounds require a co-solvent. <b>A solvent is itself a carbon source and a stressor</b>, so an uncontrolled vehicle produces induction that looks like a response to the pollutant. The direct analogue of <code>Vol I-05</code>'s carrier-only arm</td></tr>
+    <tr class="hard"><td class="id">MC-4</td><td class="lab"><b>No addition</b> &mdash; handling and enclosure control</td><td><b>The bottle</b></td><td>Enclosure alone changes oxygen, flow, redox and shear, and provokes a substantial stress response. <b>Without this arm the general stress response is read as a specific one</b> &mdash; &sect;4.3</td></tr>
+    <tr class="hard"><td class="id">MC-5</td><td class="lab"><b>Killed material plus compound</b></td><td><b>Abiotic transformation</b></td><td>Establishes how much of the compound's disappearance is chemical. <b>The same control <code>SPEC-140</code> and <code>MR-04</code> already require</b>, and indispensable where sulphide is present: the chromate reduction of <code>Vol I-03</code> &sect;6.3 proceeds with no enzyme at all</td></tr>
+  </table>
+
+  <h3 class="sub">4.2 &mdash; The incubation window, and why the two methods cannot share one</h3>
+
+  <div class="eq">
+<span class="cm">Characteristic timescales, in increasing order:</span>
+
+  bacterial transcript half-life        <b>minutes</b>        <span class="cm">&rarr; SPEC-122's 60 s stabilisation</span>
+  transcriptional response to a stressor  <b>minutes to ~1 h</b>  <span class="cm">&rarr; sampling at 0, 15, 60, 180 min</span>
+  proteome turnover and accumulation      <b>hours</b>          <span class="cm">&rarr; protein response needs 12-48 h</span>
+  community composition shift             <b>hours to days</b>   <span class="cm">&rarr; the confound</span>
+
+<u>&rarr; The transcript window closes BEFORE composition shifts. The protein window does not.</u>
+  </div>
+
+  <div class="note rose big">
+    <b>This is a real and unavoidable tension, and it settles the role of proteomics in this programme.</b>
+    <br><br>
+    A 180-minute microcosm catches the transcriptional response and the community has not measurably changed, so
+    the contrast is clean. <b>But 180 minutes is far too short for a protein to accumulate detectably</b>, so the
+    protein arm needs twelve to forty-eight hours &mdash; by which time the community has shifted, and a protein
+    difference between arms could be a difference in <i>who is present</i> rather than in <i>what they are
+    making</i>.
+    <br><br>
+    Meanwhile protein measured <b>in situ</b> has no composition-shift problem and no attribution either, because
+    nothing was varied.
+    <br><br>
+    <span class="hi">So neither proteomic design is clean: the attributable one is confounded by succession and the
+    unconfounded one attributes nothing.</span> The resolution is to stop asking proteomics to be an independent
+    screen. <b>Protein evidence confirms a candidate that transcriptomics identified</b>, in a long-incubation arm
+    whose composition shift is <i>measured by paired DNA sequencing of the same arm</i> and reported alongside. That
+    is the role &sect;6 specifies and <code>SPEC-158</code> fixes, and it was derived from the timescales rather
+    than chosen.
+  </div>
+
+  <h3 class="sub">4.3 &mdash; Specificity: distinguishing a response from the response</h3>
+  <ul class="spec">
+    <li><b>General stress regulons respond to almost any insult</b> &mdash; oxidative stress, heat shock, envelope
+    stress. A gene inside one of those regulons will appear &ldquo;induced by the pollutant&rdquo; in any challenge
+    that stresses the community, which is every challenge</li>
+    <li><b><code>MC-4</code> removes most of it</b> and the dose series of <code>MC-1</code>/<code>MC-2</code>
+    removes more: a specific response should scale with dose, a general stress response saturates</li>
+    <li><b>The strongest specificity evidence is a <i>negative</i> cross-challenge</b> &mdash; the gene responds to
+    the target compound and <b>not</b> to an unrelated stressor of comparable severity. One well-chosen
+    cross-challenge arm is worth more than three replicates of the primary one</li>
+    <li><b>And the compartment caveat.</b> Enclosure is least disruptive for the anoxic <code>CP-5</code>
+    sediment, which is already a closed system, and <b>most disruptive for the <code>CP-2</code> biofilm</b>, which
+    exists under flow &mdash; and <code>CP-2</code> is the oxidative-target compartment serving
+    <code>TGT-03</code>. <b>So the microcosm is least faithful exactly where the programme's only
+    compliance-driven target lives.</b> Flow-through or frequently-renewed vessels for biofilm material, with the
+    departure declared</li>
+  </ul>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <div class="shead"><span class="num">5</span><h2>Metatranscriptomics</h2><span class="tag">Regulation Is The Organism's Own Annotation</span></div>
+
+  <h3 class="sub">5.1 &mdash; What induction actually tells you</h3>
+  <div class="note gold">
+    <b>A gene an organism bothers to transcribe more of when a compound appears is a gene that organism's own
+    regulatory evolution has associated with that compound.</b> That is a functional inference drawn from a
+    completely different kind of evidence than sequence homology: homology reports ancestry, induction reports
+    <b>what a living system does about the molecule</b>.
+    <br><br>
+    <span class="hi">It is the organism's annotation, and the organism has been testing its hypothesis in the
+    actual matrix for a very long time.</span> That is why &sect;3's matrix rule is not a curiosity: induction is
+    independent evidence, so it combines multiplicatively with sequence evidence rather than merely adding to it.
+    <br><br>
+    <b>And the limits, stated in the same breath.</b> Regulation can associate a gene with a compound for reasons
+    that are not catalysis &mdash; efflux, sequestration, repair of the damage the compound causes, or a regulatory
+    response to a metabolite that happens to co-occur. <b>An induced transporter is not an enzyme.</b> So induction
+    nominates and does not confirm, and the <code>FA</code> axis remains necessary: &sect;3's matrix needs both
+    axes because each covers the other's blind spot.
+  </div>
+
+  <h3 class="sub">5.2 &mdash; The normalisation that separates regulation from abundance</h3>
+  <p class="intro">
+    This is the most commonly botched step in the method and the register does not mention it.
+  </p>
+
+  <div class="eq">
+<span class="cm">A gene's transcript count in a community sample is the product of two things:</span>
+
+  transcript count  &asymp;  (abundance of the organism)  &times;  (per-cell expression level)
+
+<span class="cm">So a doubling of transcript count has two indistinguishable explanations:</span>
+
+  the organism doubled            <span class="cm">&rarr; NOT regulation</span>
+  the organism upregulated 2x     <span class="cm">&rarr; regulation</span>
+
+<span class="cm">The DNA from the same sample measures the first term. Therefore:</span>
+
+  <b>regulation  &asymp;  transcript count / DNA count,  per gene, per sample</b>
+  </div>
+
+  <ul class="spec">
+    <li><b>The paired aliquots already exist.</b> <code>AQ-1</code> and <code>AQ-2</code> come from the same
+    collection event in <a href="02-01-sampling-design.html"><code>Vol II-01</code></a> &sect;7, so the RNA:DNA
+    ratio per gene is computable for every sample in the campaign <b>and nothing requires it to be computed</b>
+    &mdash; <code>SPEC-160</code>, &sect;9.5</li>
+    <li><b>The requirement is strongest exactly where the design is weakest.</b> In a 180-minute microcosm
+    composition has not shifted, so normalisation changes little. In the <i>in situ</i> <code>STR-6</code> versus
+    <code>STR-1</code> comparison the communities differ profoundly, so <b>unnormalised transcript counts are
+    close to meaningless there</b> &mdash; and that is the comparison a reader is most likely to find
+    intuitive</li>
+    <li><b>Taxon-resolved expression, not community-level.</b> Transcripts are mapped to the
+    <code>Vol II-03</code> catalogue so that expression is attributed per organism. <b>A community-level
+    &ldquo;upregulation&rdquo; can be one taxon up and another down</b>, and the two have opposite meanings for
+    which gene to clone</li>
+    <li><b>Depletion status maps onto the two designs cleanly.</b>
+    <a href="02-02-extraction-library-prep.html"><code>Vol II-02</code></a> &sect;8.1 required the discovery subset
+    undepleted and deep, and the differential subset depleted. <b>The in situ samples are the discovery subset; the
+    challenge microcosms are the differential subset</b>, where depletion bias is common to both arms and
+    cancels</li>
+  </ul>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <div class="shead"><span class="num">6</span><h2>Metaproteomics</h2><span class="tag">Two Hard Ceilings, Both Inherited</span></div>
+
+  <h3 class="sub">6.1 &mdash; The database floor is the assembly floor</h3>
+
+  <div class="note rose big">
+    <b>Metaproteomic identification works by matching observed spectra against a protein sequence database. For a
+    novel community the only usable database is the programme's own metagenome catalogue.</b>
+    <br><br>
+    So a protein from an organism whose genome was never assembled is <b>undetectable in principle</b>, however
+    abundant its protein. <span class="hi">The assembly floor of
+    <a href="02-03-assembly-binning-mags.html"><code>Vol II-03</code></a> &sect;2 &mdash; 0.4% relative abundance
+    in a single sample, 0.02% under within-stratum co-assembly &mdash; is therefore also the metaproteome's
+    detection floor.</span>
+    <br><br>
+    Two consequences follow immediately, and neither was visible from either chapter alone.
+    <b>(1) Proteomics inherits the co-assembly benefit.</b> The twentyfold improvement in the assembly floor that
+    grouping buys for free is also a twentyfold expansion of what the proteome can see, which is a second
+    justification for <code>AS-2</code> that <code>Vol II-03</code> did not claim.
+    <b>(2) The catalogue is strain-collapsed consensus</b> (<code>Vol II-03</code> &sect;4), so <b>a peptide from a
+    minority allele may not match any database entry</b> and the protein is scored absent. Therefore the
+    <code>SPEC-148</code> allele spectrum must be <b>added to the proteomic search database</b>, not merely used
+    for triage &mdash; which is a use for that deliverable nobody anticipated when it was raised.
+  </div>
+
+  <h3 class="sub">6.2 &mdash; The dynamic-range ceiling, and where it bites</h3>
+  <div class="eq">
+<span class="cm">Fraction of total protein represented by one enzyme of one organism:</span>
+
+  f  =  (organism's share of biomass)  &times;  (enzyme's share of that organism's proteome)
+
+<span class="cm">For a rare, chronically selected organism carrying a moderately expressed enzyme:</span>
+
+  f  &asymp;  10<sup>-4</sup>  &times;  10<sup>-3</sup>  =  <b>10<sup>-7</sup></b>
+
+<span class="cm">Achievable dynamic range within a single discovery run:</span>
+
+  <b>~10<sup>-4</sup> to 10<sup>-5</sup></b>
+
+<u>&rarr; Short by two to three orders of magnitude. Sequencing has no comparable ceiling:
+   depth buys sensitivity, and no amount of mass-spectrometry time buys this.</u>
+  </div>
+
+  <div class="note warn">
+    <b>So discovery-mode metaproteomics detects abundant proteins of abundant organisms &mdash; and this
+    programme's value is in the rare, chronically selected tail.</b> The method is miscast if treated as a
+    discovery instrument, and treating it as one would produce a confident, well-quantified picture of the most
+    ordinary organisms in the sample.
+    <br><br>
+    <b>The remedy is to change the question.</b> Targeted methods &mdash; monitoring a handful of pre-selected
+    peptides rather than surveying everything &mdash; buy orders of magnitude of sensitivity, and they find only
+    what they are asked to find. <b>That is exactly right for confirming a candidate and useless for discovering
+    one</b>, which converges on the same conclusion &sect;4.2 reached from the timescales. <span class="hi">Two
+    independent arguments, one from kinetics and one from instrument physics, both say proteomics is confirmatory
+    here.</span>
+  </div>
+
+  <h3 class="sub">6.3 &mdash; And the extraction bias nobody has measured yet</h3>
+  <ul class="spec">
+    <li><b>Protein recovery from humic sediment has its own selectivity</b>, on the same mechanisms as
+    <a href="02-02-extraction-library-prep.html"><code>Vol II-02</code></a> &sect;2 &mdash; humics interfere with
+    digestion, chromatographic separation and ionisation; clay adsorbs protein; metals modify residues</li>
+    <li><b>So the two-point internal-standard discipline of <code>SPEC-127</code> applies here too</b>, with
+    spiked protein standards rather than cells and DNA. <b>And it differs between the strata</b> for the same
+    reasons, which means proteomic abundance comparisons across strata carry the same unmeasured bias that
+    <code>SPEC-127</code> was written to eliminate for DNA</li>
+    <li><b><code>AQ-4</code> already carries protease inhibitor</b>, which is necessary and which is also
+    incompatible with the <code>AQ-3</code> viability chain &mdash; one of the ten reasons the aliquot plan has ten
+    containers</li>
+    <li>Acquisition mode chosen for <b>reproducible quantification across many samples</b> rather than for maximum
+    identifications in one &mdash; a differential design needs the same peptides measured in every arm, which is a
+    property of the acquisition strategy and not of the instrument</li>
+  </ul>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <div class="shead"><span class="num">7</span><h2>Stable Isotope Probing</h2><span class="tag">The Strongest Evidence, For The Fewest Targets</span></div>
+
+  <h3 class="sub">7.1 &mdash; What it does, and the dose problem built into it</h3>
+  <p class="intro">
+    Feed the community a carbon-13-labelled version of the compound; organisms that assimilate that carbon build
+    heavier nucleic acid; separate by density; sequence the heavy fraction. <b>The organisms recovered there grew on
+    the compound or on its products.</b> That is flux evidence, and nothing else short of a pure culture provides
+    it.
+  </p>
+
+  <div class="note rose">
+    <b>But separating labelled from unlabelled DNA requires a large fraction of an organism's carbon to have come
+    from the label</b>, and that sets up an arithmetic problem.
+    <br><br>
+    At an environmental concentration of a few milligrams per litre, the labelled compound supplies a quantity of
+    carbon that is negligible against the standing biomass carbon of sediment. <b>The genome is not measurably
+    labelled and nothing separates.</b> Obtaining separable label therefore requires dosing well above
+    environmental concentration, or incubating long enough for repeated turnover, or both.
+    <br><br>
+    <span class="hi">Which makes SIP inherently enrichment-adjacent.</span> Per
+    <a href="02-03-assembly-binning-mags.html"><code>Vol II-03</code></a> &sect;3.3, an enrichment is a declared
+    deviation and is <b>inadmissible for abundance claims under <code>SPEC-124</code></b>. So SIP results are
+    <b>functional evidence and not abundance evidence</b>, and must be reported as such: &ldquo;this organism can
+    grow on this compound&rdquo; rather than &ldquo;this organism is the dominant degrader in the river&rdquo;.
+  </div>
+
+  <h3 class="sub">7.2 &mdash; Applicability, which is target-dependent and unrecorded</h3>
+  <table>
+    <tr><th style="width:11%">Target</th><th class="c" style="width:13%">Carbon-13 SIP</th><th>Why</th></tr>
+    <tr class="ok"><td class="id">TGT-01</td><td class="c pos">Applicable</td><td>Bulk organics are the carbon source. The cleanest SIP case in the portfolio</td></tr>
+    <tr class="ok"><td class="id">TGT-04</td><td class="c pos">Applicable</td><td>Aromatics are assimilated after ring cleavage</td></tr>
+    <tr class="ok"><td class="id">TGT-06</td><td class="c pos">Applicable</td><td>Hydrolysis products are assimilable</td></tr>
+    <tr class="ok"><td class="id">TGT-07</td><td class="c pos">Applicable</td><td>Triazine and haloalkane pathways are assimilatory and the register names a ring-opening operon</td></tr>
+    <tr class="ok"><td class="id">TGT-11</td><td class="c pos">Applicable</td><td>Monomers released by hydrolysis are assimilated. <b>Also the best available discrimination between genuine depolymerisation and surface modification</b></td></tr>
+    <tr><td class="id">TGT-02</td><td class="c amb">Partly</td><td>Azo cleavage products may be assimilated, but reduction itself is often a co-metabolic electron-sink reaction with no carbon gain</td></tr>
+    <tr><td class="id">TGT-10</td><td class="c amb">Nitrogen-15</td><td><b>Not carbon at all.</b> The nitrogen pathways are tractable by nitrogen-15 probing, which is the same method on a different element &mdash; and the register's &ldquo;carbon-13 DNA-SIP&rdquo; does not cover it</td></tr>
+    <tr class="hard"><td class="id">TGT-03</td><td class="c neg"><b>Not applicable</b></td><td><b>Laccase oxidation of a dye is characteristically co-metabolic: the enzyme transforms the molecule and the organism assimilates none of its carbon.</b> SIP would show nothing while the enzyme works perfectly. <b>And this is the programme's only differentiated, compliance-driven target</b></td></tr>
+    <tr class="hard"><td class="id">TGT-05</td><td class="c neg"><b>Not applicable</b></td><td><b>Chromium is not a carbon source.</b> Chromate reduction transfers electrons and assimilates nothing. No carbon-based probing method addresses it</td></tr>
+    <tr><td class="id">TGT-08</td><td class="c neg">Not applicable</td><td>Micropollutant concentrations are orders of magnitude below the labelling threshold of &sect;7.1, and the chemistry is co-metabolic</td></tr>
+    <tr><td class="id">TGT-09</td><td class="c neg">Not applicable</td><td>A scaffold library has no single substrate to label</td></tr>
+    <tr class="total"><td class="id">TGT-12</td><td class="c neg">Not applicable</td><td>No assimilatory route is known, which is the premise of the target</td></tr>
+  </table>
+
+  <div class="note warn">
+    <b>Six of twelve targets are addressable by carbon-13 probing, one more by nitrogen-15, and five are not
+    addressable at all &mdash; including both <code>TGT-03</code> and <code>TGT-05</code>.</b> The register lists
+    carbon-13 DNA-SIP as a flat capability of this chapter, which reads as though it applied across the portfolio.
+    <b>Recording the applicability is not a retreat from the method; it is what stops a null SIP result on
+    <code>TGT-03</code> being mistaken for evidence that nothing degrades the dye.</b> Raised as
+    <code>SPEC-159</code>.
+  </div>
+
+  <h3 class="sub">7.3 &mdash; Cross-feeding, and the two controls that bound it</h3>
+  <ul class="spec">
+    <li><b>Label does not stay where it was assimilated.</b> Primary degraders release metabolites and die; their
+    carbon reaches secondary consumers, predators and scavengers. <b>Given enough time the heavy fraction contains
+    much of the active community</b>, and the attribution is lost</li>
+    <li><b>Time course is the primary control:</b> the <b>earliest-labelled</b> organisms are the primary
+    degraders, and the labelling order across a series is the attribution. A single endpoint cannot distinguish a
+    degrader from something that ate one</li>
+    <li><b>An oxygen-18 water arm is the general-growth control</b> &mdash; it labels everything that is growing,
+    whatever it is growing on. Comparing it against the carbon-13 arm separates <i>growing</i> from <i>growing on
+    this compound</i>, which is the same logical move as <code>MC-4</code> in &sect;4.1 and
+    <code>MC-3</code>/<code>MC-5</code> before it</li>
+    <li><b>And the heavy fraction is then assembled and mined</b>, so SIP's organism-level attribution becomes
+    gene-level candidates: the genes in the earliest-labelled genomes, which is the only route to
+    <code>UE-1</code></li>
+  </ul>
+
+  <h3 class="sub">7.4 &mdash; A material requirement nobody has sized</h3>
+  <div class="note rose">
+    <b>SIP needs viable community material, in quantity, and incubation capacity.</b> The viable aliquot is
+    <code>AQ-3</code>, which <a href="02-01-sampling-design.html"><code>Vol II-01</code></a> &sect;7 specified for
+    culturomics &mdash; and density-gradient separation recovers a <b>small fraction</b> of the input, so SIP needs
+    substantially more starting material than cultivation does.
+    <b>Nothing in the aliquot plan sizes <code>AQ-3</code> for SIP</b>, and sample volume is as irreversible as
+    everything else in <code>Vol II-01</code> &sect;2.
+    <br><br>
+    <span class="hi">This is the same class of defect as the missing crosslinked aliquot, one notch smaller: an
+    aliquot that exists but is not sized for one of its committed uses.</span> And it is worth recording that
+    <b><code>G0-18</code> as proposed in
+    <a href="02-02-extraction-library-prep.html"><code>Vol II-02</code></a> &sect;9.1 would catch it</b> &mdash;
+    it requires every committed method to trace to an aliquot and a chain <i>demonstrated to support it</i>, and a
+    volume too small to run the method does not support it. <b>That is the generalisation earning its keep one
+    chapter after it was written</b>, which is the strongest available argument that generalising the Hi-C finding
+    was the valuable half of it.
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <div class="shead"><span class="num">8</span><h2>Where This Chapter Matters Most</h2><span class="tag">Primary Instrument, Not Supplementary Evidence</span></div>
+
+  <table>
+    <tr><th style="width:9%">Route</th><th style="width:21%">Targets</th><th style="width:19%">Role of usage evidence</th><th>Why</th></tr>
+    <tr><td class="id">RT-1</td><td class="lab">TGT-03, 04, 06, 07, 11</td><td class="c amb">Confirmatory</td><td>Annotation already nominates and ranks. Usage evidence raises the prior and is not load-bearing</td></tr>
+    <tr class="ok"><td class="id"><b>RT-2</b></td><td class="lab">TGT-01, 09</td><td class="c pos"><b>The ranking instrument</b></td><td><b>Annotation returns tens of thousands of genuine proteases and cannot rank them.</b> The ones a community induces under M1-like challenge are the ranked subset &mdash; which is the information <a href="02-04-functional-annotation.html"><code>Vol II-04</code></a> &sect;4 said annotation could not supply</td></tr>
+    <tr class="ok"><td class="id"><b>RT-3</b></td><td class="lab">TGT-05, 08, 02</td><td class="c pos"><b>The primary discovery instrument</b></td><td><b>Chromate activity cannot be predicted from sequence. It can be observed as what a chromate-challenged community turns on.</b> This is the answer to <code>Vol II-04</code>'s hardest problem, and it arrives from a chapter that chapter treated as downstream</td></tr>
+    <tr class="ok"><td class="id"><b>RT-4</b></td><td class="lab">TGT-12</td><td class="c pos"><b>The only route</b></td><td>No family signature exists, so there is nothing to mine. <b>Challenge the community and see what responds</b> &mdash; with the caveat, stated plainly, that a response is not defluorination and <code>MC-5</code> plus stoichiometric fluoride release remain the test</td></tr>
+    <tr class="total"><td><b>RT-5</b></td><td>TGT-10</td><td class="c pos"><b>Pathway operation</b></td><td>Establishes that a community pathway is running rather than merely encoded &mdash; which for a consortium deliverable is the whole claim</td></tr>
+  </table>
+
+  <div class="note gold big">
+    <b>So the chapter <code>Vol II-04</code> described as supplying downstream confirmation is the primary
+    discovery instrument for six of twelve targets.</b>
+    <br><br>
+    That has a budget consequence, and it is not a small one. <b>The challenge experiments of &sect;4 are
+    <i>discovery</i> experiments for <code>RT-2</code>, <code>RT-3</code>, <code>RT-4</code> and
+    <code>RT-5</code></b>, so they belong in the discovery allocation alongside the mining pipeline, not in a
+    validation line item downstream of it. And <code>SPEC-152</code>'s routing of <code>RT-3</code> and
+    <code>RT-4</code> targets away from the expression queue now has somewhere to route them <i>to</i>: the
+    challenge design, which costs a fraction of an expression slot per gene examined because <b>it measures the
+    whole community at once</b>.
+    <br><br>
+    <span class="hi">A single challenge experiment interrogates every gene in the community simultaneously, which
+    is the same economics that made co-assembly worth more than depth.</span> Grouping beat depth in
+    <code>Vol II-03</code> &sect;2; community-wide measurement beats candidate-by-candidate expression here. <b>The
+    recurring lesson of this volume is that the cheap instrument is the one that interrogates everything at
+    once.</b>
+  </div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+  <div class="shead"><span class="num">9</span><h2>Findings Raised By This Chapter</h2><span class="tag">Five Defects &middot; And One Vindication</span></div>
+
+  <p class="intro">
+    Raised and not carried. <b>&sect;7.4 is not a finding but a vindication</b> &mdash; a defect that the
+    <code>G0-18</code> criterion proposed one chapter earlier would catch, recorded as evidence that generalising
+    the Hi-C omission was worth more than fixing it.
+  </p>
+
+  <h3 class="sub">9.1 &mdash; Finding 1 &middot; No axis existed for the evidence this chapter produces</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-156</b><br><small>NEW</small></td><td class="lab"><b>Usage-evidence tiers <code>UE-1</code>&ndash;<code>UE-5</code>, orthogonal to the <code>FA</code> assignment axis</b>, carried with every candidate. Triage reads the <code>FA</code> &times; <code>UE</code> matrix, in which <b>an <code>FA-4</code> candidate at <code>UE-2</code> outranks an <code>FA-2</code> candidate at <code>UE-5</code></b>. <b><code>UE</code> promotes candidates and may not demote them</b>, absence of usage evidence not being evidence of absence. Usage evidence is collected across the <code>FA-3</code>&ndash;<code>FA-5</code> range, not only on candidates annotation already favoured</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;2, &sect;3. The register made &ldquo;evidence a gene is used, not merely present&rdquo; this chapter's scope and provided <b>no scheme for grading it and no rule connecting it to triage</b>. Folding usage into <code>FA</code> would destroy the information: <b>a weakly-assigned gene that a community demonstrably induces under pollutant challenge, with an incomplete canonical motif, is the most valuable single outcome available to this volume</b> &mdash; novel by definition, unpredicted by any competitor's sequence search, and carrying field evidence of function in the matrix</td></tr>
+  </table>
+
+  <h3 class="sub">9.2 &mdash; Finding 2 &middot; Nothing requires a design capable of attribution</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-157</b><br><small>NEW</small></td><td class="lab"><b>A <code>UE-3</code> or higher claim requires a controlled challenge carrying all five arms <code>MC-1</code>&ndash;<code>MC-5</code></b> &mdash; environmental dose, elevated dose, <b>vehicle only</b>, <b>no addition</b>, and <b>killed plus compound</b> &mdash; with a transcript time course closing inside the window in which community composition has not shifted, the dose reported with every result, and <b>at least one cross-challenge arm</b> establishing that the response is specific rather than general stress. The in situ exposure gradient is supporting evidence and <b>is not sufficient</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;4. The in situ gradient varies the compound <b>and salinity, pH, redox, temperature, organic load, sulphide, metals, composition and season</b> &mdash; the <code>R2</code> route of <a href="01-05-incumbent-failure-analysis.html"><code>Vol I-05</code></a> &sect;4.3 reappearing as a transcriptomic comparison. <b>This is the third scale at which the same two controls &mdash; vehicle-only and killed &mdash; turn out to be required</b>, after <code>SPEC-140</code>/<code>MR-04</code> at the bench and <code>G3-14</code> in the field</td></tr>
+  </table>
+
+  <h3 class="sub">9.3 &mdash; Finding 3 &middot; Metaproteomics is miscast, and its ceilings are inherited</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-158</b><br><small>NEW</small></td><td class="lab"><b>Metaproteomics is declared confirmatory, not a discovery instrument.</b> Discovery-mode surveys are reported with their detection floor; <b>candidate confirmation uses targeted methods</b>. The <b>search database is the programme's own catalogue <i>plus the <code>SPEC-148</code> allele spectrum</i></b>, and the catalogue's assembly floor is recorded as the proteome's detection floor. Long-incubation protein arms carry <b>paired DNA sequencing of the same arm</b> so the composition shift is measured and reported alongside. Protein recovery carries a <code>SPEC-127</code>-style spiked standard, <b>per stratum</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;4.2, &sect;6. <b>Two independent arguments converge</b>: the protein response window is long enough for composition to shift, so the attributable design is confounded and the unconfounded one attributes nothing; and dynamic range falls two to three orders of magnitude short of a moderately expressed enzyme in a rare organism. <b>So discovery-mode proteomics would deliver a confident, well-quantified picture of the most ordinary organisms in the sample.</b> The database dependency also means <code>AS-2</code> co-assembly has a second, previously unclaimed benefit</td></tr>
+  </table>
+
+  <h3 class="sub">9.4 &mdash; Finding 4 &middot; SIP is listed as a flat capability and is not one</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-159</b><br><small>NEW</small></td><td class="lab"><b>SIP applicability declared per target</b>, with the element used stated. <b>SIP results are functional evidence, not abundance evidence</b>, and are reported as what an organism can do rather than as what dominates the river. Attribution requires a <b>time course</b>, with the earliest-labelled organisms identified as primary degraders, and an <b>oxygen-18 water arm</b> as the general-growth control. <b><code>AQ-3</code> sized for SIP throughput</b>, which exceeds cultivation's requirement</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;7. <b>Six of twelve targets are addressable by carbon-13, one more by nitrogen-15, five not at all &mdash; including both <code>TGT-03</code>, where the chemistry is co-metabolic and no carbon is assimilated, and <code>TGT-05</code>, where chromium is not a carbon source.</b> Recording this is what stops a null result on the programme's only compliance-driven target being read as evidence that nothing degrades the dye. Separable labelling also requires dosing above environmental concentration, making SIP <b>enrichment-adjacent</b> and therefore a declared deviation under <code>Vol II-03</code> &sect;3.3</td></tr>
+  </table>
+
+  <h3 class="sub">9.5 &mdash; Finding 5 &middot; Differential expression confounds regulation with abundance</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-160</b><br><small>NEW</small></td><td class="lab"><b>Differential expression is computed per gene as the transcript-to-DNA ratio from the paired aliquots of the same collection event</b>, never from transcript counts alone, and is <b>attributed per taxon</b> against the <code>Vol II-03</code> catalogue rather than reported at community level</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;5.2. A transcript count is the product of organism abundance and per-cell expression, and <b>a doubling has two indistinguishable explanations until the DNA from the same sample separates them</b>. <code>AQ-1</code> and <code>AQ-2</code> already come from the same event, so the measurement is available and <b>nothing required it to be made</b>. The requirement is strongest in the in situ cross-stratum comparison, where communities differ profoundly &mdash; <b>which is also the comparison a reader finds most intuitive</b>. And a community-level upregulation can be one taxon up and another down, which have opposite implications for which gene to clone</td></tr>
+  </table>
+
+  <h3 class="sub">9.6 &mdash; Summary of register additions owed</h3>
+  <table>
+    <tr><th style="width:17%">Addition</th><th style="width:11%">Class</th><th style="width:30%">Closes</th><th>Owed to</th></tr>
+    <tr class="hard"><td class="id">SPEC-156</td><td class="c" style="color:var(--rose)">1 hard</td><td>No grading scheme for usage evidence; no rule connecting it to triage</td><td>Section F; <a href="00-03-glossary-nomenclature.html"><code>Vol 0-03</code></a>; <span class="pend-ref">Vol III-00</span></td></tr>
+    <tr class="hard"><td class="id">SPEC-157</td><td class="c" style="color:var(--rose)">1 hard</td><td>No attribution-capable design required for an induction claim</td><td>Section F &mdash; <b>the third scale at which the vehicle-only and killed arms prove necessary</b></td></tr>
+    <tr class="hard"><td class="id">SPEC-158</td><td class="c" style="color:var(--rose)">1 hard</td><td>Metaproteomics treated as discovery; database and dynamic-range ceilings unrecorded</td><td>Section F; feeds <code>SPEC-148</code> into the search database</td></tr>
+    <tr class="hard"><td class="id">SPEC-159</td><td class="c" style="color:var(--rose)">1 hard</td><td>SIP applicability, cross-feeding attribution and <code>AQ-3</code> sizing all unspecified</td><td>Section F; <a href="02-01-sampling-design.html"><code>Vol II-01</code></a> &sect;7 for the sizing</td></tr>
+    <tr class="hard"><td class="id">SPEC-160</td><td class="c" style="color:var(--rose)">1 hard</td><td>Regulation confounded with abundance; expression unattributed to taxon</td><td>Section F</td></tr>
+    <tr class="total"><td>UE &middot; MC</td><td class="c">2 schemes</td><td>Usage tiers and challenge arms had no identifiers</td><td><code>Vol 0-03</code> naming schemes</td></tr>
+  </table>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <div class="shead"><span class="num">10</span><h2>Handover</h2><span class="tag">What 02-06 Receives, And What The Volume Has Learned</span></div>
+
+  <h3 class="sub">10.1 &mdash; What <code>02-06</code> receives</h3>
+  <ul class="spec">
+    <li><b>A candidate set positioned on two axes</b> &mdash; <code>FA</code> for assignment confidence,
+    <code>UE</code> for usage &mdash; with the <code>FA-4</code>/<code>UE-2</code> cell flagged as the
+    highest-value and least expected class of lead</li>
+    <li><b>Organism-level flux attribution</b> on the six targets where SIP applies: the earliest-labelled genomes,
+    assembled from the heavy fraction. <b>These are cultivation targets</b>, because an organism known to grow on
+    the compound is an organism with a selection regime already identified &mdash; which is precisely what
+    <span class="pend-ref">Vol II-06</span>'s enrichment design needs as an input</li>
+    <li><b>The argument that cultivation is a coverage instrument.</b>
+    <a href="02-03-assembly-binning-mags.html"><code>Vol II-03</code></a> &sect;3.3 already made it: an isolate
+    converts a 0.01% community member into a pure culture at 100% abundance, a four-order coverage gain for the
+    cost of growing it. <b>This chapter adds that cultivation is also the only route to <code>FA-1</code> and the
+    only escape from &sect;6.2's dynamic-range ceiling</b> &mdash; in a pure culture the enzyme is abundant,
+    detectable and assayable</li>
+    <li><b>The targets where usage evidence did all the work</b> &mdash; <code>RT-3</code> and
+    <code>RT-4</code> &mdash; whose leads arrive with no reliable sequence rationale and therefore need
+    cultivation and assay more urgently than any annotation-derived candidate</li>
+    <li><b>Five open findings</b>, and the standing constraint that the challenge experiments are discovery
+    experiments and belong in the discovery allocation</li>
+  </ul>
+
+  <h3 class="sub">10.2 &mdash; The volume's second lesson</h3>
+  <div class="note gold big">
+    <b><a href="02-04-functional-annotation.html"><code>Vol II-04</code></a> &sect;10 stated the volume's thesis:
+    selection history is the signal, and every stage is an opportunity to destroy it. Five chapters in, a second
+    lesson has emerged that is methodological rather than thematic.</b>
+    <br><br>
+    <span class="hi">The cheap instrument is the one that interrogates everything at once.</span>
+    <br><br>
+    <b>Co-assembly beat depth</b> &mdash; grouping twenty routinely sequenced samples buys two decades of abundance
+    for no extra sequencing, where tenfold depth on one sample buys one decade
+    (<code>Vol II-03</code> &sect;2).
+    <b>Community-wide challenge beats candidate-by-candidate expression</b> &mdash; one challenge experiment
+    interrogates every gene in the community simultaneously, where an expression slot interrogates one
+    (&sect;8).
+    <b>And the allele spectrum beats a designed library</b> &mdash; one read-mapping pass recovers variants that
+    selection has already built and tested, where a laboratory round builds 10<sup>6</sup> untested ones
+    (<code>Vol II-03</code> &sect;4).
+    <br><br>
+    In each case the expensive instrument was the one that examines a single hypothesis at a time, and the cheap
+    one examined the whole population. <b>That is not a coincidence about three methods; it is a property of a
+    discovery programme operating on a natural community, where the population already exists and the only cost is
+    reading it.</b> The three remaining chapters of this volume &mdash; cultivation, the strain bank and
+    benefit-sharing &mdash; should be read against it: cultivation is the deliberate exception, the one place where
+    the programme pays to examine one organism at a time, and
+    <a href="02-03-assembly-binning-mags.html"><code>Vol II-03</code></a> &sect;3.3 and &sect;10.1 above are the
+    two reasons that exception is worth paying for.
+  </div>
+
+  <div class="note rose">
+    <b>Thirty-six defects have now been found in this register.</b> This window's distinguishing feature is
+    &sect;9.2: the <b>vehicle-only and killed-material controls have now proved necessary at three independent
+    scales</b> &mdash; the bench (<code>SPEC-140</code>, <code>MR-04</code>), the field
+    (<code>G3-14</code>) and the molecular challenge (<code>SPEC-157</code>) &mdash; each time discovered
+    separately, by a different chapter, for a different measurement. <span class="hi">A control that is required at
+    three scales is not a methodological detail; it is the programme's central epistemic commitment, and it should
+    be stated once at the top of the document rather than rediscovered five times.</span> That is a structural
+    recommendation for <a href="00-02-programme-logic-gates.html"><code>Vol 0-02</code></a> and
+    <a href="00-03-glossary-nomenclature.html"><code>Vol 0-03</code></a>, and the first finding in this document
+    that proposes consolidating what the amendment windows have found rather than adding to it.
+  </div>
+</section>
+
+<div class="sources">
+  <b>SOURCES &amp; BASIS FOR THIS CHAPTER</b> &mdash; <b>This chapter is a method and evidence-framework design.
+  No RNA has been sequenced, no proteome measured and no isotope administered.</b> The propositions each method
+  supports and fails to support (Section 1), the characteristic timescales of &sect;4.2, the normalisation argument
+  of &sect;5.2, the database and dynamic-range ceilings of Section 6, and the labelling, cross-feeding and
+  applicability arguments of Section 7 are the author's working knowledge of molecular microbial ecology,
+  <b>stated by mechanism rather than by citation</b>, on this document's standing convention that a described
+  mechanism is correctable by a reader who knows the field while an incorrect citation is not. <b>No instrument,
+  reagent, acquisition method, software or vendor is named anywhere</b>; acquisition strategies and probing methods
+  are described by what they achieve, for the reason given in
+  <a href="02-03-assembly-binning-mags.html"><span class="mono">Vol II-03</span></a>. <b>The timescales in
+  &sect;4.2 are order-of-magnitude and are the load-bearing input to Finding 3</b>: transcript half-lives and
+  stress-response onset in minutes, proteome accumulation in hours, sediment community turnover in hours to days.
+  They are the author's working ranges, they vary by organism and temperature, and <b>the conclusion they support
+  &mdash; that the transcript window closes before composition shifts and the protein window does not &mdash;
+  holds across any plausible setting of them</b>, which is why the finding is stated on the ordering rather than on
+  the values. The dynamic-range arithmetic in &sect;6.2 uses illustrative abundance and expression fractions and is
+  offered to establish that the shortfall is orders of magnitude, not to size it. <b>The per-target SIP
+  applicability table in &sect;7.2 is this chapter's own analysis, derived from whether each target's chemistry is
+  assimilatory, and it rests on the target definitions and enzyme families as published in
+  <a href="index.html">index.html</a> Section E at Rev 1.1</b>; where a target's route is co-metabolic the
+  judgement is mechanistic rather than measured, and <span class="mono">TGT-02</span> is recorded as partial
+  precisely because the answer depends on whether cleavage products are assimilated, which is not yet known.
+  Aliquot definitions, preservation chains and the <span class="mono">SPEC-122</span> stabilisation threshold are
+  <a href="02-01-sampling-design.html"><span class="mono">Vol II-01</span></a> &sect;7 as issued; depletion and
+  control requirements are <a href="02-02-extraction-library-prep.html"><span class="mono">Vol II-02</span></a>
+  &sect;8; assignment tiers and discovery routes are
+  <a href="02-04-functional-annotation.html"><span class="mono">Vol II-04</span></a> as issued, all at Rev 1.0 and
+  all carrying findings of their own that remain unresolved. <b>The five findings of Section 9 are raised and not
+  carried</b>, so the register's flat listing of carbon-13 DNA-SIP stands as published notwithstanding the
+  demonstration in &sect;7.2 that it addresses six of twelve targets, and this chapter is the disclosure of that.
+  <br><br>
+  <b>BASIS OF ESTIMATES</b> &mdash; All timescales, dynamic ranges, detection floors, dose regimes, tier
+  definitions and applicability judgements in this chapter are <b>forward-looking planning values and analyses
+  prepared by the promoter</b>. They are not measurements, validated thresholds, commitments or quotations, and no
+  value in this chapter may be used in a design freeze, a procurement specification or an external claim.
+  <span class="mono">SPEC-156</span>&ndash;<span class="mono">160</span> and the <span class="mono">UE</span> and
+  <span class="mono">MC</span> schemes are <b>proposals owed into the next amendment window and are not yet
+  binding</b>; they become binding only on adoption into <a href="index.html">index.html</a> Section F,
+  <a href="00-02-programme-logic-gates.html"><span class="mono">Vol 0-02</span></a> and
+  <a href="00-03-glossary-nomenclature.html"><span class="mono">Vol 0-03</span></a> through change control.
+  <b>The <span class="mono">AQ-3</span> sizing in <span class="mono">SPEC-159</span> is deliberately left
+  unquantified</b> and is owed to method development, because the required volume depends on density-separation
+  recovery which has not been measured on this material &mdash; and because the generalised criterion
+  <span class="mono">G0-18</span>, if adopted, requires the demonstration rather than a guessed number. Isotopically
+  labelled substrates, their procurement, handling and disposal, and any radiological or regulatory obligation
+  attaching to stable-isotope work are <b>not addressed here and are owed to
+  <span class="pend-ref">Vol IX-02</span></b>.
+</div>
+
+<div class="authorblock">
+  <div class="a-l">
+    <div class="a-k">Author</div>
+    <div class="a-n">Mainaksh NP Singh</div>
+    <div class="a-d">M.Tech &mdash; National University of Singapore</div>
+    <a class="a-e" href="mailto:mainaksh@u.nus.edu">mainaksh@u.nus.edu</a>
+  </div>
+  <div class="a-r">
+    <div class="a-k">Document</div>
+    <div class="a-d">BGH-DPR-02-05 &middot; Rev 1.0 &middot; 10 December 2026</div>
+    <div class="a-d">Volume II, Chapter 05 &mdash; Metatranscriptomics, Metaproteomics &amp; SIP</div>
+    <div class="a-d">Project BHAGIRATH &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Kannauj, Uttar Pradesh</div>
+    <div class="a-d">Evidence Framework &middot; FA &times; UE Matrix &middot; 5 Findings &middot; 1 Vindication</div>
+  </div>
+</div>
+
+<div class="foot">
+  <span>Project Bhagirath &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Volume II &middot; Chapter 05 &middot; Metatranscriptomics, Metaproteomics &amp; SIP</span>
+  <span class="r">Confidential &mdash; Not For Circulation</span>
+</div>
+
+</div>
+</body>
+</html>

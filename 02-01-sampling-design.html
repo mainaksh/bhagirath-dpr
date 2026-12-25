@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BHAGIRATH DPR 02-01 &#8212; Sampling Design &amp; Field Protocols</title>
+<style>
+:root{
+  --bg:#050d08; --panel:#0a1811; --panel2:#0d1f15; --panel3:#081510;
+  --line:#1b3a28; --line2:#24503590;
+  --green:#6ee7a0; --green-dim:#3f9c68; --mint:#a9e9c2;
+  --gold:#d8b96a; --amber:#e0a44f; --cyan:#6fd4d0; --violet:#a894e0; --rose:#e08a8a;
+  --text:#c2d4c8; --muted:#7c9687; --faint:#55705f;
+  --mono:"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Helvetica Neue",Arial,"Segoe UI",sans-serif;font-size:13px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.sheet{max-width:1240px;margin:0 auto;padding:0 34px 70px}
+h1,h2,h3,h4,h5{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+a{color:var(--green);text-decoration:none;border-bottom:1px solid var(--line)}
+a:hover{border-bottom-color:var(--green)}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding:13px 0;margin-bottom:14px;font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--green-dim)}
+.topbar .dot{color:var(--green)} .topbar .r{color:var(--faint);text-align:right}
+.backnav{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:28px;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase}
+.backnav a{border:1px solid var(--line);background:var(--panel);border-radius:2px;padding:6px 10px;color:var(--muted)}
+.backnav a:hover{color:var(--green);border-color:var(--green-dim)}
+.backnav .pend{border:1px solid var(--line);background:var(--panel3);border-radius:2px;padding:6px 10px;color:var(--faint);opacity:.72}
+.backnav .pend:after{content:" \00B7 pending";color:var(--faint);letter-spacing:.1em}
+.pend-ref{color:var(--faint);border-bottom:1px dotted var(--line2);font-family:var(--mono);font-size:.94em}
+.pend-ref:after{content:"\00A0\00B7\00A0pend";font-size:.78em;letter-spacing:.08em;color:var(--faint);opacity:.8}
+.backnav a.home{color:var(--gold);border-color:#3d3217}
+
+.crumb{font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.crumb i{color:var(--faint);font-style:normal;padding:0 10px}
+.chapno{font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:.14em;margin-bottom:10px}
+h1.word{font-size:52px;line-height:1.04;letter-spacing:-.02em;color:var(--green);margin-bottom:10px}
+.doctitle{font-family:Georgia,serif;font-size:21px;color:var(--mint);margin:0 0 18px;line-height:1.35}
+.lede{font-size:15px;line-height:1.72;max-width:930px;margin-bottom:26px}
+.lede b{color:var(--mint);font-weight:600}
+.lede em{color:var(--gold);font-style:normal;font-weight:600}
+.lede code{font-family:var(--mono);font-size:12px;color:var(--cyan)}
+
+.strip{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);background:var(--panel);border-radius:3px;overflow:hidden;margin-bottom:30px}
+.strip div{padding:14px 15px;border-right:1px solid var(--line)}
+.strip div:last-child{border-right:0}
+.strip .k{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+.strip .v{font-size:13px;color:var(--mint);font-weight:600}
+.strip .v.g{color:var(--green)} .strip .v.gold{color:var(--gold)} .strip .v.cy{color:var(--cyan)} .strip .v.ro{color:var(--rose)}
+
+.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:30px}
+.nav a{display:block;border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:9px 11px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.nav a:hover{color:var(--green);background:var(--panel2);border-color:var(--green-dim)}
+.nav a span{display:block;font-family:var(--mono);font-size:8px;color:var(--faint);margin-bottom:3px}
+
+section{margin-bottom:44px;scroll-margin-top:16px}
+.shead{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:18px}
+.num{font-family:var(--mono);font-size:9px;color:var(--green);border:1px solid var(--line);border-radius:2px;padding:4px 7px;letter-spacing:.08em;white-space:nowrap}
+.shead h2{font-size:26px;color:var(--mint);letter-spacing:-.01em;flex:1}
+.tag{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.intro{max-width:1020px;margin-bottom:18px}
+.intro b{color:var(--mint);font-weight:600}
+.intro code{font-family:var(--mono);font-size:11px;color:var(--cyan)}
+h3.sub{font-size:16px;color:var(--mint);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line2)}
+
+.cards{display:grid;gap:12px}
+.m4{grid-template-columns:repeat(4,1fr)} .m3{grid-template-columns:repeat(3,1fr)} .m2{grid-template-columns:repeat(2,1fr)}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:15px 16px}
+.chip{display:inline-block;font-size:7.5px;letter-spacing:.17em;text-transform:uppercase;border:1px solid var(--line);border-radius:2px;padding:3px 7px;margin-bottom:10px;color:var(--green);background:#0e2418}
+.chip.gold{color:var(--gold);border-color:#3d3217;background:#1c1609}
+.chip.cyan{color:var(--cyan);border-color:#17403e;background:#08201f}
+.chip.violet{color:var(--violet);border-color:#2e2545;background:#140f22}
+.chip.rose{color:var(--rose);border-color:#412424;background:#1e1010}
+.card h4{font-size:14.5px;color:var(--mint);margin-bottom:8px}
+.card p{font-size:11.2px;color:var(--muted);line-height:1.62}
+.card p+p{margin-top:8px}
+.card b{color:var(--text);font-weight:600}
+.card .hi{color:var(--green)}
+.card code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+
+.spec{list-style:none;margin-top:9px}
+.spec li{font-size:10.5px;color:var(--muted);line-height:1.55;padding:4px 0 4px 13px;border-top:1px solid var(--line2);position:relative}
+.spec li:first-child{border-top:0}
+.spec li:before{content:"\25B8";position:absolute;left:0;color:var(--green-dim);font-size:8px;top:5px}
+.spec li b{color:var(--text);font-weight:600}
+.spec li code{font-family:var(--mono);font-size:9.5px;color:var(--cyan)}
+
+table{width:100%;border-collapse:collapse;border:1px solid var(--line);background:var(--panel);border-radius:3px}
+th{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);text-align:left;padding:10px 12px;background:var(--panel2);border-bottom:1px solid var(--line);font-weight:400}
+td{padding:8px 12px;border-bottom:1px solid var(--line2);font-size:11.2px;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-family:var(--mono);font-size:10.6px;color:var(--mint)}
+th.n{text-align:right}
+td.c{text-align:center;font-family:var(--mono);font-size:10.4px;color:var(--cyan)}
+th.c{text-align:center}
+td.lab{color:var(--text)}
+td small{display:block;color:var(--faint);font-size:9.8px;margin-top:3px;line-height:1.45}
+tr.total td{background:var(--panel2);color:var(--gold);font-weight:600;border-top:1px solid var(--line)}
+tr.total td.n{color:var(--gold)}
+tr.sub td{background:var(--panel3);color:var(--mint);font-size:10.3px;letter-spacing:.06em;text-transform:uppercase}
+tr.sub td.n,tr.sub td.c{color:var(--mint)}
+tr.hard td{background:#140d0d}
+tr.ok td{background:#0c1d14}
+.pos{color:var(--green)} .neg{color:var(--rose)} .amb{color:var(--amber)}
+.mono{font-family:var(--mono);font-size:10.2px;color:var(--cyan)}
+.id{font-family:var(--mono);font-size:10px;color:var(--gold);white-space:nowrap}
+.vc{font-family:var(--mono);font-size:8.6px;letter-spacing:.08em;white-space:nowrap;text-transform:uppercase}
+.vc.v1{color:var(--cyan)} .vc.v2{color:var(--amber)} .vc.v3{color:var(--rose)}
+
+.note{border-left:2px solid var(--green-dim);background:#07140d;padding:11px 15px;margin-top:15px;font-size:10.5px;color:var(--muted);line-height:1.65}
+.note b{color:var(--mint);font-weight:600}
+.note code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+.note.warn{border-left-color:var(--amber)} .note.warn b{color:var(--amber)}
+.note.gold{border-left-color:var(--gold)} .note.gold b{color:var(--gold)}
+.note.rose{border-left-color:var(--rose)} .note.rose b{color:var(--rose)}
+.note.big{border-left-width:3px;font-size:11px;padding:14px 18px}
+
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}
+.two-eq{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+
+.eq{font-family:var(--mono);font-size:11px;color:var(--cyan);background:var(--panel3);border:1px solid var(--line);border-radius:3px;padding:11px 13px;margin:11px 0;overflow-x:auto;line-height:1.85;white-space:pre}
+.eq i{color:var(--mint);font-style:normal}
+.eq span.cm{color:var(--faint)}
+.eq b{color:var(--gold);font-weight:400}
+.eq u{color:var(--rose);text-decoration:none}
+
+.sources{font-size:9px;color:var(--faint);line-height:1.75;border-top:1px solid var(--line);padding-top:16px;margin-top:40px}
+.sources b{color:var(--muted);font-weight:600}
+.authorblock{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;
+  border:1px solid var(--line);border-left:2px solid var(--gold);background:var(--panel);
+  border-radius:3px;padding:18px 22px;margin-top:26px}
+.authorblock .a-k{font-size:7.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.authorblock .a-n{font-family:Georgia,serif;font-size:19px;color:var(--mint);margin-bottom:5px}
+.authorblock .a-d{font-size:11px;color:var(--muted);line-height:1.6}
+.authorblock .a-e{display:inline-block;margin-top:7px;font-size:11px;color:var(--green)}
+.authorblock .a-r{text-align:right}
+@media (max-width:1000px){.authorblock .a-r{text-align:left}}
+.foot{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:20px;padding-top:14px;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.foot .r{color:var(--gold)}
+
+@media (max-width:1100px){
+  .strip,.m4,.m3,.m2,.two,.two-eq,.nav{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr!important}
+  h1.word{font-size:34px}
+  .sheet{padding:0 18px 50px}
+  table{font-size:10px}
+}
+@media print{body{background:#fff} section{break-inside:avoid}}
+</style>
+<body>
+<div class="sheet">
+
+<div class="topbar">
+  <span><span class="dot">&#9679;</span> &nbsp;Detailed Project Report &middot; Volume II &middot; Chapter 01</span>
+  <span class="r">BGH-DPR-02-01 &middot; Rev 1.0 &middot; Confidential</span>
+</div>
+
+<div class="backnav">
+  <a class="home" href="index.html">&larr; Master Index</a>
+  <a href="01-05-incumbent-failure-analysis.html">&larr; 01-05 Incumbent Failure</a>
+  <a href="01-01-pollution-load.html">01-01 &sect;7 Reaches &amp; Gaps</a>
+  <a href="00-02-programme-logic-gates.html">00-02 G0-07 / G1-08</a>
+  <span class="pend">02-02 Extraction &amp; Libraries &rarr;</span>
+  <span class="pend">02-07 ABS Compliance</span>
+</div>
+
+<div class="crumb">BHAGIRATH <i>/</i> &#2349;&#2327;&#2368;&#2352;&#2341; <i>/</i> Volume II &mdash; Bioprospecting, Metagenomics &amp; Strain Resources</div>
+<div class="chapno">CHAPTER 02-01</div>
+<h1 class="word">Sampling Design<br>&amp; Field Protocols</h1>
+<div class="doctitle">The first physical act of the programme &mdash; a 120-site, four-season campaign designed as an enzyme-discovery instrument rather than a biodiversity survey, with the irreversible decisions separated from the reversible ones</div>
+
+<p class="lede">
+<b>A biodiversity survey and an enzyme-discovery campaign have opposite optimal designs.</b> A survey spreads
+effort to capture taxonomic breadth. A discovery campaign concentrates effort where the target function is
+<i>under selection</i>, because selection is what enriches the gene &mdash; and those are the worst sites in the
+geography, not the most diverse ones. This chapter builds the second kind of instrument.
+<em>Its organising principle is irreversibility</em>: the site network, the season, the preservation chain and the
+metadata cannot be fixed later at any price, while sequencing depth, compartment weighting and every analytical
+choice can. <b>Field care is therefore spent on what cannot be redone, and the adaptive freedom is held where it
+costs nothing to hold.</b> That distinction resolves the sequencing problem in &sect;9.1, where the sampling design
+turns out to depend on a target portfolio that does not yet exist.
+</p>
+
+<div class="strip">
+  <div><div class="k">Sites</div><div class="v g">120 &middot; 8 strata</div></div>
+  <div><div class="k">Campaign</div><div class="v">4 seasons &middot; 480 events</div></div>
+  <div><div class="k">Aliquots / Event</div><div class="v cy">10 &middot; AQ-1&ndash;AQ-10</div></div>
+  <div><div class="k">Data Gaps Closed</div><div class="v gold">8 of 11</div></div>
+  <div><div class="k">Critical Path</div><div class="v ro">Zero float &middot; G1-08</div></div>
+  <div><div class="k">Raised</div><div class="v ro">4 findings &middot; AQ-11 owed</div></div>
+</div>
+
+<div class="nav">
+  <a href="#s1"><span>1</span>Discovery, Not Survey</a>
+  <a href="#s2"><span>2</span>Irreversibility</a>
+  <a href="#s3"><span>3</span>Strata STR-1&ndash;8</a>
+  <a href="#s4"><span>4</span>Allocation</a>
+  <a href="#s5"><span>5</span>Statistical Power</a>
+  <a href="#s6"><span>6</span>Within-Site Design</a>
+  <a href="#s7"><span>7</span>Aliquots &amp; Preservation</a>
+  <a href="#s8"><span>8</span>Metadata &amp; Custody</a>
+  <a href="#s9"><span>9</span>Findings</a>
+  <a href="#s10"><span>10</span>Calendar &amp; Handover</a>
+</div>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <div class="shead"><span class="num">1</span><h2>A Discovery Instrument, Not a Survey</h2><span class="tag">The Design Objective Decides Everything Downstream</span></div>
+
+  <p class="intro">
+    The register's brief for this chapter is &ldquo;&ge;120 sites &times; 4 seasons&rdquo;. That is a budget, not a
+    design. What the sites are for determines where they go, and the two plausible answers point in opposite
+    directions.
+  </p>
+
+  <div class="cards m2">
+    <div class="card">
+      <span class="chip cyan">The survey objective</span>
+      <h4>Maximise taxonomic coverage of the catchment</h4>
+      <p>Spread sites to span habitat types evenly. Over-sample undisturbed sites, because undisturbed communities
+      are richer. Treat the industrial end of the gradient as one habitat among many.</p>
+      <p><b>Yields:</b> a defensible catalogue of what lives in the middle Ganga. Publishable. Of limited use for
+      enzyme discovery, because the genes the programme needs are rare everywhere except where they are selected
+      for.</p>
+    </div>
+    <div class="card">
+      <span class="chip gold">The discovery objective</span>
+      <h4>Maximise recovery of target-function gene variants</h4>
+      <p>Concentrate sites where the target compound has imposed <b>chronic selection</b>. Over-sample the
+      industrially loaded end. Use the clean end not for its own sake but as the <b>contrast</b> that makes
+      enrichment detectable.</p>
+      <p><b>Yields:</b> fewer taxa, more relevant genes, and &mdash; critically &mdash; a paired design in which
+      &ldquo;this family is enriched where the compound is present&rdquo; is a testable statement rather than an
+      assertion.</p>
+    </div>
+  </div>
+
+  <div class="note gold big">
+    <b>This programme is building the second instrument, and the choice has three consequences that run through
+    every later section.</b>
+    <br><br>
+    <b>(1) Effort is allocated by selection pressure, not by area or by diversity.</b> Twenty-eight of the 120 sites
+    sit in active industrial outfall channels and fourteen in legacy outfall sediments &mdash; 35% of the network in
+    habitats that occupy a negligible fraction of the catchment's area.
+    <b>(2) The reference stratum exists to serve the contrast.</b> It is not a conservation baseline. Its size is
+    set by statistical power (&sect;5), and &sect;9.2 finds that the obvious allocation gets this badly wrong.
+    <b>(3) The deepest-value habitat is the one a survey would discard.</b> A sediment horizon beneath an outfall
+    that has discharged the same chemistry for decades is an <b>archive of selection</b>: it integrates a
+    selection history no experiment can reproduce and no reference site can contain. <code>STR-7</code> exists for
+    that reason and is argued in &sect;3.3.
+  </div>
+
+  <h3 class="sub">1.1 &mdash; What the campaign must deliver, from the register</h3>
+  <table>
+    <tr><th style="width:13%">Obligation</th><th style="width:32%">Statement</th><th>Consequence for this design</th></tr>
+    <tr class="hard"><td class="id">G1-08</td><td class="lab"><b>All four hydrological seasons sampled &mdash; 4 of 4, <i>non-recoverable if missed</i></b>, on the absolute-zero-float chain</td><td><b>The single hardest constraint in the programme.</b> A season missed is a year lost, and no amount of money recovers it. Every precondition to fieldwork &mdash; approvals, access, consumables, cold chain, staff &mdash; must close before season 1, not during it. &sect;10.2 treats this as the dominant schedule risk</td></tr>
+    <tr><td class="id">G0-07</td><td class="lab">&ge;2 of 4 seasons complete by end of Phase 0, <b><code>RK-01</code> included</b> (amended at Rev 1.1)</td><td>Fixes the reference stratum as a Phase-0 obligation rather than a later refinement &mdash; the correction that followed from <a href="01-01-pollution-load.html"><code>Vol I-01</code></a> &sect;7</td></tr>
+    <tr><td class="id">G0-06 / G1-09</td><td class="lab">&ge;800 MAGs by end Phase 0; <b>&ge;2,000 cumulative</b> (<code>SPEC-145</code>)</td><td>Constrains minimum sequencing depth per event and the co-assembly grouping &mdash; both owed to <span class="pend-ref">Vol II-03</span>. <b>Depth is recoverable by re-sequencing a well-preserved aliquot; preservation is not</b></td></tr>
+    <tr><td class="id">DG-01 &ndash; DG-11</td><td class="lab">Eleven data gaps from <a href="01-01-pollution-load.html"><code>Vol I-01</code></a> &sect;9 and <a href="01-05-incumbent-failure-analysis.html"><code>Vol I-05</code></a> &sect;5</td><td><b>Eight are closable by this campaign</b> if the aliquot plan is designed for them; two are laboratory method-development tasks and one is an inhibition screen. Mapped in &sect;10.1. <b>&sect;9.3 finds one of the eight is not closable as the gap is currently written</b></td></tr>
+    <tr class="total"><td class="id">MR-01</td><td>Every activity record carries a matrix identifier</td><td>Field samples <b>precede</b> the matrix hierarchy &mdash; they are the source of AUTH, not an instance of it. Requires the accession scheme of &sect;8.2 to bridge the two</td></tr>
+  </table>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <div class="shead"><span class="num">2</span><h2>The Irreversibility Principle</h2><span class="tag">Where To Spend Care</span></div>
+
+  <p class="intro">
+    Field campaigns fail for a characteristic reason: effort is spent on the decisions that feel technical and
+    withheld from the decisions that are permanent. The discipline below is stated once here and applied in every
+    later section.
+  </p>
+
+  <table>
+    <tr><th style="width:24%">Decision</th><th class="c" style="width:12%">Reversible?</th><th style="width:28%">Cost of getting it wrong</th><th>Implication</th></tr>
+    <tr class="hard"><td class="lab"><b>Which sites</b></td><td class="c neg">No</td><td>A site not in the network in season 1 cannot join the seasonal series at all, because <code>G1-08</code> requires all four seasons at the same stations</td><td><b>Fix the whole network before season 1.</b> Bias it deliberately toward exposure (&sect;3) and accept that some sites will prove uninformative</td></tr>
+    <tr class="hard"><td class="lab"><b>When &mdash; the season</b></td><td class="c neg">No</td><td>A year</td><td>Every precondition closes first. No exceptions, no partial starts, no &ldquo;begin and regularise later&rdquo;</td></tr>
+    <tr class="hard"><td class="lab"><b>How preserved</b></td><td class="c neg">No</td><td>A degraded aliquot is a destroyed sample. RNA is lost in minutes; viability in hours; Cr(VI) speciation in the bottle on the way to the laboratory (&sect;7.3)</td><td><b>Preservation is where the field budget goes.</b> Ten aliquots per event, each with its own chain and its own acceptance criterion</td></tr>
+    <tr class="hard"><td class="lab"><b>What metadata</b></td><td class="c neg">No</td><td>An unrecorded depth, redox, time or coordinate cannot be reconstructed. The sample survives and the inference does not</td><td>Metadata completeness is an <b>admissibility</b> criterion, not a quality score &mdash; <code>SPEC-123</code>, &sect;9.2</td></tr>
+    <tr class="ok"><td class="lab">Sequencing depth</td><td class="c pos">Yes</td><td>Re-sequence the retained aliquot</td><td>Do not over-engineer depth in the campaign plan. Set a floor, bank the archive split (<code>AQ-10</code>), decide depth when the MAG curves are known</td></tr>
+    <tr class="ok"><td class="lab">Compartment and depth weighting <i>within</i> a fixed site</td><td class="c pos">Yes</td><td>Re-weight at the next season's visit</td><td><b>This is where adaptive freedom belongs</b> &mdash; and it is the resolution of &sect;9.1, because it is exactly the decision that depends on the unfinished target portfolio</td></tr>
+    <tr class="ok"><td class="lab">Analysis, assembly, binning, annotation</td><td class="c pos">Yes</td><td>Recompute</td><td>Owed to <span class="pend-ref">Vol II-03</span> and <span class="pend-ref">Vol II-04</span>; no field consequence</td></tr>
+  </table>
+
+  <div class="note">
+    <b>The rule that falls out of the table.</b> <i>Fix the irreversible early and coarsely; hold the reversible open
+    and decide it late with data.</i> A campaign plan that fixes sequencing depth to three significant figures and
+    leaves the access permissions to be sorted out in week two has inverted the priority, and the inversion is not
+    visible until a season has already been lost.
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <div class="shead"><span class="num">3</span><h2>The Stratification</h2><span class="tag">STR-1 to STR-8 &middot; Eight Strata, Two Purposes</span></div>
+
+  <p class="intro">
+    The network is stratified on <b>selection history</b>, which is the variable that predicts gene recovery, rather
+    than on administrative reach alone. Five strata follow the reaches established in
+    <a href="01-01-pollution-load.html"><code>Vol I-01</code></a> &sect;7; three are habitat strata that cut across
+    them and carry most of the discovery value.
+  </p>
+
+  <table>
+    <tr><th style="width:8%">Stratum</th><th style="width:21%">Habitat</th><th class="n" style="width:7%">Sites</th><th style="width:10%">Purpose</th><th>Selection rationale</th></tr>
+    <tr class="ok"><td class="id">STR-1</td><td class="lab"><b>Reference main-stem</b> &mdash; <code>RK-01</code>, Narora to the Kali confluence</td><td class="n">20</td><td class="c pos">Inferential</td><td>Predominantly agricultural catchment, main-stem discharge at its most reduced. <b>The contrast arm of every enrichment claim.</b> Sized by power, not by interest &mdash; see &sect;5.2</td></tr>
+    <tr><td class="id">STR-2</td><td class="lab">Campus reach &mdash; <code>RK-02</code>, Kali and Ramganga confluences to Kannauj</td><td class="n">16</td><td class="c amb">Both</td><td>Tributary mixing with urban and industrial signature from two catchments. <b>Not a pristine reach</b> &mdash; the Rev 1.1 correction. Logistically the cheapest stratum and the base for high-frequency work</td></tr>
+    <tr><td class="id">STR-3</td><td class="lab">Transitional main-stem &mdash; <code>RK-03</code></td><td class="n">8</td><td class="c">Descriptive</td><td>Moderate urban load, limited heavy industry. Gradient continuity only. <b>Declared descriptive &mdash; no inferential claim may rest on it</b> (&sect;5.3)</td></tr>
+    <tr><td class="id">STR-4</td><td class="lab">High-load main-stem &mdash; <code>RK-04</code>, Kanpur and Jajmau</td><td class="n">16</td><td class="c amb">Both</td><td>The most heavily loaded reach in the geography and the first licensee environment. Main-stem rather than outfall &mdash; integrates the mixed urban-plus-tannery signal</td></tr>
+    <tr><td class="id">STR-5</td><td class="lab">Recovery main-stem &mdash; <code>RK-05</code></td><td class="n">6</td><td class="c">Descriptive</td><td>Where a downstream effect of intervention would have to be shown. Low site count because the effect-demonstration design is a later, dedicated activity</td></tr>
+    <tr class="hard"><td class="id">STR-6</td><td class="lab"><b>Active industrial outfall channels</b> &mdash; tannery, dyehouse, agrochemical, pharmaceutical, CETP sludge</td><td class="n">28</td><td class="c pos">Inferential</td><td><b>The primary discovery stratum.</b> Continuous, decades-long, single-chemistry selection at concentrations orders of magnitude above the main stem. Maps one-to-one onto the M-series matrices of <a href="01-03-reference-matrices.html"><code>Vol I-03</code></a> and therefore onto the target register</td></tr>
+    <tr class="hard"><td class="id">STR-7</td><td class="lab"><b>Legacy outfall sediments</b> &mdash; horizons beneath long-discharging or closed outfalls</td><td class="n">14</td><td class="c pos">Inferential</td><td><b>Archives of selection.</b> See &sect;3.3 &mdash; the highest expected value per sample in the network and the stratum a survey design would never visit</td></tr>
+    <tr><td class="id">STR-8</td><td class="lab">Municipal drain network &mdash; the <code>PS-C</code> class of <a href="01-02-point-source-inventory.html"><code>Vol I-02</code></a></td><td class="n">12</td><td class="c amb">Both</td><td><b>The deployment format itself.</b> Sampling the environment the reactor will actually sit beside, which no other stratum represents. Also the natural home of the <code>DG-11</code> attenuation work</td></tr>
+    <tr class="total"><td>&mdash;</td><td><b>Network total</b></td><td class="n"><b>120</b></td><td class="c">&mdash;</td><td><b>35% of sites in 2 habitat strata occupying a negligible share of catchment area</b> &mdash; the allocation the discovery objective requires</td></tr>
+  </table>
+
+  <h3 class="sub">3.1 &mdash; The compartments, CP-1 to CP-6</h3>
+  <p class="intro">
+    Each site is sampled in up to six compartments. The compartment is not a formality: it determines the
+    <b>redox regime</b>, and redox determines which target chemistry is even possible there.
+  </p>
+
+  <table>
+    <tr><th style="width:8%">&nbsp;</th><th style="width:21%">Compartment</th><th style="width:15%">Typical redox</th><th>Target chemistry it can host &mdash; and therefore which dossiers it serves</th></tr>
+    <tr><td class="id">CP-1</td><td class="lab">Water column, flow-proportional composite</td><td class="c">Oxic to suboxic</td><td>Dilute-phase kinetics, planktonic community, the <code>DG-02</code>/<code>DG-03</code> composition record. Low biomass, so low DNA yield per litre &mdash; high-volume filtration required</td></tr>
+    <tr class="ok"><td class="id">CP-2</td><td class="lab"><b>Hard-substrate biofilm and periphyton</b></td><td class="c pos">Oxic, high flux</td><td><b>Oxidative chemistry.</b> Laccases, peroxidases, peroxygenases, monooxygenases &mdash; the <code>TGT-03</code> dye-oxidation family, which <a href="01-04-discharge-standards.html"><code>Vol I-04</code></a> &sect;8 identified as the only target that is both differentiated and compliance-driven. <b>Also the community that does not wash out</b>, per <a href="01-05-incumbent-failure-analysis.html"><code>Vol I-05</code></a> &sect;3</td></tr>
+    <tr><td class="id">CP-3</td><td class="lab">Surface sediment, 0&ndash;2 cm</td><td class="c">Oxic&ndash;suboxic</td><td>The mixed zone. Highest total diversity; also the most temporally variable, so the least reproducible between seasons</td></tr>
+    <tr class="ok"><td class="id">CP-4</td><td class="lab"><b>Redox transition horizon</b> &mdash; located by Eh profile, not by fixed depth</td><td class="c pos">Oxic/anoxic boundary</td><td><b>Chromium.</b> The only horizon where Cr(VI) and a biological reductant reliably co-occur, so the only one where selection for enzymatic rather than abiotic reduction is plausible. Serves <code>TGT-05</code>, <code>SPEC-133a/b</code>, and the abiotic-attribution problem of <code>SPEC-140</code></td></tr>
+    <tr class="ok"><td class="id">CP-5</td><td class="lab"><b>Subsurface sediment, 5&ndash;20 cm</b></td><td class="c pos">Anoxic, sulphidic</td><td><b>Reductive chemistry.</b> Azoreductases and other NAD(P)H-dependent reductases &mdash; the <code>SPEC-105d</code> intracellular class. Also the natural home of sulphide tolerance, <code>SPEC-109</code></td></tr>
+    <tr><td class="id">CP-6</td><td class="lab">Suspended floc and settleable solids</td><td class="c">Variable</td><td>The sorbed phase. Directly relevant to the <code>CR-03</code> total-versus-dissolved discipline raised in <a href="01-05-incumbent-failure-analysis.html"><code>Vol I-05</code></a> &sect;9.2, and to the sorption term in the <code>DG-11</code> attenuation budget</td></tr>
+  </table>
+
+  <div class="note warn">
+    <b>CP-4 is defined by measurement, not by depth, and that is deliberate.</b> The redox horizon migrates
+    seasonally &mdash; deeper in the cool dry season, shallower under warm high-organic conditions &mdash; by tens
+    of centimetres. A fixed-depth sample straddles different redox regimes between visits and the resulting
+    seasonal &ldquo;difference&rdquo; is an artefact of the sampling rule. <b>The field protocol therefore profiles
+    Eh first and samples the horizon second</b>, recording both the depth found and the profile that located it.
+  </div>
+
+  <h3 class="sub">3.2 &mdash; Why the compartment allocation cannot be fixed yet</h3>
+  <p class="intro">
+    Read the right-hand column of the table above and the problem is plain: <b>compartment value is
+    target-specific</b>. A portfolio weighted toward oxidative dye chemistry wants <code>CP-2</code>; one weighted
+    toward azo reduction wants <code>CP-5</code>; one weighted toward chromium wants <code>CP-4</code>. The target
+    portfolio is fixed in <span class="pend-ref">Vol III-00</span>, which this chapter precedes. That is a genuine
+    sequencing defect in the document's own structure and it is treated as Finding 1 in &sect;9.1 &mdash; where the
+    irreversibility principle of &sect;2 supplies a resolution that does not require reordering the volumes.
+  </p>
+
+  <h3 class="sub">3.3 &mdash; STR-7: legacy sediments as archives of selection</h3>
+
+  <div class="note gold big">
+    <b>The argument for the stratum a survey would discard.</b>
+    <br><br>
+    Enzyme discovery is a search for a rare allele. The prior probability of finding a high-performing variant in a
+    sample scales with how long and how intensely the community in it has been selected for that function. On both
+    terms, a sediment horizon beneath an outfall that has discharged one chemistry for thirty or fifty years is the
+    best sample available in the geography:
+    <br><br>
+    <b>(1) Duration.</b> It integrates a selection history of decades at concentrations the main stem never sees.
+    No laboratory enrichment reproduces that, and no reference site contains it.
+    <b>(2) Depth as time.</b> A sediment core is ordered in time. Horizons can be read against the known operating
+    history of the discharge &mdash; which chemistry, at what period &mdash; giving a <b>selection
+    chronosequence</b> within a single core rather than a single snapshot.
+    <b>(3) Closed outfalls are better than active ones for one specific purpose.</b> Where discharge has ceased, the
+    selection pressure has been removed, so the horizon records which functions were <i>retained</i> after
+    selection lifted &mdash; which is the field equivalent of the plasmid-loss argument in
+    <a href="01-05-incumbent-failure-analysis.html"><code>Vol I-05</code></a> &sect;4.5, and bears directly on
+    whether a function is chromosomally stable or mobile.
+    <br><br>
+    <b>And the hazard, stated with the same force.</b> A legacy horizon is <b>palaeo-community DNA</b>: it may
+    contain abundant sequence from organisms that are dead and unculturable, with no expression evidence available
+    at all. It is an excellent source of <i>genes</i> and a poor source of <i>strains</i>. So <code>STR-7</code>
+    serves <span class="pend-ref">Vol II-04</span> mining and <span class="pend-ref">Vol II-02</span>, and it
+    explicitly does <b>not</b> serve <span class="pend-ref">Vol II-06</span> culturomics or
+    <span class="pend-ref">Vol II-05</span> expression evidence, for which the active stratum
+    <code>STR-6</code> is required. <b>The two discovery strata are not substitutes and the campaign needs
+    both.</b>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <div class="shead"><span class="num">4</span><h2>Allocation of Effort</h2><span class="tag">Collect Broadly, Sequence Selectively, Reallocate On Data</span></div>
+
+  <p class="intro">
+    The site network is fixed before season 1 and cannot be reallocated (&sect;2). What <i>can</i> be reallocated is
+    how many compartment-samples are taken and how many of those are sequenced &mdash; and because collection is
+    irreversible while sequencing is not, the two get opposite policies. <b>Collect everything the site can give;
+    sequence what the accumulation curves say is worth sequencing.</b>
+  </p>
+
+  <h3 class="sub">4.1 &mdash; The marginal-yield rule</h3>
+  <p class="intro">
+    Within a stratum, each additional sample recovers fewer <i>novel</i> target-relevant gene variants than the
+    last, because the same community is being resampled. Cumulative novel recovery is therefore saturating, and the
+    simplest honest form is exponential approach to an asymptote:
+  </p>
+
+  <div class="eq">
+<span class="cm">Cumulative novel target-relevant variants recovered from stratum h after n samples:</span>
+
+  <i>U</i><sub>h</sub>(<i>n</i>)  =  <i>A</i><sub>h</sub> &middot; ( 1 &minus; e<sup>&minus;<i>n</i>/<i>k</i><sub>h</sub></sup> )
+
+  <i>A</i><sub>h</sub>   asymptotic recoverable richness of the stratum for the target function
+  <i>k</i><sub>h</sub>   effort constant &mdash; samples needed to recover 63% of <i>A</i><sub>h</sub>
+
+<span class="cm">Maximise &Sigma;U<sub>h</sub>(n<sub>h</sub>) subject to &Sigma;n<sub>h</sub> = N. Equalise marginal yield:</span>
+
+  d<i>U</i><sub>h</sub>/d<i>n</i><sub>h</sub>  =  (<i>A</i><sub>h</sub>/<i>k</i><sub>h</sub>) e<sup>&minus;<i>n</i><sub>h</sub>/<i>k</i><sub>h</sub></sup>  =  &lambda;   for all h
+
+<span class="cm">giving the allocation:</span>
+
+  <b><i>n</i><sub>h</sub>  =  <i>k</i><sub>h</sub> &middot; ln( <i>A</i><sub>h</sub> / ( <i>k</i><sub>h</sub> &middot; &lambda; ) )</b>
+
+<u>&rarr; Effort scales LINEARLY with the effort constant k_h and only LOGARITHMICALLY with
+   richness A_h. A stratum ten times richer earns modestly more effort; a stratum that
+   saturates slowly earns proportionally more. Richness is the weaker lever.</u>
+  </div>
+
+  <div class="note">
+    <b>Why this result is worth having rather than merely tidy.</b> The intuitive allocation &mdash; effort in
+    proportion to expected richness &mdash; is wrong, and wrong in a specific direction: it over-invests in the
+    richest stratum, which saturates while the money is still being spent, and under-invests in strata that keep
+    yielding. <b>The quantity to estimate is therefore the <i>shape</i> of each accumulation curve, not the height
+    of its asymptote</b> &mdash; and shape is estimable from a modest number of samples, while the asymptote is
+    not estimable at all until the curve has nearly flattened.
+  </div>
+
+  <h3 class="sub">4.2 &mdash; Which makes season 1 an estimation exercise</h3>
+  <p class="intro">
+    <i>A</i><sub>h</sub> and <i>k</i><sub>h</sub> are unknown before any sampling, and no literature value
+    substitutes for them because they are properties of these strata and this target set. <b>Inventing them would
+    produce a precise allocation built on two fabricated parameters.</b> The campaign therefore runs as an explicit
+    two-stage design.
+  </p>
+
+  <table>
+    <tr><th style="width:13%">Stage</th><th style="width:21%">Allocation policy</th><th class="n" style="width:12%">Libraries</th><th>Purpose and output</th></tr>
+    <tr><td class="id">Season 1</td><td class="lab"><b>Exploration</b> &mdash; near-uniform across the 8 &times; 6 stratum&ndash;compartment cells, subject to the power floor of &sect;5</td><td class="n">240</td><td>Estimates <i>k</i><sub>h</sub> from rarefaction and novel-cluster accumulation curves per stratum. <b>Deliberately inefficient for discovery and deliberately efficient for learning the allocation</b></td></tr>
+    <tr><td class="id">Seasons 2&ndash;4</td><td class="lab"><b>Exploitation</b> &mdash; by the &sect;4.1 rule using the season-1 estimates, re-estimated after each season</td><td class="n">240 &times; 3 = 720</td><td>Marginal-yield-equalised allocation. Cells whose curves have flattened are dropped to maintenance sampling; cells still climbing are reinforced</td></tr>
+    <tr class="hard"><td class="id">Reserve</td><td class="lab"><b>Held uncommitted</b> until <span class="pend-ref">Vol III-00</span> fixes the target portfolio</td><td class="n">80 &times; 3 = 240</td><td><b>25% of the seasons 2&ndash;4 library budget.</b> Released to whichever compartments the final portfolio actually requires &mdash; <code>CP-2</code> for oxidative, <code>CP-5</code> for reductive, <code>CP-4</code> for chromium. <b>This is the resolution of Finding 1</b> and is protected by <code>G0-17</code>, &sect;9.1</td></tr>
+    <tr class="total"><td>Archive</td><td><b>Collected, preserved, not sequenced</b></td><td class="n">~480</td><td>Roughly 29% of the ~1,680 compartment-events collected are banked unsequenced (<code>AQ-10</code>). <b>The option value of the whole campaign</b> &mdash; a target added in Year 3 can be searched against Year 1 material without a new field season, which <code>G1-08</code> makes otherwise impossible</td></tr>
+  </table>
+
+  <div class="note gold">
+    <b>The asymmetry that justifies the archive.</b> A sample that was collected and banked can be sequenced at any
+    later date for the marginal cost of a library. A sample that was never collected cannot be obtained at all
+    without a new season, and a new season costs a year on a zero-float chain. <b>The archive is therefore not
+    storage &mdash; it is schedule insurance</b>, and at roughly 29% of collected material it is cheap insurance
+    against the one risk the programme cannot buy its way out of.
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <div class="shead"><span class="num">5</span><h2>Statistical Power</h2><span class="tag">What 120 Sites Can And Cannot Support</span></div>
+
+  <p class="intro">
+    Every discovery claim this volume will make has the same logical form: <i>this gene family is more abundant
+    where the compound is present than where it is absent</i>. That is a differential-abundance test on
+    overdispersed count data, and its power is set by replication at the level of the <b>independent unit</b>. The
+    design brief says 120 sites, which sounds ample. &sect;5.3 shows that it is ample for exactly one comparison and
+    inadequate for most of the others &mdash; and that the remedy is to make fewer comparisons, not to add sites.
+  </p>
+
+  <h3 class="sub">5.1 &mdash; The independent unit is the site, not the sample</h3>
+
+  <div class="note rose big" style="margin-top:0">
+    <b>Four seasonal visits to one site are four repeated measures on one site. They are not four replicates.</b>
+    <br><br>
+    Counting them as replication inflates the apparent sample size fourfold and inflates the false-positive rate
+    accordingly &mdash; the classic pseudoreplication error, and the one most likely to destroy a published result
+    from a campaign structured like this one. The same applies to compartments within a site, to transect positions
+    within a compartment, and to technical replicates of a library.
+    <br><br>
+    <b>Binding: the independent experimental unit for any enrichment claim is the <i>site</i>.</b> Season,
+    compartment, transect position and technical replicate are <b>within-site factors</b> and enter the model as
+    such &mdash; they improve the precision of each site's estimate and they do not increase <i>n</i>. Stated as
+    <code>SPEC-124</code> in &sect;9.2.
+  </div>
+
+  <h3 class="sub">5.2 &mdash; The numbers</h3>
+  <p class="intro">
+    For negative-binomially distributed gene counts with dispersion &phi;, the per-arm site count needed to detect
+    a fold change FC at 80% power and a two-sided 5% criterion is approximately:
+  </p>
+
+  <div class="eq">
+  <i>n</i>  &asymp;  ( <i>z</i><sub>0.975</sub> + <i>z</i><sub>0.80</sub> )<sup>2</sup> &middot; ( 1/&mu; + &phi; ) / ( ln FC )<sup>2</sup>        with ( 1.96 + 0.84 )<sup>2</sup> = 7.84
+
+<span class="cm">taking &phi; = 0.4 (assumed biological dispersion, to be re-estimated from season 1):</span>
+
+  abundant family, &mu; &asymp; 100 counts :   <i>n</i> &asymp; 3.21 / (ln FC)<sup>2</sup>
+  rare family,     &mu; &asymp; 5 counts :     <i>n</i> &asymp; 4.70 / (ln FC)<sup>2</sup>
+
+<span class="cm">for two unequal arms the effective per-arm count is the harmonic mean:</span>
+
+  <i>n</i><sub>eff</sub>  =  2 / ( 1/<i>n</i><sub>1</sub> + 1/<i>n</i><sub>2</sub> )
+  </div>
+
+  <table>
+    <tr><th style="width:30%">Comparison</th><th class="n" style="width:11%">Arms</th><th class="n" style="width:9%"><i>n</i><sub>eff</sub></th><th class="n" style="width:12%">Min. detectable FC<br><small>abundant</small></th><th class="n" style="width:12%">Min. detectable FC<br><small>rare</small></th><th>Verdict</th></tr>
+    <tr class="ok"><td class="lab"><b>Primary contrast</b> &mdash; chronic exposure vs reference<br><small>STR-6 + STR-7 against STR-1</small></td><td class="n">42 v 20</td><td class="n">27.1</td><td class="n pos">1.41&times;</td><td class="n pos">1.52&times;</td><td><b>Adequately powered.</b> The one comparison the network is built to support, and the basis of every enrichment claim</td></tr>
+    <tr><td class="lab">Deployment environment vs reference<br><small>STR-8 against STR-1</small></td><td class="n">12 v 20</td><td class="n">15.0</td><td class="n amb">1.57&times;</td><td class="n amb">1.73&times;</td><td>Usable for moderate effects; underpowered for subtle ones</td></tr>
+    <tr><td class="lab">Two-way cell &mdash; one small stratum, one compartment<br><small>e.g. STR-5 &times; CP-5 against STR-1 &times; CP-5</small></td><td class="n">6 v 20</td><td class="n">9.2</td><td class="n neg">1.80&times;</td><td class="n neg">2.04&times;</td><td><b>Hypothesis-generating only.</b> A null result here means nothing</td></tr>
+    <tr class="hard"><td class="lab">Two-way cell where not every site offers the compartment</td><td class="n">4 v 10</td><td class="n">5.7</td><td class="n neg">2.12&times;</td><td class="n neg">2.48&times;</td><td>Descriptive. <b>No inferential claim admissible</b></td></tr>
+    <tr class="hard"><td class="lab"><b>Three-way &mdash; stratum &times; compartment &times; season</b></td><td class="n neg">1&ndash;2</td><td class="n neg">&le;2.7</td><td class="n neg">&ge;3.1&times;</td><td class="n neg">&ge;3.7&times;</td><td><b>Prohibited as an inferential claim.</b> Also pseudoreplication unless season is modelled within site</td></tr>
+  </table>
+
+  <h3 class="sub">5.3 &mdash; What follows, including a correction to the obvious allocation</h3>
+
+  <div class="note warn big">
+    <b>Three consequences, and the second changed this chapter's own site allocation while it was being written.</b>
+    <br><br>
+    <b>(1) A fully crossed design and inferential power are not simultaneously purchasable at 120 sites.</b> Eight
+    strata &times; six compartments is 48 cells; 120 sites spread across them gives two to three sites per cell.
+    The design must therefore <i>declare</i> which comparisons are inferential and accept that the rest are
+    descriptive. Hiding this by reporting p-values on 2-site cells is the FM-07 failure of
+    <a href="01-05-incumbent-failure-analysis.html"><code>Vol I-05</code></a> &sect;4.6 in a different costume.
+    <br><br>
+    <b>(2) The reference stratum is the power bottleneck, and it is the cheapest stratum to enlarge.</b> The
+    intuitive allocation gives <code>STR-1</code> twelve sites &mdash; it is, after all, the uninteresting end of
+    the gradient. At 42 against 12 the effective per-arm count is 18.7 and the primary contrast detects only
+    1.51&times;. Moving eight sites out of the descriptive main-stem strata <code>STR-3</code> and
+    <code>STR-5</code> and into <code>STR-1</code> raises <i>n</i><sub>eff</sub> to 27.1 and the detection limit to
+    <b>1.41&times;</b> &mdash; a real improvement bought at zero cost, in the most accessible reach in the
+    geography, requiring no industrial access negotiation. <b>&sect;3's allocation table already reflects this
+    change.</b> It is recorded here rather than silently applied because the reasoning is the transferable part.
+    <br><br>
+    <b>(3) Dispersion &phi; is assumed and dominates everything above.</b> At &phi; = 0.2 the primary contrast
+    detects 1.30&times;; at &phi; = 0.8 it detects 1.59&times;. <b>Season 1 therefore has a second job beyond
+    estimating the accumulation curves: estimating &phi; per stratum</b>, after which the whole table is recomputed
+    and the declared primary contrast is re-justified or revised. Owed to
+    <span class="pend-ref">Vol II-03</span>.
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <div class="shead"><span class="num">6</span><h2>Within-Site Design</h2><span class="tag">Transect, Depth, Redox</span></div>
+
+  <h3 class="sub">6.1 &mdash; The transect, and why a mid-channel grab is the wrong sample</h3>
+  <p class="intro">
+    A drain outfall entering a channel produces a plume that remains unmixed for a distance of many channel widths.
+    A single mid-channel grab therefore either misses the plume entirely or sits inside it, depending on which bank
+    the outfall is on and what the discharge was doing that hour &mdash; and the two cases are indistinguishable
+    in the resulting data.
+  </p>
+
+  <table>
+    <tr><th style="width:21%">Position</th><th style="width:30%">What it captures</th><th>Rule</th></tr>
+    <tr><td class="lab">T1 &mdash; outfall-side bank</td><td>The plume core, at or near discharge concentration. <b>The selection environment</b></td><td>Mandatory at every outfall-influenced site. This is the <code>STR-6</code> sample</td></tr>
+    <tr><td class="lab">T2 &mdash; thalweg</td><td>The partially mixed water that a conventional monitoring programme would record</td><td>Mandatory. Provides the comparison against official records, and the <code>DG-02</code> composition basis</td></tr>
+    <tr><td class="lab">T3 &mdash; far bank</td><td>Main-stem water largely unaffected by that outfall</td><td>Mandatory where channel width permits. <b>Gives an internal, same-hour, same-weather control at zero travel cost</b></td></tr>
+    <tr class="total"><td>Rule</td><td colspan="2"><b>Transect positions are a within-site factor, not replication</b> (&sect;5.1). They sharpen the site's estimate and may not be counted as <i>n</i>. The T1&ndash;T3 spread is itself a reported quantity &mdash; a site where it is large is a site where any single-point historical record is uninformative</td></tr>
+  </table>
+
+  <h3 class="sub">6.2 &mdash; Depth and the redox profile</h3>
+  <ul class="spec">
+    <li><b>Profile before sampling.</b> Eh and temperature at 1 cm intervals through the top 25 cm, with the
+    profile retained as metadata. <code>CP-4</code> is then located on the measured profile, not at a nominal
+    depth &mdash; the reason given in &sect;3.1</li>
+    <li><b>Fixed horizons for the rest.</b> <code>CP-3</code> at 0&ndash;2 cm and <code>CP-5</code> at 5&ndash;20 cm
+    as integrated horizons, so that the seasonal series is comparable even as the redox boundary migrates between
+    them</li>
+    <li><b>Core integrity in <code>STR-7</code>.</b> Legacy horizons are read as a chronosequence, so the core must
+    be recovered undisturbed, logged, photographed and sectioned under controlled conditions &mdash; a smeared core
+    destroys the time ordering that is the stratum's entire value</li>
+    <li><b>No compositing across sites.</b> Compositing within a transect or within a horizon at one site is
+    permitted and declared; <b>compositing across sites is prohibited</b>, because it destroys exactly the
+    between-site variance that &sect;5 depends on. A composited pair of sites is one site with a larger sample,
+    not two sites</li>
+  </ul>
+
+  <div class="note rose">
+    <b>The pooling trap, stated plainly because it is attractive and fatal.</b> Pooling samples before extraction
+    looks like a free efficiency: fewer libraries, the same material, a smoother mean. It is not free. It converts
+    <i>n</i> independent observations into one, and it does so <b>irreversibly</b> &mdash; the variance cannot be
+    recovered from the pool. A campaign that pools across sites to save sequencing cost has spent the asset the
+    whole design was built to produce, and &sect;5's power table becomes fiction. <b>Sequence fewer samples if the
+    budget requires it (&sect;4.2 holds 29% unsequenced for exactly this reason); never pool to afford more.</b>
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <div class="shead"><span class="num">7</span><h2>Aliquots and the Preservation Chain</h2><span class="tag">AQ-1 to AQ-10 &middot; One Event, Ten Incompatible Requirements</span></div>
+
+  <p class="intro">
+    A single sampling event has to serve six later chapters and eight data gaps, and their preservation
+    requirements are mutually exclusive: what stabilises nucleic acid kills the cells that culturomics needs, and
+    what preserves viability destroys the chromium speciation. <b>There is no universal aliquot.</b> The plan below
+    is therefore ten containers per event, each with its own chain, its own holding limit and its own acceptance
+    criterion.
+  </p>
+
+  <table>
+    <tr><th style="width:7%">&nbsp;</th><th style="width:15%">Aliquot</th><th style="width:26%">Preservation and holding limit</th><th style="width:13%">Serves</th><th>Why it cannot share another aliquot's chain</th></tr>
+    <tr class="hard"><td class="id">AQ-1</td><td class="lab"><b>DNA</b> &mdash; sediment 2 &times; 5 g; water on 0.22 &micro;m filter, high-volume</td><td>Liquid-nitrogen vapour dry shipper (&minus;150 &deg;C, no free liquid, 10&ndash;14 d hold) or a validated ambient preservation buffer. <b>Field freezing is not an option</b> at 40&ndash;45 &deg;C ambient</td><td class="c"><span class="pend-ref">II-02</span><br><span class="pend-ref">II-03</span></td><td>High-molecular-weight integrity is required for long-read assembly. Freeze&ndash;thaw shears DNA, so the chain must be unbroken, not merely cold on arrival</td></tr>
+    <tr class="hard"><td class="id">AQ-2</td><td class="lab"><b>RNA</b> &mdash; sediment 2 g; water filter</td><td><b>Stabilisation within 60 s of retrieval</b>, time recorded per sample. Buffer at point of collection or flash freeze in the field</td><td class="c"><span class="pend-ref">II-05</span></td><td>Transcript half-lives are of order minutes and the stress response begins on retrieval. <b>A sample stabilised at the vehicle records the journey, not the river.</b> <code>SPEC-122</code>, &sect;9.2</td></tr>
+    <tr><td class="id">AQ-3</td><td class="lab">Viable cells &mdash; oxic and anoxic splits</td><td>4 &deg;C, &le;24 h to laboratory. Anoxic split in a sealed vial with reductant and no headspace; cryoprotectant added at the laboratory, never in the field</td><td class="c"><span class="pend-ref">II-06</span></td><td>Freezing without cryoprotectant destroys viability; adding cryoprotectant in the field precludes the enrichment regimes that follow. Anaerobes from <code>CP-5</code> die on air exposure</td></tr>
+    <tr><td class="id">AQ-4</td><td class="lab">Metaproteome</td><td>Flash frozen with protease-inhibitor cocktail, &minus;80 &deg;C chain unbroken</td><td class="c"><span class="pend-ref">II-05</span></td><td>Proteolysis continues in a cold sample. The inhibitor is incompatible with <code>AQ-3</code> viability and with enzymatic assays on <code>AQ-5</code></td></tr>
+    <tr><td class="id">AQ-5</td><td class="lab">General hydrochemistry</td><td>HDPE, 4 &deg;C, dark, &le;48 h. <b>The oxygen-demand split carries its own holding limit and its declared convention</b> under <code>DR-2</code></td><td class="c">DG-02<br>DG-03</td><td>Unpreserved by design &mdash; preservatives interfere with the determinands. Short holding is the only control</td></tr>
+    <tr class="hard"><td class="id">AQ-6</td><td class="lab"><b>Cr(VI) speciation</b></td><td><b>Field-filtered 0.45 &micro;m at the point of collection and buffered to pH &ge; 9 immediately</b>, 4 &deg;C, dark, analysed within the preserved holding limit</td><td class="c">DG-04</td><td><b>See &sect;7.3 &mdash; this is Finding 3.</b> In a sulphidic matrix Cr(VI) reduces inside the bottle, so an unbuffered sample sent to a laboratory measures the bottle and not the river</td></tr>
+    <tr><td class="id">AQ-7</td><td class="lab">Total and dissolved metals</td><td>Acidified to pH &lt; 2 with high-purity nitric acid; dissolved split field-filtered before acidification</td><td class="c">DG-04</td><td>Acid preservation destroys speciation, which is why <code>AQ-6</code> exists separately. <b>Total and dissolved are separate containers because <code>CR-03</code> requires both to be reported</b></td></tr>
+    <tr><td class="id">AQ-8</td><td class="lab">Micropollutants and resistance genes</td><td>Amber glass, no headspace, quenching agent for residual oxidant, 4 &deg;C dark, &le;7 d to extraction; the resistance-gene split frozen</td><td class="c">DG-05</td><td>Glass because the analytes sorb to plastic; no headspace because several are volatile. The frozen split cannot share the extraction split's chain</td></tr>
+    <tr><td class="id">AQ-9</td><td class="lab">Colour and spectral</td><td>Amber glass, 4 &deg;C, dark, &le;24 h. <b>Full scan 200&ndash;800 nm, never a single wavelength</b></td><td class="c">DG-06</td><td>Chromophores shift and fade. <b>The full scan is what makes <code>CR-01</code> enforceable</b> &mdash; a single-wavelength record cannot distinguish decolourisation from degradation even in principle</td></tr>
+    <tr class="ok"><td class="id">AQ-10</td><td class="lab"><b>Archive split</b></td><td>Frozen, sealed, unopened, catalogued. Not analysed</td><td class="c">All</td><td><b>The schedule insurance of &sect;4.2.</b> Preserved to the <code>AQ-1</code> standard because that is the most demanding chain any future use could require</td></tr>
+  </table>
+
+  <div class="note rose big">
+    <b>DISCLOSURE, added at the issue of <a href="02-02-extraction-library-prep.html"><code>Vol II-02</code></a>
+    &mdash; the aliquot plan above is incomplete, and the gap has a deadline.</b>
+    <br><br>
+    <a href="02-02-extraction-library-prep.html"><code>Vol II-02</code></a> &sect;9.1 finds that the register
+    commits to <b>Hi-C proximity-ligation binning</b> in four places, that Hi-C requires <b>formaldehyde
+    crosslinking of intact cells in the field, before lysis</b>, and that <b>none of the ten aliquots above is
+    crosslinked</b>. Crosslinking extracted DNA is not a degraded version of the method &mdash; it is meaningless,
+    because extracted DNA carries no spatial information. <b>On the plan as issued, Hi-C binning is not
+    deliverable.</b>
+    <br><br>
+    A new <code>AQ-11</code> field-crosslinked aliquot, a corresponding <code>EP-5</code> workflow and a new hard
+    criterion <code>G0-18</code> requiring method-to-aliquot traceability are raised there and recorded in
+    <a href="index.html">index.html</a> Section F.7.3. <b>The table above is left as issued, per the change-control
+    discipline that findings are raised and not carried &mdash; but unlike every other finding in this document,
+    this one becomes uncorrectable on the day the first sample is taken</b>, because <code>G1-08</code> makes the
+    seasonal series non-recoverable. <span class="hi">It must be adopted before season 1 opens, not at the next
+    convenient amendment window.</span>
+  </div>
+
+  <h3 class="sub">7.1 &mdash; The cold chain is the campaign's hardest logistics problem</h3>
+  <p class="intro">
+    Four of the ten aliquots require an unbroken chain at or below &minus;80 &deg;C, in a geography where ambient
+    reaches 45 &deg;C and the distance from the furthest station to the campus is of order 100 km over road. A
+    conventional dry-ice chain is marginal; a liquid-nitrogen vapour dry shipper holds for ten to fourteen days
+    with no free liquid, is air-transportable, and removes the daily resupply dependency. <b>The chain is a
+    single-point failure for the whole season</b>: a shipper that warms destroys the irreplaceable aliquots of
+    every site visited since it was last charged, and <code>G1-08</code> makes those sites unrecoverable.
+    Redundancy is therefore specified at the <i>shipper</i> level &mdash; two independent shippers per field team,
+    with the day's samples split between them, so that a single failure costs half of one day rather than all of
+    one week.
+  </p>
+
+  <h3 class="sub">7.2 &mdash; Contamination and the field blank regime</h3>
+  <ul class="spec">
+    <li><b>Field blank per event</b> &mdash; preservation buffer or molecular-grade water opened, handled and
+    preserved exactly as a sample. Detects reagent and handling contamination, which in low-biomass
+    <code>CP-1</code> water samples can exceed the true signal</li>
+    <li><b>Equipment blank per site</b> after decontamination, before the first sample. Carryover between a
+    tannery outfall and a reference station is the contamination that would most damage the primary contrast,
+    because it moves signal in the direction the hypothesis predicts</li>
+    <li><b>Sampling order is fixed low-load to high-load</b> within a day wherever routing permits, so that
+    any residual carryover biases <i>against</i> the hypothesis rather than for it</li>
+    <li><b>Extraction blanks and a declared negative-control sequencing budget</b> &mdash; blanks are sequenced, not
+    merely collected. An uncharacterised blank is not a control. Owed to <span class="pend-ref">Vol II-02</span></li>
+  </ul>
+
+  <h3 class="sub">7.3 &mdash; The chromium problem, which the data gap does not survive</h3>
+
+  <div class="note rose big">
+    <b><code>DG-04</code> is written as &ldquo;chromium speciation in water and sediment, with extraction
+    scheme&rdquo;, method: &ldquo;HPLC-ICP-MS on own samples; sequential extraction on sediment&rdquo;. As written,
+    it is not closable.</b>
+    <br><br>
+    Cr(VI) is thermodynamically unstable in the presence of a reductant, and the tannery matrices of
+    <a href="01-03-reference-matrices.html"><code>Vol I-03</code></a> contain the strongest reductant in the
+    programme's inventory at around 120&nbsp;mg/L sulphide &mdash; the species whose chemical reduction of
+    chromate, <b>2 CrO<sub>4</sub><sup>2&minus;</sup> + 3 HS<sup>&minus;</sup> + 7 H<sup>+</sup> &rarr;
+    2 Cr(OH)<sub>3</sub> + 3 S<sup>0</sup> + 2 H<sub>2</sub>O</b>, is the reason <code>SPEC-140</code> and
+    <code>MR-04</code> exist at all. <b>That reaction does not stop when the sample is capped.</b> It continues in
+    transit, at a rate set by the sample's own chemistry, and the analytical instrument then faithfully reports the
+    Cr(VI) that survived the journey.
+    <br><br>
+    The consequence is precise and it inverts the expected error: <b>an unpreserved sulphidic sample systematically
+    under-reports Cr(VI)</b>, which makes the baseline look better than it is, makes the treatment target look
+    smaller than it is, and &mdash; worst &mdash; <b>would show spurious &ldquo;removal&rdquo; in any experiment
+    where the treated sample happened to spend longer in the bottle than the control</b>. A sophisticated
+    instrument applied to a destroyed sample produces a precise wrong number, and the precision is what makes it
+    dangerous.
+    <br><br>
+    <b>Resolution:</b> field filtration and immediate alkaline buffering at the point of collection
+    (<code>AQ-6</code>), with the time from retrieval to buffering recorded per sample; <code>SPEC-125</code> in
+    &sect;9.3; and an amendment to <code>DG-04</code>'s method column so that the gap names the preservation
+    rather than only the instrument. <b>This is the same class of defect as the three vocabulary failures of the
+    Rev 1.1 amendment pass</b> &mdash; a quantity specified without the context that gives it meaning.
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <div class="shead"><span class="num">8</span><h2>Metadata, Accession and Custody</h2><span class="tag">The Part That Cannot Be Reconstructed</span></div>
+
+  <p class="intro">
+    A sample with perfect preservation and missing metadata is a tube of DNA with no inferential value. Depth,
+    redox, coordinate, time, stabilisation delay and transect position cannot be recovered after the event at any
+    cost, which places them in the irreversible column of &sect;2 and makes completeness an <b>admissibility</b>
+    question rather than a quality score.
+  </p>
+
+  <h3 class="sub">8.1 &mdash; The metadata set</h3>
+  <table>
+    <tr><th style="width:21%">Layer</th><th style="width:34%">Content</th><th>Why it is mandatory rather than desirable</th></tr>
+    <tr><td class="lab"><b>MIxS core</b></td><td>The community minimum-information checklist appropriate to the data type &mdash; the metagenome checklist for shotgun material, the marker-gene survey checklist for amplicon work: geographic location, collection date and time, environmental package, depth, and the environment triad of biome, feature and material</td><td>Deposition in a public archive is a condition of publication and of the <span class="pend-ref">Vol II-07</span> benefit-sharing commitments. <b>A dataset that cannot be deposited cannot be published, and an undepositable campaign has no scientific standing whatever its results</b></td></tr>
+    <tr class="hard"><td class="lab"><b>Programme extensions</b></td><td>Stratum (<code>STR-1</code>&ndash;<code>8</code>); compartment (<code>CP-1</code>&ndash;<code>6</code>); transect position (T1&ndash;T3); the full <b>Eh profile</b> and the depth at which <code>CP-4</code> was located; <b>time from retrieval to stabilisation</b> for <code>AQ-2</code>; aliquot manifest; field and equipment blank identifiers; the access-and-benefit-sharing reference under which the sample was taken</td><td>Every one of these is a field that a later chapter's analysis depends on and that no later chapter can supply. The Eh profile in particular is what makes the <code>CP-4</code> seasonal series interpretable at all (&sect;3.1)</td></tr>
+    <tr><td class="lab">Hydrological context</td><td>Stage and flow at the nearest gauging reference, antecedent rainfall, and whether the visit fell in a discharge event or a quiescent period</td><td>Without it, a between-season difference cannot be separated from a between-flow difference &mdash; the <code>R2</code> inlet-non-stationarity route of <a href="01-05-incumbent-failure-analysis.html"><code>Vol I-05</code></a> &sect;4.3, operating on the programme's own data this time</td></tr>
+    <tr class="total"><td>Rule</td><td colspan="2"><b>100% of mandatory fields, or the sample is not admissible.</b> Not down-weighted, not flagged, not analysed with a caveat &mdash; inadmissible, because a partially described sample silently contaminates every aggregate it enters. <code>SPEC-123</code>, &sect;9.2</td></tr>
+  </table>
+
+  <h3 class="sub">8.2 &mdash; Accession scheme, and the bridge to the matrix hierarchy</h3>
+  <p class="intro">
+    <code>MR-01</code> requires a matrix identifier on every activity record. Field samples sit upstream of that
+    hierarchy &mdash; they are the <i>source</i> of AUTH material, not an instance of it &mdash; so a bridging
+    scheme is needed rather than a forced fit.
+  </p>
+
+  <div class="eq">
+<span class="cm">Field sample accession:</span>
+
+  <b>BGH-S-</b><i>SS</i><b>-</b><i>nnn</i><b>-</b><i>Cm</i><b>-</b><i>Tn</i><b>-</b><i>Qk</i><b>-S</b><i>s</i>
+
+  <i>SS</i>   stratum              STR-1 &hellip; STR-8, written as S1 &hellip; S8
+  <i>nnn</i>  site number within stratum, fixed for the life of the campaign
+  <i>Cm</i>   compartment          C1 &hellip; C6
+  <i>Tn</i>   transect position    T1 &hellip; T3, or TX where not applicable
+  <i>Qk</i>   aliquot              Q1 &hellip; Q10
+  <i>Ss</i>   season               S1 &hellip; S4
+
+<span class="cm">example:</span>  BGH-S-S6-012-C5-T1-Q2-S1
+             <span class="cm">industrial outfall stratum, site 12, anoxic subsurface sediment,</span>
+             <span class="cm">outfall-side bank, RNA aliquot, season 1</span>
+
+<u>&rarr; The site portion (S6-012) is immutable once season 1 is sampled, because G1-08
+   requires the same stations across all four seasons. Everything after it may vary
+   between visits. The accession therefore encodes the reversibility split of Section 2.</u>
+  </div>
+
+  <ul class="spec">
+    <li><b>Bridging rule.</b> An AUTH matrix prepared from field material <b>inherits the collection-event
+    identifier</b> of the sample it came from &mdash; the site, compartment and season portions &mdash; which is
+    what makes the <a href="01-03-reference-matrices.html"><code>Vol I-03</code></a> requirement that AUTH be
+    collection-event-identified operable in practice rather than in principle</li>
+    <li><b>Strain accessions</b> (<span class="pend-ref">Vol II-06</span>) and <b>sequence accessions</b>
+    (<span class="pend-ref">Vol II-03</span>) each carry the originating field accession. A MAG whose provenance
+    cannot be traced to a collection event cannot support an enrichment claim, because the stratum is the
+    independent variable</li>
+    <li><b>Site numbers are never reused.</b> A site abandoned mid-campaign &mdash; access withdrawn, channel
+    realigned, outfall closed &mdash; retains its number and is recorded as terminated with the reason and the
+    season of termination. <b>Reusing the number would silently splice two different places into one seasonal
+    series</b></li>
+  </ul>
+
+  <h3 class="sub">8.3 &mdash; Chain of custody</h3>
+  <ul class="spec">
+    <li><b>Two-person sign-off at every physical transfer</b> &mdash; field to shipper, shipper to receiving
+    laboratory, laboratory to subsampling &mdash; with tamper-evident seals and seal numbers recorded on both sides
+    of the transfer</li>
+    <li><b>Continuous temperature logging travels with the shipper</b>, not with the paperwork. The log is part of
+    the sample record, and an excursion renders the affected aliquots inadmissible rather than suspect</li>
+    <li><b>A custody break is recorded, never closed retrospectively.</b> This is the <code>G0-07</code> evidence
+    requirement and it is also the programme's own anti-gaming provision applied to itself: the temptation at the
+    end of a long season is to reconstruct a missing signature, and a reconstructed custody record is worse than an
+    acknowledged gap because it compromises the records that are sound</li>
+    <li><b>Third-party split samples</b> on the hydrochemical aliquots at a declared frequency, carrying forward
+    the <code>G3-14</code> discipline proposed in <a href="01-05-incumbent-failure-analysis.html"><code>Vol I-05</code></a>
+    &sect;9.3 into the baseline campaign, where it is cheaper to establish than to retrofit</li>
+  </ul>
+
+  <div class="note rose big">
+    <b>And the precondition that outranks every technical matter in this chapter.</b>
+    <br><br>
+    <b>No sample may be collected before the access-and-benefit-sharing approvals of
+    <span class="pend-ref">Vol II-07</span> are in force.</b> This is not a compliance formality to be regularised
+    in parallel with fieldwork. Biological material collected outside the approval regime is <b>permanently
+    unusable for commercial purposes</b>, and so is every gene, strain, sequence and patent derived from it. The
+    defect is not curable by a later filing, because the filing cannot retrospectively authorise a collection that
+    has already happened.
+    <br><br>
+    The consequence is a scheduling one and it is severe: <b>an approval that slips past the first sampling window
+    costs a season, and <code>G1-08</code> prices a season at a year.</b> The temptation to begin sampling while
+    the paperwork proceeds is therefore the single most expensive mistake available to this programme in Phase 0
+    &mdash; it risks converting a one-year campaign into a two-year one, or worse, producing a year of material
+    that is scientifically excellent and commercially void. <b>The approvals are on the critical path ahead of the
+    field campaign, not alongside it</b>, and &sect;10.2 schedules them accordingly.
+  </div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+  <div class="shead"><span class="num">9</span><h2>Findings Raised By This Chapter</h2><span class="tag">Four Defects &middot; Owed Into The Next Amendment Window</span></div>
+
+  <p class="intro">
+    Raised and not carried, on the <a href="01-04-discharge-standards.html"><code>Vol I-04</code></a> and
+    <a href="01-05-incumbent-failure-analysis.html"><code>Vol I-05</code></a> pattern: the register as published
+    stands until amended through change control, and this chapter is the disclosure. <b>All four were produced by
+    writing the chapter against <a href="index.html">index.html</a> Section F.</b> Three are absences and one is a
+    method stated without the condition that makes it work &mdash; which is the same distribution of defect types
+    the two previous amendment windows produced.
+  </p>
+
+  <h3 class="sub">9.1 &mdash; Finding 1 &middot; The sampling design precedes the portfolio it must serve</h3>
+
+  <div class="note rose">
+    <b>The defect.</b> Compartment value is target-specific (&sect;3.1): oxidative chemistry lives in
+    <code>CP-2</code>, reductive in <code>CP-5</code>, chromium at the <code>CP-4</code> redox boundary. The target
+    portfolio is fixed in <span class="pend-ref">Vol III-00</span>, which this chapter precedes by an entire
+    volume. <b>A compartment allocation committed now is committed on a guess about the portfolio</b>, and the
+    register's own volume order guarantees it.
+    <br><br>
+    <b>Resolution, which does not require reordering the volumes.</b> &sect;2 separates the irreversible from the
+    reversible, and the two halves of this problem fall on opposite sides. The <b>site network is irreversible</b>
+    &mdash; <code>G1-08</code> requires the same stations in all four seasons, so it must be fixed before season 1
+    and is therefore biased toward exposure on general grounds rather than portfolio-specific ones. The
+    <b>compartment and library allocation within a fixed site is reversible</b> between visits. So the site network
+    is committed now and 25% of the seasons 2&ndash;4 library budget &mdash; 240 libraries &mdash; is held
+    uncommitted until the portfolio closes (&sect;4.2).
+    <br><br>
+    <b>The reserve needs protecting, because an uncommitted budget under schedule pressure is a budget that gets
+    spent.</b> Hence a new criterion.
+  </div>
+
+  <table>
+    <tr><th style="width:11%">Criterion</th><th style="width:40%">Statement</th><th class="c" style="width:7%">Hard</th><th>Evidence</th></tr>
+    <tr class="hard"><td class="id"><b>G0-17</b><br><small>NEW &middot; Phase 0</small></td><td class="lab"><b>Adaptive library reserve intact at portfolio close.</b> &ge;25% of the seasons 2&ndash;4 sequencing-library budget shall remain uncommitted until <span class="pend-ref">Vol III-00</span> fixes the target portfolio, and shall then be allocated to the compartments that portfolio requires. <b>Site network fixed in full before season 1</b> and unchanged thereafter except by recorded termination</td><td class="c" style="color:var(--rose)">Hard</td><td>Library commitment ledger by season and stratum&ndash;compartment cell; the portfolio-close date; the post-close allocation decision with its rationale. <b>A reserve spent early is a failed criterion even if the samples were good</b></td></tr>
+  </table>
+
+  <h3 class="sub">9.2 &mdash; Finding 2 &middot; Nothing specifies what makes a sample admissible</h3>
+
+  <div class="note rose">
+    <b>The defect.</b> The register specifies what the sequencing must <i>achieve</i> &mdash;
+    <code>SPEC-145</code> and <code>G1-09</code> at &ge;2,000 MAGs, <code>G0-06</code> at &ge;800 &mdash; and
+    specifies nothing about what makes a sample fit to be sequenced. <b>A campaign could satisfy the MAG count in
+    full from material whose RNA was stabilised in the vehicle and whose redox metadata was never recorded</b>, and
+    every MAG would be real while no enrichment claim would be supportable. The yield target is measurable and the
+    admissibility condition is absent, so the measurable one governs behaviour &mdash; which is the
+    <code>FM-07</code> incentive structure of <a href="01-05-incumbent-failure-analysis.html"><code>Vol I-05</code></a>
+    &sect;4.6 reappearing inside the programme's own gate set.
+  </div>
+
+  <table>
+    <tr><th style="width:11%">Spec</th><th style="width:34%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis and verification</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-122</b><br><small>NEW</small></td><td class="lab"><b>Time from sample retrieval to RNA stabilisation &le; 60 s</b>, recorded per sample. Exceedance renders the <code>AQ-2</code> aliquot inadmissible for expression inference, with the other nine aliquots unaffected</td><td class="c" style="color:var(--rose)">Hard</td><td>Timestamped field record per sample, auditable against the event log. Transcript half-lives are of order minutes and the retrieval stress response is immediate, so a delay of minutes does not degrade the measurement &mdash; <b>it replaces it with a measurement of the handling</b>. Serves <span class="pend-ref">Vol II-05</span></td></tr>
+    <tr class="hard"><td class="id"><b>SPEC-123</b><br><small>NEW</small></td><td class="lab"><b>Metadata completeness 100% of mandatory fields</b> &mdash; MIxS core plus the programme extensions of &sect;8.1 &mdash; as a condition of admissibility. An incomplete record is <b>inadmissible, not down-weighted</b></td><td class="c" style="color:var(--rose)">Hard</td><td>Automated completeness check at sample registration, before the aliquots enter the cold chain, so that a missing field is caught while the crew is still at the site. <b>Enforced as a required field, in the manner of <code>MR-01</code></b>, not as a reviewer's judgement</td></tr>
+    <tr class="total"><td>Owed to</td><td colspan="3"><span class="pend-ref">Vol II-02</span> for the acceptance-criteria pack, <span class="pend-ref">Vol II-05</span> for the expression dependency, and <a href="index.html">index.html</a> Section F for the register entries</td></tr>
+  </table>
+
+  <h3 class="sub">9.3 &mdash; Finding 3 &middot; No specification governs replication, and the obvious design is underpowered</h3>
+
+  <div class="note rose">
+    <b>The defect.</b> Nothing in the register states what replication an enrichment claim requires or at what
+    level the independent unit sits. Two consequences follow, and both are quantified in &sect;5.
+    <b>(1) Pseudoreplication is unguarded.</b> Four seasons &times; three transect positions &times; six
+    compartments at one site presents as <i>n</i> = 72 and is <i>n</i> = 1. Nothing forbids the inflation, and the
+    inflation is the single most likely cause of a withdrawn publication from a campaign shaped like this one.
+    <b>(2) The intuitive allocation is underpowered where it matters.</b> Twelve reference sites against
+    forty-two exposed gives <i>n</i><sub>eff</sub> = 18.7 and detects 1.51&times;; twenty against forty-two gives
+    27.1 and detects <b>1.41&times;</b> &mdash; bought by moving eight sites from strata that were descriptive
+    anyway, in the most accessible reach in the geography. <b>&sect;3's allocation table was changed while this
+    chapter was being written for exactly that reason.</b>
+  </div>
+
+  <table>
+    <tr><th style="width:11%">Spec</th><th style="width:34%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis and verification</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-124</b><br><small>NEW</small></td><td class="lab"><b>The independent experimental unit for any enrichment or differential-abundance claim is the site.</b> Season, compartment, transect position and technical replicate are within-site factors and may not be counted as replication. Any such claim shall declare its primary contrast in advance, report <i>n</i><sub>eff</sub> &ge; 18 per arm, and state the <b>minimum detectable fold change</b> alongside every null result</td><td class="c" style="color:var(--rose)">Hard</td><td>The analysis plan lodged before the data are unblinded, with the mixed-model structure stated. <b>A null result reported without its minimum detectable effect is not a finding and is not admissible</b> &mdash; the complement of <code>CR-04</code>. Dispersion &phi; to be re-estimated per stratum from season 1 and the power table recomputed</td></tr>
+  </table>
+
+  <h3 class="sub">9.4 &mdash; Finding 4 &middot; <code>DG-04</code> is not closable as written</h3>
+
+  <table>
+    <tr><th style="width:11%">Spec</th><th style="width:34%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis and verification</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-125</b><br><small>NEW</small></td><td class="lab"><b>Cr(VI) speciation requires field filtration and immediate alkaline buffering at the point of collection</b>, with the retrieval-to-buffering interval recorded per sample. An unbuffered sulphidic sample is inadmissible for speciation, whatever instrument is later applied to it</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;7.3. Sulphide at the M3 formulation level reduces chromate chemically in the capped bottle, so an unpreserved sample <b>systematically under-reports Cr(VI)</b> and would show spurious removal wherever a treated sample was held longer than its control. Bears directly on <code>SPEC-133a</code>, <code>SPEC-133b</code> and <code>SPEC-140</code></td></tr>
+    <tr class="total"><td class="id"><b>DG-04</b></td><td class="lab"><b>Amendment:</b> the method column to read field-speciation-preserved sampling followed by the instrumental determination, rather than the instrumental determination alone</td><td class="c">&mdash;</td><td><a href="01-01-pollution-load.html"><code>Vol I-01</code></a> &sect;9. <b>The gap as written names the instrument and omits the condition under which the instrument measures the river rather than the bottle</b></td></tr>
+  </table>
+
+  <h3 class="sub">9.5 &mdash; Summary of register additions owed</h3>
+  <table>
+    <tr><th style="width:17%">Addition</th><th style="width:11%">Class</th><th style="width:30%">Closes</th><th>Owed to</th></tr>
+    <tr class="hard"><td class="id">G0-17</td><td class="c" style="color:var(--rose)">1 hard</td><td>Compartment allocation committed before the portfolio exists; protects the adaptive reserve</td><td><a href="00-02-programme-logic-gates.html"><code>Vol 0-02</code></a> Phase 0</td></tr>
+    <tr class="hard"><td class="id">SPEC-122, -123</td><td class="c" style="color:var(--rose)">2 hard</td><td>No admissibility condition existed for field material, although the MAG yield target did</td><td><span class="pend-ref">Vol II-02</span>; Section F</td></tr>
+    <tr class="hard"><td class="id">SPEC-124</td><td class="c" style="color:var(--rose)">1 hard</td><td>Pseudoreplication unguarded; power undeclared; null results unqualified</td><td><span class="pend-ref">Vol II-03</span>; Section F</td></tr>
+    <tr class="hard"><td class="id">SPEC-125 + <code>DG-04</code></td><td class="c" style="color:var(--rose)">1 hard</td><td>Chromium speciation destroyed in transit; the gap's method omits its precondition</td><td><code>Vol I-01</code> &sect;9; Section F</td></tr>
+    <tr><td class="id">STR, CP, AQ</td><td class="c">3 schemes</td><td>Strata, compartments and aliquots had no identifiers, so no later chapter could reference them unambiguously</td><td><a href="00-03-glossary-nomenclature.html"><code>Vol 0-03</code></a> naming schemes</td></tr>
+    <tr class="total"><td>Sample accession</td><td class="c">Scheme</td><td>Bridges field material to the matrix hierarchy, making <code>MR-01</code> and the AUTH collection-event requirement operable</td><td><code>Vol 0-03</code>; <a href="01-03-reference-matrices.html"><code>Vol I-03</code></a></td></tr>
+  </table>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <div class="shead"><span class="num">10</span><h2>Calendar, Gap Closure and Handover</h2><span class="tag">What This Campaign Delivers</span></div>
+
+  <h3 class="sub">10.1 &mdash; Data gaps closed by this campaign</h3>
+  <table>
+    <tr><th style="width:9%">Gap</th><th style="width:30%">Subject</th><th class="c" style="width:11%">Closed here?</th><th>Mechanism, or why not</th></tr>
+    <tr class="ok"><td class="id">DG-01</td><td class="lab">Gauged flow at each reach boundary, by season</td><td class="c pos">Yes</td><td>Station establishment at reach boundaries, four seasons, own gauging against official records</td></tr>
+    <tr class="ok"><td class="id">DG-02</td><td class="lab">Drain-by-drain flow and composition</td><td class="c pos">Yes</td><td><code>STR-6</code> and <code>STR-8</code> with <code>CP-1</code> composites and <code>AQ-5</code></td></tr>
+    <tr class="ok"><td class="id">DG-03</td><td class="lab">Diurnal and event variability at candidate reactor sites</td><td class="c pos">Yes</td><td>&ge;14-day high-frequency windows at the <code>STR-8</code> subset, co-located with the site network</td></tr>
+    <tr class="hard"><td class="id">DG-04</td><td class="lab">Chromium speciation in water and sediment</td><td class="c amb">Only with <code>SPEC-125</code></td><td><b>Finding 4.</b> Closable by <code>AQ-6</code> as specified here; <b>not closable by the gap's own stated method</b></td></tr>
+    <tr class="ok"><td class="id">DG-05</td><td class="lab">Micropollutant and resistance-gene baseline</td><td class="c pos">Yes</td><td><code>AQ-8</code> paired across <code>STR-6</code> and <code>STR-1</code>; establishes the <code>SPEC-136</code> baseline before any reactor exists</td></tr>
+    <tr class="ok"><td class="id">DG-06</td><td class="lab">Full-spectrum colour and transformation-product inventory</td><td class="c pos">Yes</td><td><code>AQ-9</code> full scan rather than single wavelength &mdash; what makes <code>CR-01</code> enforceable</td></tr>
+    <tr><td class="id">DG-07</td><td class="lab">Sediment extraction performance on this matrix</td><td class="c">No</td><td>Laboratory method development on real sediment &mdash; <span class="pend-ref">Vol II-02</span>. <b>Requires this campaign's material as input, so the first season's <code>STR-7</code> cores are its prerequisite</b></td></tr>
+    <tr class="ok"><td class="id">DG-08</td><td class="lab">Ambient temperature and dissolved-oxygen regime</td><td class="c pos">Yes</td><td>Continuous loggers installed at the <code>STR-8</code> and <code>STR-4</code> subsets through a full annual cycle</td></tr>
+    <tr><td class="id">DG-09</td><td class="lab">Inhibitor inventory against target enzymes</td><td class="c">No</td><td>Requires enzymes. <span class="pend-ref">Vol V-07</span> and <span class="pend-ref">Vol VI-03</span></td></tr>
+    <tr class="ok"><td class="id">DG-10</td><td class="lab">Upstream reference-reach characterisation (<code>RK-01</code>)</td><td class="c pos">Yes</td><td><code>STR-1</code> at twenty sites &mdash; and &sect;9.3 shows this stratum is also the statistical keystone of the whole design</td></tr>
+    <tr class="ok"><td class="id">DG-11</td><td class="lab"><b>Natural attenuation across candidate reaches</b></td><td class="c pos">Yes</td><td>The <a href="01-05-incumbent-failure-analysis.html"><code>Vol I-05</code></a> &sect;5 counterfactual, run as a co-located hydrochemical campaign on <code>STR-8</code>: paired lag-corrected flow-proportional composites on a dosed-candidate and an undosed control reach, total and dissolved reported separately, across one dry and one wet season</td></tr>
+    <tr class="total"><td>&mdash;</td><td><b>Eight of eleven closed; one conditional on a new specification; two are laboratory tasks</b></td><td class="c pos"><b>8 + 1</b></td><td><b>Which is the argument for designing the aliquot plan before the campaign rather than after it</b> &mdash; six of the eight are closed by aliquots that cost almost nothing to take while the crew is already at the site, and nothing at all to omit until the gap is reached two years later</td></tr>
+  </table>
+
+  <h3 class="sub">10.2 &mdash; The critical path, and the only risk that cannot be bought out</h3>
+
+  <div class="note warn big">
+    <b><code>G1-08</code> requires four of four seasons and is marked <i>non-recoverable if missed</i>, on the
+    absolute-zero-float chain.</b> Every other schedule risk in this programme can be addressed with money,
+    overtime or parallel effort. This one cannot: the second monsoon arrives a year after the first, whatever is
+    spent.
+    <br><br>
+    It follows that the whole of Phase 0's field readiness is a <b>precedence problem, not a resource problem</b>,
+    and the ordering is: <b>(1)</b> access-and-benefit-sharing approvals in force (&sect;8.3) &mdash; ahead of
+    everything, because material taken before them is commercially void and the defect is incurable;
+    <b>(2)</b> site access agreements for the 42 industrial and legacy sites, which involve private operators and
+    are the slowest to negotiate; <b>(3)</b> cold chain commissioned and the dry shippers proven on a dummy run
+    over the real route in the real ambient;
+    <b>(4)</b> the sample-registration system with the <code>SPEC-123</code> completeness check live, because a
+    completeness check installed after season 1 cannot repair season 1;
+    <b>(5)</b> crew trained to the 60-second <code>SPEC-122</code> stabilisation discipline, verified by timed
+    dummy events, not by briefing.
+    <br><br>
+    <b>Only then does the first sample get taken.</b> A programme that begins sampling with items 1, 3 or 4
+    outstanding is not saving time &mdash; it is converting a recoverable delay into an unrecoverable one, and in
+    the case of item 1 it is risking a year of material that is scientifically excellent and legally unusable.
+  </div>
+
+  <h3 class="sub">10.3 &mdash; What <code>02-02</code> receives</h3>
+  <ul class="spec">
+    <li><b>Ten aliquot streams with declared chains and acceptance criteria</b>, of which <code>AQ-1</code> is the
+    extraction chapter's direct input and <code>AQ-10</code> its reserve &mdash; humic-rich, clay-bearing,
+    metal-loaded sediment, which is the hardest extraction substrate in the programme and the reason
+    <code>DG-07</code> exists</li>
+    <li><b>A fixed 120-site network with strata, compartments and accessions</b>, so that every library carries its
+    position in the primary contrast and no downstream analysis has to reconstruct provenance</li>
+    <li><b>A declared primary contrast with stated power</b> &mdash; 42 exposed sites against 20 reference,
+    <i>n</i><sub>eff</sub> = 27.1, minimum detectable fold change 1.41&times; for abundant families &mdash; so that
+    <span class="pend-ref">Vol II-04</span>'s enrichment claims are bounded before they are made rather than after
+    they are challenged</li>
+    <li><b>An archive of roughly 480 collected, preserved, unsequenced compartment-events</b>, which is how a
+    target added in Year 3 is searched without a field season that <code>G1-08</code> would price at a year</li>
+    <li><b>Four open findings and a protected adaptive reserve</b>, carried into the amendment window rather than
+    resolved here</li>
+  </ul>
+
+  <div class="note">
+    <b>The pattern holds for a third consecutive chapter.</b> Four defects, all raised by writing a chapter against
+    the register and none by reviewing it; three of the four are absences &mdash; an admissibility condition, a
+    replication rule, a reserve protection &mdash; and the fourth is a method stated without its precondition,
+    which is the same defect class as the three vocabulary failures of the first amendment pass. <b>Sixteen defects
+    have now been found this way.</b> The operational conclusion recorded in
+    <a href="index.html">index.html</a> Section F.7 stands unchanged and is reinforced: no specification in this
+    register is validated until a chapter has been written that depends on it.
+  </div>
+</section>
+
+<div class="sources">
+  <b>SOURCES &amp; BASIS FOR THIS CHAPTER</b> &mdash; <b>This chapter is a design, not a report of
+  measurements.</b> Nothing in it has been sampled, and no site, access agreement, approval or laboratory
+  arrangement described here exists yet. The reach structure and station identifiers
+  <span class="mono">RK-01</span>&ndash;<span class="mono">RK-05</span> are taken from
+  <a href="01-01-pollution-load.html"><span class="mono">Vol I-01</span></a> &sect;7, themselves a correction
+  recorded at Rev 1.1 and carrying that chapter's class-D provenance; no site coordinates are asserted anywhere in
+  this chapter, and the 120 sites are an allocation across strata, not a located network. <b>The statistical
+  treatment of Section 5 is the standard negative-binomial sample-size approximation, reproducible by the reader
+  from the equation given; the dispersion &phi; = 0.4 is an assumed planning value and is the single parameter on
+  which the whole power table turns</b> &mdash; &sect;5.3 states its sensitivity and makes its re-estimation from
+  season 1 an explicit second objective of the exploratory stage. The accumulation-curve allocation of &sect;4.1 is
+  the author's own derivation; its two parameters <i>A</i><sub>h</sub> and <i>k</i><sub>h</sub> are <b>deliberately
+  not given numeric values</b>, because inventing them would produce a precise allocation resting on two fabricated
+  quantities &mdash; hence the two-stage exploration-then-exploitation design, which is the honest response to not
+  knowing them. Preservation requirements, holding limits and the <span class="mono">SPEC-122</span> and
+  <span class="mono">SPEC-125</span> thresholds are the author's working knowledge of environmental and molecular
+  sampling practice, stated by function and mechanism rather than by citation, and are <b>to be reconciled against
+  the governing standard methods and against the MIxS checklists as published</b> before the protocol pack is
+  frozen &mdash; owed to <span class="pend-ref">Vol II-02</span> and <span class="pend-ref">Vol IX-01</span>. The
+  MIxS checklists are named by function for the same reason the regulatory instruments are named by function in
+  <a href="01-04-discharge-standards.html"><span class="mono">Vol I-04</span></a> &sect;3: an incorrect citation is
+  more damaging than a described requirement. Matrix sulphide and salinity figures used in &sect;7.3 are the
+  formulation targets of <a href="01-03-reference-matrices.html"><span class="mono">Vol I-03</span></a>, class D and
+  unreconciled against authentic composition. The chromium reduction stoichiometry in &sect;7.3 is the same
+  reaction recorded in <span class="mono">Vol I-03</span> &sect;6.3 and underlying
+  <span class="mono">SPEC-140</span>. Gate thresholds, <span class="mono">DG</span> statements and
+  <span class="mono">SPEC</span> references are as published in <a href="index.html">index.html</a> Section F and
+  <a href="00-02-programme-logic-gates.html"><span class="mono">Vol 0-02</span></a> at Rev 1.1; <b>the four
+  findings of Section 9 are raised and not carried, so <span class="mono">DG-04</span> stands as written
+  notwithstanding the demonstration in &sect;7.3 that its stated method cannot close it, and this chapter is the
+  disclosure of that.</b> The access-and-benefit-sharing position in &sect;8.3 is a statement of programme policy
+  and of the author's understanding of why the defect is incurable; <b>it is not legal advice, and the governing
+  requirements, authorities, forms and timelines are owed in full to
+  <span class="pend-ref">Vol II-07</span></b>, on which no fieldwork may proceed.
+  <br><br>
+  <b>BASIS OF ESTIMATES</b> &mdash; All site counts, library counts, aliquot volumes, holding limits, time
+  thresholds, dispersion values, detectable fold changes and schedule precedences in this chapter are
+  <b>forward-looking planning values prepared by the promoter</b>. They are not measurements, commitments,
+  quotations or approvals. The allocation of 120 sites across eight strata is a design decision of this chapter and
+  <b>was changed once during its drafting</b>, when the power analysis of &sect;5 showed the reference stratum to be
+  the binding constraint; the earlier allocation and the reason for the change are recorded in &sect;9.3 rather than
+  silently replaced. <span class="mono">G0-17</span>, <span class="mono">SPEC-122</span>&ndash;<span class="mono">125</span>,
+  the <span class="mono">DG-04</span> amendment and the <span class="mono">STR</span>,
+  <span class="mono">CP</span>, <span class="mono">AQ</span> and sample-accession schemes are <b>proposals owed into
+  the next amendment window and are not yet binding</b>; they become binding only on adoption into
+  <a href="index.html">index.html</a> Section F,
+  <a href="00-02-programme-logic-gates.html"><span class="mono">Vol 0-02</span></a> and
+  <a href="00-03-glossary-nomenclature.html"><span class="mono">Vol 0-03</span></a> through change control.
+</div>
+
+<div class="authorblock">
+  <div class="a-l">
+    <div class="a-k">Author</div>
+    <div class="a-n">Mainaksh NP Singh</div>
+    <div class="a-d">M.Tech &mdash; National University of Singapore</div>
+    <a class="a-e" href="mailto:mainaksh@u.nus.edu">mainaksh@u.nus.edu</a>
+  </div>
+  <div class="a-r">
+    <div class="a-k">Document</div>
+    <div class="a-d">BGH-DPR-02-01 &middot; Rev 1.0 &middot; 10 December 2026</div>
+    <div class="a-d">Volume II, Chapter 01 &mdash; Sampling Design &amp; Field Protocols</div>
+    <div class="a-d">Project BHAGIRATH &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Kannauj, Uttar Pradesh</div>
+    <div class="a-d">Design &middot; 120 Sites &middot; 4 Seasons &middot; 8 of 11 Gaps Closed &middot; 4 Findings</div>
+  </div>
+</div>
+
+<div class="foot">
+  <span>Project Bhagirath &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Volume II &middot; Chapter 01 &middot; Sampling Design &amp; Field Protocols</span>
+  <span class="r">Confidential &mdash; Not For Circulation</span>
+</div>
+
+</div>
+</body>
+</html>

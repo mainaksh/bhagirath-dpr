@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BHAGIRATH DPR 01-02 — Point-Source Inventory &amp; Drain Hydraulics</title>
+<style>
+:root{
+  --bg:#050d08; --panel:#0a1811; --panel2:#0d1f15; --panel3:#081510;
+  --line:#1b3a28; --line2:#24503590;
+  --green:#6ee7a0; --green-dim:#3f9c68; --mint:#a9e9c2;
+  --gold:#d8b96a; --amber:#e0a44f; --cyan:#6fd4d0; --violet:#a894e0; --rose:#e08a8a;
+  --text:#c2d4c8; --muted:#7c9687; --faint:#55705f;
+  --mono:"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Helvetica Neue",Arial,"Segoe UI",sans-serif;font-size:13px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.sheet{max-width:1240px;margin:0 auto;padding:0 34px 70px}
+h1,h2,h3,h4,h5{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+a{color:var(--green);text-decoration:none;border-bottom:1px solid var(--line)}
+a:hover{border-bottom-color:var(--green)}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding:13px 0;margin-bottom:14px;font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--green-dim)}
+.topbar .dot{color:var(--green)} .topbar .r{color:var(--faint);text-align:right}
+.backnav{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:28px;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase}
+.backnav a{border:1px solid var(--line);background:var(--panel);border-radius:2px;padding:6px 10px;color:var(--muted)}
+.backnav a:hover{color:var(--green);border-color:var(--green-dim)}
+.backnav a.home{color:var(--gold);border-color:#3d3217}
+
+.crumb{font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.crumb i{color:var(--faint);font-style:normal;padding:0 10px}
+.chapno{font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:.14em;margin-bottom:10px}
+h1.word{font-size:54px;line-height:1.02;letter-spacing:-.02em;color:var(--green);margin-bottom:10px}
+.doctitle{font-family:Georgia,serif;font-size:21px;color:var(--mint);margin:0 0 18px;line-height:1.35}
+.lede{font-size:15px;line-height:1.72;max-width:930px;margin-bottom:26px}
+.lede b{color:var(--mint);font-weight:600}
+.lede em{color:var(--gold);font-style:normal;font-weight:600}
+.lede code{font-family:var(--mono);font-size:12px;color:var(--cyan)}
+
+.strip{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);background:var(--panel);border-radius:3px;overflow:hidden;margin-bottom:30px}
+.strip div{padding:14px 15px;border-right:1px solid var(--line)}
+.strip div:last-child{border-right:0}
+.strip .k{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+.strip .v{font-size:13px;color:var(--mint);font-weight:600}
+.strip .v.g{color:var(--green)} .strip .v.gold{color:var(--gold)} .strip .v.cy{color:var(--cyan)} .strip .v.ro{color:var(--rose)}
+
+.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:30px}
+.nav a{display:block;border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:9px 11px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.nav a:hover{color:var(--green);background:var(--panel2);border-color:var(--green-dim)}
+.nav a span{display:block;font-family:var(--mono);font-size:8px;color:var(--faint);margin-bottom:3px}
+
+section{margin-bottom:44px;scroll-margin-top:16px}
+.shead{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:18px}
+.num{font-family:var(--mono);font-size:9px;color:var(--green);border:1px solid var(--line);border-radius:2px;padding:4px 7px;letter-spacing:.08em;white-space:nowrap}
+.shead h2{font-size:26px;color:var(--mint);letter-spacing:-.01em;flex:1}
+.tag{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.intro{max-width:1020px;margin-bottom:18px}
+.intro b{color:var(--mint);font-weight:600}
+.intro code{font-family:var(--mono);font-size:11px;color:var(--cyan)}
+h3.sub{font-size:16px;color:var(--mint);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line2)}
+
+.cards{display:grid;gap:12px}
+.m4{grid-template-columns:repeat(4,1fr)} .m3{grid-template-columns:repeat(3,1fr)} .m2{grid-template-columns:repeat(2,1fr)}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:15px 16px}
+.chip{display:inline-block;font-size:7.5px;letter-spacing:.17em;text-transform:uppercase;border:1px solid var(--line);border-radius:2px;padding:3px 7px;margin-bottom:10px;color:var(--green);background:#0e2418}
+.chip.gold{color:var(--gold);border-color:#3d3217;background:#1c1609}
+.chip.cyan{color:var(--cyan);border-color:#17403e;background:#08201f}
+.chip.violet{color:var(--violet);border-color:#2e2545;background:#140f22}
+.chip.rose{color:var(--rose);border-color:#412424;background:#1e1010}
+.card h4{font-size:14.5px;color:var(--mint);margin-bottom:8px}
+.card p{font-size:11.2px;color:var(--muted);line-height:1.62}
+.card p+p{margin-top:8px}
+.card b{color:var(--text);font-weight:600}
+.card .hi{color:var(--green)}
+.card code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+
+.spec{list-style:none;margin-top:9px}
+.spec li{font-size:10.5px;color:var(--muted);line-height:1.55;padding:4px 0 4px 13px;border-top:1px solid var(--line2);position:relative}
+.spec li:first-child{border-top:0}
+.spec li:before{content:"\25B8";position:absolute;left:0;color:var(--green-dim);font-size:8px;top:5px}
+.spec li b{color:var(--text);font-weight:600}
+.spec li code{font-family:var(--mono);font-size:9.5px;color:var(--cyan)}
+
+table{width:100%;border-collapse:collapse;border:1px solid var(--line);background:var(--panel);border-radius:3px}
+th{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);text-align:left;padding:10px 12px;background:var(--panel2);border-bottom:1px solid var(--line);font-weight:400}
+td{padding:8px 12px;border-bottom:1px solid var(--line2);font-size:11.2px;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-family:var(--mono);font-size:10.6px;color:var(--mint)}
+th.n{text-align:right}
+td.c{text-align:center;font-family:var(--mono);font-size:10.4px;color:var(--cyan)}
+th.c{text-align:center}
+td.lab{color:var(--text)}
+td small{display:block;color:var(--faint);font-size:9.8px;margin-top:3px;line-height:1.45}
+tr.total td{background:var(--panel2);color:var(--gold);font-weight:600;border-top:1px solid var(--line)}
+tr.total td.n{color:var(--gold)}
+tr.sub td{background:var(--panel3);color:var(--mint);font-size:10.3px;letter-spacing:.06em;text-transform:uppercase}
+tr.sub td.n,tr.sub td.c{color:var(--mint)}
+tr.hard td{background:#140d0d}
+tr.ok td{background:#0c1d14}
+.pos{color:var(--green)} .neg{color:var(--rose)} .amb{color:var(--amber)}
+.mono{font-family:var(--mono);font-size:10.2px;color:var(--cyan)}
+.id{font-family:var(--mono);font-size:10px;color:var(--gold);white-space:nowrap}
+.conf{font-family:var(--mono);font-size:8.6px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.conf.a{color:var(--green)} .conf.b{color:var(--cyan)} .conf.c{color:var(--amber)} .conf.d{color:var(--rose)}
+
+.note{border-left:2px solid var(--green-dim);background:#07140d;padding:11px 15px;margin-top:15px;font-size:10.5px;color:var(--muted);line-height:1.65}
+.note b{color:var(--mint);font-weight:600}
+.note code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+.note.warn{border-left-color:var(--amber)} .note.warn b{color:var(--amber)}
+.note.gold{border-left-color:var(--gold)} .note.gold b{color:var(--gold)}
+.note.rose{border-left-color:var(--rose)} .note.rose b{color:var(--rose)}
+
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}
+.two-eq{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+
+.eq{font-family:var(--mono);font-size:11px;color:var(--cyan);background:var(--panel3);border:1px solid var(--line);border-radius:3px;padding:11px 13px;margin:11px 0;overflow-x:auto;line-height:1.85;white-space:pre}
+.eq i{color:var(--mint);font-style:normal}
+.eq span.cm{color:var(--faint)}
+.eq b{color:var(--gold);font-weight:400}
+.eq u{color:var(--rose);text-decoration:none}
+
+.sources{font-size:9px;color:var(--faint);line-height:1.75;border-top:1px solid var(--line);padding-top:16px;margin-top:40px}
+.sources b{color:var(--muted);font-weight:600}
+.authorblock{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;
+  border:1px solid var(--line);border-left:2px solid var(--gold);background:var(--panel);
+  border-radius:3px;padding:18px 22px;margin-top:26px}
+.authorblock .a-k{font-size:7.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.authorblock .a-n{font-family:Georgia,serif;font-size:19px;color:var(--mint);margin-bottom:5px}
+.authorblock .a-d{font-size:11px;color:var(--muted);line-height:1.6}
+.authorblock .a-e{display:inline-block;margin-top:7px;font-size:11px;color:var(--green)}
+.authorblock .a-r{text-align:right}
+@media (max-width:1000px){.authorblock .a-r{text-align:left}}
+.foot{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:20px;padding-top:14px;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.foot .r{color:var(--gold)}
+
+@media (max-width:1100px){
+  .strip,.m4,.m3,.m2,.two,.two-eq,.nav{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr!important}
+  h1.word{font-size:36px}
+  .sheet{padding:0 18px 50px}
+  table{font-size:10px}
+}
+@media print{body{background:#fff} section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<div class="topbar">
+  <span><span class="dot">&#9679;</span> &nbsp;Detailed Project Report &middot; Volume I &middot; Chapter 02</span>
+  <span class="r">BGH-DPR-01-02 &middot; Rev 1.0 &middot; Confidential</span>
+</div>
+
+<div class="backnav">
+  <a class="home" href="index.html">&larr; Master Index</a>
+  <a href="01-01-pollution-load.html">&larr; 01-01 Pollution Load</a>
+  <a href="01-03-reference-matrices.html">01-03 Reference Matrices &rarr;</a>
+  <a href="01-05-incumbent-failure-analysis.html">01-05 Incumbent Failure</a>
+  <a href="08-04-reactor-engineering.html">08-04 Reactor Engineering</a>
+  <a href="08-05-field-deployment.html">08-05 Field Deployment</a>
+</div>
+
+<div class="crumb">BHAGIRATH <i>/</i> &#2349;&#2327;&#2368;&#2352;&#2341; <i>/</i> Volume I &mdash; Problem Definition, Baseline &amp; Regulatory Envelope</div>
+<div class="chapno">CHAPTER 01-02</div>
+<h1 class="word">Point-Source Inventory<br>&amp; Drain Hydraulics</h1>
+<div class="doctitle">The design basis &mdash; what counts as an addressable discharge, how its flow is actually measured, how it varies, and the volume arithmetic that explains the incumbent industry's flow ceiling</div>
+
+<p class="lede">
+<code>Vol I-01</code> described the river and refused to supply design numbers. <b>This chapter supplies them &mdash;
+or rather, defines precisely what must be measured to supply them, and the engineering framework into which those
+measurements go.</b> It defines the addressable unit, classifies point sources by hydraulic and compositional
+character, specifies flow gauging with an uncertainty budget per method, and sets out how a reactor is sized against
+a variable discharge.
+<em>Section 6 contains the chapter's most important result: a volume calculation that explains mechanistically why
+deployed drain bioremediation works below roughly 10 MLD and fails above it &mdash; and what would have to change for
+that ceiling to move.</em>
+</p>
+
+<div class="strip">
+  <div><div class="k">Addressable Unit</div><div class="v">Gauged, consented outfall</div></div>
+  <div><div class="k">Source Classes</div><div class="v cy">7 hydraulic types</div></div>
+  <div><div class="k">Gauging Methods</div><div class="v">6 &middot; budgeted</div></div>
+  <div><div class="k">Design Percentile</div><div class="v gold">Q85 &middot; economic choice</div></div>
+  <div><div class="k">Ceiling Mechanism</div><div class="v ro">Reactor volume, not biology</div></div>
+  <div><div class="k">Register Status</div><div class="v">Schema set &middot; P0 populates</div></div>
+</div>
+
+<div class="nav">
+  <a href="#s1"><span>1</span>Design Basis Role</a>
+  <a href="#s2"><span>2</span>Addressable Unit</a>
+  <a href="#s3"><span>3</span>Source Classes</a>
+  <a href="#s4"><span>4</span>Flow Gauging</a>
+  <a href="#s5"><span>5</span>Variability</a>
+  <a href="#s6"><span>6</span>The 10 MLD Ceiling</a>
+  <a href="#s7"><span>7</span>Siting Envelope</a>
+  <a href="#s8"><span>8</span>Access &amp; Consent</a>
+  <a href="#s9"><span>9</span>Register Schema</a>
+  <a href="#s10"><span>10</span>Handover</a>
+</div>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <div class="shead"><span class="num">1</span><h2>Role as Design Basis</h2><span class="tag">What Downstream Volumes Take From Here</span></div>
+
+  <div class="two">
+    <div>
+      <p class="intro">
+        This chapter is the single source of truth for every flow, concentration and variability figure used to size a
+        reactor anywhere in the DPR. <b>If a number in <code>Vol VIII</code> describes an influent, it resolves
+        here.</b> The chapter is written so that the framework is complete and binding at Rev 1.0 even though the
+        register itself is populated during Phase 0 &mdash; the structure, the measurement methods, the uncertainty
+        treatment and the sizing logic are fixed now so that data collected later lands in a form that can be used.
+      </p>
+      <table>
+        <tr><th style="width:26%">Consumer</th><th style="width:30%">Takes from this chapter</th><th>Why it cannot come from anywhere else</th></tr>
+        <tr><td class="lab"><code>Vol I-03</code> Reference matrices</td><td>Composition envelopes per source class</td><td>The M-series matrices are synthetic representations of <b>these</b> streams. Their compositions are derived from measured point-source chemistry, not from literature averages</td></tr>
+        <tr><td class="lab"><code>Vol III</code> Target dossiers</td><td>Concentration ranges, competing species, inhibitor inventory</td><td>An enzyme is engineered against a substrate concentration and an interference set. Both are properties of the discharge, not of the river</td></tr>
+        <tr><td class="lab"><code>Vol VIII-04</code> Reactor engineering</td><td>Design flow, peak factor, HRT requirement, fouling duty</td><td>Reactor volume is <i>Q</i> &times; HRT. Both terms originate here</td></tr>
+        <tr><td class="lab"><code>Vol VIII-05</code> Field deployment</td><td>Siting envelope, access, civil interface, telemetry</td><td>Section 7 and 8 are the physical and legal feasibility screen</td></tr>
+        <tr><td class="lab"><code>Vol VIII-06</code> Verification</td><td>Sampling point definition, compositing rule</td><td>A verification result is only as good as the compositing protocol &mdash; Section 5.4</td></tr>
+        <tr class="total"><td><code>Vol X-06</code> Financial model</td><td>Addressable unit count and size distribution</td><td><b>Revenue is per treated unit.</b> The market is built from this register, never from basin-wide load</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="note gold" style="margin-top:0">
+        <b>The discipline this chapter enforces on the rest of the DPR.</b> It is tempting, and common, to size a
+        treatment process against a &ldquo;typical&rdquo; influent taken from a handbook. That produces a plant that
+        works on the handbook. The streams in this programme's geography are
+        <b>batch-driven, shock-loaded, seasonally bimodal and frequently mixed with stormwater</b>, and none of those
+        properties survive averaging.
+        <br><br>
+        So the rule is: <b>no reactor design proceeds on a mean.</b> Every design takes a flow percentile, a peak
+        factor, a shock-load case and a fouling duty, all four derived from the site's own measurement record.
+        <span class="hi">Where the record does not exist, the design does not proceed &mdash; it waits, or the site
+        is instrumented first.</span>
+      </div>
+      <div class="note warn">
+        <b>Confidence classes carry over.</b> The scheme in <code>Vol I-01</code> &sect;1 applies unchanged.
+        At Rev 1.0 this chapter contains <b>no class A or B data at all</b>, because no drain has been gauged by the
+        programme. Everything is framework. The register in Section 9 is a schema with zero rows, and that is stated
+        rather than filled with placeholder values &mdash; a populated-looking table of invented drains would be the
+        most damaging thing this chapter could contain.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <div class="shead"><span class="num">2</span><h2>The Addressable Unit</h2><span class="tag">Five Tests &middot; All Must Pass</span></div>
+
+  <p class="intro">
+    A discharge is addressable by this programme only if it passes all five tests below. <b>Four of them are not
+    technical.</b> This is the chapter's central commercial point: the binding constraint on deployment is rarely
+    chemistry &mdash; it is whether there is a bounded conveyance, a measurable flow, an identifiable counterparty, a
+    physical place to put a reactor, and a consent route.
+  </p>
+
+  <table>
+    <tr><th class="c" style="width:6%">Test</th><th style="width:20%">Requirement</th><th class="c" style="width:9%">Nature</th><th style="width:28%">Fails if</th><th>Consequence of failure</th></tr>
+    <tr class="hard"><td class="c">T1</td><td class="lab"><b>Bounded conveyance</b></td><td class="c">Physical</td><td>The flow is diffuse, overland, or enters the channel at an undefined location</td><td><b>Not addressable at all.</b> No reactor can treat a stream it cannot receive in full. This excludes all uncollected sewage and all agricultural runoff</td></tr>
+    <tr class="hard"><td class="c">T2</td><td class="lab"><b>Gaugeable flow</b></td><td class="c">Physical</td><td>No section where flow can be measured to better than about &plusmn;15%, or no place to install a measuring structure</td><td><b>Not sizeable, and not verifiable.</b> Without flow there is no load, no HRT, no &#8377;/kL and no auditable performance claim</td></tr>
+    <tr class="hard"><td class="c">T3</td><td class="lab"><b>Identified operator</b></td><td class="c">Legal</td><td>No entity holds responsibility for the discharge, or responsibility is contested between agencies</td><td><b>No counterparty, therefore no contract and no revenue.</b> A technically ideal drain with no accountable operator is worth nothing commercially</td></tr>
+    <tr class="hard"><td class="c">T4</td><td class="lab"><b>Physical siting</b></td><td class="c">Physical</td><td>No footprint above flood level within hydraulic reach, or no power, or no vehicular access for installation and service</td><td>Section 7. Frequently the binding constraint in dense urban reaches, where the drain is ideal and the land beside it is not available</td></tr>
+    <tr class="hard"><td class="c">T5</td><td class="lab"><b>Consent route</b></td><td class="c">Legal</td><td>No pathway to a statutory consent for the installation, or an unresolvable tenure question on the land</td><td>Section 8. The longest-duration item, and the reason consents are pursued from Month 6 across multiple sites rather than sequentially</td></tr>
+  </table>
+
+  <div class="two" style="margin-top:14px">
+    <div class="card">
+      <span class="chip rose">The Hard Consequence</span>
+      <h4>Why the market is smaller than the pollution</h4>
+      <p>Basin-wide load figures are large and they are not the market. <b>The market is the subset of load that passes T1 through T5</b>, and the filter is severe: uncollected sewage fails T1, many small industrial dischargers fail T3 in practice, and dense urban drains routinely fail T4.</p>
+      <p>Two consequences the programme accepts openly. <b>First,</b> the addressable unit count must be built bottom-up from a surveyed register, which is why <code>DG-02</code> is a critical Phase-0 gap and why no market size appears in this chapter. <b>Second,</b> the economically attractive units are disproportionately <b>industrial cluster interfaces</b> &mdash; a CETP inlet serving many units passes all five tests at once, with one counterparty, one consent and one site.</p>
+      <p><span class="hi">That is why the Jajmau tannery cluster is the first commercial target: not because the chemistry is easiest, but because it is the cleanest instance of an addressable unit in the programme's geography.</span></p>
+    </div>
+    <div>
+      <div class="note">
+        <b>And the favourable corollary, which is genuine.</b> Every rupee of sewerage investment in the basin
+        converts load from T1-failing to T1-passing. Interception and conveyance programmes do not compete with this
+        programme &mdash; <b>they manufacture its addressable market</b>, because a drain that has been intercepted
+        into a trunk sewer is a bounded conveyance with an operator and a consent regime where previously there was
+        an undefined overland flow.
+        <br><br>
+        The programme is therefore structurally aligned with the direction public infrastructure spending is already
+        moving, which is a more durable commercial position than being an alternative to it.
+      </div>
+      <div class="note warn">
+        <b>One test deserves a caution: T2 at &plusmn;15%.</b> That tolerance sounds loose and it is deliberately so.
+        Drains in this geography are not designed to be gauged &mdash; irregular section, variable roughness,
+        sediment deposits, backwater effects, and frequently submerged or surcharged conditions. <b>Achieving
+        &plusmn;5% on a municipal drain usually requires installing a measuring structure</b>, which is a civil works
+        item with its own consent.
+        <br><br>
+        Section 4 sets out which methods achieve what, and the practical answer is that <b>a site is instrumented to
+        the accuracy its commercial decision requires</b>: &plusmn;15% is adequate to screen and rank, &plusmn;5% is
+        required before a performance contract is signed, and for a treat-per-kilolitre contract the measuring
+        structure is part of the installation.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <div class="shead"><span class="num">3</span><h2>Source Classes</h2><span class="tag">Seven Hydraulic Types</span></div>
+
+  <p class="intro">
+    Classification is by <b>hydraulic and contractual character</b>, not by industry. Two textile units discharging
+    into the same CETP are one addressable unit; one textile unit with its own outfall is another. The class
+    determines how flow is measured, how variable it is, what the reactor must survive, and who signs.
+  </p>
+
+  <table>
+    <tr><th style="width:8%">Class</th><th style="width:17%">Type</th><th style="width:12%">Flow range</th><th class="c" style="width:9%">Variability</th><th style="width:20%">Hydraulic character</th><th>Commercial character</th></tr>
+
+    <tr class="ok"><td class="id">PS-A</td><td class="lab"><b>CETP inlet or outlet</b></td><td class="n">5&ndash;50 MLD</td><td class="c pos">Moderate</td><td>Pumped or channel, often with existing measurement and some equalisation upstream</td><td><b>The best unit in the taxonomy.</b> One operator, one consent, one site, many contributing units, an existing compliance obligation and often an existing budget line. Equalisation upstream damps the shock loads that make industrial streams difficult</td></tr>
+
+    <tr class="ok"><td class="id">PS-B</td><td class="lab"><b>Municipal trunk drain</b></td><td class="n">5&ndash;200 MLD</td><td class="c amb">High</td><td>Large open channel, gravity, irregular section, stormwater-combined, sediment-laden</td><td>Single public operator, large load, <b>and the hardest siting problem</b> &mdash; dense urban, high flow, strong diurnal pattern, monsoon surcharge. The highest-volume opportunity and the lowest-tractability one</td></tr>
+
+    <tr class="ok"><td class="id">PS-C</td><td class="lab"><b>Secondary municipal drain</b></td><td class="n">0.5&ndash;10 MLD</td><td class="c amb">High</td><td>Small open channel or culvert, gravity</td><td><b>This is the class the incumbent industry actually serves</b>, and Section 6 explains why. Numerous, small, individually low-value, collectively significant. Suits a licensed standardised unit rather than a bespoke design</td></tr>
+
+    <tr><td class="id">PS-D</td><td class="lab">STP outfall, non-compliant or partial</td><td class="n">5&ndash;100 MLD</td><td class="c pos">Low</td><td>Engineered channel or pipe, measured, steady, already treated</td><td><b>Technically the easiest deployment in the taxonomy:</b> flow is known, variability is damped, access exists, power exists. Positioned as a <b>polishing stage</b> for colour, micropollutants and residual COD &mdash; which is exactly where biocatalysis beats conventional treatment</td></tr>
+
+    <tr><td class="id">PS-E</td><td class="lab">Individual industrial outfall</td><td class="n">0.05&ndash;5 MLD</td><td class="c neg">Very high</td><td>Pipe, often intermittent, batch-driven, extreme composition swings</td><td>Strong chemistry fit and a motivated counterparty with a consent obligation. <b>Batch operation means shock load is the normal condition</b>, which drives equalisation into the design and raises &#8377;/kL</td></tr>
+
+    <tr><td class="id">PS-F</td><td class="lab">Local attar / essential-oil unit effluent</td><td class="n">&lt;0.05&ndash;0.5 MLD</td><td class="c neg">Very high</td><td>Small batch, high organic strength, solvent-bearing</td><td><b>The captive Phase-2 trial target.</b> Small, local to the campus, independent of municipal consent, and available without an 84 km logistics chain. Commercially minor; operationally invaluable for early field learning</td></tr>
+
+    <tr class="total"><td class="id">PS-G</td><td>Bypass, overflow, pumping-station emergency discharge</td><td class="n">episodic</td><td class="c neg">Extreme</td><td>Intermittent, uncontrolled, event-driven</td><td><b>Not addressable.</b> No steady flow to size against and no way to guarantee treatment during the event that matters. Documented in the register for completeness and explicitly excluded from the design basis</td></tr>
+  </table>
+
+  <div class="note gold">
+    <b>The class that most changes the commercial picture is PS-D, and it is the one a biology-led team would
+    overlook.</b> An existing sewage treatment plant whose outfall does not meet its consent, or which was never
+    designed to remove colour or micropollutants, is a near-ideal deployment: the flow is already measured, already
+    equalised, already accessible, already powered, and the operator is already in breach or at risk of it.
+    <br><br>
+    More importantly, <b>it is the deployment where this programme's catalysts do something conventional treatment
+    genuinely cannot</b> &mdash; rather than competing with activated sludge on bulk BOD, where activated sludge is
+    cheap and well understood. <span class="hi">Polishing an existing plant is a better first commercial product than
+    replacing one, and it is where <code>SPEC-139</code> is easiest to satisfy because the incremental cost is
+    measured against a residual duty rather than the whole treatment task.</span>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <div class="shead"><span class="num">4</span><h2>Flow Gauging</h2><span class="tag">Six Methods With An Uncertainty Budget</span></div>
+
+  <p class="intro">
+    Flow is the most consequential measurement in the programme and the most frequently done badly. <b>Load, hydraulic
+    retention time, reactor volume, treatment cost per kilolitre and every verification claim all contain <i>Q</i> as
+    a multiplicative term</b>, so an error in flow propagates directly and undiminished into all of them. This section
+    states what each method can actually deliver on a real drain.
+  </p>
+
+  <table>
+    <tr><th style="width:18%">Method</th><th style="width:22%">Principle</th><th class="c" style="width:10%">Realistic uncertainty</th><th style="width:20%">Suitable for</th><th>Failure modes on real drains</th></tr>
+
+    <tr><td class="lab">Manning / slope-area</td><td>Uniform-flow formula from section geometry, slope and roughness</td><td class="c neg">&plusmn;20&ndash;30%</td><td>Reconnaissance ranking only</td><td><b>Roughness coefficient is estimated, not measured</b>, and dominates the error. Invalid where flow is non-uniform, backwatered or surcharged &mdash; which is common. <b>Never acceptable as a contractual basis</b></td></tr>
+
+    <tr><td class="lab">Area&ndash;velocity, point measurement</td><td>Velocity traverse with current meter or electromagnetic probe, multiplied by surveyed section</td><td class="c amb">&plusmn;8&ndash;15%</td><td>Spot gauging; register population</td><td>Velocity profile distortion by sediment bars and debris; wading access and safety at high flow; single-vertical shortcuts materially bias the result</td></tr>
+
+    <tr class="ok"><td class="lab"><b>Acoustic Doppler profiling</b></td><td>Velocity field by acoustic backscatter across the section</td><td class="c pos">&plusmn;5&ndash;8%</td><td><b>The workhorse for this programme</b></td><td>Needs adequate depth and suspended-particle loading, both usually satisfied here. Weed, debris and very shallow flow degrade it. <b>Best accuracy-per-rupee available without civil works</b></td></tr>
+
+    <tr class="ok"><td class="lab"><b>Weir or flume with level recorder</b></td><td>Calibrated head&ndash;discharge relation across an engineered control</td><td class="c pos">&plusmn;2&ndash;5%</td><td><b>Contractual and verification duty</b></td><td>Requires construction, consent and head loss the drain may not have; silts up and <b>must be desilted on a schedule or it silently over-reads</b>. The only method that delivers continuous contractual-grade flow</td></tr>
+
+    <tr><td class="lab">Dilution gauging</td><td>Conservative tracer injection and downstream concentration</td><td class="c pos">&plusmn;5&ndash;8%</td><td>Verifying another method; awkward sections</td><td>Needs complete mixing length and a tracer acceptable to the regulator and the operator. <b>Excellent independent check on an installed structure</b>, which is its main use here</td></tr>
+
+    <tr class="total"><td>Pump run-time and curve</td><td>Operating hours against a pump characteristic</td><td class="c amb">&plusmn;10&ndash;20%</td><td>Pumped discharges where nothing else is possible</td><td>Curve drifts with wear and head changes. Useful for PS-E outfalls; requires periodic re-verification against an independent method</td></tr>
+  </table>
+
+  <div class="two" style="margin-top:14px">
+    <div>
+      <div class="eq">
+<span class="cm">Manning, for completeness &mdash; and note where the error lives:</span>
+
+<i>Q</i> = (1/<i>n</i>) &middot; <i>A</i> &middot; <i>R</i><sup>2/3</sup> &middot; <i>S</i><sup>1/2</sup>
+
+  <i>n</i>  roughness coefficient   <u>estimated, &plusmn;20&ndash;30% alone</u>
+  <i>A</i>  flow area        [m&sup2;]  surveyed
+  <i>R</i>  hydraulic radius  [m]   = A / wetted perimeter
+  <i>S</i>  energy slope      [&ndash;]   often taken as bed slope
+
+<span class="cm">Error propagation into load and cost:</span>
+
+<i>L</i> = <i>Q</i> &middot; <i>C</i>     &rarr;   (&sigma;<sub>L</sub>/<i>L</i>)&sup2; = (&sigma;<sub>Q</sub>/<i>Q</i>)&sup2; + (&sigma;<sub>C</sub>/<i>C</i>)&sup2;
+
+<span class="cm">With &sigma;<sub>C</sub>/C = 10% (good analysis) and Manning flow:</span>
+
+  &sigma;<sub>L</sub>/<i>L</i> = &radic;(0.25&sup2; + 0.10&sup2;) = <u>27%</u>
+
+<span class="cm">With an installed flume:</span>
+
+  &sigma;<sub>L</sub>/<i>L</i> = &radic;(0.03&sup2; + 0.10&sup2;) = <b>10.4%</b>
+
+<u>&rarr; flow uncertainty, not analysis, is the binding
+   constraint on load accuracy until a structure
+   is installed.</u>
+      </div>
+    </div>
+    <div>
+      <div class="note rose">
+        <b>The programme's gauging policy, in three tiers.</b> Spending equally on every candidate site would be
+        wasteful, and spending too little before signing a performance contract would be dangerous. So accuracy is
+        matched to the decision being taken.
+        <br><br>
+        <b>Tier 1 &mdash; screening.</b> Manning or single area&ndash;velocity gauging, &plusmn;20&ndash;30%,
+        sufficient to rank candidates and populate the register. Cheap, fast, explicitly not contractual.
+        <br>
+        <b>Tier 2 &mdash; design.</b> Acoustic Doppler campaign across the diurnal and seasonal range,
+        &plusmn;5&ndash;8%, sufficient to size a reactor and model &#8377;/kL. Required before any design freeze.
+        <br>
+        <b>Tier 3 &mdash; contractual.</b> Installed weir or flume with continuous level recording and periodic
+        dilution-gauging verification, &plusmn;2&ndash;5%. <b>Mandatory before any treat-per-kilolitre contract or any
+        <code>SPEC-139</code> claim</b>, and the measuring structure is costed as part of the installation rather than
+        as a survey expense.
+        <br><br>
+        <span class="hi">The structure also silts up, and a silted flume over-reads. Desilting is a scheduled
+        maintenance item in <code>Vol VIII-05</code>, not an afterthought &mdash; an uncorrected drift in the flow
+        measurement would corrupt a payment basis.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <div class="shead"><span class="num">5</span><h2>Variability and Design Flow</h2><span class="tag">Percentiles, Peak Factors, Compositing</span></div>
+
+  <h3 class="sub">5.1 &mdash; The four variability scales</h3>
+  <table>
+    <tr><th style="width:15%">Scale</th><th style="width:16%">Period</th><th style="width:22%">Driver</th><th class="c" style="width:12%">Typical amplitude</th><th>Design consequence</th></tr>
+    <tr><td class="lab">Diurnal</td><td>24 h</td><td>Domestic water use pattern; industrial shift pattern</td><td class="c">peak/mean 1.5&ndash;2.5</td><td>Sets the peak hydraulic factor and therefore the reactor's maximum throughput. <b>Also produces a concentration pattern that is not in phase with the flow pattern</b>, so peak load and peak flow do not coincide</td></tr>
+    <tr><td class="lab">Weekly</td><td>7 d</td><td>Industrial working week; weekly process cycles</td><td class="c">1.1&ndash;1.6</td><td>Matters most for PS-E and PS-F, where a weekend shutdown can starve a biological reactor of substrate. <b>Catalyst survival through substrate famine is a design case</b></td></tr>
+    <tr><td class="lab">Seasonal</td><td>annual</td><td>Monsoon stormwater ingress; seasonal industry (sugar, distillery)</td><td class="c neg">2&ndash;10+</td><td>In combined drains the monsoon brings <b>higher flow at lower concentration</b> &mdash; dilution without load reduction. Treating it is wasteful; bypassing it loses load. The percentile choice in &sect;5.2 is where this is resolved</td></tr>
+    <tr class="total"><td>Event</td><td>minutes to hours</td><td>Batch discharge, tank washout, accidental release</td><td class="c neg">up to 10&times; concentration</td><td><b>The case that kills reactors.</b> A sulphide or solvent slug can inactivate a catalyst bed in minutes. Drives inlet monitoring with automatic diversion, specified in <code>Vol VIII-05</code></td></tr>
+  </table>
+
+  <h3 class="sub">5.2 &mdash; Design flow is a percentile, and choosing it is an economic decision</h3>
+  <div class="two-eq">
+    <div>
+      <div class="eq">
+<span class="cm">Flow-duration statistics used throughout the DPR:</span>
+
+<i>Q</i><sub>mean</sub>   arithmetic mean          <u>never a design basis</u>
+<i>Q</i><sub>50</sub>     median
+<i>Q</i><sub>85</sub>     exceeded 85% of the time  <b>default design flow</b>
+<i>Q</i><sub>95</sub>     exceeded 95% of the time
+<i>Q</i><sub>peak</sub>   instantaneous maximum     hydraulic check
+
+<span class="cm">Reactor capacity decision:</span>
+
+size at <i>Q</i><sub>85</sub>  &rarr;  treats ~85% of time, bypasses the rest
+size at <i>Q</i><sub>peak</sub> &rarr;  treats 100%, idle most of the year
+
+<span class="cm">Load captured is NOT the same as time captured,
+because concentration falls as flow rises in a
+combined drain:</span>
+
+  fraction of <b>load</b> captured at <i>Q</i><sub>85</sub>
+  is typically <u>higher</u> than 85%
+
+<span class="cm">&mdash; which is why a load-duration curve, not a
+flow-duration curve, is the sizing instrument.</span>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:12px">
+        <span class="chip violet">Load-Duration Sizing</span>
+        <h4>The instrument that makes field units affordable</h4>
+        <p>Plot cumulative pollutant load against flow exceedance. In a combined municipal drain, high-flow periods are stormwater-diluted: <b>flow rises but concentration falls, so load rises far less than flow does.</b> The consequence is that a reactor sized well below peak flow captures a disproportionate share of total load.</p>
+        <p>This single analysis is the difference between a field unit that is a packaged plant and one that is a civil works project, and it is why <b>the programme sizes at <i>Q</i><sub>85</sub> by default with controlled bypass above it</b>, rather than at peak. The bypassed stream is the dilute one.</p>
+        <p><b>The honest limit:</b> this logic holds for combined drains with stormwater dilution. It does <b>not</b> hold for PS-E industrial outfalls, where a flow peak is often a concentration peak too &mdash; a batch discharge is more flow <i>and</i> more load simultaneously. <span class="hi">For those, equalisation upstream of the reactor is mandatory and is part of the costed design.</span></p>
+      </div>
+      <div class="note warn">
+        <b>And the regulatory caution.</b> Sizing at <code>Q85</code> with bypass is sound engineering and may be
+        unacceptable to a consent authority that requires treatment of all flow. <b>Where the consent requires
+        full-flow treatment, the design follows the consent and the economics are reported as they are</b>, not
+        re-optimised against a standard the programme is not permitted to apply. This is recorded per site in the
+        register and the differing basis is disclosed in any &#8377;/kL figure derived from it.
+      </div>
+    </div>
+  </div>
+
+  <h3 class="sub">5.3 &mdash; Peak and shock-load design cases</h3>
+  <table>
+    <tr><th style="width:22%">Case</th><th style="width:22%">Definition</th><th>Reactor requirement</th></tr>
+    <tr><td class="lab">Hydraulic peak</td><td><i>Q</i><sub>peak</sub> from the diurnal record</td><td>Pass without overflow or washout of carrier media. Reduced treatment during the peak is acceptable; <b>loss of biomass or catalyst is not</b></td></tr>
+    <tr><td class="lab">Organic shock</td><td>95th-percentile concentration at median flow</td><td>Maintain exit compliance, or divert. Equalisation volume sized from the measured event duration distribution</td></tr>
+    <tr><td class="lab">Toxic shock</td><td>Event-driven inhibitor slug &mdash; sulphide, solvent, biocide, extreme pH</td><td><b>Automatic diversion on inlet monitoring.</b> The reactor is protected rather than expected to survive. Recovery time after diversion is a measured performance parameter</td></tr>
+    <tr><td class="lab">Substrate famine</td><td>Weekend or shutdown period with little or no load</td><td>Catalyst or biomass must survive and restart within <code>SPEC-117</code> (&lambda; &le; 4 h). <b>For immobilised cell-free formats this case is trivial, which is a real advantage of that route</b></td></tr>
+    <tr class="total"><td>Monsoon</td><td>Seasonal dilute high flow with high solids</td><td>Survivability case, not a performance case. Fouling and abrasion duty; cleaning cycle frequency rises; <b>performance specifications are not asserted for this condition</b></td></tr>
+  </table>
+
+  <h3 class="sub">5.4 &mdash; Compositing: the protocol that decides whether a load figure is real</h3>
+  <div class="note rose">
+    <b>A time-proportional composite misstates load whenever flow varies, and flow always varies.</b> If equal-volume
+    aliquots are taken at equal time intervals, the sample over-represents low-flow periods &mdash; which in a
+    municipal drain are also the high-concentration periods. The resulting mean concentration is biased high, and
+    multiplying it by mean flow produces a load figure that is wrong in a direction that happens to flatter a
+    treatment claim.
+    <br><br>
+    <b>The programme therefore requires flow-proportional compositing for every load determination</b> &mdash;
+    aliquot volume proportional to instantaneous flow, or fixed aliquots at flow-triggered intervals &mdash; which
+    means <b>compositing cannot be done without simultaneous flow measurement</b>. This is one of the practical
+    reasons flow instrumentation precedes chemistry in the Phase-0 sequence rather than accompanying it.
+    <br><br>
+    Time-proportional compositing remains acceptable for two purposes only: <b>characterising concentration
+    variability</b>, where it is the correct instrument, and <b>screening a site before flow instrumentation
+    exists</b>, where the result is labelled as a concentration record and never converted into a load.
+    <span class="hi">The notebook schema enforces this: a load record requires a linked flow series, and a
+    time-composite sample cannot be used to populate one.</span>
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <div class="shead"><span class="num">6</span><h2>The 10 MLD Ceiling</h2><span class="tag">Mechanism, Not Mystery</span></div>
+
+  <p class="intro">
+    The regulatory record on deployed Ganga drain bioremediation reports that results are better where flow is below
+    about <b>10 MLD</b>, that such intervention suits low hydraulic loads, and that the expected outcome is within
+    roughly <b>50%</b> of the load. <code>Vol I-05</code> treats the evidentiary dimension of that finding. This
+    section treats the <b>physical</b> one, because the ceiling is not a biological mystery &mdash; it is a reactor
+    volume constraint, and it can be derived in four lines.
+  </p>
+
+  <div class="eq">
+<span class="cm">Required reactor volume for a target removal:</span>
+
+<i>V</i> = <i>Q</i> &times; HRT<sub>req</sub>        and        HRT<sub>req</sub> = &Delta;[S] / <i>r</i><sub>V</sub>        with        <i>r</i><sub>V</sub> = <i>q</i> &middot; <i>X</i>
+
+<span class="cm">substituting:</span>
+
+<b><i>V</i> = <i>Q</i> &middot; &Delta;[S] / ( <i>q</i> &middot; <i>X</i> )</b>
+
+  <i>Q</i>     flow                  [m&sup3;/h]
+  &Delta;[S]   concentration to remove [mg/L]
+  <i>q</i>     specific degradation rate [mg &middot; g biomass&#8315;&sup1; &middot; h&#8315;&sup1;]
+  <i>X</i>     active biomass or catalyst loading [g/L]
+
+<u>&rarr; At fixed q and X, required volume is directly proportional to flow.
+   An unengineered inoculum has low q. Therefore it needs a large V.
+   Therefore it only works where Q is small. That is the ceiling.</u>
+  </div>
+
+  <h3 class="sub">6.1 &mdash; The arithmetic, worked</h3>
+  <p class="intro">
+    Taking &Delta;[S] = 150 mg/L BOD and <i>X</i> = 3 g/L of active biomass, and expressing the catalyst's
+    performance as the volumetric rate <i>r</i><sub>V</sub> = <i>q</i>&middot;<i>X</i>:
+  </p>
+
+  <table>
+    <tr><th style="width:26%">Catalyst performance</th><th class="n" style="width:12%">r<sub>V</sub> (mg/L/h)</th><th class="n" style="width:10%">HRT req.</th><th class="n" style="width:14%">V for 10 MLD</th><th class="n" style="width:14%">V for 50 MLD</th><th>What that volume physically is</th></tr>
+    <tr><td class="lab">Conventional activated sludge, unengineered mixed liquor</td><td class="n">~45</td><td class="n">3.3 h</td><td class="n">~1,390 m&sup3;</td><td class="n neg">~6,940 m&sup3;</td><td>At 10 MLD, a tank the size of a small municipal aeration basin. <b>At 50 MLD, a civil works project with land acquisition</b></td></tr>
+    <tr><td class="lab">Unengineered dosed inoculum, modest enhancement</td><td class="n">~70</td><td class="n">2.1 h</td><td class="n">~890 m&sup3;</td><td class="n neg">~4,460 m&sup3;</td><td>Still a constructed basin. <b>This is approximately the regime the incumbent industry operates in, and it explains both the flow ceiling and the ~50% outcome</b></td></tr>
+    <tr class="ok"><td class="lab"><b>3&times; engineered rate</b></td><td class="n">~150</td><td class="n">1.0 h</td><td class="n">~417 m&sup3;</td><td class="n">~2,080 m&sup3;</td><td>At 10 MLD this becomes a packaged plant on a modest footprint. The 50 MLD case is still large but no longer absurd</td></tr>
+    <tr class="ok"><td class="lab"><b>10&times; engineered rate</b></td><td class="n">~450</td><td class="n">0.33 h</td><td class="n pos">~139 m&sup3;</td><td class="n pos">~694 m&sup3;</td><td><b>Both become containerised or skid-mounted units.</b> This is the regime the programme is engineering toward, and it is what &ldquo;breaking the ceiling&rdquo; actually means</td></tr>
+    <tr class="total"><td>Observation</td><td class="n">&mdash;</td><td class="n">&mdash;</td><td class="n">&mdash;</td><td class="n">&mdash;</td><td><b>A 10&times; rate improvement does not treat the river 10&times; better. It makes the reactor 10&times; smaller</b> &mdash; which is what converts a civil works project into a product that can be manufactured, licensed and replicated</td></tr>
+  </table>
+
+  <div class="two" style="margin-top:14px">
+    <div class="note gold">
+      <b>This table is the most important technical argument in the DPR, and it reframes the entire value
+      proposition.</b> The incumbent industry is not failing because its biology is wrong. It is failing because an
+      unengineered inoculum has a low volumetric rate, which demands a large reactor, which is unaffordable above
+      small flows &mdash; so the technology gets deployed only on small drains, where it delivers partial removal
+      because even there the available volume is marginal.
+      <br><br>
+      <b>What enzyme engineering buys is not cleaner water per litre. It is a smaller reactor per litre.</b> And a
+      smaller reactor is what makes the thing licensable: a 139 m&sup3; skid can be standardised, manufactured,
+      shipped, installed in weeks, and replicated by a licensee across many sites. A 6,940 m&sup3; basin is a bespoke
+      infrastructure contract every time.
+      <span class="hi">The patent estate in <code>Vol X-05</code> is therefore worth more as apparatus and process
+      claims around compact high-rate units than as composition claims alone.</span>
+    </div>
+    <div>
+      <div class="note rose">
+        <b>A specification problem this analysis surfaces, flagged rather than hidden.</b>
+        <code>SPEC-114</code> sets <i>q</i> &ge; 2.5 g&middot;g&#8315;&sup1;&middot;h&#8315;&sup1;. Against the
+        conventional benchmark used above &mdash; roughly 0.015 g&middot;g&#8315;&sup1;&middot;h&#8315;&sup1; for
+        activated sludge on bulk BOD &mdash; that is a factor of about 170, far beyond the 3&ndash;10&times; range
+        that the volume argument actually requires.
+        <br><br>
+        <b>The resolution is that <code>SPEC-114</code> is written for specific-pollutant lines with dedicated
+        high-activity catalysts, not for bulk organic load</b>, where such a rate is neither necessary nor
+        plausible. As a single portfolio-wide number it is therefore misleading in both directions: unachievable for
+        <code>TGT-01</code> and unambitious for some single-substrate targets.
+        <br><br>
+        <b>Action recorded:</b> <code>SPEC-114</code> is to be <b>disaggregated per target</b> in
+        <code>Vol III-00</code>, with a bulk-load figure and per-target figures replacing the single value, and the
+        master register corrected at the next revision. <span class="hi">Flagging this now is cheaper than
+        discovering at <code>GATE-P2</code> that a hard criterion was mis-specified.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="note warn">
+    <b>Three caveats on the table, so that it is not over-read.</b> <b>(1)</b> It assumes the catalyst is
+    retained at loading <i>X</i>; a single-pass dose achieves none of this, which is the Section 4 argument of
+    <code>Vol I-01</code> restated at reactor scale. <b>(2)</b> It assumes mass transfer is not limiting, which for
+    an immobilised bed at high rate is exactly the assumption most likely to fail &mdash; as <i>q</i> rises, the
+    process becomes diffusion-controlled and the apparent rate plateaus regardless of intrinsic enzyme improvement.
+    <code>Vol VIII-04</code> treats this with Thiele-modulus analysis and it is a genuine ceiling of its own.
+    <b>(3)</b> It is a first-order sizing calculation, not a design. Real volumes carry contacting efficiency,
+    short-circuiting, dead zones and safety margin. <b>The ratios between rows are the robust part; the absolute
+    volumes are indicative.</b>
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <div class="shead"><span class="num">7</span><h2>Siting Envelope</h2><span class="tag">The Physical Feasibility Screen</span></div>
+
+  <table>
+    <tr><th style="width:20%">Requirement</th><th style="width:20%">Basis</th><th class="c" style="width:9%">Criticality</th><th>Why it screens sites out, and the workaround where one exists</th></tr>
+    <tr class="hard"><td class="lab"><b>Footprint above design flood level</b></td><td>Reactor volume plus equalisation, access and service area</td><td class="c" style="color:var(--rose)">Absolute</td><td><b>The most common disqualifier in dense urban reaches.</b> A drain may be ideal while every metre beside it is occupied. Section 6 is the mitigation: a smaller reactor fits where a basin cannot</td></tr>
+    <tr><td class="lab">Hydraulic head available</td><td>Gravity feed and return, or pumping</td><td class="c amb">High</td><td>Many drains have little usable head. Pumping adds energy cost directly into <code>SPEC-139</code> and adds a failure mode; gravity is strongly preferred and influences the choice of reactor configuration</td></tr>
+    <tr><td class="lab">Power supply, reliable</td><td>Aeration, pumping, instrumentation, telemetry</td><td class="c amb">High</td><td>Aeration dominates energy demand in aerobic configurations. <b>Where supply is unreliable, the design must tolerate interruption without losing the catalyst</b> &mdash; which favours immobilised and biofilm formats over suspended growth</td></tr>
+    <tr><td class="lab">Vehicular access</td><td>Installation, catalyst replacement, desilting, sampling</td><td class="c amb">High</td><td>A site reachable only on foot cannot have its catalyst bed replaced on schedule. <b>Serviceability is a design input, not an operational detail</b></td></tr>
+    <tr><td class="lab">Security and interference</td><td>Equipment, instrumentation, sampling integrity</td><td class="c">Medium</td><td>Unattended field assets in public space. Also a <b>data-integrity</b> issue: a verification claim rests on samples and telemetry that must be tamper-evident</td></tr>
+    <tr><td class="lab">Sludge and residue handling route</td><td>Biomass, screenings, spent catalyst, chromium-bearing solids</td><td class="c amb">High</td><td><b>Frequently underestimated.</b> A chromium-bearing residue is a regulated waste with a disposal route, a cost and a manifest. A site with no residue route is not a site</td></tr>
+    <tr><td class="lab">Telemetry connectivity</td><td>Remote monitoring, digital twin, alarm response</td><td class="c">Medium</td><td>Cellular coverage is generally adequate; local buffering with store-and-forward is specified so that a connectivity gap does not create a data gap</td></tr>
+    <tr class="total"><td>Pre-treatment space</td><td>Screening, grit removal, equalisation</td><td class="c amb">High</td><td><b>Non-negotiable ahead of any immobilised bed.</b> Solids and grit will destroy a packed bed. The pre-treatment footprint is frequently larger than the reactor itself and must be in the site budget from the start</td></tr>
+  </table>
+
+  <div class="note gold">
+    <b>The siting envelope is where the programme's technical ambition meets physical reality, and it is the reason
+    Section 6 matters commercially rather than only scientifically.</b> Every metre of footprint saved by a higher-rate
+    catalyst converts a disqualified site into a candidate. In dense urban reaches the binding constraint is almost
+    never the chemistry, the consent or the counterparty &mdash; <b>it is land</b>.
+    <span class="hi">A 10&times; rate improvement is, in commercial terms, a tenfold increase in the number of sites
+    at which the technology can physically be installed.</span>
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <div class="shead"><span class="num">8</span><h2>Access, Tenure and Consent</h2><span class="tag">The Longest-Duration Item</span></div>
+
+  <div class="two">
+    <div>
+      <table>
+        <tr><th style="width:24%">Instrument</th><th style="width:18%">Counterparty</th><th class="c" style="width:12%">Indicative duration</th><th>Content and risk</th></tr>
+        <tr><td class="lab">Drain access agreement</td><td>Drain-owning authority</td><td class="c">3&ndash;9 months</td><td>Right to abstract, treat and return; right to install; right to sample. <b>Must survive a change of officer</b>, which argues for a formal agreement rather than a permission</td></tr>
+        <tr><td class="lab">Land tenure for the installation</td><td>Landowner or authority</td><td class="c">3&ndash;12 months</td><td>Lease, licence or easement. Public land is slower and more durable; private land is faster and carries renewal risk at exactly the point the asset is proven</td></tr>
+        <tr class="hard"><td class="lab"><b>Consent to establish and operate</b></td><td>State pollution control board</td><td class="c neg">6&ndash;18 months</td><td><b>The critical-path item.</b> Site-specific and time-limited. Content and conditions specified in <code>Vol IX-03</code>; conditions may dictate full-flow treatment and override the &sect;5.2 percentile logic</td></tr>
+        <tr><td class="lab">Residue disposal authorisation</td><td>Authority; licensed handler</td><td class="c">3&ndash;9 months</td><td>Required before chromium-bearing or hazardous residue is generated, <b>not after</b>. A reactor that cannot lawfully dispose of its residue cannot operate</td></tr>
+        <tr><td class="lab">Interface agreement with existing plant</td><td>STP or CETP operator</td><td class="c">2&ndash;6 months</td><td>For PS-A and PS-D. Covers tie-in points, responsibility boundary, and <b>whose consent the combined discharge falls under</b> &mdash; which is the question most likely to be contested</td></tr>
+        <tr class="total"><td>Performance or offtake contract</td><td>Operator or licensee</td><td class="c">3&ndash;12 months</td><td>Requires Tier-3 flow measurement in place. <b>The commercial instrument, and it cannot precede the metering</b></td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="note rose">
+        <b>Why this section is in a technical chapter.</b> Because the durations in it exceed the durations of
+        anything in the laboratory, and they are the reason field deployment is a Phase-3 gate rather than a Phase-2
+        one. A reactor can be designed in weeks and consented in a year.
+        <br><br>
+        <b>Three structural responses, all of which cost money and are budgeted.</b>
+        <b>(1)</b> Consents are pursued <b>from Month 6 across multiple sites in parallel</b>, accepting that some
+        will be wasted effort, because sequential pursuit would put consent on the critical path of the whole
+        programme.
+        <b>(2)</b> The <b>local attar-unit target (PS-F)</b> is deliberately retained despite negligible commercial
+        value, because it is available without municipal consent and provides field learning while the larger
+        consents are in progress.
+        <b>(3)</b> The <b>native-strain and cell-free strategy keeps the programme outside the GMO environmental
+        release regime entirely</b>, which removes an entire additional approval layer from the critical path.
+        <span class="hi">Engineered organisms in the field remain upside, not the plan.</span>
+      </div>
+      <div class="note warn">
+        <b>The risk that is not mitigable.</b> A consent authority may impose conditions that change the economics
+        &mdash; full-flow treatment, a discharge standard tighter than the inlet justifies, or monitoring obligations
+        beyond those costed. <b>The programme's position is to design to the consent as issued and report the
+        resulting &#8377;/kL honestly</b>, rather than to model the economics on the basis it would have preferred.
+        A &#8377;/kL figure in this DPR that was computed on a different regulatory basis than the site actually
+        operates under would breach <code>Vol 0-03</code> &sect;6.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+  <div class="shead"><span class="num">9</span><h2>Register Schema</h2><span class="tag">Zero Rows At Rev 1.0 &middot; By Design</span></div>
+
+  <p class="intro">
+    The point-source register is the programme's commercial and engineering asset for deployment, equivalent in
+    importance to the enzyme registry for discovery. Its schema is fixed here; <b>it contains no rows at Rev 1.0
+    because the programme has surveyed nothing</b>, and populating it is Phase-0 gap <code>DG-02</code>.
+  </p>
+
+  <table>
+    <tr><th style="width:20%">Field group</th><th style="width:30%">Fields</th><th class="c" style="width:9%">Tier req.</th><th>Note</th></tr>
+    <tr><td class="lab">Identity</td><td><code>PS-id</code>, name, reach (RK-01&hellip;05), class (PS-A&hellip;G), geolocation, receiving water</td><td class="c">T1</td><td>Immutable identifier once allocated, per <code>Vol 0-03</code> &sect;2.3</td></tr>
+    <tr><td class="lab">Hydraulics</td><td>Section geometry, slope, <i>Q</i><sub>mean</sub>, <i>Q</i><sub>50</sub>, <i>Q</i><sub>85</sub>, <i>Q</i><sub>95</sub>, <i>Q</i><sub>peak</sub>, peak factor, gauging method, <b>uncertainty</b></td><td class="c">T1&ndash;T3</td><td><b>Uncertainty is a mandatory field, not optional metadata.</b> A flow without a stated uncertainty cannot be used for sizing</td></tr>
+    <tr><td class="lab">Composition</td><td>Per-analyte statistics with <i>n</i>, dispersion, compositing method, sampling period, matrix code</td><td class="c">T2</td><td>Compositing method is mandatory because it determines whether the record can support a load figure &mdash; &sect;5.4</td></tr>
+    <tr><td class="lab">Variability</td><td>Diurnal profile, weekly pattern, seasonal ratio, event log, shock characterisation</td><td class="c">T2</td><td>Derived from high-frequency monitoring, not spot samples &mdash; <code>DG-03</code></td></tr>
+    <tr><td class="lab">Load</td><td>Per-analyte load with propagated uncertainty, load-duration curve, capture fraction at <i>Q</i><sub>85</sub></td><td class="c">T2</td><td><b>Computed, never entered.</b> Derived from linked flow and composition series so that it cannot be stated independently of its inputs</td></tr>
+    <tr><td class="lab">Siting</td><td>Available footprint, flood level, head, power, access, residue route, connectivity, pre-treatment space</td><td class="c">T1</td><td>Section 7 screen. Any absolute failure closes the record as non-addressable with the reason stated</td></tr>
+    <tr><td class="lab">Tenure &amp; consent</td><td>Operator identity, agreement status, consent status and conditions, residue authorisation, interface agreements</td><td class="c">T1</td><td>Section 8. Status-tracked with dates, because duration is the risk</td></tr>
+    <tr><td class="lab">Target mapping</td><td>Applicable <code>TGT-nn</code> codes, candidate reactor configuration, estimated HRT and volume</td><td class="c">T2</td><td>Links the register to Volume III dossiers and Volume VIII configurations</td></tr>
+    <tr class="total"><td>Priority score</td><td>Weighted composite per &sect;9.1, with the component scores retained</td><td class="c">T1</td><td><b>Components retained, not just the total</b>, so that a ranking can be interrogated and re-weighted without re-survey</td></tr>
+  </table>
+
+  <h3 class="sub">9.1 &mdash; Prioritisation model</h3>
+  <div class="two-eq">
+    <div>
+      <div class="eq">
+<span class="cm">Candidate priority score, 0&ndash;100:</span>
+
+<i>P</i> = 25&middot;<i>t</i> + 20&middot;<i>f</i> + 20&middot;<i>c</i> + 15&middot;<i>l</i> + 10&middot;<i>r</i> + 10&middot;<i>d</i>
+
+  <i>t</i>  <b>tractability</b>   chemistry maps to a mature TGT
+  <i>f</i>  <b>feasibility</b>    siting envelope satisfied
+  <i>c</i>  <b>counterparty</b>   operator identified and motivated
+  <i>l</i>  <b>load</b>           pollutant load addressable
+  <i>r</i>  <b>replicability</b>  how many similar units exist
+  <i>d</i>  <b>data value</b>     novelty of the matrix for the registry
+
+<span class="cm">Each component scored 0&ndash;1 against published rubrics.</span>
+
+<u>Note the weighting: tractability, feasibility and
+counterparty together carry 65 of 100.
+Load carries 15.</u>
+      </div>
+    </div>
+    <div>
+      <div class="note gold">
+        <b>The weighting is the policy, and it is deliberately counter-intuitive.</b> A naive register would rank
+        drains by load, because load is what pollutes the river. This one ranks primarily by <b>whether the
+        intervention can actually be executed and sold</b>, with load at only 15 of 100.
+        <br><br>
+        That is correct for a programme at TRL 4&ndash;6 and would be wrong for a mature one. <b>The first field
+        reactors exist to produce verified performance data, a reference installation and a paying counterparty
+        &mdash; not to maximise tonnes removed.</b> A high-load drain with no consent route and no site contributes
+        nothing to any gate criterion in <code>Vol 0-02</code>; a modest PS-D polishing duty with a willing operator
+        and an existing flow meter can satisfy several.
+        <br><br>
+        <b>Replicability at 10 and data value at 10 are there for the same reason:</b> the asset being built is a
+        licensable package and a dataset, so a site representing <i>many</i> similar sites is worth more than a
+        larger unique one. <span class="hi">The weighting is scheduled for review at <code>GATE-P3</code>, when the
+        programme's objective shifts from proving to deploying and load should rise.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <div class="shead"><span class="num">10</span><h2>Handover</h2><span class="tag">What This Chapter Delivers, And What Is Still Missing</span></div>
+
+  <table>
+    <tr><th style="width:30%">Delivered at Rev 1.0</th><th style="width:30%">Still required</th><th>Owner</th></tr>
+    <tr class="ok"><td class="lab">Addressable-unit definition, five tests</td><td>&mdash;</td><td class="mono">Complete</td></tr>
+    <tr class="ok"><td class="lab">Seven source classes with hydraulic and commercial character</td><td>&mdash;</td><td class="mono">Complete</td></tr>
+    <tr class="ok"><td class="lab">Gauging methods with realistic uncertainty and a three-tier accuracy policy</td><td>&mdash;</td><td class="mono">Complete</td></tr>
+    <tr class="ok"><td class="lab">Design-flow framework, percentile basis, five design cases, compositing rule</td><td>&mdash;</td><td class="mono">Complete</td></tr>
+    <tr class="ok"><td class="lab">Volume derivation of the flow ceiling, and the <code>SPEC-114</code> disaggregation finding</td><td>Disaggregated per-target rates</td><td class="mono">Vol III-00</td></tr>
+    <tr class="ok"><td class="lab">Siting envelope and consent instrument set with durations</td><td>&mdash;</td><td class="mono">Complete</td></tr>
+    <tr class="ok"><td class="lab">Register schema and prioritisation model</td><td><b>Every row</b></td><td class="mono">DG-02, Phase 0</td></tr>
+    <tr class="hard"><td class="lab">&mdash;</td><td><b>Gauged flow at candidate sites</b></td><td class="mono">DG-01, DG-02</td></tr>
+    <tr class="hard"><td class="lab">&mdash;</td><td><b>High-frequency variability records, &ge;14 d per site</b></td><td class="mono">DG-03</td></tr>
+    <tr class="hard"><td class="lab">&mdash;</td><td><b>Flow-proportional composite composition per site</b></td><td class="mono">DG-02, DG-04 to DG-06</td></tr>
+    <tr class="total"><td>&mdash;</td><td>Mass-transfer (Thiele) analysis bounding the high-rate regime</td><td class="mono">Vol VIII-04</td></tr>
+  </table>
+
+  <div class="note gold">
+    <b>What this chapter settles.</b> The addressable unit is a gauged, sited, consented outfall with an identified
+    operator &mdash; not a tonne of load. Reactors are sized on percentiles and design cases, never on means. Flow
+    uncertainty, not analytical uncertainty, is the binding constraint on every load and cost figure until a measuring
+    structure exists. And the incumbent industry's flow ceiling is a reactor-volume constraint that engineering the
+    catalyst's volumetric rate directly relieves &mdash; <b>which means the commercial product of this programme is a
+    smaller reactor, and the river benefit follows from licensees replicating it.</b>
+    <br><br>
+    <b>What it leaves open is every row of the register</b>, which is the honest position before any survey. The next
+    chapter supplies the other half of the design basis: <code>Vol I-03</code> defines the five reference matrices in
+    which every bench measurement is made, derived from the composition envelopes of the source classes above.
+    <span class="hi">Three gate criteria and every activity record in the programme resolve against those five
+    definitions.</span>
+  </div>
+</section>
+
+<div class="sources">
+  <b>SOURCES &amp; BASIS FOR THIS CHAPTER</b> &mdash; The confidence-class scheme of <span class="mono">Vol I-01</span>
+  &sect;1 applies unchanged; <b>this chapter contains no class A or B data, because the programme has gauged no drain
+  and surveyed no site.</b> It is a framework chapter and the register in Section 9 is deliberately empty. Flow ranges
+  given per source class in Section 3 are indicative planning brackets for classification purposes only and are not
+  measurements. Gauging-method uncertainties in Section 4 are stated at the level routinely achievable in field
+  conditions on irregular channels rather than at instrument specification, and are drawn from standard open-channel
+  flow-measurement practice; achieved uncertainty is to be established per site and recorded as a mandatory register
+  field. Variability amplitudes in Section 5.1 are indicative and are to be replaced by site records under
+  <span class="mono">DG-03</span>. The Manning formulation, the error-propagation treatment, the flow-duration and
+  load-duration constructs, and the HRT&ndash;volume relation in Section 6 are standard sanitary and environmental
+  engineering, given in textbook form. <b>The Section 6 worked table uses explicitly stated assumed values for
+  &Delta;[S] and X and a conventional-process volumetric rate benchmark; it is a first-order sizing calculation
+  presented for the ratios between its rows, not for its absolute volumes</b>, and it assumes catalyst retention and
+  no mass-transfer limitation &mdash; the latter assumption being bounded separately by the Thiele analysis owed by
+  <span class="mono">Vol VIII-04</span>. The reported performance ceiling of deployed drain bioremediation below
+  approximately 10 MLD, the characterisation of such intervention as suited to low hydraulic loads, and the
+  approximately 50% expected outcome are from the regulatory record as cited inline in
+  <span class="mono">Vol I-05</span>, which also treats the trade-secret verifiability finding; this chapter offers a
+  physical explanation of that record and does not restate or extend the record itself. Consent, access, tenure and
+  residue-authorisation durations in Section 8 are planning assumptions based on comparable industrial installations
+  and are to be replaced with actual durations as they are established; the governing instruments and their
+  conditions are specified in <span class="mono">Vol IX-03</span>. The <span class="mono">SPEC-114</span>
+  disaggregation finding recorded in Section 6.1 is raised by this chapter and is owed to
+  <span class="mono">Vol III-00</span>; <b>until that disaggregation is made and the master register corrected, the
+  single portfolio-wide value stands as written in <a href="index.html">index.html</a> Section F and this note is the
+  disclosure of its known deficiency</b>.
+  <br><br>
+  <b>BASIS OF ESTIMATES</b> &mdash; All flow brackets, variability amplitudes, uncertainty figures, reactor volumes,
+  retention times, consent durations and scoring weights in this chapter are <b>forward-looking planning estimates
+  and framework definitions prepared by the promoter</b>. They are not measurements, quotations, commitments or
+  guarantees. Under <span class="mono">Vol I-01</span> &sect;1 no figure here may support a specification, a gate
+  criterion or an external performance claim until replaced by class A or B site data. Where this chapter and a later
+  site measurement differ, <b>the measurement governs and this chapter is to be corrected at the next
+  revision</b>.
+</div>
+
+<div class="authorblock">
+  <div class="a-l">
+    <div class="a-k">Author</div>
+    <div class="a-n">Mainaksh NP Singh</div>
+    <div class="a-d">M.Tech &mdash; National University of Singapore</div>
+    <a class="a-e" href="mailto:mainaksh@u.nus.edu">mainaksh@u.nus.edu</a>
+  </div>
+  <div class="a-r">
+    <div class="a-k">Document</div>
+    <div class="a-d">BGH-DPR-01-02 &middot; Rev 1.0 &middot; 09 December 2026</div>
+    <div class="a-d">Volume I, Chapter 02 &mdash; Point-Source Inventory &amp; Drain Hydraulics</div>
+    <div class="a-d">Project BHAGIRATH &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Kannauj, Uttar Pradesh</div>
+    <div class="a-d">7 Source Classes &middot; 6 Gauging Methods &middot; 5 Addressability Tests</div>
+  </div>
+</div>
+
+<div class="foot">
+  <span>Project Bhagirath &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Volume I &middot; Chapter 02 &middot; Point-Source Inventory &amp; Drain Hydraulics</span>
+  <span class="r">Confidential &mdash; Not For Circulation</span>
+</div>
+
+</div>
+</body>
+</html>

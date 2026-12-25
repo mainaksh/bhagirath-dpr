@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BHAGIRATH DPR 03-10 &#8212; TGT-10 Nitrogen &amp; Phosphorus Recovery</title>
+<style>
+:root{
+  --bg:#050d08; --panel:#0a1811; --panel2:#0d1f15; --panel3:#081510;
+  --line:#1b3a28; --line2:#24503590;
+  --green:#6ee7a0; --green-dim:#3f9c68; --mint:#a9e9c2;
+  --gold:#d8b96a; --amber:#e0a44f; --cyan:#6fd4d0; --violet:#a894e0; --rose:#e08a8a;
+  --text:#c2d4c8; --muted:#7c9687; --faint:#55705f;
+  --mono:"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Helvetica Neue",Arial,"Segoe UI",sans-serif;font-size:13px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.sheet{max-width:1240px;margin:0 auto;padding:0 34px 70px}
+h1,h2,h3,h4,h5{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+a{color:var(--green);text-decoration:none;border-bottom:1px solid var(--line)}
+a:hover{border-bottom-color:var(--green)}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding:13px 0;margin-bottom:14px;font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--green-dim)}
+.topbar .dot{color:var(--green)} .topbar .r{color:var(--faint);text-align:right}
+.backnav{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:28px;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase}
+.backnav a{border:1px solid var(--line);background:var(--panel);border-radius:2px;padding:6px 10px;color:var(--muted)}
+.backnav a:hover{color:var(--green);border-color:var(--green-dim)}
+.backnav .pend{border:1px solid var(--line);background:var(--panel3);border-radius:2px;padding:6px 10px;color:var(--faint);opacity:.72}
+.backnav .pend:after{content:" \00B7 pending";color:var(--faint);letter-spacing:.1em}
+.pend-ref{color:var(--faint);border-bottom:1px dotted var(--line2);font-family:var(--mono);font-size:.94em}
+.pend-ref:after{content:"\00A0\00B7\00A0pend";font-size:.78em;letter-spacing:.08em;color:var(--faint);opacity:.8}
+.backnav a.home{color:var(--gold);border-color:#3d3217}
+
+.crumb{font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.crumb i{color:var(--faint);font-style:normal;padding:0 10px}
+.chapno{font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:.14em;margin-bottom:10px}
+h1.word{font-size:52px;line-height:1.04;letter-spacing:-.02em;color:var(--green);margin-bottom:10px}
+.doctitle{font-family:Georgia,serif;font-size:21px;color:var(--mint);margin:0 0 18px;line-height:1.35}
+.lede{font-size:15px;line-height:1.72;max-width:930px;margin-bottom:26px}
+.lede b{color:var(--mint);font-weight:600}
+.lede em{color:var(--gold);font-style:normal;font-weight:600}
+.lede code{font-family:var(--mono);font-size:12px;color:var(--cyan)}
+
+.strip{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);background:var(--panel);border-radius:3px;overflow:hidden;margin-bottom:30px}
+.strip div{padding:14px 15px;border-right:1px solid var(--line)}
+.strip div:last-child{border-right:0}
+.strip .k{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+.strip .v{font-size:13px;color:var(--mint);font-weight:600}
+.strip .v.g{color:var(--green)} .strip .v.gold{color:var(--gold)} .strip .v.cy{color:var(--cyan)} .strip .v.ro{color:var(--rose)}
+
+.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:30px}
+.nav a{display:block;border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:9px 11px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.nav a:hover{color:var(--green);background:var(--panel2);border-color:var(--green-dim)}
+.nav a span{display:block;font-family:var(--mono);font-size:8px;color:var(--faint);margin-bottom:3px}
+
+section{margin-bottom:44px;scroll-margin-top:16px}
+.shead{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:18px}
+.num{font-family:var(--mono);font-size:9px;color:var(--green);border:1px solid var(--line);border-radius:2px;padding:4px 7px;letter-spacing:.08em;white-space:nowrap}
+.shead h2{font-size:26px;color:var(--mint);letter-spacing:-.01em;flex:1}
+.tag{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.intro{max-width:1020px;margin-bottom:18px}
+.intro b{color:var(--mint);font-weight:600}
+.intro code{font-family:var(--mono);font-size:11px;color:var(--cyan)}
+h3.sub{font-size:16px;color:var(--mint);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line2)}
+
+.cards{display:grid;gap:12px}
+.m4{grid-template-columns:repeat(4,1fr)} .m3{grid-template-columns:repeat(3,1fr)} .m2{grid-template-columns:repeat(2,1fr)}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:15px 16px}
+.chip{display:inline-block;font-size:7.5px;letter-spacing:.17em;text-transform:uppercase;border:1px solid var(--line);border-radius:2px;padding:3px 7px;margin-bottom:10px;color:var(--green);background:#0e2418}
+.chip.gold{color:var(--gold);border-color:#3d3217;background:#1c1609}
+.chip.cyan{color:var(--cyan);border-color:#17403e;background:#08201f}
+.chip.violet{color:var(--violet);border-color:#2e2545;background:#140f22}
+.chip.rose{color:var(--rose);border-color:#412424;background:#1e1010}
+.card h4{font-size:14.5px;color:var(--mint);margin-bottom:8px}
+.card p{font-size:11.2px;color:var(--muted);line-height:1.62}
+.card p+p{margin-top:8px}
+.card b{color:var(--text);font-weight:600}
+.card .hi{color:var(--green)}
+.card code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+
+.spec{list-style:none;margin-top:9px}
+.spec li{font-size:10.5px;color:var(--muted);line-height:1.55;padding:4px 0 4px 13px;border-top:1px solid var(--line2);position:relative}
+.spec li:first-child{border-top:0}
+.spec li:before{content:"\25B8";position:absolute;left:0;color:var(--green-dim);font-size:8px;top:5px}
+.spec li b{color:var(--text);font-weight:600}
+.spec li code{font-family:var(--mono);font-size:9.5px;color:var(--cyan)}
+
+table{width:100%;border-collapse:collapse;border:1px solid var(--line);background:var(--panel);border-radius:3px}
+th{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);text-align:left;padding:10px 12px;background:var(--panel2);border-bottom:1px solid var(--line);font-weight:400}
+td{padding:8px 12px;border-bottom:1px solid var(--line2);font-size:11.2px;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-family:var(--mono);font-size:10.6px;color:var(--mint)}
+th.n{text-align:right}
+td.c{text-align:center;font-family:var(--mono);font-size:10.4px;color:var(--cyan)}
+th.c{text-align:center}
+td.lab{color:var(--text)}
+td small{display:block;color:var(--faint);font-size:9.8px;margin-top:3px;line-height:1.45}
+tr.total td{background:var(--panel2);color:var(--gold);font-weight:600;border-top:1px solid var(--line)}
+tr.total td.n{color:var(--gold)}
+tr.sub td{background:var(--panel3);color:var(--mint);font-size:10.3px;letter-spacing:.06em;text-transform:uppercase}
+tr.sub td.n,tr.sub td.c{color:var(--mint)}
+tr.hard td{background:#140d0d}
+tr.ok td{background:#0c1d14}
+.pos{color:var(--green)} .neg{color:var(--rose)} .amb{color:var(--amber)}
+.mono{font-family:var(--mono);font-size:10.2px;color:var(--cyan)}
+.id{font-family:var(--mono);font-size:10px;color:var(--gold);white-space:nowrap}
+.vc{font-family:var(--mono);font-size:8.6px;letter-spacing:.08em;white-space:nowrap;text-transform:uppercase}
+.vc.v1{color:var(--cyan)} .vc.v2{color:var(--amber)} .vc.v3{color:var(--rose)}
+
+.note{border-left:2px solid var(--green-dim);background:#07140d;padding:11px 15px;margin-top:15px;font-size:10.5px;color:var(--muted);line-height:1.65}
+.note b{color:var(--mint);font-weight:600}
+.note code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+.note.warn{border-left-color:var(--amber)} .note.warn b{color:var(--amber)}
+.note.gold{border-left-color:var(--gold)} .note.gold b{color:var(--gold)}
+.note.rose{border-left-color:var(--rose)} .note.rose b{color:var(--rose)}
+.note.big{border-left-width:3px;font-size:11px;padding:14px 18px}
+
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}
+.two-eq{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+
+.eq{font-family:var(--mono);font-size:11px;color:var(--cyan);background:var(--panel3);border:1px solid var(--line);border-radius:3px;padding:11px 13px;margin:11px 0;overflow-x:auto;line-height:1.85;white-space:pre}
+.eq i{color:var(--mint);font-style:normal}
+.eq span.cm{color:var(--faint)}
+.eq b{color:var(--gold);font-weight:400}
+.eq u{color:var(--rose);text-decoration:none}
+
+.sources{font-size:9px;color:var(--faint);line-height:1.75;border-top:1px solid var(--line);padding-top:16px;margin-top:40px}
+.sources b{color:var(--muted);font-weight:600}
+.authorblock{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;
+  border:1px solid var(--line);border-left:2px solid var(--gold);background:var(--panel);
+  border-radius:3px;padding:18px 22px;margin-top:26px}
+.authorblock .a-k{font-size:7.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.authorblock .a-n{font-family:Georgia,serif;font-size:19px;color:var(--mint);margin-bottom:5px}
+.authorblock .a-d{font-size:11px;color:var(--muted);line-height:1.6}
+.authorblock .a-e{display:inline-block;margin-top:7px;font-size:11px;color:var(--green)}
+.authorblock .a-r{text-align:right}
+@media (max-width:1000px){.authorblock .a-r{text-align:left}}
+.foot{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:20px;padding-top:14px;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.foot .r{color:var(--gold)}
+
+@media (max-width:1100px){
+  .strip,.m4,.m3,.m2,.two,.two-eq,.nav{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr!important}
+  h1.word{font-size:34px}
+  .sheet{padding:0 18px 50px}
+  table{font-size:10px}
+}
+@media print{body{background:#fff} section{break-inside:avoid}}
+</style>
+<body>
+<div class="sheet">
+
+<div class="topbar">
+  <span><span class="dot">&#9679;</span> &nbsp;Detailed Project Report &middot; Volume III &middot; Dossier 10</span>
+  <span class="r">BGH-DPR-03-10 &middot; Rev 1.0 &middot; Confidential</span>
+</div>
+
+<div class="backnav">
+  <a class="home" href="index.html">&larr; Master Index</a>
+  <a href="03-09-tgt-p450-sdr.html">&larr; 03-09 TGT-09 P450s</a>
+  <a href="03-05-tgt-chromate-reduction.html">03-05 &sect;9.5 The Other B2</a>
+  <a href="01-04-discharge-standards.html">01-04 &sect;8.1 Six Mechanisms</a>
+  <a href="01-03-reference-matrices.html">01-03 &sect;4 M1</a>
+  <span class="pend">03-11 TGT-11 PET Hydrolases &rarr;</span>
+</div>
+
+<div class="crumb">BHAGIRATH <i>/</i> &#2349;&#2327;&#2368;&#2352;&#2341; <i>/</i> Volume III &mdash; Target Dossiers &middot; The Enzyme Development Core</div>
+<div class="chapno">DOSSIER 03-10 &middot; TGT-10</div>
+<h1 class="word">Nitrogen &amp;<br>Phosphorus Recovery</h1>
+<div class="doctitle">The other recovered-value target, the only one with no enzyme to engineer &mdash; and the one whose named chemistry recovers about seven per cent of the nitrogen in its title and vents the rest to the atmosphere</div>
+
+<p class="lede">
+<b><a href="03-05-tgt-chromate-reduction.html"><code>Vol III-05</code></a> &sect;9.5 found that
+<code>TGT-05</code>'s <code>B2</code> value attached to the chromium fraction a deployed incumbent already
+recovers, and required that this target be tested the same way: <i>whether the recovered material it counts on is
+the material its chemistry actually reaches</i>.</b>
+<br><br>
+<span class="hi"><b>It is not, and the arithmetic needs no assumptions.</b></span>
+<a href="01-03-reference-matrices.html"><code>Vol I-03</code></a> verifies M1 at <b>total Kjeldahl nitrogen
+45 mg/L</b> and <b>total phosphorus 7 mg/L</b> &mdash; a molar ratio of about <b>14 to 1</b>. <b>Struvite captures
+nitrogen and phosphorus one for one, so it can recover at most about 7% of the nitrogen.</b> The other 93% is
+handled by the anammox pathway Section E names in its first three enzymes &mdash; <b>hydrazine synthase, hydrazine
+dehydrogenase and nitrite oxidoreductase &mdash; whose product is dinitrogen gas.</b>
+<span class="hi">That is nitrogen <i>removal</i>, and dinitrogen is seventy-eight per cent of the atmosphere. The
+target is named <b>recovery</b> in two places and gated on <b>recovered-product value</b>.</span>
+<br><br>
+<b>And &sect;4 finds where the value actually is.</b> Avoided operating cost &mdash; the aeration and the
+supplemental carbon that a conventional nitrification&ndash;denitrification train consumes and this one does not
+&mdash; comes to roughly <b>&#8377;1.2 per kilolitre of plant flow against the recovered product's
+&#8377;0.33</b>. <b>A factor of nearly four, realised whether or not anybody buys a sack of fertiliser</b>
+&mdash; and <i>avoided operating cost</i> is not among the six selling mechanisms
+<a href="01-04-discharge-standards.html"><code>Vol I-04</code></a> &sect;8.1 lists.
+<br><br>
+<span class="hi"><b>Which turns <code>SPEC-139</code> inside out: it is a hard criterion stating a cost ceiling,
+and this target's incremental treatment cost is <i>negative</i>. A ceiling cannot express a negative.</b></span>
+</p>
+
+<div class="strip">
+  <div><div class="k">Tier</div><div class="v g">PT-1</div></div>
+  <div><div class="k">Ceiling</div><div class="v gold">7%</div></div>
+  <div><div class="k">Format</div><div class="v cy">Consortium &middot; not engineered</div></div>
+  <div><div class="k">N Recovered</div><div class="v ro">~7% &middot; rest vented</div></div>
+  <div><div class="k">Real Value</div><div class="v ro">Avoided cost, 4&times;</div></div>
+  <div><div class="k">Raised</div><div class="v ro">7 findings &middot; 11 hard</div></div>
+</div>
+
+<div class="nav">
+  <a href="#s1"><span>1</span>Opening Conditions</a>
+  <a href="#s2"><span>2</span>The Gating Question</a>
+  <a href="#s3"><span>3</span>What It Actually Does</a>
+  <a href="#s4"><span>4</span>Where The Value Is</a>
+  <a href="#s5"><span>5</span>Concentration</a>
+  <a href="#s6"><span>6</span>SPEC-105f Applied</a>
+  <a href="#s7"><span>7</span>The Quantity That Replaces A Rate</a>
+  <a href="#s8"><span>8</span>Claims</a>
+  <a href="#s9"><span>9</span>Findings</a>
+  <a href="#s10"><span>10</span>Handover</a>
+</div>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <div class="shead"><span class="num">1</span><h2>Opening Conditions</h2><span class="tag">D1 to D4 &middot; Almost No Judgments, Almost Nothing But Numbers</span></div>
+
+  <h3 class="sub">1.1 &mdash; D1 &middot; Gates</h3>
+  <table>
+    <tr><th style="width:13%">Gate</th><th class="c" style="width:17%">Status</th><th style="width:19%">Route</th><th>Evidence and dependency</th></tr>
+    <tr class="hard"><td class="lab"><b>Buyer</b></td><td class="c neg"><b>Passed &mdash; B2</b><br><small>on the wrong half</small></td><td class="lab">Recovered-product value</td><td><b><code>Vol I-04</code> &sect;8.1 lists <i>&ldquo;chromium recovery, <b>nutrient recovery</b> and water reuse&rdquo;</i> as paying independently of compliance, and <code>Vol III-00</code> &sect;3 applies <code>B2</code> to this target and <code>TGT-05</code> only.</b> <span class="hi">&sect;3 finds that of the five processes Section E names, four perform removal or phosphorus recovery and only struvite recovers nitrogen &mdash; stoichiometrically with phosphorus, which caps it at about 7%</span>. <b>And &sect;4 finds the money is somewhere else entirely</b></td></tr>
+    <tr><td class="lab">Access</td><td class="c amb"><b>Open &mdash; unassessed</b></td><td class="lab">&mdash;</td><td><code>RV-12</code>, <code>RV-14</code>. <b>And a lighter question than elsewhere: an enriched consortium from a municipal works is a less contested genetic resource than a sequence library</b></td></tr>
+    <tr class="ok"><td class="lab">Route</td><td class="c pos"><b>Open &mdash; RT-5</b></td><td class="lab">Enrichment and consortium characterisation</td><td><b><code>Vol III-00</code> &sect;4: <i>&ldquo;process-level &hellip; the deliverable is a community, so the readout is the process performance&rdquo;</i>.</b> <span class="hi">The only route gate in the register that is unconditionally open, and the reason is that the readout cannot fail to exist &mdash; a reactor either removes nitrogen or it does not</span></td></tr>
+    <tr class="total"><td><b>Tier</b></td><td class="c pos"><b>PT-1</b></td><td colspan="2"><b>Ceiling 7%: <i>&ldquo;<code>B2</code> buyer, mature microbiology. The work is process and recovery economics, which is cheaper per unit of progress than enzyme discovery.&rdquo;</i></b> <span class="hi">Correct in every clause &mdash; and &sect;4 finds the recovery economics it points at are not the economics that carry the target</span></td></tr>
+  </table>
+
+  <h3 class="sub">1.2 &mdash; D2 &middot; The allocation, which the register voided deliberately</h3>
+  <table>
+    <tr><th style="width:13%">Spec</th><th style="width:23%">Status as published</th><th class="c" style="width:11%">This dossier</th><th>Note</th></tr>
+    <tr class="ok"><td class="id"><b>SPEC-105f</b></td><td class="lab"><b>Created for this target</b> &mdash; community rate and composition stability in place of a titre, with <code>SPEC-120</code>'s 15% drift tolerance named as the nearest existing specification</td><td class="c amb"><b>Two terms right, one missing</b></td><td><b>The register wrote this member knowing the format, and both of its terms are correct.</b> <span class="hi">&sect;6 finds the third: <b>time to recovery from a declared upset</b> &mdash; which Section D's own scope line names as <i>&ldquo;anammox stoichiometry and <b>start-up</b>&rdquo;</i> and which no specification carries. And <code>SPEC-120</code>'s <i>relative</i> drift tolerance is the wrong instrument for a community whose functional guild is a slow-growing minority</span></td></tr>
+    <tr class="ok"><td class="id"><b>SPEC-114</b> family</td><td class="lab"><b><code>GAP</code></b> &mdash; <i>&ldquo;no isolable single enzyme, so no titre class and <b>no specific-rate member applies at all</b>&rdquo;</i></td><td class="c pos"><b>Correctly voided</b></td><td><b>A deliberate and right decision, and the register did not say what replaces it.</b> <span class="hi">&sect;7: the quantity is the <b>solids-retention to hydraulic-retention decoupling ratio</b>, because an organism with an eleven-day doubling time cannot exist in a reactor sized on flow</span></td></tr>
+    <tr class="hard"><td class="id"><b>SPEC-139</b></td><td class="lab">Incremental treatment cost &#8377;4&ndash;9/kL, <b>Hard</b></td><td class="c neg"><b>Cannot express a negative</b></td><td><b>&sect;4: the process displaces aeration and supplemental carbon, so its incremental cost against the incumbent is below zero.</b> <span class="hi">Third applicability finding on this criterion &mdash; after a denominator that did not apply at <code>Vol III-06</code> &sect;9.6 and an allowance that did not exist at <code>Vol III-08</code> &sect;9.5. <b>Three in five dossiers argues for a general fix rather than a third exception</b></span></td></tr>
+    <tr><td class="id">SPEC-120</td><td class="lab">15% composition-drift tolerance</td><td class="c neg"><b>Wrong denominator here</b></td><td><b>A relative measure where the quantity that matters is the functional guild's absolute abundance</b> &mdash; &sect;6.2, and the sixth form of the <code>DR-1</code> problem</td></tr>
+    <tr class="total"><td class="id">SPEC-183</td><td class="lab">Per-step capacity margin</td><td class="c pos"><b>Applies, as a sequence</b></td><td><b>Struvite precipitation takes ammonium with its phosphorus; anammox takes the remainder.</b> <span class="hi">So the two halves are sequential and the <i>order</i> is a design decision nobody has recorded &mdash; phosphorus first, nitrogen second, or the ammonium struvite needs has already been vented</span></td></tr>
+  </table>
+
+  <h3 class="sub">1.3 &mdash; D3 &middot; Kill-gates</h3>
+  <table>
+    <tr><th style="width:11%">Line</th><th style="width:27%">Kill question</th><th class="c" style="width:11%">By</th><th>Pre-committed consequence</th></tr>
+    <tr class="hard"><td class="id"><b>A</b><br><small>nitrogen</small></td><td class="lab"><b>Does the avoided operating cost against a conventional nitrification&ndash;denitrification train exceed the capital charge of the retention reactor, on the sidestream?</b></td><td class="c" style="color:var(--rose)"><b>Desk, now</b></td><td><b>This is the real gate and it is an arithmetic one, answerable before any microbiology.</b> <span class="hi">&sect;4 puts the avoided cost at about &#8377;1.2/kL of plant flow; what is not yet costed is the granular reactor against it</span></td></tr>
+    <tr><td class="id">B<br><small>phosphorus</small></td><td class="lab">Does struvite recovery pay on fertiliser sales, on avoided scaling, or on neither?</td><td class="c">Desk, now</td><td><b>Independent of line A, and the honest answer may be that it pays on avoided scaling</b> &mdash; which is &sect;4's mechanism again, on the other half</td></tr>
+    <tr class="total"><td class="id"><b>C</b><br><small>start-up</small></td><td class="lab"><b>What is the time to full rate from inoculum, and the time to recovery after a declared upset?</b></td><td class="c" style="color:var(--rose)"><b>Phase 3</b></td><td><b>The dominant commercial risk and the one &sect;6 finds unspecified.</b> <span class="hi">A reactor that takes months to restart is a different product from one that takes days, at the same steady-state performance</span></td></tr>
+  </table>
+
+  <div class="note warn">
+    <b>D4 &middot; Phase 3&ndash;4, science risk <b>Low</b> &mdash; the lowest in the register, and correct.</b>
+    <span class="hi">Anammox is mature microbiology, deployed commercially for two decades; struvite recovery is a
+    precipitation. <b>Nothing here is a scientific question, which is exactly why
+    <a href="03-09-tgt-p450-sdr.html"><code>Vol III-09</code></a> &sect;10.1 nominated this target as the second
+    test of the replacement hypothesis: it poses almost no judgments and almost nothing but numbers.</b></span>
+    &sect;10.2 reports the outcome.
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <div class="shead"><span class="num">2</span><h2>The Gating Question</h2><span class="tag">Exactly The Right Question, Asked Of The Wrong Product</span></div>
+
+  <p class="intro">
+    <b><i>&ldquo;Does recovered product sell at a price that closes the process economics?&rdquo;</i></b>
+  </p>
+
+  <table>
+    <tr><th style="width:25%">Clause</th><th class="c" style="width:17%">Status</th><th>Assessment</th></tr>
+    <tr class="ok"><td class="lab"><b>&ldquo;at a price that closes the process economics&rdquo;</b></td><td class="c pos"><b>The right test</b></td><td><b>It asks whether the revenue covers the process rather than whether the product has a market</b>, which is the distinction a <code>B2</code> gate needs and which <code>Vol III-00</code> &sect;3 wrote into the gate as <i>&ldquo;a costed recovery case&rdquo;</i>. <span class="hi">The same costed case <code>Vol III-05</code> &sect;9.5 found had never been produced for <code>TGT-05</code> either</span></td></tr>
+    <tr class="hard"><td class="lab"><b>&ldquo;recovered product&rdquo;</b></td><td class="c neg"><b>Names about 7% of the duty</b></td><td><b>&sect;3: of the five processes Section E lists, three are the anammox pathway and its product is dinitrogen gas.</b> <span class="hi">The question is asked of the struvite, which carries the phosphorus and about a fourteenth of the nitrogen &mdash; and <b>it cannot be asked of the nitrogen the target is named for, because that nitrogen is not a product</b></span></td></tr>
+    <tr class="total"><td colspan="3"><b>So the ninth distinct outcome from the drafting rule, and the first where the gating question is correct in form and asks after an object that mostly does not exist.</b> <span class="hi"><b>The question should be: does the avoided operating cost, plus whatever the recovered phosphorus fetches, close the process economics?</b> &mdash; and &sect;4 finds the first term is about four times the second</span></td></tr>
+  </table>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <div class="shead"><span class="num">3</span><h2>What It Actually Does</h2><span class="tag">Five Named Processes, And Only One Of Them Recovers Nitrogen</span></div>
+
+  <div class="eq">
+<span class="cm">The anammox pathway, which is the first three enzymes Section E names:</span>
+
+  nitrite reduction      NO&#8322;&#8315;  +  2H&#8314;  +  e&#8315;    &rarr;   NO  +  H&#8322;O
+  <b>hydrazine synthase</b>     NH&#8324;&#8314;  +  NO  +  3H&#8314; + 3e&#8315;  &rarr;   <b>N&#8322;H&#8324;</b>  +  H&#8322;O
+  <b>hydrazine dehydrogenase</b>  N&#8322;H&#8324;              &rarr;   <b>N&#8322;</b>  +  4H&#8314;  +  4e&#8315;
+
+  <u>net:   NH&#8324;&#8314;  +  NO&#8322;&#8315;   &rarr;   N&#8322;  +  2 H&#8322;O</u>
+
+<span class="cm">One of the most remarkable pathways in biology &mdash; it makes free hydrazine as
+an intermediate &mdash; and its product leaves the reactor as a gas.</span>
+  </div>
+
+  <table>
+    <tr><th style="width:9%">&nbsp;</th><th style="width:21%">Process</th><th class="c" style="width:13%">Does what</th><th class="c" style="width:13%">Product</th><th>Assessment</th></tr>
+    <tr class="hard"><td class="id">P1</td><td class="lab"><b>Hydrazine synthase</b><br><small>EC 1.7.2.7</small></td><td class="c neg"><b>Removes N</b></td><td class="c neg"><b>N<sub>2</sub> gas</b></td><td rowspan="3"><b>The anammox pathway. It converts fixed nitrogen to dinitrogen and vents it.</b> <span class="hi"><b>That is nitrogen destruction, and dinitrogen is seventy-eight per cent of the atmosphere &mdash; there is no recovered product and there can be no recovered-product value</b></span></td></tr>
+    <tr class="hard"><td class="id">P2</td><td class="lab"><b>Hydrazine dehydrogenase</b><br><small>EC 1.7.2.8</small></td><td class="c neg"><b>Removes N</b></td><td class="c neg"><b>N<sub>2</sub> gas</b></td></tr>
+    <tr class="hard"><td class="id">P3</td><td class="lab"><b>Nitrite oxidoreductase</b></td><td class="c neg"><b>Supplies the pathway</b></td><td class="c neg">&mdash;</td></tr>
+    <tr><td class="id">P4</td><td class="lab">Polyphosphate kinase</td><td class="c pos"><b>Accumulates P</b></td><td class="c amb">P-rich sludge</td><td><b>Enhanced biological phosphorus removal: organisms store phosphorus as polyphosphate and it leaves in the sludge.</b> <b>Recovery requires a further release-and-precipitate step</b>, which is <code>P5</code></td></tr>
+    <tr class="ok"><td class="id">P5</td><td class="lab"><b>Struvite precipitation</b></td><td class="c pos"><b>Recovers P and N</b></td><td class="c pos"><b>MgNH<sub>4</sub>PO<sub>4</sub>&middot;6H<sub>2</sub>O</b></td><td><b>The only genuine recovery in the list</b> &mdash; a solid slow-release fertiliser at roughly <b>5.7% N, 29% P<sub>2</sub>O<sub>5</sub>, 10% Mg</b>, with a real market. <span class="hi">And it captures nitrogen and phosphorus strictly one for one</span></td></tr>
+  </table>
+
+  <h3 class="sub">3.1 &mdash; Which caps the nitrogen recovery by stoichiometry, from published values alone</h3>
+  <div class="eq">
+<span class="cm">From Vol I-03 section 4's verification criteria for M1, with no assumptions:</span>
+
+  total Kjeldahl nitrogen   45 mg/L  &plusmn;7    &rarr;  3.21 mmol/L
+  total phosphorus           7 mg/L  &plusmn;1.5  &rarr;  0.226 mmol/L
+  <b>molar N : P  =  14.2 : 1</b>
+
+<span class="cm">Struvite is MgNH&#8324;PO&#8324;, so it takes one nitrogen per phosphorus:</span>
+
+  nitrogen recoverable as struvite  =  0.226 / 3.21  =  <b>7.0%</b>
+
+<u>&rarr; at most about seven per cent of this matrix's nitrogen can be recovered as a
+   product, and that only if every atom of phosphorus is captured. The other
+   ninety-three per cent is the anammox pathway's duty, and it leaves as gas.</u>
+  </div>
+
+  <div class="note rose big">
+    <b>So the target is named <i>&ldquo;Nitrogen &amp; Phosphorus Recovery&rdquo;</i> in Section D and
+    <i>&ldquo;N and P recovery&rdquo;</i> in Section E, and its chemistry recovers the phosphorus and about a
+    fourteenth of the nitrogen.</b>
+    <br><br>
+    <span class="hi"><b>This is <code>Vol III-05</code> &sect;9.5's question answered in the sharpest form it could
+    have taken.</b> That dossier found <code>TGT-05</code>'s <code>B2</code> value attached to the chromium
+    fraction a deployed incumbent already recovers, and required this target be tested the same way.
+    <b>There the recovered material existed and belonged to somebody else. Here, for the larger half, it does not
+    exist.</b></span>
+    <br><br>
+    <b>And the correction is not a re-scope.</b> <span class="hi">The chemistry is right, the processes are mature,
+    the duty is real and the target should proceed. <b>What is wrong is the name and the gate</b> &mdash; and
+    &sect;4 shows that a correctly named target has a <i>better</i> case than the one on the register, not a
+    worse one.</span>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <div class="shead"><span class="num">4</span><h2>Where The Value Is</h2><span class="tag">A Seventh Selling Mechanism, Worth Four Times The Sixth</span></div>
+
+  <h3 class="sub">4.1 &mdash; What the anammox route does not spend</h3>
+  <div class="eq">
+<span class="cm">Conventional nitrification&ndash;denitrification against partial nitritation &mdash; anammox,
+per kilogram of nitrogen removed:</span>
+
+  <b>oxygen</b>     full nitrification to nitrate   ~4.6 g O&#8322; / g N
+             partial nitritation only        ~1.9 g O&#8322; / g N
+             <u>saved  ~2.7 g O&#8322; / g N  &asymp; 1.8 kWh/kg N  &asymp;  <b>&#8377;14 / kg N</b></u>
+
+  <b>carbon</b>     denitrification needs an organic donor the sidestream
+             does not contain       ~3 g methanol / g N
+             <u>saved                                    &asymp;  <b>&#8377;120 / kg N</b></u>
+
+  <b>sludge</b>     anammox biomass yield is a small fraction of a
+             heterotroph's &mdash; <b>less sludge to dewater and dispose</b>
+
+<span class="cm">For a 10 MLD works at M1's TKN of 45 mg/L, with the sidestream carrying ~20%
+of the plant nitrogen load as digester liquor:</span>
+
+  sidestream load  =  90 kg N/d   &times;  ~&#8377;134/kg  =  <b>&#8377;12,100 / d</b>
+  over 10,000 m&sup3;/d of plant flow            =  <b>&#8377;1.21 / kL</b>
+  </div>
+
+  <h3 class="sub">4.2 &mdash; Against what the recovered product fetches</h3>
+  <div class="eq">
+<span class="cm">Phosphorus at M1's 7 mg/L over the same works:</span>
+
+  total P                  =  70 kg P/d
+  if all recovered         =  556 kg/d of struvite   <span class="cm">(P is 12.6% of struvite)</span>
+  sidestream capture is realistically ~20% of influent P
+                           =  <b>111 kg/d</b>  at ~&#8377;30/kg  =  &#8377;3,330/d
+  over 10,000 m&sup3;/d        =  <b>&#8377;0.33 / kL</b>
+
+  <u>avoided operating cost : recovered-product value  &asymp;  <b>3.7 : 1</b></u>
+  </div>
+
+  <div class="note rose big">
+    <b>And the two are not equally certain.</b> <span class="hi">The avoided cost is realised the day the reactor
+    runs, by not buying electricity and not buying methanol. <b>The recovered-product value requires that somebody
+    buys a sack of struvite at a price, in a market the register has not sized</b> &mdash; which is exactly what
+    the gating question asks and what <code>Vol III-00</code> &sect;3's <i>&ldquo;costed recovery case&rdquo;</i>
+    requires and nobody has produced.</span>
+    <br><br>
+    <b>Worse for the <code>B2</code> framing: in practice a large part of the phosphorus case is also avoided
+    cost.</b> Uncontrolled struvite precipitates in digesters, pipework and pumps wherever ammonium, magnesium and
+    phosphate meet, and clearing that scale is a real maintenance bill. <b>Controlled recovery converts an
+    unplanned fouling cost into a planned product stream</b> &mdash; so <span class="hi"><b>on both halves of this
+    target the dominant mechanism is avoided operating cost, and the register recorded both as recovered-product
+    value.</b></span>
+  </div>
+
+  <h3 class="sub">4.3 &mdash; Which names a mechanism the taxonomy does not have</h3>
+  <table>
+    <tr><th style="width:25%"><code>Vol I-04</code> &sect;8.1</th><th class="c" style="width:13%">Strength</th><th>Does it fit?</th></tr>
+    <tr><td class="lab">Anticipatory compliance</td><td class="c">Strong</td><td>No &mdash; the obligation already exists</td></tr>
+    <tr><td class="lab">Supply-chain requirement</td><td class="c">Strong</td><td>No &mdash; a municipal works has no multinational customer</td></tr>
+    <tr><td class="lab">Litigation and tribunal exposure</td><td class="c">Moderate</td><td>Partly, and it sells insurance rather than a process</td></tr>
+    <tr><td class="lab">Consent negotiation leverage</td><td class="c">Moderate</td><td>Partly &mdash; <i>&ldquo;episodic rather than a market&rdquo;</i>, as that chapter says</td></tr>
+    <tr class="hard"><td class="lab"><b>Recovered-product value</b></td><td class="c">Moderate</td><td><b>The one recorded, and &sect;4.2 makes it the smaller of two terms</b></td></tr>
+    <tr><td class="lab">Reputation and reporting</td><td class="c">Weak</td><td>No</td></tr>
+    <tr class="total"><td class="lab" style="color:var(--gold)"><b>Avoided operating cost</b><br><small>displacing an obligated incumbent</small></td><td class="c pos"><b>Strong, and absent</b></td><td><b>The buyer already performs the duty and already pays for it. A process that performs the same duty for less sells against an existing line in an existing budget</b> &mdash; <span class="hi">no new obligation, no new product market, no regulator and no counterparty required. <b>Its honest limit is that it must displace a working plant, so it sells at a retrofit or a new build and not in between</b></span></td></tr>
+  </table>
+
+  <div class="note gold">
+    <b>And the mechanism explains an asymmetry across the portfolio that has been visible for ten dossiers without
+    being named.</b>
+    <a href="03-01-tgt-hydrolases-bod-cod.html"><code>Vol III-01</code></a> found <code>TGT-01</code> failing
+    because <i>cheap mature incumbents compete</i>; <code>Vol III-05</code> found <code>TGT-05</code>'s recovery
+    value belonging to a deployed chrome recovery unit; <code>Vol III-06</code> found alkaline hydrolysis
+    already doing <code>TGT-06</code>'s duty; <code>Vol III-07</code> found air stripping already doing half of
+    <code>TGT-07</code>'s.
+    <span class="hi"><b>In every case the incumbent was treated as an obstacle. On this target the incumbent is the
+    customer's current cost, and displacing it <i>is</i> the business</b> &mdash; which is the same fact read the
+    other way round, and the taxonomy has no entry for it.</span>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <div class="shead"><span class="num">5</span><h2>Concentration</h2><span class="tag">Every Number On This Target Works In One Place, And It Is Not The Main Flow</span></div>
+
+  <div class="eq">
+<span class="cm">Anammox organisms double in roughly eleven days, so:</span>
+
+  &mu;max  =  ln2 / 11 d  =  <b>0.063 d&#8315;&sup1;</b>
+
+<span class="cm">Without biomass retention a chemostat washes out whenever D &gt; &mu;max:</span>
+
+  minimum HRT without retention  =  1 / 0.063  =  <b>15.9 days</b>
+  a 10 MLD works at that HRT     =  <b>160,000 m&sup3; of reactor</b>
+
+<span class="cm">With granular retention decoupling solids from hydraulics &mdash; SRT ~50 d at
+HRT 6 h, a factor of 200:</span>
+
+  mainstream, 10,000 m&sup3;/d at 6 h  =  2,500 m&sup3;
+                                     450 kg N/d  &rarr;  0.18 kg N&middot;m&#8315;&sup3;&middot;d&#8315;&sup1;
+  <b>sidestream</b>,   150 m&sup3;/d at 6 h  =  <b>37.5 m&sup3;</b>
+                                      90 kg N/d  &rarr;  <b>2.4 kg N&middot;m&#8315;&sup3;&middot;d&#8315;&sup1;</b>
+
+<u>&rarr; a factor of 67 in reactor volume, and the sidestream figure is a realistic
+   high-rate anammox loading while the mainstream figure is thirteen times below
+   what the organisms can do. The mainstream reactor is sized by hydraulics and
+   the sidestream reactor by biology.</u>
+  </div>
+
+  <div class="note rose big">
+    <b>Four independent properties of the digester liquor all point the same way, and together they are why this
+    technology is deployed on sidestreams almost everywhere it is deployed at all.</b>
+    <br><br>
+    <b>It is concentrated</b> &mdash; of order a thousand milligrams of nitrogen per litre against M1's
+    forty-five, so the reactor is small. <b>It is warm</b> &mdash; mesophilic digestion delivers it at a
+    temperature these slow organisms need. <b>Its carbon-to-nitrogen ratio is low</b>, which is fatal for
+    conventional denitrification and ideal for anammox. <b>And it carries fifteen to twenty-five per cent of the
+    works' nitrogen in one to two per cent of its flow</b>, because digestion releases nitrogen from the solids.
+    <br><br>
+    <span class="hi"><b>The struvite half sites itself in exactly the same place for exactly the same reason:
+    precipitation needs concentration, and the digester liquor is where the phosphorus is released.</b></span>
+    <br><br>
+    <b>So both halves of this target are sidestream processes, and the register sites them against M1 &mdash; the
+    main municipal flow &mdash; which is the only matrix it has for them.</b> <span class="hi"><b>A
+    digester-liquor matrix does not exist in the set</b>, and without it neither half of this target can be
+    assessed at the concentration it actually operates at</span> &mdash; the same structure as the M1-S polishing
+    matrix <code>Vol III-01</code> &sect;3 has been owed since the first dossier. &sect;9.3.
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <div class="shead"><span class="num">6</span><h2><code>SPEC-105f</code> Applied</h2><span class="tag">Two Terms Right, One Missing, And A Denominator That Inverts</span></div>
+
+  <h3 class="sub">6.1 &mdash; The term Section D names and the specification does not carry</h3>
+  <div class="note rose big">
+    <b><code>SPEC-105f</code> specifies <i>&ldquo;community rate and composition stability rather than
+    titre&rdquo;</i>, which is correct and is the right pair of terms for a consortium.</b>
+    <br><br>
+    <span class="hi"><b>It does not carry time.</b> An organism that doubles in eleven days takes <i>months</i> to
+    build a reactor's biomass from a small inoculum, and <b>months again to rebuild it after a toxicity event, a
+    temperature excursion or a washout</b>.</span>
+    <br><br>
+    <b>And the register knows: Section D's scope line for this target reads <i>&ldquo;anammox stoichiometry and
+    <b>start-up</b>&rdquo;</i>.</b> <span class="hi">Named in the scope and absent from the specification &mdash;
+    the signature this series has recorded in every one of its nineteen windows.</span>
+    <br><br>
+    <b>It is not a secondary property. It is the dominant commercial risk of the technology and the thing that
+    distinguishes two reactors with identical steady-state performance:</b> one that recovers from an upset in a
+    week is a utility's process, and one that recovers in four months is a research reactor with a plant attached.
+    <b>A buyer purchasing avoided operating cost per &sect;4 is purchasing <i>availability</i>, and availability is
+    uptime divided by time-to-recovery.</b>
+    <br><br>
+    <b>So the third term: <code>SPEC-105f</code> declares a time to full rate from a declared inoculum, and a time
+    to recovery from a declared upset.</b> &sect;9.4.
+  </div>
+
+  <h3 class="sub">6.2 &mdash; And <code>SPEC-120</code>'s drift tolerance measures the wrong thing</h3>
+  <div class="note rose big">
+    <b>The register names <code>SPEC-120</code>'s 15% composition-drift tolerance as the nearest existing
+    specification, which is the right place to look and the wrong instrument when it arrives.</b>
+    <br><br>
+    <span class="hi"><b>Composition drift is a relative measure, and in an anammox consortium the functional guild
+    is a slow-growing minority.</b> A community can drift fifteen per cent in relative composition while the
+    anammox population &mdash; which may be a tenth of it &mdash; is halved, or doubled, or lost.
+    <b>A relative tolerance cannot see a minority guild disappearing behind the growth of everything
+    else.</b></span>
+    <br><br>
+    <b>The quantity that matters is the functional guild's <i>absolute</i> abundance, per unit of reactor volume
+    or per unit of retained solids</b> &mdash; which is measurable by the quantitative methods
+    <a href="03-08-tgt-pharma-amr.html"><code>Vol III-08</code></a> &sect;3.1 established for resistance-gene
+    counting, with the same requirement to declare a denominator.
+    <br><br>
+    <span class="hi"><b>Sixth form of the <code>DR-1</code> problem, and the first where a <i>relative</i> measure
+    is used for a quantity that is inherently absolute</b> &mdash; after undeclared, ambiguous, inapplicable,
+    hidden inside an aggregate, and reversing the conclusion.</span>
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <div class="shead"><span class="num">7</span><h2>The Quantity That Replaces A Rate</h2><span class="tag">The Register Voided The Member Correctly And Left The Space Empty</span></div>
+
+  <table>
+    <tr><th style="width:23%">What the register did</th><th>Assessment</th></tr>
+    <tr class="ok"><td class="lab"><b>Voided the whole <code>SPEC-114</code> family</b></td><td><i>&ldquo;No isolable single enzyme, so no titre class and <b>no specific-rate member applies at all</b>&rdquo;</i>. <b>Correct, and a deliberate decision rather than an omission</b> &mdash; a consortium has no catalyst mass, no dry weight attributable to the activity and no immobilised inventory</td></tr>
+    <tr class="hard"><td class="lab"><b>And did not say what replaces it</b></td><td><span class="hi"><b>The quantity is the solids-retention to hydraulic-retention decoupling ratio, with the retention mechanism declared.</b></span> <b>&sect;5 shows why it is not optional: at an eleven-day doubling time a reactor sized on flow washes the organisms out, so the entire design rests on holding solids independently of liquid.</b> <b>The volumetric rate then follows</b> &mdash; it is the product of the specific activity and the retained biomass concentration, and only the second of those is a design variable</td></tr>
+    <tr class="total"><td class="lab"><b>Which makes <code>SPEC-114</code>'s history complete</b></td><td><b>The same criterion has now been found <i>unreachable by 56&times;</i> on M4, <i>exactly at the limit</i> of demonstrated performance on a concentrated sidestream, <i>hydraulic rather than catalytic</i> on three matrices, and <i>correctly inapplicable</i> here.</b> <span class="hi">Because it is a volumetric rate, and a volumetric rate is a property of the inlet concentration and the retained biomass &mdash; not of the catalyst. <b><code>Vol III-01</code> &sect;2 called it <i>&ldquo;a capital specification in kinetic units&rdquo;</i> at the first dossier, and nine dossiers have not found a counter-example</b></span></td></tr>
+  </table>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <div class="shead"><span class="num">8</span><h2>Claims</h2><span class="tag">D7 to D11 &middot; The Only Target With Nothing To Patent In A Molecule</span></div>
+
+  <h3 class="sub">8.1 &mdash; Discovery and evidence, which here are the same as operation</h3>
+  <table>
+    <tr><th style="width:17%">Instrument</th><th class="c" style="width:15%">Applicable?</th><th>Note</th></tr>
+    <tr class="ok"><td class="lab"><b>Growth coupling</b></td><td class="c pos"><b>It is the deployment format</b></td><td><b>By <a href="03-07-tgt-triazine-dehalogenase.html"><code>Vol III-07</code></a> &sect;5.3's test the classification reads <i>available</i> &mdash; anammox organisms gain energy from the reaction, so selection favours them directly.</b> <span class="hi">And the classification understates it: <b>an enriched consortium <i>is</i> a growth-coupled selection, run continuously at full scale. This is the only target in the portfolio whose selection method and whose product are the same object</b> &mdash; the reactor does not host the selection, the reactor <i>is</i> the selection</span></td></tr>
+    <tr><td class="lab">Compartment</td><td class="c amb"><b>Not the river</b></td><td><b>Anammox enrichments come from existing treatment works, digesters and anoxic sediments</b> &mdash; <span class="hi">so this is the one target whose seed material is an operating plant rather than a Volume II sampling site, which is why <code>Vol III-00</code> gave it <code>RT-5</code> and no compartment allocation</span></td></tr>
+    <tr><td class="lab">Molecular characterisation</td><td class="c pos">Supporting</td><td><b><code>Vol II-04</code>'s annotation identifies the guild and <code>Vol II-05</code>'s expression evidence confirms activity</b>, but neither is the readout &mdash; <code>RT-5</code> is right that <i>&ldquo;the readout is the process performance&rdquo;</i></td></tr>
+    <tr class="total"><td><b>Abiotic controls</b></td><td class="c pos"><b>Trivial</b></td><td><b>Struvite precipitation <i>is</i> abiotic, and declared as such.</b> <span class="hi">The first target in the volume where an abiotic process is a named deliverable with no attribution question attached &mdash; because nobody is claiming biology did it</span></td></tr>
+  </table>
+
+  <h3 class="sub">8.2 &mdash; Claims, and the object Section D already names</h3>
+  <div class="note gold big">
+    <b>Section D's scope line ends <i>&ldquo;struvite recovery economics, <b>process-patent strategy</b>&rdquo;</i>
+    &mdash; so the register already knows there is no molecule to claim here.</b> <span class="hi">An enriched
+    consortium of natural organisms is not a composition of matter, and the pathway, the enzymes and the
+    precipitation are all long-described prior art.</span>
+    <br><br>
+    <b>What the register does not say is what the process claim is <i>on</i>, and &sect;6 supplies it.</b>
+    <span class="hi"><b>The protectable object is the control strategy</b> &mdash; the operating envelope and the
+    sensing-and-response scheme that keeps a slow-growing minority guild at its target absolute abundance against
+    a faster-growing community, through load swings, temperature excursions and the inhibitors that arrive with a
+    digester liquor.</span> <b>That is where the engineering is, it is where &sect;6's missing third term lives, and
+    it is defensible precisely because the organisms are not.</b>
+    <br><br>
+    <b>And one apparatus position.</b> The retention mechanism of &sect;7 &mdash; whatever holds solids at a
+    two-hundred-fold decoupling from the hydraulics &mdash; <b>is the single component the whole design rests
+    on</b>, and the one that turns a sixteen-day reactor into a six-hour one.
+  </div>
+
+  <h3 class="sub">8.3 &mdash; Cost, restated on the right basis</h3>
+  <table>
+    <tr><th style="width:21%">Term</th><th class="c" style="width:19%">Magnitude</th><th>Basis</th></tr>
+    <tr class="ok"><td class="lab"><b>Avoided aeration and carbon</b></td><td class="c pos"><b>&minus;&#8377;1.21/kL</b></td><td><b>&sect;4.1, on the sidestream, for a 10 MLD works at M1's verified TKN.</b> <span class="hi">A credit, not a cost</span></td></tr>
+    <tr class="ok"><td class="lab">Recovered struvite</td><td class="c pos"><b>&minus;&#8377;0.33/kL</b></td><td>&sect;4.2, at a realistic sidestream capture fraction. <b>Conditional on a market the register has not sized</b></td></tr>
+    <tr><td class="lab">Avoided struvite scaling</td><td class="c amb">A credit, uncosted</td><td><b>Uncontrolled precipitation fouls digesters and pipework</b>; controlled recovery converts that into a product stream &mdash; &sect;4.2</td></tr>
+    <tr class="hard"><td class="lab">Retention reactor capital</td><td class="c neg"><b>Not estimated</b></td><td><b>The only term on the cost side, and the one kill-gate A turns on.</b> <span class="hi">&sect;5 sizes it at 37.5 m&sup3; on the sidestream against 2,500 m&sup3; mainstream, which is the whole reason the sidestream case closes and the mainstream case does not</span></td></tr>
+    <tr class="total"><td><b>Net against <code>SPEC-139</code></b></td><td class="c neg"><b>The criterion inverts</b></td><td><b>Incremental treatment cost is <i>negative</i> before capital is counted.</b> <span class="hi"><code>SPEC-139</code> is a hard ceiling of &#8377;4&ndash;9/kL and <b>a ceiling cannot express a credit</b> &mdash; so the criterion is satisfied vacuously by a target it was never built to assess, and the number that decides this target is a payback period the register has no criterion for</span></td></tr>
+  </table>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+  <div class="shead"><span class="num">9</span><h2>Findings Raised By This Dossier</h2><span class="tag">Seven &middot; Eleven Hard Additions &middot; And The Hypothesis Tested Twice</span></div>
+
+  <h3 class="sub">9.1 &mdash; Finding 1 &middot; The name and the gate describe about seven per cent of the duty</h3>
+  <table>
+    <tr><th style="width:12%">Item</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>Name and scope</b><br><small>Sections D and E</small></td><td class="lab"><b>The target is restated as <i>nitrogen removal and phosphorus recovery</i>, and the nitrogen half's deliverable is declared as dinitrogen vented rather than as a recovered product</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;3. <b>Of the five processes Section E names, three are the anammox pathway, whose net reaction is NH<sub>4</sub><sup>+</sup> + NO<sub>2</sub><sup>&#8315;</sup> &rarr; N<sub>2</sub> + 2H<sub>2</sub>O.</b> <span class="hi"><b>That is destruction of fixed nitrogen, and dinitrogen is seventy-eight per cent of the atmosphere</b> &mdash; there is no product and there can be no recovered-product value.</span> <b>Polyphosphate accumulation moves phosphorus into sludge; only struvite recovers anything saleable</b></td></tr>
+    <tr class="hard"><td class="id"><b>Stoichiometric ceiling</b><br><small>declared</small></td><td class="lab"><b>The nitrogen recoverable as product is declared at its stoichiometric ceiling of about 7%, and the <code>B2</code> gate is restated as applying to the phosphorus half</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;3.1. <b>From <code>Vol I-03</code>'s verified M1 criteria with no assumptions: TKN 45 mg/L and total phosphorus 7 mg/L is a molar ratio of 14.2 to 1, and struvite takes one nitrogen per phosphorus.</b> <span class="hi"><b>So 7.0% of the nitrogen is recoverable and only if every atom of phosphorus is captured.</b> This is <code>Vol III-05</code> &sect;9.5's question in the sharpest form it could take: there the recovered material existed and belonged to an incumbent; here, for the larger half, it does not exist</span></td></tr>
+  </table>
+
+  <h3 class="sub">9.2 &mdash; Finding 2 &middot; A seventh selling mechanism, worth four times the sixth</h3>
+  <table>
+    <tr><th style="width:12%">Item</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>Avoided operating cost</b><br><small><code>Vol I-04</code> &sect;8.1, NEW</small></td><td class="lab"><b>A seventh mechanism is added: <i>displacing an obligated incumbent at lower operating cost</i> &mdash; the buyer already performs the duty and already pays for it, so the sale is against an existing line in an existing budget, with no new obligation, no product market, no regulator and no counterparty</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;4. <b>The anammox route does not buy the aeration a full nitrification needs (~2.7 g O<sub>2</sub> per g N saved) and does not buy the organic donor a sidestream denitrification requires (~3 g methanol per g N) &mdash; about &#8377;134/kg N, or &#8377;1.21/kL of plant flow.</b> <span class="hi">Against the recovered product's &#8377;0.33/kL, <b>a factor of 3.7 &mdash; and realised the day the reactor runs rather than when somebody buys a sack of fertiliser</b>. Its honest limit is that it must displace a working plant, so it sells at a retrofit or a new build and not in between</span></td></tr>
+    <tr class="hard"><td class="id"><b>SPEC-139</b><br><small>third applicability finding</small></td><td class="lab"><b>The cost criterion admits a negative incremental cost and a payback period, or declares itself inapplicable to targets that displace an incumbent process</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;8.3. <b>This target's incremental treatment cost is below zero before capital is counted, and <code>SPEC-139</code> is a hard ceiling of &#8377;4&ndash;9/kL.</b> <span class="hi"><b>A ceiling cannot express a credit, so the criterion is satisfied vacuously by a target it was never built to assess</b>, and the number that actually decides this target &mdash; a payback period against the retention reactor's capital &mdash; has no criterion at all.</span> <b>Third applicability finding on this member in five dossiers, after a denominator that did not apply and an allowance that did not exist: three instances argue for a general fix rather than a third exception</b></td></tr>
+  </table>
+
+  <h3 class="sub">9.3 &mdash; Finding 3 &middot; Both halves are sidestream processes and no sidestream matrix exists</h3>
+  <table>
+    <tr><th style="width:12%">Item</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>Deployment point</b><br><small>Section E</small></td><td class="lab"><b>The deployment point is declared as the digester liquor sidestream rather than the main municipal flow</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;5. <b>Four independent properties point the same way: the liquor is of order a thousand milligrams of nitrogen per litre against M1's forty-five; it is warm from mesophilic digestion, which these slow organisms need; its carbon-to-nitrogen ratio is fatal to conventional denitrification and ideal for anammox; and it carries fifteen to twenty-five per cent of the works' nitrogen in one to two per cent of its flow.</b> <span class="hi"><b>And the phosphorus half sites itself identically, because precipitation needs concentration and the liquor is where phosphorus is released.</b> One deployment point, reached from two directions</span></td></tr>
+    <tr class="hard"><td class="id"><b>Matrix</b><br><small><code>Vol I-03</code>, NEW</small></td><td class="lab"><b>A digester-liquor matrix is formulated, with its nitrogen, phosphorus, alkalinity, temperature and inhibitor profile declared</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;5. <b>The matrix set has nine members and none of them is a sidestream.</b> <span class="hi">Without it neither half of this target can be assessed at the concentration, the temperature or the carbon-to-nitrogen ratio it actually operates at &mdash; <b>and every figure in &sect;4 and &sect;5 is therefore computed against a stream the register does not formulate</b></span>. Same structure as the M1-S polishing matrix <code>Vol III-01</code> &sect;3 has been owed since the first dossier</td></tr>
+  </table>
+
+  <h3 class="sub">9.4 &mdash; Finding 4 &middot; <code>SPEC-105f</code> applied, and the term Section D names</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-105f</b><br><small>third term</small></td><td class="lab"><b>The member carries a third term: time to full rate from a declared inoculum, and time to recovery from a declared upset</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;6.1. <b>An eleven-day doubling time means months to build a reactor's biomass and months to rebuild it after a toxicity event, a temperature excursion or a washout.</b> <span class="hi"><b>Section D's own scope line names it &mdash; <i>&ldquo;anammox stoichiometry and start-up&rdquo;</i> &mdash; and no specification carries it.</b> It is the dominant commercial risk and the thing that separates two reactors with identical steady-state performance: a buyer purchasing avoided operating cost is purchasing <i>availability</i>, and availability is uptime over time-to-recovery</span></td></tr>
+    <tr class="hard"><td class="id"><b>SPEC-120</b><br><small>denominator</small></td><td class="lab"><b>Stability is specified on the functional guild's <i>absolute</i> abundance per unit of retained solids, not on relative community composition drift</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;6.2. <b>The register names <code>SPEC-120</code>'s 15% drift tolerance as the nearest existing specification &mdash; the right place to look and the wrong instrument on arrival.</b> <span class="hi"><b>In an anammox consortium the functional guild is a slow-growing minority, so a community can drift fifteen per cent in relative composition while the anammox population is halved, doubled or lost.</b> Sixth form of the <code>DR-1</code> problem, and the first where a relative measure is used for an inherently absolute quantity</span></td></tr>
+  </table>
+
+  <h3 class="sub">9.5 &mdash; Finding 5 &middot; The rate member was voided correctly and the space left empty</h3>
+  <table>
+    <tr><th style="width:12%">Item</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="total"><td class="id"><b>Retention specification</b><br><small>replaces <code>SPEC-114</code> here</small></td><td class="lab"><b>The governing quantity is declared as the solids-retention to hydraulic-retention decoupling ratio, with the retention mechanism named</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;7. <b>The register voided the whole <code>SPEC-114</code> family deliberately &mdash; <i>&ldquo;no specific-rate member applies at all&rdquo;</i> &mdash; which is correct, and said nothing about what replaces it.</b> <span class="hi">At an eleven-day doubling time a reactor sized on flow washes the organisms out: <b>the minimum hydraulic retention without solids retention is 15.9 days, which for a 10 MLD works is 160,000 m&sup3;</b>. With a two-hundred-fold decoupling the sidestream reactor is 37.5 m&sup3;. <b>The volumetric rate then follows as the product of specific activity and retained biomass, and only the second is a design variable</b></span></td></tr>
+  </table>
+
+  <h3 class="sub">9.6 &mdash; Finding 6 &middot; The process-patent object, which Section D names without naming</h3>
+  <table>
+    <tr><th style="width:12%">Item</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="total"><td class="id"><b>Claim object</b><br><small>Section D &rarr; <span class="pend-ref">Vol X</span></small></td><td class="lab"><b>The process-patent strategy's object is declared as the control strategy &mdash; the operating envelope and the sensing-and-response scheme that holds a minority guild at its target absolute abundance &mdash; together with the retention mechanism</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;8.2. <b>Section D already says <i>&ldquo;process-patent strategy&rdquo;</i>, so the register knows there is no molecule here: an enriched consortium of natural organisms is not a composition of matter, and the pathway, the enzymes and the precipitation are long-described.</b> <span class="hi"><b>What it does not say is what the process claim is <i>on</i></b> &mdash; and &sect;6's two findings supply it, because holding a slow-growing minority at abundance against a faster community through load swings and inhibitors is where all the engineering is. <b>It is defensible precisely because the organisms are not</b></span></td></tr>
+  </table>
+
+  <h3 class="sub">9.7 &mdash; Finding 7 &middot; The selection method and the product are the same object</h3>
+  <table>
+    <tr><th style="width:12%">Item</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>Growth-coupling entry</b><br><small>per <code>Vol III-07</code> &sect;5.3</small></td><td class="lab"><b>This target's entry reads <i>available &mdash; and operating</i>: an enriched consortium is a growth-coupled selection run continuously at full scale</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;8.1. <b>Anammox organisms gain energy from the reaction, so selection favours them directly and the classification reads <i>available</i>.</b> <span class="hi"><b>The classification understates it: the reactor does not host the selection, the reactor <i>is</i> the selection</b> &mdash; the only target in the portfolio whose selection method and whose deliverable are the same object. <b>And &sect;6.1's start-up term is the price of that: a selection that runs at full scale also <i>restarts</i> at full scale, which takes as long as the organisms take</b></span></td></tr>
+  </table>
+
+  <h3 class="sub">9.8 &mdash; Summary</h3>
+  <table>
+    <tr><th style="width:17%">Addition</th><th style="width:11%">Class</th><th style="width:30%">Closes</th><th>Owed to</th></tr>
+    <tr class="hard"><td class="id">Name and scope &middot; stoichiometric ceiling</td><td class="c" style="color:var(--rose)">2 hard</td><td>A target named <i>recovery</i> whose chemistry recovers the phosphorus and about a fourteenth of the nitrogen</td><td>Sections D and E; <code>Vol III-00</code> &sect;5.1</td></tr>
+    <tr class="hard"><td class="id">Avoided operating cost &middot; SPEC-139 third finding</td><td class="c" style="color:var(--rose)">2 hard</td><td>A mechanism the taxonomy lacks and that is worth four times the one recorded; and a cost ceiling applied to a negative cost</td><td><code>Vol I-04</code> &sect;8.1; Section F</td></tr>
+    <tr class="hard"><td class="id">Deployment point &middot; sidestream matrix</td><td class="c" style="color:var(--rose)">2 hard</td><td>Two sidestream processes sited against the main flow, and a matrix set with no sidestream in it</td><td>Section E; <a href="01-03-reference-matrices.html"><code>Vol I-03</code></a></td></tr>
+    <tr class="hard"><td class="id">SPEC-105f third term &middot; SPEC-120 denominator</td><td class="c" style="color:var(--rose)">2 hard</td><td>Start-up named in the scope and absent from the specification; and a relative tolerance on an absolute quantity</td><td>Section F</td></tr>
+    <tr class="hard"><td class="id">Retention specification</td><td class="c" style="color:var(--rose)">1 hard</td><td>A rate member correctly voided and nothing put in its place</td><td>Section F; <span class="pend-ref">Vol VIII-03</span></td></tr>
+    <tr class="hard"><td class="id">Claim object</td><td class="c" style="color:var(--rose)">1 hard</td><td>A process-patent strategy with no stated object</td><td>Section D; <span class="pend-ref">Vol X</span></td></tr>
+    <tr class="total"><td class="id">Growth-coupling entry</td><td class="c" style="color:var(--rose)">1 hard</td><td>The one target where the selection method and the deliverable coincide, and the cost of that</td><td>Section E, the <code>Vol III-07</code> &sect;5.3 table</td></tr>
+  </table>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <div class="shead"><span class="num">10</span><h2>Handover</h2><span class="tag">The Hypothesis, Tested Twice And Holding</span></div>
+
+  <h3 class="sub">10.1 &mdash; What <code>03-11</code> inherits</h3>
+  <ul class="spec">
+    <li><b>The third and last test of the hypothesis, and a different kind again.</b>
+    <span class="hi"><code>TGT-11</code> is the other target <code>Vol I-04</code> &sect;8 found falls
+    <i>&ldquo;on commercial readiness while retaining strategic and patent value&rdquo;</i> &mdash; so it should sit
+    in <code>TGT-08</code>'s governance class &mdash; <b>and Section D gives it a scope line full of numbers:
+    <i>&ldquo;crystallinity and glass-transition constraints&rdquo;</i></b></span>. <b>A target with
+    <code>TGT-08</code>'s commercial position and <code>TGT-06</code>'s kind of specification problem is the
+    sharpest available test of whether the two failure modes are independent</b></li>
+    <li><b>And the <i>contained-reactor framing</i> Section D names</b>, which is the one phrase in the register
+    that describes a deployment that is not an effluent stream at all &mdash; <b>so <code>SPEC-139</code>'s
+    &#8377;/kL denominator will fail there for a fourth and different reason</b>, after inapplicable, absent and
+    now negative</li>
+    <li><b>The avoided-cost mechanism of &sect;4.3, because mechanical recycling is <code>TGT-11</code>'s
+    incumbent and it is cheap</b> &mdash; <span class="hi">the question there is not whether enzymatic
+    depolymerisation displaces an obligated process at lower cost, but whether it reaches a material the incumbent
+    cannot process at all, which is the opposite argument and needs stating as such</span></li>
+    <li><b>Plus the aggregate-resolution rule</b>, which will bite on a polymer feedstock exactly as it bit on two
+    analyte mixtures &mdash; <b>crystalline and amorphous fractions of one material are not one substrate</b>, and
+    Section D names the distinction</li>
+  </ul>
+
+  <h3 class="sub">10.2 &mdash; Ten dossiers, and a hypothesis that has now survived two tests</h3>
+  <div class="note gold big">
+    <b><a href="03-08-tgt-pharma-amr.html"><code>Vol III-08</code></a> &sect;7.2 proposed that this register is
+    strong wherever a judgment had to be made and weak wherever a number had to be carried.
+    <a href="03-09-tgt-p450-sdr.html"><code>Vol III-09</code></a> added that it is <i>honest</i> where a number
+    could not yet be produced, and confirmed the whole on a platform target.</b>
+    <br><br>
+    <b>This target was nominated as the second test because it poses almost no judgments and almost nothing but
+    numbers, and the result is the cleanest the series has produced.</b>
+    <span class="hi"><b>Every judgment here is right:</b> <code>RT-5</code> correctly reads the deliverable as a
+    community and the readout as process performance; the <code>SPEC-114</code> family is correctly and
+    deliberately voided; <code>SPEC-105f</code> was written <i>for</i> this format with the right pair of terms and
+    the nearest existing specification correctly identified; the ceiling note correctly says the work is process
+    and recovery economics rather than enzyme discovery; and Section D names start-up and a process-patent
+    strategy. <b>Every number is wrong or missing:</b> a seven per cent recovery described as recovery, a
+    mechanism worth four times the one recorded and absent from the taxonomy, a deployment point sixty-seven times
+    the right reactor size away, a cost ceiling applied to a credit, a relative tolerance on an absolute quantity,
+    and a start-up time named in prose and specified nowhere.</span>
+    <br><br>
+    <b>Eleven hard additions, and not one of them touches a gate, a tier, a route or a buyer mechanism's
+    definition.</b> <span class="hi">They touch a name, a stoichiometry, a denominator, a deployment point, a
+    matrix, a tolerance and a time. <b>Nine dossiers have now superseded numbers and left the governance standing,
+    and the two targets chosen specifically to break the pattern have confirmed it instead.</b></span>
+  </div>
+
+  <div class="note rose">
+    <b>One hundred and fifty-five defects have now been found in this register.</b>
+    <b>This dossier's distinguishing contribution is &sect;4.3: an incumbent read the other way round.</b>
+    <span class="hi">Four dossiers have found a cheap mature incumbent standing in a target's way &mdash;
+    activated sludge against <code>TGT-01</code>, a chrome recovery unit against <code>TGT-05</code>, alkaline
+    hydrolysis against <code>TGT-06</code>, air stripping against half of <code>TGT-07</code>. <b>On this target
+    the incumbent is the customer's current operating cost, and displacing it <i>is</i> the business</b> &mdash;
+    which is the same fact every previous dossier recorded as an obstacle, and the taxonomy of selling mechanisms
+    has no entry for it.</span> <b>A portfolio that has been scored on compliance drivers and recovered products
+    for ten dossiers may be systematically undervaluing every target whose real customer is a line in somebody's
+    existing budget.</b>
+  </div>
+</section>
+
+<div class="sources">
+  <b>SOURCES &amp; BASIS FOR THIS DOSSIER</b> &mdash; <b>This is a target dossier, not a report of results. No
+  consortium has been enriched, no reactor started, no struvite precipitated and no cost avoided.</b> Its inputs
+  are this document's own chapters. The target definition, the five named processes with their EC assignments, the
+  <i>&ldquo;enriched consortium &mdash; not engineered&rdquo;</i> format, Phase 3&ndash;4, the <b>Low</b> science
+  risk, the compliance driver as <i>&ldquo;Moderate, recovered-product value&rdquo;</i> and the gating question are
+  quoted as published in <a href="index.html">index.html</a> Section E at Rev 1.1, and the scope line naming
+  <i>&ldquo;anammox stoichiometry and <b>start-up</b>, polyphosphate accumulation, struvite recovery economics,
+  <b>process-patent strategy</b>&rdquo;</i> is Section D. The <code>B2</code> gate and its
+  <i>&ldquo;costed recovery case&rdquo;</i> requirement, the <code>RT-5</code> definition, the <code>PT-1</code>
+  tier, the 7% ceiling with its reasoning, <b>the <code>GAP</code> allocation stating that <i>&ldquo;no
+  specific-rate member applies at all&rdquo;</i></b> and <b>the full text of <code>SPEC-105f</code> naming
+  <code>SPEC-120</code>'s 15% drift tolerance</b> are
+  <a href="03-00-target-portfolio.html"><span class="mono">Vol III-00</span></a> &sect;&sect;3, 4, 5.1, 6.1 and
+  7.2. <b>The six selling mechanisms, with <i>&ldquo;nutrient recovery&rdquo;</i> named under recovered-product
+  value, are <a href="01-04-discharge-standards.html"><span class="mono">Vol I-04</span></a> &sect;8.1 and are
+  quoted in full at &sect;4.3.</b> <b>The M1 verification criteria carrying &sect;3.1's central result &mdash;
+  total Kjeldahl nitrogen 45 &plusmn;7 mg/L, total phosphorus 7 &plusmn;1.5 mg/L, ammoniacal nitrogen 25
+  &plusmn;5 mg/L, COD 400 mg/L, pH 7.2&ndash;7.6 &mdash; are
+  <a href="01-03-reference-matrices.html"><span class="mono">Vol I-03</span></a> &sect;4.</b>
+  <br><br>
+  <b>The microbiology and process engineering in Sections 3, 5 and 6 are the author's working knowledge, stated by
+  mechanism rather than by citation, and they carry the dossier's conclusions.</b> The anammox stoichiometry and
+  its hydrazine intermediate; that its product is dinitrogen and therefore not a recoverable material; the
+  composition of struvite and its one-to-one capture of nitrogen with phosphorus; the oxygen demand of full
+  nitrification against partial nitritation; that sidestream denitrification requires a supplemental organic donor;
+  the slow growth of anammox organisms and the consequent necessity of decoupling solids retention from hydraulic
+  retention; and that the functional guild in such a consortium is a slow-growing minority. <b>No organism,
+  proprietary process, vendor, reactor configuration or commercial installation is named anywhere.</b>
+  <br><br>
+  <b>The arithmetic is exact given its inputs and the central result has no assumptions in it at all.</b>
+  <span class="hi">&sect;3.1's seven per cent uses only two published M1 figures and two atomic masses &mdash;
+  <b>it is the only load-bearing number in this volume that requires nothing but the register</b>.</span>
+  <b>&sect;4's avoided-cost figures assume an eleven-day doubling time, a sidestream carrying about twenty per cent
+  of the plant nitrogen load in one to two per cent of its flow, an oxygen transfer efficiency of order 1.5 kg per
+  kilowatt-hour, about three grams of methanol per gram of nitrogen denitrified, and illustrative electricity,
+  methanol and struvite prices</b> &mdash; <span class="hi">the load-bearing claim is the <i>ratio</i> of about
+  four between avoided cost and recovered-product value, which holds across any plausible choice of those, and the
+  sign of the <code>SPEC-139</code> finding, which does not depend on them at all</span>. <b>&sect;5's reactor
+  volumes follow from the doubling time, the flow split and a stated retention ratio; the sixty-seven-fold figure
+  is a flow ratio and is exact.</b> <b>Retention reactor capital, struvite market size, scaling-maintenance credit
+  and payback period are not estimated</b>, and &sect;8.3 records the capital term as the one thing kill-gate A
+  turns on rather than putting a figure on it.
+  <br><br>
+  <b>BASIS OF ESTIMATES</b> &mdash; All loads, ratios, avoided costs, reactor volumes, deployment recommendations
+  and gate re-readings in this dossier are <b>forward-looking planning values prepared by the promoter</b>. They
+  are not measurements, commitments, quotations or approvals, and <b>no value may be used in a design freeze, a
+  procurement specification, a licence discussion or any external claim</b>. <b>The access gate reads <i>open</i>
+  rather than <i>passed</i></b> pending <span class="mono">RV-12</span> and <span class="mono">RV-14</span>.
+  <span class="hi"><b>No nitrogen recovery may be claimed for this target beyond the stoichiometric ceiling of
+  &sect;3.1, and no dinitrogen vented by the anammox pathway may be described as a recovered product</b></span>
+  &mdash; which is this dossier's principal disclosure and the reason the name correction of &sect;9.1 is raised
+  as hard. <b>No avoided-cost figure may be quoted without the incumbent it is measured against being named</b>,
+  and <b>no process performance may be reported without the time-to-recovery term of &sect;9.4</b>. The name and
+  scope correction, the stoichiometric ceiling, the seventh selling mechanism, the
+  <span class="mono">SPEC-139</span> amendment, the declared deployment point, the sidestream matrix, the
+  <span class="mono">SPEC-105f</span> third term, the <span class="mono">SPEC-120</span> denominator, the retention
+  specification, the claim object and the growth-coupling entry are <b>proposals owed into the next amendment
+  window and are not yet binding</b>; they become binding only on adoption into
+  <a href="index.html">index.html</a> Sections D, E and F, <span class="mono">Vol I-03</span>,
+  <span class="mono">Vol I-04</span> &sect;8.1 and <span class="mono">Vol III-00</span> &sect;&sect;5.1 and 6.1
+  through change control. <b>Until the sidestream matrix exists, every figure in &sect;&sect;4 and 5 is computed
+  against a stream this register does not formulate, and none of them may be relied on.</b>
+</div>
+
+<div class="authorblock">
+  <div class="a-l">
+    <div class="a-k">Author</div>
+    <div class="a-n">Mainaksh NP Singh</div>
+    <div class="a-d">M.Tech &mdash; National University of Singapore</div>
+    <a class="a-e" href="mailto:mainaksh@u.nus.edu">mainaksh@u.nus.edu</a>
+  </div>
+  <div class="a-r">
+    <div class="a-k">Document</div>
+    <div class="a-d">BGH-DPR-03-10 &middot; Rev 1.0 &middot; 21 December 2026</div>
+    <div class="a-d">Volume III, Dossier 10 &mdash; TGT-10 &middot; Nitrogen &amp; Phosphorus Recovery</div>
+    <div class="a-d">Project BHAGIRATH &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Kannauj, Uttar Pradesh</div>
+    <div class="a-d">PT-1 &middot; 7% &middot; Consortium &middot; 7 Findings &middot; Eleven Hard</div>
+  </div>
+</div>
+
+<div class="foot">
+  <span>Project Bhagirath &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Volume III &middot; Dossier 10 &middot; TGT-10 Nitrogen &amp; Phosphorus Recovery</span>
+  <span class="r">Confidential &mdash; Not For Circulation</span>
+</div>
+
+</div>
+</body>
+</html>

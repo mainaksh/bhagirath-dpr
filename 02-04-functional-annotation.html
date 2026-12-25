@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BHAGIRATH DPR 02-04 &#8212; Functional Annotation &amp; Enzyme Mining</title>
+<style>
+:root{
+  --bg:#050d08; --panel:#0a1811; --panel2:#0d1f15; --panel3:#081510;
+  --line:#1b3a28; --line2:#24503590;
+  --green:#6ee7a0; --green-dim:#3f9c68; --mint:#a9e9c2;
+  --gold:#d8b96a; --amber:#e0a44f; --cyan:#6fd4d0; --violet:#a894e0; --rose:#e08a8a;
+  --text:#c2d4c8; --muted:#7c9687; --faint:#55705f;
+  --mono:"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Helvetica Neue",Arial,"Segoe UI",sans-serif;font-size:13px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.sheet{max-width:1240px;margin:0 auto;padding:0 34px 70px}
+h1,h2,h3,h4,h5{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+a{color:var(--green);text-decoration:none;border-bottom:1px solid var(--line)}
+a:hover{border-bottom-color:var(--green)}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding:13px 0;margin-bottom:14px;font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--green-dim)}
+.topbar .dot{color:var(--green)} .topbar .r{color:var(--faint);text-align:right}
+.backnav{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:28px;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase}
+.backnav a{border:1px solid var(--line);background:var(--panel);border-radius:2px;padding:6px 10px;color:var(--muted)}
+.backnav a:hover{color:var(--green);border-color:var(--green-dim)}
+.backnav .pend{border:1px solid var(--line);background:var(--panel3);border-radius:2px;padding:6px 10px;color:var(--faint);opacity:.72}
+.backnav .pend:after{content:" \00B7 pending";color:var(--faint);letter-spacing:.1em}
+.pend-ref{color:var(--faint);border-bottom:1px dotted var(--line2);font-family:var(--mono);font-size:.94em}
+.pend-ref:after{content:"\00A0\00B7\00A0pend";font-size:.78em;letter-spacing:.08em;color:var(--faint);opacity:.8}
+.backnav a.home{color:var(--gold);border-color:#3d3217}
+
+.crumb{font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.crumb i{color:var(--faint);font-style:normal;padding:0 10px}
+.chapno{font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:.14em;margin-bottom:10px}
+h1.word{font-size:52px;line-height:1.04;letter-spacing:-.02em;color:var(--green);margin-bottom:10px}
+.doctitle{font-family:Georgia,serif;font-size:21px;color:var(--mint);margin:0 0 18px;line-height:1.35}
+.lede{font-size:15px;line-height:1.72;max-width:930px;margin-bottom:26px}
+.lede b{color:var(--mint);font-weight:600}
+.lede em{color:var(--gold);font-style:normal;font-weight:600}
+.lede code{font-family:var(--mono);font-size:12px;color:var(--cyan)}
+
+.strip{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);background:var(--panel);border-radius:3px;overflow:hidden;margin-bottom:30px}
+.strip div{padding:14px 15px;border-right:1px solid var(--line)}
+.strip div:last-child{border-right:0}
+.strip .k{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+.strip .v{font-size:13px;color:var(--mint);font-weight:600}
+.strip .v.g{color:var(--green)} .strip .v.gold{color:var(--gold)} .strip .v.cy{color:var(--cyan)} .strip .v.ro{color:var(--rose)}
+
+.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:30px}
+.nav a{display:block;border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:9px 11px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.nav a:hover{color:var(--green);background:var(--panel2);border-color:var(--green-dim)}
+.nav a span{display:block;font-family:var(--mono);font-size:8px;color:var(--faint);margin-bottom:3px}
+
+section{margin-bottom:44px;scroll-margin-top:16px}
+.shead{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:18px}
+.num{font-family:var(--mono);font-size:9px;color:var(--green);border:1px solid var(--line);border-radius:2px;padding:4px 7px;letter-spacing:.08em;white-space:nowrap}
+.shead h2{font-size:26px;color:var(--mint);letter-spacing:-.01em;flex:1}
+.tag{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.intro{max-width:1020px;margin-bottom:18px}
+.intro b{color:var(--mint);font-weight:600}
+.intro code{font-family:var(--mono);font-size:11px;color:var(--cyan)}
+h3.sub{font-size:16px;color:var(--mint);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line2)}
+
+.cards{display:grid;gap:12px}
+.m4{grid-template-columns:repeat(4,1fr)} .m3{grid-template-columns:repeat(3,1fr)} .m2{grid-template-columns:repeat(2,1fr)}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:15px 16px}
+.chip{display:inline-block;font-size:7.5px;letter-spacing:.17em;text-transform:uppercase;border:1px solid var(--line);border-radius:2px;padding:3px 7px;margin-bottom:10px;color:var(--green);background:#0e2418}
+.chip.gold{color:var(--gold);border-color:#3d3217;background:#1c1609}
+.chip.cyan{color:var(--cyan);border-color:#17403e;background:#08201f}
+.chip.violet{color:var(--violet);border-color:#2e2545;background:#140f22}
+.chip.rose{color:var(--rose);border-color:#412424;background:#1e1010}
+.card h4{font-size:14.5px;color:var(--mint);margin-bottom:8px}
+.card p{font-size:11.2px;color:var(--muted);line-height:1.62}
+.card p+p{margin-top:8px}
+.card b{color:var(--text);font-weight:600}
+.card .hi{color:var(--green)}
+.card code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+
+.spec{list-style:none;margin-top:9px}
+.spec li{font-size:10.5px;color:var(--muted);line-height:1.55;padding:4px 0 4px 13px;border-top:1px solid var(--line2);position:relative}
+.spec li:first-child{border-top:0}
+.spec li:before{content:"\25B8";position:absolute;left:0;color:var(--green-dim);font-size:8px;top:5px}
+.spec li b{color:var(--text);font-weight:600}
+.spec li code{font-family:var(--mono);font-size:9.5px;color:var(--cyan)}
+
+table{width:100%;border-collapse:collapse;border:1px solid var(--line);background:var(--panel);border-radius:3px}
+th{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);text-align:left;padding:10px 12px;background:var(--panel2);border-bottom:1px solid var(--line);font-weight:400}
+td{padding:8px 12px;border-bottom:1px solid var(--line2);font-size:11.2px;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-family:var(--mono);font-size:10.6px;color:var(--mint)}
+th.n{text-align:right}
+td.c{text-align:center;font-family:var(--mono);font-size:10.4px;color:var(--cyan)}
+th.c{text-align:center}
+td.lab{color:var(--text)}
+td small{display:block;color:var(--faint);font-size:9.8px;margin-top:3px;line-height:1.45}
+tr.total td{background:var(--panel2);color:var(--gold);font-weight:600;border-top:1px solid var(--line)}
+tr.total td.n{color:var(--gold)}
+tr.sub td{background:var(--panel3);color:var(--mint);font-size:10.3px;letter-spacing:.06em;text-transform:uppercase}
+tr.sub td.n,tr.sub td.c{color:var(--mint)}
+tr.hard td{background:#140d0d}
+tr.ok td{background:#0c1d14}
+.pos{color:var(--green)} .neg{color:var(--rose)} .amb{color:var(--amber)}
+.mono{font-family:var(--mono);font-size:10.2px;color:var(--cyan)}
+.id{font-family:var(--mono);font-size:10px;color:var(--gold);white-space:nowrap}
+.vc{font-family:var(--mono);font-size:8.6px;letter-spacing:.08em;white-space:nowrap;text-transform:uppercase}
+.vc.v1{color:var(--cyan)} .vc.v2{color:var(--amber)} .vc.v3{color:var(--rose)}
+
+.note{border-left:2px solid var(--green-dim);background:#07140d;padding:11px 15px;margin-top:15px;font-size:10.5px;color:var(--muted);line-height:1.65}
+.note b{color:var(--mint);font-weight:600}
+.note code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+.note.warn{border-left-color:var(--amber)} .note.warn b{color:var(--amber)}
+.note.gold{border-left-color:var(--gold)} .note.gold b{color:var(--gold)}
+.note.rose{border-left-color:var(--rose)} .note.rose b{color:var(--rose)}
+.note.big{border-left-width:3px;font-size:11px;padding:14px 18px}
+
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}
+.two-eq{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+
+.eq{font-family:var(--mono);font-size:11px;color:var(--cyan);background:var(--panel3);border:1px solid var(--line);border-radius:3px;padding:11px 13px;margin:11px 0;overflow-x:auto;line-height:1.85;white-space:pre}
+.eq i{color:var(--mint);font-style:normal}
+.eq span.cm{color:var(--faint)}
+.eq b{color:var(--gold);font-weight:400}
+.eq u{color:var(--rose);text-decoration:none}
+
+.sources{font-size:9px;color:var(--faint);line-height:1.75;border-top:1px solid var(--line);padding-top:16px;margin-top:40px}
+.sources b{color:var(--muted);font-weight:600}
+.authorblock{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;
+  border:1px solid var(--line);border-left:2px solid var(--gold);background:var(--panel);
+  border-radius:3px;padding:18px 22px;margin-top:26px}
+.authorblock .a-k{font-size:7.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.authorblock .a-n{font-family:Georgia,serif;font-size:19px;color:var(--mint);margin-bottom:5px}
+.authorblock .a-d{font-size:11px;color:var(--muted);line-height:1.6}
+.authorblock .a-e{display:inline-block;margin-top:7px;font-size:11px;color:var(--green)}
+.authorblock .a-r{text-align:right}
+@media (max-width:1000px){.authorblock .a-r{text-align:left}}
+.foot{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:20px;padding-top:14px;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.foot .r{color:var(--gold)}
+
+@media (max-width:1100px){
+  .strip,.m4,.m3,.m2,.two,.two-eq,.nav{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr!important}
+  h1.word{font-size:34px}
+  .sheet{padding:0 18px 50px}
+  table{font-size:10px}
+}
+@media print{body{background:#fff} section{break-inside:avoid}}
+</style>
+<body>
+<div class="sheet">
+
+<div class="topbar">
+  <span><span class="dot">&#9679;</span> &nbsp;Detailed Project Report &middot; Volume II &middot; Chapter 04</span>
+  <span class="r">BGH-DPR-02-04 &middot; Rev 1.0 &middot; Confidential</span>
+</div>
+
+<div class="backnav">
+  <a class="home" href="index.html">&larr; Master Index</a>
+  <a href="02-03-assembly-binning-mags.html">&larr; 02-03 Assembly &amp; MAGs</a>
+  <a href="index.html#E">Section E &mdash; Target Register</a>
+  <a href="01-04-discharge-standards.html">01-04 &sect;8 The Asymmetry</a>
+  <span class="pend">02-05 Expression Evidence &rarr;</span>
+  <span class="pend">03-00 Target Portfolio</span>
+</div>
+
+<div class="crumb">BHAGIRATH <i>/</i> &#2349;&#2327;&#2368;&#2352;&#2341; <i>/</i> Volume II &mdash; Bioprospecting, Metagenomics &amp; Strain Resources</div>
+<div class="chapno">CHAPTER 02-04</div>
+<h1 class="word">Functional Annotation<br>&amp; Enzyme Mining</h1>
+<div class="doctitle">Why a family assignment is a statement about ancestry rather than about chemistry &mdash; the evidence tiers that make an EC number admissible, the motif complement that discriminates a catalyst from a fold, and the triage rule that stops the programme spending its expression budget on the least novel candidates it can find</div>
+
+<p class="lede">
+<b>Annotation is a similarity statement. It says what a sequence is related to, not what it does.</b> That is
+tolerable in a survey and dangerous here, because the reference databases this pipeline queries are themselves
+largely annotated by transferred similarity &mdash; so an unexamined assignment inherits every error upstream of
+it, with the confidence rising at each transfer. This chapter therefore grades functional assignment by
+<em>evidence type rather than by score</em>, and the grading has an immediate consequence the register does not
+anticipate: <b>sequence mining predicts the wanted activity well for some of the twelve targets and barely at all
+for others</b>, because for several the activity the programme wants is a promiscuous side-reaction of enzymes
+whose annotated function is something else entirely. A flat allocation of expression slots across the portfolio
+therefore spends most of them where the hit rate is lowest. <b>And &sect;6 finds a sharper problem: ranking
+candidates by score selects the ones most similar to characterised enzymes &mdash; which is to say the least
+novel, the least patentable, and the least likely to tolerate the matrices this programme has to work in.</b>
+</p>
+
+<div class="strip">
+  <div><div class="k">Assignment Tiers</div><div class="v cy">5 &middot; FA-1&ndash;FA-5</div></div>
+  <div><div class="k">Discovery Routes</div><div class="v g">4 &middot; RT-1&ndash;RT-4</div></div>
+  <div><div class="k">Portfolio On RT-1</div><div class="v gold">5 of 12</div></div>
+  <div><div class="k">Funnel</div><div class="v">~10&#8310; &rarr; 120</div></div>
+  <div><div class="k">Key Finding</div><div class="v ro">Score selects against novelty</div></div>
+  <div><div class="k">Raised</div><div class="v ro">5 findings &middot; 5 specs</div></div>
+</div>
+
+<div class="nav">
+  <a href="#s1"><span>1</span>What Annotation Is</a>
+  <a href="#s2"><span>2</span>Tiers FA-1&ndash;FA-5</a>
+  <a href="#s3"><span>3</span>Motif Validation</a>
+  <a href="#s4"><span>4</span>Routes RT-1&ndash;RT-4</a>
+  <a href="#s5"><span>5</span>The Funnel</a>
+  <a href="#s6"><span>6</span>The Score Trap</a>
+  <a href="#s7"><span>7</span>Prior Art</a>
+  <a href="#s8"><span>8</span>Expression Feasibility</a>
+  <a href="#s9"><span>9</span>Findings</a>
+  <a href="#s10"><span>10</span>What Volume II Is</a>
+</div>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <div class="shead"><span class="num">1</span><h2>What Annotation Actually Asserts</h2><span class="tag">Ancestry, Not Chemistry</span></div>
+
+  <p class="intro">
+    A profile hidden Markov model built from a protein family detects sequences that share the family's statistical
+    signature. A hit is therefore evidence of <b>common ancestry with the family</b>. The inference from ancestry to
+    function is a separate step, it is probabilistic, and its reliability varies enormously between families.
+  </p>
+
+  <div class="cards m2">
+    <div class="card">
+      <span class="chip cyan">What a family hit supports</span>
+      <h4>Fold, and usually mechanism class</h4>
+      <p>Strong: the protein is very likely to adopt the family fold and, where the family is mechanistically
+      coherent, to perform that class of chemistry. An &alpha;/&beta;-hydrolase hit is good evidence of a
+      nucleophilic-attack hydrolase mechanism.</p>
+      <p>This is genuinely useful. It is also a long way short of what a candidate list needs.</p>
+    </div>
+    <div class="card">
+      <span class="chip rose">What it does not support</span>
+      <h4>Substrate, rate, or tolerance</h4>
+      <p><b>Substrate specificity is not a family-level property.</b> The &alpha;/&beta;-hydrolase fold spans
+      esterases, lipases, dehalogenases, epoxide hydrolases and peptidases. Knowing the fold narrows the substrate
+      to a very large set.</p>
+      <p>And nothing in a family assignment speaks to <code>SPEC-101</code>'s catalytic efficiency,
+      <code>SPEC-106a&ndash;e</code>'s tolerance envelopes, or <code>SPEC-103</code>'s operational stability
+      &mdash; which are the properties that decide whether a candidate is worth anything to this programme.</p>
+    </div>
+  </div>
+
+  <div class="note rose big">
+    <b>And the error compounds in one direction.</b>
+    <br><br>
+    A large share of the functional labels in public sequence databases were themselves assigned by similarity to
+    other sequences, which were in turn assigned by similarity. <b>Experimental characterisation sits at the root of
+    these chains, often many transfers back, and frequently on a single organism studied decades ago.</b> Each
+    transfer discards the qualification attached to the last one, so a label that began as &ldquo;similar to a
+    characterised laccase&rdquo; arrives as &ldquo;laccase&rdquo;.
+    <br><br>
+    The consequence for a mining pipeline is specific: <b>querying a database of transferred annotations and
+    accepting the returned label reproduces the upstream errors while adding a layer of apparent independence</b>
+    &mdash; the hit looks like confirmation, and it is an echo.
+    <br><br>
+    <span class="hi">The remedy is not better databases. It is to grade an assignment by the <i>kind</i> of
+    evidence supporting it, and to require that the evidence be checked rather than inherited.</span> That is
+    &sect;2, and it is the same discipline this document already applies to data provenance (classes A&ndash;D),
+    regulatory values (V1&ndash;V3), field attribution (<code>AT-1</code>&ndash;<code>AT-5</code>) and genome
+    quality (<code>MQ-1</code>&ndash;<code>MQ-4</code>). <b>Functional assignment was the one remaining claim type
+    in this programme with no confidence scheme at all.</b>
+  </div>
+
+  <h3 class="sub">1.1 &mdash; What this chapter receives and owes</h3>
+  <table>
+    <tr><th style="width:15%">From</th><th style="width:30%">Input or obligation</th><th>Treatment here</th></tr>
+    <tr><td class="id">02-03 &sect;10.7</td><td class="lab">Tiered species catalogue with assembly provenance; <b>the unbinned contig set as a first-class input</b>; mobility determinations on the <code>MQ-1</code> subset</td><td>Provenance enters triage in &sect;6.2 as a positive selection criterion, not merely as a caveat</td></tr>
+    <tr class="hard"><td class="id">02-03 &sect;10.2</td><td class="lab"><b>The allele spectrum</b> (<code>SPEC-148</code>) &mdash; natural variants with frequencies and, where long reads reach, linked haplotypes</td><td>&sect;5.3 &mdash; and it changes the <i>unit</i> of triage from the gene to the gene-plus-its-allele-set</td></tr>
+    <tr><td class="id">02-03 &sect;3.4</td><td class="lab">The longest feature class this chapter requires resolved, owed back to the <code>AC-2</code> input criterion</td><td>Discharged in &sect;3.4</td></tr>
+    <tr class="hard"><td class="id">02-03 &sect;9</td><td class="lab">Deposition embargo list and a hard file-or-release deadline (<code>SPEC-150</code>)</td><td><b>&sect;7 &mdash; the embargo list can only contain what triage has identified, so novelty screening moves inside the pipeline</b></td></tr>
+    <tr><td class="id">G0-08</td><td class="lab">&ge;120 candidate enzymes expressed and activity-screened, <b>negative results included</b></td><td>&sect;5 funnel and &sect;9.2 &mdash; <b>the finding that a flat 120 across twelve targets is the wrong allocation</b></td></tr>
+    <tr class="total"><td class="id">00-03</td><td>Enzyme Commission classification adopted; activities without an assignment described by family and reaction, <b>never given an invented number</b></td><td>Honoured and extended: &sect;2.2 states the <i>evidence threshold</i> at which an assignment becomes admissible, which the rule did not</td></tr>
+  </table>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <div class="shead"><span class="num">2</span><h2>Functional Assignment Tiers</h2><span class="tag">FA-1 to FA-5 &middot; Graded By Evidence, Not By Score</span></div>
+
+  <table>
+    <tr><th style="width:8%">Tier</th><th style="width:28%">Evidence required</th><th style="width:17%">Available for a novel gene?</th><th>What may be claimed</th></tr>
+    <tr class="ok"><td class="id"><b>FA-1</b></td><td class="lab"><b>This exact sequence experimentally characterised</b> &mdash; purified protein, measured activity on a defined substrate under declared conditions</td><td class="c neg">No, by definition &mdash; until the programme itself produces it</td><td>Everything. <b>The tier every candidate is being promoted toward</b>, and the reason <code>G0-08</code>'s expression gate exists at all</td></tr>
+    <tr class="ok"><td class="id"><b>FA-2</b></td><td class="lab">Close homologue characterised experimentally, <b>plus full catalytic-residue conservation verified by alignment</b>, plus a structural model consistent with the active-site geometry</td><td class="c pos">Yes, for well-studied families</td><td>A specific activity, with the homologue and the identity level stated. <b>An EC number is admissible here</b></td></tr>
+    <tr class="ok"><td class="id"><b>FA-3</b></td><td class="lab">Family profile hit above a declared threshold, <b>plus the complete catalytic motif complement present</b> (&sect;3), plus genomic context consistent &mdash; operon, regulator or transporter neighbours that make the function plausible</td><td class="c pos">Yes</td><td>A family-and-reaction description. <b>An EC number is admissible only where the family is mechanistically coherent</b> &mdash; &sect;2.2. <b>The floor for an expression slot</b></td></tr>
+    <tr><td class="id"><b>FA-4</b></td><td class="lab">Family profile hit, but <b>incomplete motif complement</b> or no supporting genomic context</td><td class="c pos">Yes &mdash; and this is where most hits land</td><td><b>Family membership only.</b> No activity claim, no EC number. Admissible to the expression queue only with a declared, recorded rationale &mdash; which is sometimes right, since a missing canonical residue occasionally marks a genuinely novel mechanism rather than a dead protein</td></tr>
+    <tr class="hard"><td class="id"><b>FA-5</b></td><td class="lab">Remote similarity, domain-level match only, or hit below the declared threshold</td><td class="c pos">Yes, abundantly</td><td><b>Nothing.</b> Retained in the catalogue as an unassigned sequence. <b>Not discarded</b> &mdash; &sect;4 shows that for some targets the useful candidates are precisely the ones no family assignment identifies</td></tr>
+  </table>
+
+  <h3 class="sub">2.1 &mdash; Two rules that follow</h3>
+  <ul class="spec">
+    <li><b>Every assignment carries its tier, everywhere it is cited</b> &mdash; in the registry, in a dossier, in a
+    patent application's description of the art, in a publication. This mirrors <code>MR-01</code>'s matrix
+    identifier and <code>CR-07</code>'s attribution tier, and is enforced the same way: as a required field</li>
+    <li><b>The tier of an inference is the lowest tier among its inputs.</b> An operon reconstructed from four genes
+    at <code>FA-3</code>, <code>FA-3</code>, <code>FA-4</code> and <code>FA-5</code> is an
+    <code>FA-5</code> pathway claim &mdash; which is usually the honest description of a metagenomic pathway
+    reconstruction and is almost never how one is reported</li>
+  </ul>
+
+  <h3 class="sub">2.2 &mdash; When an EC number may be written down</h3>
+  <div class="note gold">
+    <b><a href="00-03-glossary-nomenclature.html"><code>Vol 0-03</code></a> forbids inventing EC numbers. It does
+    not say when a real one may be applied, and that is the harder question.</b>
+    <br><br>
+    An EC number denotes a <b>reaction</b>, not a family. So assigning one asserts that this protein catalyses that
+    specific transformation &mdash; a claim that family membership supports only where the family is
+    <b>mechanistically coherent and substrate-narrow</b>. For a family like the multi-copper oxidases, where the
+    copper-centre architecture is diagnostic, an <code>FA-3</code> assignment reasonably supports the family's EC
+    class. For a broad superfamily spanning several reactions, it does not, at any score.
+    <br><br>
+    <b>Rule:</b> an EC number may be written at <code>FA-2</code> generally, and at <code>FA-3</code> only where
+    the family's mechanistic coherence has been <b>declared and recorded for that family</b> rather than assumed
+    per candidate. Below that, the <code>Vol 0-03</code> fallback applies and the activity is described by family
+    and reaction. <b>And one consequence that is uncomfortable but follows directly: the EC numbers already written
+    into the Section E target register are themselves assignments, made from the literature rather than from this
+    programme's own evidence, and they inherit this discipline.</b> They are the correct starting point and they
+    are not conclusions. A verification item is owed, in the manner of
+    <a href="01-04-discharge-standards.html"><code>Vol I-04</code></a>'s <code>RV</code> series &mdash; raised in
+    &sect;9.1.
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <div class="shead"><span class="num">3</span><h2>Motif Validation</h2><span class="tag">The Step That Separates A Catalyst From A Fold</span></div>
+
+  <p class="intro">
+    A family hit says the protein has the shape. The <b>catalytic residue complement</b> says whether it can do the
+    chemistry. This is the single highest-value filter in the pipeline because it is cheap, mechanistic, and
+    discards a large fraction of hits on a principled basis rather than on a score.
+  </p>
+
+  <table>
+    <tr><th style="width:21%">Target family</th><th style="width:30%">What must be present and verified</th><th>What its absence means</th></tr>
+    <tr class="hard"><td class="lab"><b>Multi-copper oxidases</b><br><small><code>TGT-03</code> laccase; <code>TGT-08</code></small></td><td><b>The complete copper-centre complement</b> &mdash; the mononuclear type-1 site and the trinuclear cluster, across the family's conserved histidine-rich motifs, with the cysteine of the type-1 site present</td><td>A cupredoxin-fold protein that binds no copper, or binds it at one site only, is <b>not an oxidase</b>. The fold is shared with electron-transfer proteins that perform no catalysis at all. <b>This filter alone removes a large share of nominal laccase hits</b></td></tr>
+    <tr class="hard"><td class="lab"><b>Haem peroxidases and peroxygenases</b><br><small><code>TGT-04</code>; <code>TGT-08</code></small></td><td>The <b>proximal haem ligand</b> and the <b>distal acid&ndash;base pair</b> that activates peroxide, both at their family-canonical positions</td><td>Haem binding without the distal machinery gives a haem protein, not a peroxidase. The distinction is invisible to a profile score and decisive for activity</td></tr>
+    <tr><td class="lab">&alpha;/&beta;-hydrolases<br><small><code>TGT-01</code>, <code>TGT-06</code>, <code>TGT-07</code>, <code>TGT-11</code></small></td><td>The <b>catalytic triad</b> in its canonical topological order, plus the oxyanion-stabilising positions</td><td>Triad incomplete means no nucleophilic mechanism. <b>But triad complete says nothing about substrate</b> &mdash; which is exactly why this family needs &sect;4's routing more than the others</td></tr>
+    <tr><td class="lab">Flavin-dependent oxidoreductases<br><small><code>TGT-02</code>, <code>TGT-05</code></small></td><td>The flavin-binding motif and the nicotinamide-cofactor binding region</td><td>Confirms it is a flavoenzyme that uses NAD(P)H. <b>Says essentially nothing about whether it reduces an azo bond or chromate</b> &mdash; the central problem of &sect;4.2</td></tr>
+    <tr class="total"><td>Metallohydrolases<br><small><code>TGT-06</code></small></td><td>The <b>full metal-coordinating residue set</b> of the binuclear centre</td><td>Partial coordination gives a protein that folds and does not turn over. <b>Also an interaction with <code>SPEC-109</code></b>: a binuclear metal centre is precisely what sulphide displaces</td></tr>
+  </table>
+
+  <h3 class="sub">3.1 &mdash; Why this is mechanistic rather than statistical</h3>
+  <div class="note">
+    <b>A profile score is a statement about the whole sequence; a catalytic residue is a statement about three or
+    four positions.</b> A protein can score superbly against a family profile while having lost one catalytic
+    residue &mdash; the loss contributes a few bits to a score built from hundreds of positions &mdash; and that
+    single substitution can abolish activity entirely. <b>So score and motif completeness are close to independent
+    pieces of evidence</b>, which is what makes their combination powerful and what makes score-only ranking
+    (&sect;6) so poor. Conversely a mediocre-scoring, highly divergent sequence with a complete and correctly
+    spaced motif complement is a <b>better candidate than a high-scoring one with a gap</b>, and it is also more
+    likely to be novel.
+  </div>
+
+  <h3 class="sub">3.2 &mdash; Structural models as a third, independent check</h3>
+  <ul class="spec">
+    <li><b>Predicted structures convert a sequence-level motif check into a geometric one.</b> The residues can be
+    present in sequence and not converge in space, and they can be present and converge while the substrate
+    channel is occluded</li>
+    <li><b>Active-site accessibility is the property that matters for a bulky substrate</b> &mdash; a dye molecule
+    or a polymer chain. For <code>TGT-11</code> polyester hydrolysis in particular, surface-exposure of the active
+    site is closer to being the discriminating feature than the triad is, since the substrate cannot enter a buried
+    pocket</li>
+    <li><b>Model confidence is itself tiered</b>, and a low-confidence model region covering the active site is not
+    evidence. Reported, not assumed &mdash; the same discipline as &sect;2</li>
+    <li><b>This is where the substrate-tunnel engineering of later volumes begins</b>, so the models built for
+    triage are retained as the starting geometry rather than rebuilt &mdash; owed to
+    <span class="pend-ref">Vol VI-04</span></li>
+  </ul>
+
+  <h3 class="sub">3.3 &mdash; And the step that no amount of computation replaces</h3>
+  <div class="note warn">
+    <b>Every filter in this section is a prediction.</b> Motif completeness, geometric convergence and channel
+    accessibility together raise the prior substantially and establish nothing. <b>The transition from
+    <code>FA-3</code> to <code>FA-1</code> happens in a laboratory</b>, which is what <code>G0-08</code> is for and
+    why &sect;5's funnel is drawn toward expression slots rather than toward a candidate count. <span class="hi">A
+    mining pipeline that reports ten thousand validated candidates has not discovered anything; it has produced a
+    queue.</span>
+  </div>
+
+  <h3 class="sub">3.4 &mdash; The <code>AC-2</code> feature-length requirement, discharged</h3>
+  <div class="note gold">
+    <b><a href="02-03-assembly-binning-mags.html"><code>Vol II-03</code></a> &sect;3.4 asked this chapter to name
+    the longest feature class that must be resolved contiguously, since that length sets the
+    <code>AC-2</code> input criterion.</b>
+    <br><br>
+    It is <b>a complete catabolic operon together with its flanking mobile-element boundaries</b> &mdash; not the
+    single gene. Three reasons, each from a different chapter: the operon is what makes genomic context
+    <code>FA-3</code>-admissible (&sect;2); the flanks are what make the mobility determination of
+    <a href="02-03-assembly-binning-mags.html"><code>Vol II-03</code></a> &sect;5.2 possible; and a multi-gene
+    pathway target such as <code>TGT-07</code>'s ring-opening operon or <code>TGT-10</code>'s nitrogen pathway is
+    <b>only a candidate if the whole operon is present in one organism</b>, which cannot be established across a
+    contig break.
+    <br><br>
+    <b>The numeric value is owed to method development</b> and is set by the largest operon in the target set plus
+    a declared flank allowance, not asserted here &mdash; which is the same position
+    <code>Vol II-03</code> took on its own thresholds and for the same reason.
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <div class="shead"><span class="num">4</span><h2>Discovery Routes</h2><span class="tag">RT-1 to RT-5 &middot; Naming A Family Is Not A Discovery Plan</span></div>
+
+  <p class="intro">
+    The Section E target register names enzyme families and EC numbers for each of the twelve targets, which is
+    the right content and is often mistaken for a strategy. <b>Whether sequence mining can actually deliver
+    candidates for a target depends on a property the register does not record: how much a family assignment tells
+    you about the activity the programme wants.</b> Separating that question into two &mdash; does annotation
+    predict the <i>class</i>, and does it predict the <i>wanted activity</i> &mdash; sorts the portfolio into five
+    routes with materially different economics.
+  </p>
+
+  <table>
+    <tr><th style="width:9%">&nbsp;</th><th style="width:21%">Target and named families</th><th class="c" style="width:11%">Annotation &rarr; class</th><th class="c" style="width:11%">Annotation &rarr; wanted activity</th><th class="c" style="width:7%">Route</th><th>Why</th></tr>
+    <tr class="ok"><td class="id">TGT-03</td><td class="lab">Dye oxidation &mdash; laccase, multi-copper oxidase family</td><td class="c pos">High</td><td class="c pos">High</td><td class="c pos"><b>RT-1</b></td><td>Copper-centre complement is diagnostic and substrate range within the family is broad but coherent. <b>The best-conditioned target in the portfolio for mining &mdash; and, per <a href="01-04-discharge-standards.html"><code>Vol I-04</code></a> &sect;8, the only one that is both differentiated and compliance-driven</b></td></tr>
+    <tr class="ok"><td class="id">TGT-04</td><td class="lab">Recalcitrant aromatics &mdash; DyP-type, versatile peroxidase, unspecific peroxygenase</td><td class="c pos">High</td><td class="c pos">High</td><td class="c pos"><b>RT-1</b></td><td>Haem ligand plus distal pair is diagnostic; the families are mechanistically coherent</td></tr>
+    <tr class="ok"><td class="id">TGT-06</td><td class="lab">Organophosphates &mdash; aryldialkylphosphatase, DFPase, methyl-parathion hydrolase</td><td class="c pos">High</td><td class="c pos">High</td><td class="c pos"><b>RT-1</b></td><td>Binuclear metal centre is diagnostic and substrate range is narrow</td></tr>
+    <tr class="ok"><td class="id">TGT-07</td><td class="lab">Triazines and haloalkanes &mdash; atrazine chlorohydrolase, haloalkane and fluoroacetate dehalogenase, ring-opening operon</td><td class="c pos">High</td><td class="c pos">Mod</td><td class="c pos"><b>RT-1</b></td><td>Families are well defined. <b>But the operon requirement means a candidate is a pathway, so the <code>FA</code> tier of the whole is the lowest of its members</b> (&sect;2.1) &mdash; and &sect;3.4's contiguity requirement bites hardest here</td></tr>
+    <tr><td class="id">TGT-11</td><td class="lab">Polyesters &mdash; PET hydrolase, MHETase, cutinase</td><td class="c pos">High</td><td class="c amb">Mod</td><td class="c pos"><b>RT-1</b></td><td>The fold is tractable; polyester activity is a <b>narrow subset</b> of it, and the discriminator is active-site <i>surface exposure</i> rather than the catalytic triad &mdash; a structural property, not a sequence motif. &sect;3.2 carries this filter</td></tr>
+    <tr class="hard"><td class="id">TGT-01</td><td class="lab">Organic load &mdash; serine and metalloproteases, lipase, amylase, cellulase, carboxylesterase</td><td class="c pos">High</td><td class="c neg">Low</td><td class="c amb"><b>RT-2</b></td><td><b>Annotation is accurate and useless.</b> It returns tens of thousands of genuine proteases, every one correctly identified, <b>with no information about which has the rate and stability <code>SPEC-101</code> and <code>SPEC-103</code> require in M1</b>. The failure is saturation, not error</td></tr>
+    <tr class="hard"><td class="id">TGT-09</td><td class="lab">Oxidative scaffolds &mdash; cytochrome P450, SDR superfamily, alkane monooxygenase, nitrile hydratase</td><td class="c pos">High</td><td class="c neg">Low</td><td class="c amb"><b>RT-2</b></td><td>Explicitly a scaffold library, so breadth is the objective and <b>substrate range within P450s is not predictable from sequence at all</b>. Saturated by design</td></tr>
+    <tr class="hard"><td class="id">TGT-05</td><td class="lab">Chromium Cr(VI) &mdash; ChrR / YieF class NAD(P)H quinone oxidoreductases, nitroreductase NfsA</td><td class="c pos">High</td><td class="c neg"><b>Very low</b></td><td class="c neg"><b>RT-3</b></td><td><b>The register names these families correctly, and their annotated function is quinone and nitro reduction &mdash; not chromate reduction.</b> Chromate reduction is a promiscuous side-activity, so family membership is close to uninformative about it: a family search returns thousands of hits of which an unknown and small fraction are useful. <b>No motif filter exists for a side-activity</b></td></tr>
+    <tr class="hard"><td class="id">TGT-08</td><td class="lab">Pharmaceuticals and AMR &mdash; laccase&ndash;mediator, unspecific peroxygenase, cytochrome P450</td><td class="c pos">High</td><td class="c neg">Low</td><td class="c neg"><b>RT-3</b></td><td>Micropollutant oxidation is promiscuous activity across broad oxidative families. <b>Substrate scope must be measured, never predicted</b></td></tr>
+    <tr><td class="id">TGT-02</td><td class="lab">Azo dyes &mdash; azobenzene reductase, FMN-dependent NAD(P)H azoreductases, EET conduits</td><td class="c pos">High</td><td class="c amb">Mod</td><td class="c neg"><b>RT-3</b></td><td>Dedicated azoreductase families exist, <b>but azo reduction is also widespread non-specific flavin chemistry</b>, so the family hit is suggestive rather than predictive. The EET-conduit component is a whole-cell property, not an enzyme</td></tr>
+    <tr class="hard"><td class="id">TGT-12</td><td class="lab">PFAS &mdash; reductive dehalogenases, candidate defluorinases</td><td class="c neg">None</td><td class="c neg">None</td><td class="c neg"><b>RT-4</b></td><td><b>&ldquo;Candidate&rdquo; is doing load-bearing work in that register entry.</b> There is no established family for cleaving a perfluorinated chain, so there is nothing for a profile search to search for. <b>Sequence mining contributes nothing to this target and should not be asked to</b></td></tr>
+    <tr><td class="id">TGT-10</td><td class="lab">Nutrients &mdash; hydrazine synthase and dehydrogenase, nitrite oxidoreductase, polyphosphate kinase</td><td class="c pos">High</td><td class="c">n/a</td><td class="c amb"><b>RT-5</b></td><td>The register itself says <b>&ldquo;enriched consortium &mdash; not engineered&rdquo;</b>. The deliverable is a community, so annotation's job is to <b>confirm pathway presence</b>, not to nominate a candidate. Routes to <span class="pend-ref">Vol II-06</span></td></tr>
+  </table>
+
+  <h3 class="sub">4.1 &mdash; What each route actually requires</h3>
+  <table>
+    <tr><th style="width:9%">Route</th><th style="width:19%">Portfolio share</th><th style="width:28%">Primary discovery instrument</th><th>Role of annotation</th></tr>
+    <tr class="ok"><td class="id"><b>RT-1</b></td><td class="lab">5 of 12</td><td><b>Mine, motif-validate, express.</b> Annotation-led, and expression slots are the right instrument</td><td>Primary. Generates and filters the candidate list</td></tr>
+    <tr><td class="id"><b>RT-2</b></td><td class="lab">2 of 12</td><td><b>High-throughput activity screening or growth-coupled selection on the matrix.</b> Slots cannot discriminate between ten thousand equally plausible true positives</td><td><b>Defines the pool, cannot rank it.</b> Ranking passes to &sect;6's provenance and diversity criteria</td></tr>
+    <tr class="hard"><td class="id"><b>RT-3</b></td><td class="lab">3 of 12</td><td><b>Pooled functional screening or selection.</b> The hit rate per slot is low enough that slot-by-slot expression is the wrong economics &mdash; &sect;5.2</td><td>Triage only. Narrows a mechanism class; cannot predict the side-activity</td></tr>
+    <tr class="hard"><td class="id"><b>RT-4</b></td><td class="lab">1 of 12</td><td><b>Selection-first &mdash; the pipeline inverts.</b> Enrich or select on the chemistry, then sequence what grows. Discovery produces the sequence rather than starting from it</td><td><b>None, until after the fact.</b> Annotation describes the winner retrospectively</td></tr>
+    <tr class="total"><td class="id"><b>RT-5</b></td><td class="lab">1 of 12</td><td>Enrichment and consortium characterisation</td><td>Confirms pathway completeness in a community</td></tr>
+  </table>
+
+  <div class="note rose big">
+    <b>The finding, stated plainly.</b> Five of twelve targets are well conditioned for sequence mining. <b>Four
+    require functional screening or selection as the primary instrument, with annotation demoted to triage; one
+    requires the pipeline to run backwards; one is not an enzyme target at all.</b> Nothing in the register records
+    this, and the uniform presentation of the Section E rows implies the opposite &mdash; that naming a family and
+    an EC number constitutes a plan for finding one.
+    <br><br>
+    <span class="hi">And the capability this argues for already exists in the programme.</span>
+    <code>SPEC-111</code> requires &ge;10<sup>6</sup> variants assessed per selection round and
+    <code>SPEC-116</code> a 72-hour sweep. <b>That is precisely the instrument <code>RT-2</code>,
+    <code>RT-3</code> and <code>RT-4</code> need</b> &mdash; the programme's own growth-coupled selection platform,
+    pointed at a natural sequence pool instead of a designed library. So this is a <b>routing decision rather than
+    a capability gap</b>: the correction costs nothing but the admission that four targets should not be queuing
+    for expression slots. Raised as <code>SPEC-152</code>.
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <div class="shead"><span class="num">5</span><h2>The Funnel</h2><span class="tag">From Ten Million Genes To A Hundred And Twenty Slots</span></div>
+
+  <table>
+    <tr><th style="width:26%">Stage</th><th class="n" style="width:17%">Order of magnitude</th><th style="width:17%">Reduction</th><th>Basis</th></tr>
+    <tr><td class="lab">Non-redundant predicted proteins across the catalogue</td><td class="n">~10<sup>7</sup></td><td class="c">&mdash;</td><td>1,200 libraries, binned and unbinned contigs together. <b>The unbinned set is the larger part</b></td></tr>
+    <tr><td class="lab">Family profile hits, one target family</td><td class="n">10<sup>3</sup>&ndash;10<sup>5</sup></td><td class="c">10<sup>2</sup>&ndash;10<sup>4</sup>&times;</td><td>Spans two orders depending on family breadth &mdash; narrow for polyester hydrolases, very broad for proteases and P450s. <b>This is where <code>RT-2</code> saturation shows as a number</b></td></tr>
+    <tr class="ok"><td class="lab"><b>Complete motif complement</b></td><td class="n">10<sup>2</sup>&ndash;10<sup>4</sup></td><td class="c pos">3&ndash;10&times;</td><td>&sect;3. <b>The cheapest principled filter in the pipeline.</b> Unavailable for <code>RT-3</code> targets, which is exactly why their economics differ</td></tr>
+    <tr><td class="lab">Structural and accessibility filter</td><td class="n">10<sup>2</sup>&ndash;10<sup>3</sup></td><td class="c">2&ndash;3&times;</td><td>&sect;3.2. Decisive for <code>TGT-11</code>, secondary elsewhere</td></tr>
+    <tr><td class="lab">Novelty, provenance and diversity selection</td><td class="n">10<sup>1</sup>&ndash;10<sup>2</sup></td><td class="c">10&times;</td><td>&sect;6 and &sect;7 &mdash; <b>the highest-leverage decision in Volume II</b>, and the one with no specification</td></tr>
+    <tr class="total"><td><b>Expression slots &mdash; <code>G0-08</code></b></td><td class="n"><b>&ge;120</b></td><td class="c">&mdash;</td><td>Across the whole portfolio. <b>The binding resource, and &sect;5.2 argues it is currently allocated on the wrong principle</b></td></tr>
+  </table>
+
+  <h3 class="sub">5.1 &mdash; The expensive step is the last one</h3>
+  <p class="intro">
+    Everything above the final row is computation and scales cheaply. Expression, purification and activity
+    screening in authentic matrix do not. <b>So the entire purpose of the funnel is to make the hundred and twenty
+    count</b>, and the quality of the pipeline is measured by what reaches the slots rather than by how many
+    candidates it can enumerate.
+  </p>
+
+  <h3 class="sub">5.2 &mdash; Which makes a flat allocation across twelve targets the wrong one</h3>
+
+  <div class="note rose big">
+    <b>Expected validated leads per expression slot differs by route by roughly an order of magnitude.</b>
+    <br><br>
+    On an <code>RT-1</code> target, a motif-validated candidate has a high prior of showing the family's activity,
+    and the question a slot answers is whether it does so <i>well enough</i> in the matrix. A handful of slots per
+    target produces leads.
+    <br><br>
+    On an <code>RT-3</code> target, the candidate's prior for the wanted <i>side</i>-activity is low &mdash; family
+    membership having told you almost nothing &mdash; so a slot is a lottery ticket. <b>Reaching one validated lead
+    may take ten to a hundred slots.</b>
+    <br><br>
+    <b>So <code>G0-08</code>'s flat &ge;120, divided twelve ways, buys <code>RT-1</code> leads and buys close to
+    nothing on the four targets that need selection.</b> It would then look as though those targets had been
+    investigated and found barren, when what was actually demonstrated is that ten lottery tickets is not a
+    screening campaign. <span class="hi">A null result from an underpowered discovery route is the
+    <code>SPEC-124</code> problem in a different domain: a negative finding reported without its detection limit
+    is not a finding.</span>
+    <br><br>
+    <b>Resolution:</b> slots allocated by route and by expected yield, not evenly; <code>RT-3</code> and
+    <code>RT-4</code> targets routed to the selection platform where 10<sup>6</sup> variants are assessed per round
+    rather than to a queue of ten; and <b>every negative result reported with the number of candidates tested and
+    the route used</b>, so that &ldquo;no lead found&rdquo; carries its own power statement.
+  </div>
+
+  <h3 class="sub">5.3 &mdash; And the allele spectrum changes the unit being selected</h3>
+  <ul class="spec">
+    <li><b><code>SPEC-148</code> delivers, for each gene family, a set of natural alleles with frequencies and
+    &mdash; where long reads reached &mdash; linked haplotypes.</b> So a slot can be spent on a <i>new family</i>
+    (breadth) or on <i>another allele of a family already shown to work</i> (depth)</li>
+    <li><b>Depth is much cheaper per variant.</b> The scaffold is shared, the expression construct and conditions
+    are already established, and the assay is already validated &mdash; so the marginal cost of allele <i>n</i>+1
+    is a fraction of the cost of family <i>n</i>+1</li>
+    <li><b>And the alleles are pre-screened.</b> They are the survivors of selection in the matrix the programme is
+    engineering toward, which is the one property no designed library has</li>
+    <li><b>So the allocation is the saturating-yield problem already solved in
+    <a href="02-01-sampling-design.html"><code>Vol II-01</code></a> &sect;4.1</b> &mdash; equalise marginal yield
+    across breadth and depth rather than fixing a ratio. The same rule, applied to expression slots rather than to
+    sampling effort: <b>effort scales with how slowly a direction saturates, not with how promising it looks</b></li>
+  </ul>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <div class="shead"><span class="num">6</span><h2>The Score Trap</h2><span class="tag">Ranking By Similarity Ranks By Conventionality</span></div>
+
+  <div class="note rose big" style="margin-top:0">
+    <b>A profile score measures similarity to the characterised sequences the family model was built from.
+    Therefore ranking candidates by score ranks them by how conventional they are.</b>
+    <br><br>
+    The top of a score-ranked list is populated by sequences that most closely resemble enzymes that are already
+    described. Those are, by construction:
+    <br><br>
+    <b>(1) The least novel</b> &mdash; and therefore the weakest composition-of-matter positions, bearing directly
+    on <code>SPEC-146</code>'s 95 patent families.
+    <b>(2) The most likely to be commercially available already</b>, which collapses the differentiation argument
+    of <a href="01-04-discharge-standards.html"><code>Vol I-04</code></a> &sect;8 before it starts.
+    <b>(3) The least likely to carry the properties this programme actually needs.</b> This is the serious one.
+    Characterised enzymes come disproportionately from model organisms and mesophilic laboratory conditions.
+    <b>Halotolerance at <code>SPEC-106c</code>'s 6% NaCl, alkali stability at pH 11.5, sulphide resistance at
+    <code>SPEC-109</code>'s 150 mg/L &mdash; these are not properties of model-organism enzymes.</b> They are
+    properties of enzymes from the environments this programme spent a chapter learning how to sample.
+    <br><br>
+    <span class="hi">A score-ranked candidate list is therefore a list optimised against the programme's own
+    specifications.</span> The highest-scoring laccase in the catalogue is the one most like a laccase from a wood
+    fungus, and the matrices are a tannery composite at 2% salinity and a dyebath at pH 11.5.
+  </div>
+
+  <h3 class="sub">6.1 &mdash; What to select on instead</h3>
+  <table>
+    <tr><th style="width:9%">&nbsp;</th><th style="width:21%">Criterion</th><th style="width:26%">Operationally</th><th>Why</th></tr>
+    <tr class="hard"><td class="id">S1</td><td class="lab"><b>Motif validity &mdash; a gate, not a score</b></td><td>Complete catalytic complement per &sect;3; pass or fail</td><td>The one filter that is mechanistic. Everything else operates on the survivors</td></tr>
+    <tr class="ok"><td class="id">S2</td><td class="lab"><b>Sequence-space coverage</b></td><td>Cluster the validated set at a declared identity threshold; take <b>cluster representatives</b>, not top-ranked members. Deliberately include divergent clusters</td><td><b>120 close homologues test one hypothesis 120 times.</b> Coverage maximises the number of distinct hypotheses the budget buys</td></tr>
+    <tr class="ok"><td class="id">S3</td><td class="lab"><b>Environmental provenance</b></td><td>Weight candidates recovered from <code>STR-6</code> and <code>STR-7</code> &mdash; active and legacy industrial outfalls &mdash; over those from reference sediment</td><td><b>The payoff of the whole volume.</b> A candidate from a chronically exposed horizon has been pre-screened by decades of selection for the matrix conditions <code>SPEC-106a&ndash;e</code> specifies. <b>This is the only selection criterion available anywhere in the programme that reflects the tolerance envelope before a single assay is run</b></td></tr>
+    <tr><td class="id">S4</td><td class="lab">Allele depth on validated families</td><td>Per &sect;5.3, allocated by marginal yield</td><td>Cheap per variant, pre-screened, and the natural equivalent of a focused library</td></tr>
+    <tr><td class="id">S5</td><td class="lab">Novelty and expression feasibility</td><td>&sect;7 and &sect;8</td><td>Applied as filters on the selected set, not as ranking criteria</td></tr>
+    <tr class="total"><td>Rule</td><td colspan="3"><b>Score may be used as a detection threshold and may not be used as a ranking criterion for slot allocation.</b> Raised as <code>SPEC-153</code></td></tr>
+  </table>
+
+  <h3 class="sub">6.2 &mdash; Why S3 is the sentence this volume was written to make possible</h3>
+  <div class="note gold">
+    <b>Four chapters, one argument, and it only becomes usable here.</b>
+    <br><br>
+    <a href="02-01-sampling-design.html"><code>Vol II-01</code></a> allocated 35% of a 120-site network to active
+    and legacy industrial outfalls, on the reasoning that selection pressure &mdash; not diversity &mdash;
+    concentrates the gene.
+    <a href="02-02-extraction-library-prep.html"><code>Vol II-02</code></a> required a two-point internal standard
+    so that recovery differences between those strata and the reference stratum are <b>measured rather than
+    confounded</b>, which is what makes a provenance comparison mean anything.
+    <a href="02-03-assembly-binning-mags.html"><code>Vol II-03</code></a> required the allele spectrum to be
+    retained from reads rather than collapsed to consensus, preserving what selection produced.
+    <br><br>
+    <b>And this chapter spends the expression budget on provenance.</b> Each of those three decisions was defensible
+    alone and none of them paid for itself until now. <span class="hi">The volume's thesis is that selection
+    history is the signal, and that every stage of the pipeline is an opportunity to destroy it.</span> Sampling
+    can miss it, extraction can bias it, assembly can collapse it, and triage can rank it away &mdash; and a
+    score-ranked candidate list discards it at the last possible moment, after it has been paid for four times.
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <div class="shead"><span class="num">7</span><h2>Prior Art</h2><span class="tag">Novelty Is A Pipeline Step, Not A Legal Afterthought</span></div>
+
+  <p class="intro">
+    <a href="02-03-assembly-binning-mags.html"><code>Vol II-03</code></a> &sect;9 established tiered deposition
+    with an embargo list and a hard file-or-release deadline. <b>An embargo list can only contain sequences that
+    have been identified as worth embargoing</b> &mdash; so the novelty determination has to happen inside the
+    triage window, at the scale of the candidate set, as a pipeline stage with a cost. It cannot be a review
+    conducted later on a shortlist.
+  </p>
+
+  <table>
+    <tr><th style="width:17%">Novelty</th><th style="width:17%">Utility</th><th style="width:26%">Destination</th><th>Note</th></tr>
+    <tr class="ok"><td class="lab"><b>Novel</b></td><td class="lab"><b>Useful</b></td><td><b>Embargo list, then filing</b></td><td>The <code>SPEC-146</code> pipeline. <b>Should be a small set</b>, and &sect;7.1 explains why keeping it small is a feature</td></tr>
+    <tr><td class="lab">Known</td><td class="lab">Useful</td><td><b>Engineering scaffold &mdash; no embargo, no composition claim</b></td><td>A published sequence is not composition-patentable and is a perfectly good starting point. <b>The engineered variant is novel</b>, and that is where the claim sits. <b>Deposit freely and immediately</b></td></tr>
+    <tr><td class="lab">Novel</td><td class="lab">Not useful</td><td><b>Publish</b></td><td>Costless, and it directly serves the evidentiary-reputation strategy of <a href="01-05-incumbent-failure-analysis.html"><code>Vol I-05</code></a> &sect;7.1 &mdash; a programme that publishes its negative and neutral findings is the one whose positive claims are believed</td></tr>
+    <tr class="total"><td>Known</td><td>Not useful</td><td>Catalogue only</td><td>No action</td></tr>
+  </table>
+
+  <h3 class="sub">7.1 &mdash; And the IP strategy already shrinks the problem</h3>
+  <div class="note gold">
+    <b><a href="01-02-point-source-inventory.html"><code>Vol I-02</code></a> &sect;6 argued, on reactor-volume
+    grounds entirely unrelated to sequence, that apparatus and process claims may outrank composition claims for
+    this programme.</b> A process or apparatus claim survives the disclosure of a gene sequence.
+    <br><br>
+    So the embargo list should be <b>confined to sequences whose value is genuinely composition-based</b>, rather
+    than reflexively covering every interesting candidate. That matters for three reasons at once: a short list is
+    cheaper to administer; a short list is far more defensible to the authority that granted the collection
+    approvals, which were given against sharing commitments; and <b>a short list means the programme is not
+    gambling its publication record on a filing schedule</b>. <span class="hi">The same conclusion from
+    <code>Vol II-03</code> &sect;9.2, reached again from the opposite end &mdash; which is usually a sign it is
+    right.</span>
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <div class="shead"><span class="num">8</span><h2>Expression Feasibility</h2><span class="tag">A Candidate That Cannot Be Made Is Worth Nothing</span></div>
+
+  <p class="intro">
+    <code>SPEC-105a</code> to <code>105d</code> already set different titre targets by enzyme class &mdash;
+    hydrolases at &ge;8 g/L secreted, multi-copper oxidases at &ge;1.5, haem peroxidases at &ge;1.0, intracellular
+    reductases at &ge;25% of total soluble protein &mdash; and those differences exist because <b>the classes
+    differ in how hard they are to express</b>. That is a triage input, and nothing currently connects it to
+    triage.
+  </p>
+
+  <table>
+    <tr><th style="width:21%">Feasibility factor</th><th style="width:26%">Which classes it bites</th><th>Consequence for a slot</th></tr>
+    <tr class="hard"><td class="lab"><b>Cofactor loading</b></td><td>Multi-copper oxidases need copper delivered into four sites; haem peroxidases need haem</td><td><b>This is the reason <code>SPEC-105b</code> is 1.5 g/L and not 8.</b> Cofactor incorporation, not transcription, is the ceiling &mdash; and it is a <b>host</b> property, so it is a strain-engineering requirement rather than an enzyme defect. Owed to <span class="pend-ref">Vol IV</span> and <span class="pend-ref">Vol VII-02</span></td></tr>
+    <tr><td class="lab">Secretion competence</td><td>Hydrolases (desirable); oxidoreductases (often impossible)</td><td>The <code>SPEC-105</code> category error corrected at Rev 1.1 was exactly this &mdash; <b>cytoplasmic NAD(P)H-dependent reductases are never secreted</b>. Triage must assign the class before a titre target is attached to a candidate</td></tr>
+    <tr><td class="lab">Disulfide content and folding</td><td>Secreted fungal-origin enzymes particularly</td><td>May force a eukaryotic or specialised host, changing cost and timeline</td></tr>
+    <tr><td class="lab">Size, rare codons, host toxicity</td><td>All</td><td>Ordinary engineering, but a candidate failing several is a slot likely to produce no measurement at all &mdash; the worst outcome, since it yields neither a positive nor an interpretable negative</td></tr>
+    <tr class="total"><td><b>Rule</b></td><td colspan="2"><b>Class assignment and an expression-feasibility score are recorded before a slot is committed</b>, and a candidate committed despite a poor score carries a declared rationale. Raised as <code>SPEC-155</code></td></tr>
+  </table>
+
+  <div class="note">
+    <b>And the negative results are an asset, which <code>G0-08</code> already recognises</b> by requiring them in
+    the evidence pack. A validated <code>FA-3</code> candidate that expresses well and shows no activity in
+    authentic matrix is a <b>real result about the family&ndash;function relationship</b>, and across 120 slots
+    those results are what calibrate the priors used to allocate the next 120. They are registered with full
+    conditions and matrix declaration, in the enzyme data registry owed to
+    <span class="pend-ref">Vol VI-05</span> &mdash; <b>not recorded as failures in a laboratory notebook and
+    forgotten</b>, which is the normal fate of a negative screening result and a direct waste of the most expensive
+    step in the funnel.
+  </div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+  <div class="shead"><span class="num">9</span><h2>Findings Raised By This Chapter</h2><span class="tag">Five Defects &middot; One Reaching Section E</span></div>
+
+  <p class="intro">
+    Raised and not carried. <b>&sect;9.1 touches the Section E target register itself</b>, which is the document's
+    central technical table and has not previously been interrogated for the confidence of its own content.
+  </p>
+
+  <h3 class="sub">9.1 &mdash; Finding 1 &middot; Functional assignment had no confidence scheme</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-151</b><br><small>NEW</small></td><td class="lab"><b>Functional assignment tiers <code>FA-1</code>&ndash;<code>FA-5</code>, graded by evidence type rather than by score</b>, carried with every citation of an assignment. <b>An EC number is admissible at <code>FA-2</code>, and at <code>FA-3</code> only where the family's mechanistic coherence has been declared and recorded for that family.</b> The tier of a multi-gene or pathway inference is the lowest tier among its members. <b>No expression slot below <code>FA-3</code> without a declared rationale</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;1, &sect;2. Public functional labels are largely transferred by similarity, so an unexamined assignment <b>inherits upstream error while gaining apparent independence</b>. Functional assignment was the last claim type in the programme with no confidence scheme, alongside classes A&ndash;D, V1&ndash;V3, <code>AT-1</code>&ndash;<code>5</code> and <code>MQ-1</code>&ndash;<code>4</code>. <a href="00-03-glossary-nomenclature.html"><code>Vol 0-03</code></a> forbids <i>inventing</i> EC numbers and does not say when a real one may be applied</td></tr>
+    <tr class="total"><td class="id"><b>EV-01</b><br><small>NEW series</small></td><td class="lab"><b>The EC assignments in the Section E target register are to be verified against primary characterisation literature and recorded with their <code>FA</code> tier</b>, in the manner of the <code>RV</code> series for regulatory values</td><td class="c">&mdash;</td><td>&sect;2.2. Those assignments are the correct starting point and they are <b>literature-derived rather than programme-derived</b>, so they inherit the discipline this chapter establishes. <b>A target register whose EC numbers carry no tier is asserting more than it knows</b>, and the verification is cheap now and embarrassing later</td></tr>
+  </table>
+
+  <h3 class="sub">9.2 &mdash; Finding 2 &middot; No target-to-discovery-route mapping exists</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-152</b><br><small>NEW</small></td><td class="lab"><b>A declared discovery route <code>RT-1</code>&ndash;<code>RT-5</code> per target</b>, with expression slots allocated by expected yield per route rather than evenly. <b><code>RT-3</code> and <code>RT-4</code> targets route to the growth-coupled selection platform, not to the expression queue.</b> Every negative discovery result is reported with the number of candidates tested and the route used</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;4, &sect;5.2. <b>Five of twelve targets are well conditioned for sequence mining; four need functional screening or selection as the primary instrument; one needs the pipeline inverted; one is a consortium target.</b> Expected leads per slot differs by route by about an order of magnitude, so <code>G0-08</code>'s flat &ge;120 divided twelve ways buys <code>RT-1</code> leads and close to nothing elsewhere &mdash; <b>then reads as those targets having been investigated and found barren</b>. The capability already exists in <code>SPEC-111</code>, so this is a routing decision and not a capability gap</td></tr>
+  </table>
+
+  <h3 class="sub">9.3 &mdash; Finding 3 &middot; Nothing specifies the triage selection principle, and the default one is adverse</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-153</b><br><small>NEW</small></td><td class="lab"><b>Profile score may be used as a detection threshold and may not be used as a ranking criterion for expression-slot allocation.</b> Slots are allocated on motif validity as a gate, then on <b>sequence-space coverage</b>, <b>environmental provenance</b> and allele depth, with novelty and expression feasibility applied as filters on the selected set</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;6. <b>Score ranks by similarity to characterised enzymes, which ranks by conventionality</b> &mdash; least novel, most likely already available, and least likely to carry the halotolerance, alkali stability and sulphide resistance that <code>SPEC-106a&ndash;e</code> and <code>SPEC-109</code> demand, since those are not properties of model-organism enzymes. <b>A score-ranked list is optimised against the programme's own specifications.</b> And it discards the selection-history signal that <code>Vol II-01</code>, <code>-02</code> and <code>-03</code> each paid to preserve</td></tr>
+  </table>
+
+  <h3 class="sub">9.4 &mdash; Finding 4 &middot; Novelty screening is not a pipeline stage</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-154</b><br><small>NEW</small></td><td class="lab"><b>Prior-art and novelty screening runs inside the triage pipeline at candidate-set scale</b>, with <b>novelty and utility scored independently</b> and the four combinations routed separately &mdash; novel-and-useful to the embargo list and filing, known-and-useful to engineering with immediate deposition and no embargo, novel-and-not-useful to publication</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;7. <code>SPEC-150</code>'s embargo list <b>can only contain what triage has identified</b>, and <code>SPEC-146</code>'s filing target depends on knowing which candidates are claimable. Conflating novelty with utility causes both errors: <b>embargoing known sequences needlessly, and discarding known-but-useful scaffolds whose engineered variants would be novel</b>. The apparatus-over-composition tilt of <code>Vol I-02</code> &sect;6 keeps the embargo list short, which is cheaper, more defensible to the collection authority, and less of a gamble on a filing schedule</td></tr>
+  </table>
+
+  <h3 class="sub">9.5 &mdash; Finding 5 &middot; Expression feasibility enters after the slot is spent</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-155</b><br><small>NEW</small></td><td class="lab"><b>Enzyme-class assignment and an expression-feasibility score recorded before an expression slot is committed</b>, with the applicable member of <code>SPEC-105a&ndash;d</code> attached at that point; a candidate committed despite a poor score carries a declared rationale. <b>All screening results, positive and negative, registered with full conditions and matrix declaration</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;8. <code>SPEC-105a&ndash;d</code> already differ by class <i>because the classes differ in expression difficulty</i>, and nothing connected that to triage &mdash; <b>the Rev 1.1 <code>SPEC-105</code> category error was this same disconnection one level up</b>. A candidate that fails to express yields neither a positive nor an interpretable negative, which is the worst possible return on the funnel's most expensive step</td></tr>
+  </table>
+
+  <h3 class="sub">9.6 &mdash; Summary of register additions owed</h3>
+  <table>
+    <tr><th style="width:17%">Addition</th><th style="width:11%">Class</th><th style="width:30%">Closes</th><th>Owed to</th></tr>
+    <tr class="hard"><td class="id">SPEC-151 &middot; EV-01</td><td class="c" style="color:var(--rose)">1 hard</td><td>Functional assignment had no confidence scheme; EC assignability unstated; Section E's own EC numbers untiered</td><td>Section F; <a href="00-03-glossary-nomenclature.html"><code>Vol 0-03</code></a>; <b>Section E for the <code>EV</code> series</b></td></tr>
+    <tr class="hard"><td class="id">SPEC-152</td><td class="c" style="color:var(--rose)">1 hard</td><td>No target-to-route mapping; flat slot allocation across routes of differing yield</td><td>Section F; <span class="pend-ref">Vol III-00</span> portfolio; <code>G0-08</code> restated</td></tr>
+    <tr class="hard"><td class="id">SPEC-153</td><td class="c" style="color:var(--rose)">1 hard</td><td>Triage selection principle unspecified; the default ranks against novelty and against the tolerance envelope</td><td>Section F</td></tr>
+    <tr class="hard"><td class="id">SPEC-154</td><td class="c" style="color:var(--rose)">1 hard</td><td>Novelty screening outside the pipeline; novelty and utility conflated</td><td>Section F; <span class="pend-ref">Vol X-05</span>; feeds <code>SPEC-150</code></td></tr>
+    <tr class="hard"><td class="id">SPEC-155</td><td class="c" style="color:var(--rose)">1 hard</td><td>Expression feasibility and class assignment not required before slot commitment</td><td>Section F; <span class="pend-ref">Vol VI-05</span> registry</td></tr>
+    <tr class="total"><td>FA &middot; RT &middot; S</td><td class="c">3 schemes</td><td>Assignment tiers, discovery routes and selection criteria had no identifiers</td><td><code>Vol 0-03</code> naming schemes</td></tr>
+  </table>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <div class="shead"><span class="num">10</span><h2>What Volume II Is</h2><span class="tag">The Thesis, At The Volume's Midpoint</span></div>
+
+  <p class="intro">
+    Four of Volume II's seven chapters are issued. Read together they are not four methods but one argument, and
+    the argument is worth stating explicitly now because the three remaining chapters have to serve it.
+  </p>
+
+  <div class="note gold big">
+    <span class="hi">Selection history is the signal. Every stage of the pipeline is an opportunity to destroy
+    it.</span>
+    <br><br>
+    <b><a href="02-01-sampling-design.html"><code>02-01</code></a> &mdash; sampling can miss it.</b> A
+    biodiversity-optimal design spreads effort for taxonomic breadth; a discovery design concentrates it where the
+    target chemistry has imposed chronic selection. 35% of the network sits in active and legacy industrial
+    outfalls, habitats of negligible area.
+    <br><br>
+    <b><a href="02-02-extraction-library-prep.html"><code>02-02</code></a> &mdash; extraction can bias it.</b>
+    Clay adsorbs DNA selectively by lysis order, and clay, metal and organic loading all differ systematically
+    between the arms of the contrast, so the bias does not cancel. A two-point internal standard makes it a
+    measured quantity rather than an unknown one.
+    <br><br>
+    <b><a href="02-03-assembly-binning-mags.html"><code>02-03</code></a> &mdash; assembly can collapse it.</b> A
+    consensus assembler takes the majority path at every strain divergence and silently discards the allele
+    spectrum &mdash; which is the variant library selection already built and tested in the matrix the programme is
+    engineering toward.
+    <br><br>
+    <b><code>02-04</code> &mdash; triage can rank it away.</b> Score-ranking promotes the candidates most similar
+    to characterised enzymes, which are the least novel and the least likely to tolerate a 2% saline, sulphidic,
+    pH 11 matrix. <b>It discards the signal at the last possible moment, after it has been paid for three times.</b>
+    <br><br>
+    Each of the first three decisions was defensible on its own terms and <b>none of them paid for itself until
+    this chapter spent the expression budget on provenance</b>. That is what makes <code>SPEC-153</code> the
+    keystone finding of the volume rather than a procedural preference.
+  </div>
+
+  <h3 class="sub">10.1 &mdash; What <code>02-05</code> receives</h3>
+  <ul class="spec">
+    <li><b>A tiered candidate set</b> with <code>FA</code> levels, routes, provenance and class assignments &mdash;
+    and the explicit statement that <code>FA-3</code> is a prediction. <b>Expression evidence is how
+    <code>FA-3</code> becomes <code>FA-1</code></b>, which is precisely what
+    <span class="pend-ref">Vol II-05</span> exists to supply: metatranscriptomics and metaproteomics showing that a
+    gene is <i>used</i>, not merely present</li>
+    <li><b>The targets where annotation failed</b> &mdash; <code>RT-3</code> and <code>RT-4</code> &mdash; for which
+    expression evidence is more valuable than for any other, because for a promiscuity-dependent activity the
+    organism's own transcriptional response to the pollutant is a stronger indicator than any sequence feature</li>
+    <li><b>The <code>CP-2</code> biofilm priority samples</b> flagged in <code>Vol II-01</code> &sect;7 for
+    undepleted deep RNA sequencing, which are the oxidative-target compartment and therefore the
+    <code>TGT-03</code> evidence base</li>
+    <li><b>Five open findings</b>, and the standing constraint that
+    <code>SPEC-150</code>'s file-or-release deadline makes triage speed a scheduled commitment rather than an
+    open-ended activity</li>
+  </ul>
+
+  <div class="note rose">
+    <b>Thirty-one defects have now been found in this register, every one by writing a chapter that depended on
+    it.</b> This window's distinguishing feature is that <b>&sect;9.1 reaches Section E</b> &mdash; the target
+    register, the document's central technical table, whose EC assignments are literature-derived and carry no
+    confidence tier. <span class="hi">The pattern has now reached the specification register, the gate set, the
+    glossary, the executive summary and the target register in turn.</span> No table in this document has survived
+    being depended upon, which is an argument for the construction order rather than against the tables.
+  </div>
+</section>
+
+<div class="sources">
+  <b>SOURCES &amp; BASIS FOR THIS CHAPTER</b> &mdash; <b>This chapter is a pipeline and specification design. No
+  sequence has been mined, no candidate triaged and no enzyme expressed.</b> The behaviour of profile methods, the
+  propagation of transferred annotation, the catalytic-residue requirements of the families in Section 3 and the
+  promiscuity arguments of Section 4 are the author's working knowledge of enzymology and bioinformatics,
+  <b>stated by mechanism and by family rather than by citation</b>, on this document's standing convention that a
+  described mechanism is correctable by a reader who knows the field while an incorrect citation is not.
+  <b>No software, database, profile library or vendor is named anywhere</b>, for the reason given in
+  <a href="02-03-assembly-binning-mags.html"><span class="mono">Vol II-03</span></a>: a named tool in a controlled
+  specification becomes a constraint rather than a choice. <b>Catalytic motifs are described by their functional
+  role &mdash; the proximal haem ligand, the distal acid&ndash;base pair, the type-1 copper site and trinuclear
+  cluster, the catalytic triad, the binuclear metal centre &mdash; and deliberately not by residue number</b>,
+  because numbering is family- and structure-dependent and <span class="mono">Vol 0-03</span> already requires a
+  declared residue-numbering basis for any such statement; the per-family numbering is owed to the dossiers in
+  <span class="pend-ref">Vol III</span>. <b>The target families, EC numbers, deployment formats and tractability
+  ratings interrogated in Section 4 are quoted as published in <a href="index.html">index.html</a> Section E at
+  Rev 1.1, and this chapter takes no position on whether any individual EC assignment there is correct</b> &mdash;
+  it raises <span class="mono">EV-01</span> precisely because that question has not been asked, and a chapter that
+  answered it from the same literature would be repeating the transfer it criticises. The funnel magnitudes in
+  Section 5 are <b>order-of-magnitude planning estimates</b>, and the per-route yield differences in &sect;5.2 are
+  the author's judgement rather than measurements; they are offered to establish that the difference is large
+  enough to change the allocation, not to size it. <b>The five findings of Section 9 are raised and not carried</b>,
+  so <span class="mono">G0-08</span>'s flat &ge;120 stands as published notwithstanding the demonstration in
+  &sect;5.2 that it is the wrong allocation across five routes, and this chapter is the disclosure of that. Nothing
+  in Section 7 is legal advice; patentability, prior art and disclosure requirements are owed in full to
+  <span class="pend-ref">Vol X-05</span> and <span class="pend-ref">Vol II-07</span>.
+  <br><br>
+  <b>BASIS OF ESTIMATES</b> &mdash; All funnel magnitudes, reduction factors, per-route yield differences, tier
+  definitions and selection criteria in this chapter are <b>forward-looking planning values prepared by the
+  promoter</b>. They are not measurements, validated thresholds, commitments or quotations, and no value in this
+  chapter may be used in a design freeze, a filing decision, a deposition decision or an external claim.
+  <span class="mono">SPEC-151</span>&ndash;<span class="mono">155</span>, the <span class="mono">EV</span> series
+  and the <span class="mono">FA</span>, <span class="mono">RT</span> and <span class="mono">S</span> schemes are
+  <b>proposals owed into the next amendment window and are not yet binding</b>; they become binding only on
+  adoption into <a href="index.html">index.html</a> Sections E and F,
+  <a href="00-02-programme-logic-gates.html"><span class="mono">Vol 0-02</span></a> and
+  <a href="00-03-glossary-nomenclature.html"><span class="mono">Vol 0-03</span></a> through change control.
+  <b>The per-route slot allocation in <span class="mono">SPEC-152</span> is deliberately left unquantified</b> and
+  is owed to <span class="pend-ref">Vol III-00</span>, because fixing the ratio here would commit the portfolio
+  before the chapter that ranks it exists &mdash; the same sequencing problem
+  <a href="02-01-sampling-design.html"><span class="mono">Vol II-01</span></a> &sect;9.1 identified and resolved by
+  holding a reserve rather than by guessing.
+</div>
+
+<div class="authorblock">
+  <div class="a-l">
+    <div class="a-k">Author</div>
+    <div class="a-n">Mainaksh NP Singh</div>
+    <div class="a-d">M.Tech &mdash; National University of Singapore</div>
+    <a class="a-e" href="mailto:mainaksh@u.nus.edu">mainaksh@u.nus.edu</a>
+  </div>
+  <div class="a-r">
+    <div class="a-k">Document</div>
+    <div class="a-d">BGH-DPR-02-04 &middot; Rev 1.0 &middot; 10 December 2026</div>
+    <div class="a-d">Volume II, Chapter 04 &mdash; Functional Annotation &amp; Enzyme Mining</div>
+    <div class="a-d">Project BHAGIRATH &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Kannauj, Uttar Pradesh</div>
+    <div class="a-d">Pipeline Design &middot; 5 Discovery Routes &middot; 5 Findings &middot; Reaches Section E</div>
+  </div>
+</div>
+
+<div class="foot">
+  <span>Project Bhagirath &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Volume II &middot; Chapter 04 &middot; Functional Annotation &amp; Enzyme Mining</span>
+  <span class="r">Confidential &mdash; Not For Circulation</span>
+</div>
+
+</div>
+</body>
+</html>

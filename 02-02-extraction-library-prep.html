@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BHAGIRATH DPR 02-02 &#8212; Nucleic Acid Extraction &amp; Library Preparation</title>
+<style>
+:root{
+  --bg:#050d08; --panel:#0a1811; --panel2:#0d1f15; --panel3:#081510;
+  --line:#1b3a28; --line2:#24503590;
+  --green:#6ee7a0; --green-dim:#3f9c68; --mint:#a9e9c2;
+  --gold:#d8b96a; --amber:#e0a44f; --cyan:#6fd4d0; --violet:#a894e0; --rose:#e08a8a;
+  --text:#c2d4c8; --muted:#7c9687; --faint:#55705f;
+  --mono:"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Helvetica Neue",Arial,"Segoe UI",sans-serif;font-size:13px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.sheet{max-width:1240px;margin:0 auto;padding:0 34px 70px}
+h1,h2,h3,h4,h5{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+a{color:var(--green);text-decoration:none;border-bottom:1px solid var(--line)}
+a:hover{border-bottom-color:var(--green)}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding:13px 0;margin-bottom:14px;font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--green-dim)}
+.topbar .dot{color:var(--green)} .topbar .r{color:var(--faint);text-align:right}
+.backnav{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:28px;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase}
+.backnav a{border:1px solid var(--line);background:var(--panel);border-radius:2px;padding:6px 10px;color:var(--muted)}
+.backnav a:hover{color:var(--green);border-color:var(--green-dim)}
+.backnav .pend{border:1px solid var(--line);background:var(--panel3);border-radius:2px;padding:6px 10px;color:var(--faint);opacity:.72}
+.backnav .pend:after{content:" \00B7 pending";color:var(--faint);letter-spacing:.1em}
+.pend-ref{color:var(--faint);border-bottom:1px dotted var(--line2);font-family:var(--mono);font-size:.94em}
+.pend-ref:after{content:"\00A0\00B7\00A0pend";font-size:.78em;letter-spacing:.08em;color:var(--faint);opacity:.8}
+.backnav a.home{color:var(--gold);border-color:#3d3217}
+
+.crumb{font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.crumb i{color:var(--faint);font-style:normal;padding:0 10px}
+.chapno{font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:.14em;margin-bottom:10px}
+h1.word{font-size:52px;line-height:1.04;letter-spacing:-.02em;color:var(--green);margin-bottom:10px}
+.doctitle{font-family:Georgia,serif;font-size:21px;color:var(--mint);margin:0 0 18px;line-height:1.35}
+.lede{font-size:15px;line-height:1.72;max-width:930px;margin-bottom:26px}
+.lede b{color:var(--mint);font-weight:600}
+.lede em{color:var(--gold);font-style:normal;font-weight:600}
+.lede code{font-family:var(--mono);font-size:12px;color:var(--cyan)}
+
+.strip{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);background:var(--panel);border-radius:3px;overflow:hidden;margin-bottom:30px}
+.strip div{padding:14px 15px;border-right:1px solid var(--line)}
+.strip div:last-child{border-right:0}
+.strip .k{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+.strip .v{font-size:13px;color:var(--mint);font-weight:600}
+.strip .v.g{color:var(--green)} .strip .v.gold{color:var(--gold)} .strip .v.cy{color:var(--cyan)} .strip .v.ro{color:var(--rose)}
+
+.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:30px}
+.nav a{display:block;border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:9px 11px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.nav a:hover{color:var(--green);background:var(--panel2);border-color:var(--green-dim)}
+.nav a span{display:block;font-family:var(--mono);font-size:8px;color:var(--faint);margin-bottom:3px}
+
+section{margin-bottom:44px;scroll-margin-top:16px}
+.shead{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:18px}
+.num{font-family:var(--mono);font-size:9px;color:var(--green);border:1px solid var(--line);border-radius:2px;padding:4px 7px;letter-spacing:.08em;white-space:nowrap}
+.shead h2{font-size:26px;color:var(--mint);letter-spacing:-.01em;flex:1}
+.tag{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.intro{max-width:1020px;margin-bottom:18px}
+.intro b{color:var(--mint);font-weight:600}
+.intro code{font-family:var(--mono);font-size:11px;color:var(--cyan)}
+h3.sub{font-size:16px;color:var(--mint);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line2)}
+
+.cards{display:grid;gap:12px}
+.m4{grid-template-columns:repeat(4,1fr)} .m3{grid-template-columns:repeat(3,1fr)} .m2{grid-template-columns:repeat(2,1fr)}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:15px 16px}
+.chip{display:inline-block;font-size:7.5px;letter-spacing:.17em;text-transform:uppercase;border:1px solid var(--line);border-radius:2px;padding:3px 7px;margin-bottom:10px;color:var(--green);background:#0e2418}
+.chip.gold{color:var(--gold);border-color:#3d3217;background:#1c1609}
+.chip.cyan{color:var(--cyan);border-color:#17403e;background:#08201f}
+.chip.violet{color:var(--violet);border-color:#2e2545;background:#140f22}
+.chip.rose{color:var(--rose);border-color:#412424;background:#1e1010}
+.card h4{font-size:14.5px;color:var(--mint);margin-bottom:8px}
+.card p{font-size:11.2px;color:var(--muted);line-height:1.62}
+.card p+p{margin-top:8px}
+.card b{color:var(--text);font-weight:600}
+.card .hi{color:var(--green)}
+.card code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+
+.spec{list-style:none;margin-top:9px}
+.spec li{font-size:10.5px;color:var(--muted);line-height:1.55;padding:4px 0 4px 13px;border-top:1px solid var(--line2);position:relative}
+.spec li:first-child{border-top:0}
+.spec li:before{content:"\25B8";position:absolute;left:0;color:var(--green-dim);font-size:8px;top:5px}
+.spec li b{color:var(--text);font-weight:600}
+.spec li code{font-family:var(--mono);font-size:9.5px;color:var(--cyan)}
+
+table{width:100%;border-collapse:collapse;border:1px solid var(--line);background:var(--panel);border-radius:3px}
+th{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);text-align:left;padding:10px 12px;background:var(--panel2);border-bottom:1px solid var(--line);font-weight:400}
+td{padding:8px 12px;border-bottom:1px solid var(--line2);font-size:11.2px;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-family:var(--mono);font-size:10.6px;color:var(--mint)}
+th.n{text-align:right}
+td.c{text-align:center;font-family:var(--mono);font-size:10.4px;color:var(--cyan)}
+th.c{text-align:center}
+td.lab{color:var(--text)}
+td small{display:block;color:var(--faint);font-size:9.8px;margin-top:3px;line-height:1.45}
+tr.total td{background:var(--panel2);color:var(--gold);font-weight:600;border-top:1px solid var(--line)}
+tr.total td.n{color:var(--gold)}
+tr.sub td{background:var(--panel3);color:var(--mint);font-size:10.3px;letter-spacing:.06em;text-transform:uppercase}
+tr.sub td.n,tr.sub td.c{color:var(--mint)}
+tr.hard td{background:#140d0d}
+tr.ok td{background:#0c1d14}
+.pos{color:var(--green)} .neg{color:var(--rose)} .amb{color:var(--amber)}
+.mono{font-family:var(--mono);font-size:10.2px;color:var(--cyan)}
+.id{font-family:var(--mono);font-size:10px;color:var(--gold);white-space:nowrap}
+.vc{font-family:var(--mono);font-size:8.6px;letter-spacing:.08em;white-space:nowrap;text-transform:uppercase}
+.vc.v1{color:var(--cyan)} .vc.v2{color:var(--amber)} .vc.v3{color:var(--rose)}
+
+.note{border-left:2px solid var(--green-dim);background:#07140d;padding:11px 15px;margin-top:15px;font-size:10.5px;color:var(--muted);line-height:1.65}
+.note b{color:var(--mint);font-weight:600}
+.note code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+.note.warn{border-left-color:var(--amber)} .note.warn b{color:var(--amber)}
+.note.gold{border-left-color:var(--gold)} .note.gold b{color:var(--gold)}
+.note.rose{border-left-color:var(--rose)} .note.rose b{color:var(--rose)}
+.note.big{border-left-width:3px;font-size:11px;padding:14px 18px}
+
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}
+.two-eq{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+
+.eq{font-family:var(--mono);font-size:11px;color:var(--cyan);background:var(--panel3);border:1px solid var(--line);border-radius:3px;padding:11px 13px;margin:11px 0;overflow-x:auto;line-height:1.85;white-space:pre}
+.eq i{color:var(--mint);font-style:normal}
+.eq span.cm{color:var(--faint)}
+.eq b{color:var(--gold);font-weight:400}
+.eq u{color:var(--rose);text-decoration:none}
+
+.sources{font-size:9px;color:var(--faint);line-height:1.75;border-top:1px solid var(--line);padding-top:16px;margin-top:40px}
+.sources b{color:var(--muted);font-weight:600}
+.authorblock{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;
+  border:1px solid var(--line);border-left:2px solid var(--gold);background:var(--panel);
+  border-radius:3px;padding:18px 22px;margin-top:26px}
+.authorblock .a-k{font-size:7.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.authorblock .a-n{font-family:Georgia,serif;font-size:19px;color:var(--mint);margin-bottom:5px}
+.authorblock .a-d{font-size:11px;color:var(--muted);line-height:1.6}
+.authorblock .a-e{display:inline-block;margin-top:7px;font-size:11px;color:var(--green)}
+.authorblock .a-r{text-align:right}
+@media (max-width:1000px){.authorblock .a-r{text-align:left}}
+.foot{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:20px;padding-top:14px;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.foot .r{color:var(--gold)}
+
+@media (max-width:1100px){
+  .strip,.m4,.m3,.m2,.two,.two-eq,.nav{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr!important}
+  h1.word{font-size:34px}
+  .sheet{padding:0 18px 50px}
+  table{font-size:10px}
+}
+@media print{body{background:#fff} section{break-inside:avoid}}
+</style>
+<body>
+<div class="sheet">
+
+<div class="topbar">
+  <span><span class="dot">&#9679;</span> &nbsp;Detailed Project Report &middot; Volume II &middot; Chapter 02</span>
+  <span class="r">BGH-DPR-02-02 &middot; Rev 1.0 &middot; Confidential</span>
+</div>
+
+<div class="backnav">
+  <a class="home" href="index.html">&larr; Master Index</a>
+  <a href="02-01-sampling-design.html">&larr; 02-01 Sampling Design</a>
+  <a href="01-01-pollution-load.html">01-01 &sect;9 DG-07</a>
+  <a href="01-05-incumbent-failure-analysis.html">01-05 &sect;4.5 Mobile Elements</a>
+  <span class="pend">02-03 Assembly &amp; MAGs &rarr;</span>
+  <span class="pend">02-05 Expression Evidence</span>
+</div>
+
+<div class="crumb">BHAGIRATH <i>/</i> &#2349;&#2327;&#2368;&#2352;&#2341; <i>/</i> Volume II &mdash; Bioprospecting, Metagenomics &amp; Strain Resources</div>
+<div class="chapno">CHAPTER 02-02</div>
+<h1 class="word">Nucleic Acid Extraction<br>&amp; Library Preparation</h1>
+<div class="doctitle">Extraction as a developed method with acceptance criteria rather than a purchased kit &mdash; the inhibitor chemistry of humic, clay-bearing, metal-loaded sediment, the three-way trade it forces, and the controls that make a community composition measurable rather than assumed</div>
+
+<p class="lede">
+<a href="01-01-pollution-load.html"><code>Vol I-01</code></a> committed this programme to a position before any
+method existed: <b>&ldquo;extraction is a developed method with acceptance criteria, not a purchased kit&rdquo;</b>.
+This chapter discharges that commitment, and the reason the position was right turns out to be sharper than the
+original argument. Ganga sediment carries five inhibitor classes whose removal chemistries <em>conflict with one
+another</em>, and it carries clay that does not merely reduce DNA yield but <b>biases which organisms' DNA is
+recovered at all</b>. A kit returns a tube; it does not tell you which taxa it silently discarded.
+<em>The chapter's organising result is that no single protocol serves the programme</em>, because high-molecular-weight
+integrity, total yield and taxonomic representation cannot be maximised together &mdash; so two protocols run in
+parallel from one homogenate, and the bias of each is <b>measured by internal standard rather than assumed away</b>.
+<b>&sect;9.1 raises the most time-critical finding yet found in this document.</b>
+</p>
+
+<div class="strip">
+  <div><div class="k">Inhibitor Classes</div><div class="v ro">5 &middot; IH-1&ndash;IH-5</div></div>
+  <div><div class="k">Protocols</div><div class="v g">4 &middot; EP-1&ndash;EP-4</div></div>
+  <div><div class="k">Acceptance Criteria</div><div class="v cy">8 &middot; AC-1&ndash;AC-8</div></div>
+  <div><div class="k">Closes</div><div class="v gold">DG-07</div></div>
+  <div><div class="k">Critical Finding</div><div class="v ro">No Hi-C aliquot</div></div>
+  <div><div class="k">Raised</div><div class="v ro">5 findings &middot; 5 specs</div></div>
+</div>
+
+<div class="nav">
+  <a href="#s1"><span>1</span>Method, Not Kit</a>
+  <a href="#s2"><span>2</span>The Substrate</a>
+  <a href="#s3"><span>3</span>The Trilemma</a>
+  <a href="#s4"><span>4</span>Protocols EP-1&ndash;4</a>
+  <a href="#s5"><span>5</span>Quantification</a>
+  <a href="#s6"><span>6</span>Lysis Bias</a>
+  <a href="#s7"><span>7</span>Library Preparation</a>
+  <a href="#s8"><span>8</span>RNA</a>
+  <a href="#s9"><span>9</span>Findings</a>
+  <a href="#s10"><span>10</span>Acceptance Pack</a>
+</div>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <div class="shead"><span class="num">1</span><h2>A Developed Method, Not a Purchased Kit</h2><span class="tag">Why The Distinction Is Technical And Not Rhetorical</span></div>
+
+  <p class="intro">
+    Commercial soil-DNA kits work, in the sense that they return amplifiable DNA from most soils. The objection to
+    using one here is not that it fails &mdash; it is that <b>it does not report what it lost</b>, and what it lost
+    is the quantity this programme's claims depend on.
+  </p>
+
+  <div class="cards m2">
+    <div class="card">
+      <span class="chip cyan">What a kit guarantees</span>
+      <h4>A tube containing DNA</h4>
+      <p>Reproducibility of <i>procedure</i>. Amplifiability, usually. A yield figure. For a study whose question is
+      &ldquo;what is here&rdquo;, that is often enough, because a consistent bias applied to all samples cancels in
+      a between-sample comparison.</p>
+      <p><b>What it does not report:</b> the fraction of the community that was never lysed, the fraction whose DNA
+      stayed bound to clay, and whether either fraction differs between the matrices being compared.</p>
+    </div>
+    <div class="card">
+      <span class="chip gold">What this programme needs</span>
+      <h4>A measured, bounded, declared bias</h4>
+      <p>The primary claim of Volume II is a <b>differential</b> one: this gene family is enriched in chronically
+      exposed sediment relative to reference sediment (<code>SPEC-124</code>). <b>A bias cancels in that comparison
+      only if it is the same in both arms</b> &mdash; and the two arms differ in exactly the properties that drive
+      the bias: clay content, organic carbon, metal loading, salinity and community composition.</p>
+      <p>So the bias does <i>not</i> cancel, and an unmeasured bias becomes an unquantifiable component of every
+      enrichment figure the programme publishes.</p>
+    </div>
+  </div>
+
+  <div class="note gold big">
+    <b>This is the laboratory instance of the attribution problem that
+    <a href="01-05-incumbent-failure-analysis.html"><code>Vol I-05</code></a> spent ten sections on in the field.</b>
+    <br><br>
+    There, the question was whether a measured change was caused by the dosed agent or by the river doing its own
+    work, and the answer was that no measurement without a control arm can distinguish them. Here the question is
+    whether a measured abundance difference reflects the community or the extraction, and the answer has the same
+    shape: <b>no extraction without an internal standard can distinguish &ldquo;rare in the sediment&rdquo; from
+    &ldquo;hard to lyse&rdquo;</b>.
+    <br><br>
+    <span class="hi">A spiked internal standard is the laboratory's control reach.</span> It is the cheapest control
+    in the whole programme and it is the one that makes the difference between a community composition that is
+    measured and one that is asserted. &sect;6 specifies it; &sect;9.3 records that nothing in the register required
+    it.
+  </div>
+
+  <h3 class="sub">1.1 &mdash; What this chapter receives and owes</h3>
+  <table>
+    <tr><th style="width:15%">From</th><th style="width:30%">Input or obligation</th><th>Treatment here</th></tr>
+    <tr><td class="id">02-01</td><td class="lab"><code>AQ-1</code> DNA, <code>AQ-2</code> RNA, <code>AQ-10</code> archive &mdash; ten aliquot streams with declared chains</td><td>Protocols <code>EP-1</code>&ndash;<code>EP-4</code> in &sect;4, keyed to aliquot and compartment. <b>&sect;9.1 finds the aliquot plan is missing one stream entirely</b></td></tr>
+    <tr class="hard"><td class="id">DG-07</td><td class="lab"><b>&ldquo;Sediment extraction performance on this specific matrix&rdquo;</b> &mdash; method development on real sediment before the main campaigns</td><td><b>Closed by this chapter's method-development protocol and acceptance pack</b> &mdash; with the circularity in &sect;9.4: the development needs campaign material, and the campaign needs the developed method</td></tr>
+    <tr><td class="id">02-01 &sect;7.2</td><td class="lab">&ldquo;Blanks are sequenced, not merely collected. An uncharacterised blank is not a control&rdquo;</td><td><code>AC-7</code> in &sect;10. The negative-control sequencing budget is specified as a line item, not absorbed</td></tr>
+    <tr><td class="id">02-01 &sect;9.2</td><td class="lab">The acceptance-criteria pack owed for <code>SPEC-122</code> and <code>SPEC-123</code> admissibility</td><td>&sect;10, as <code>AC-1</code>&ndash;<code>AC-8</code>, with the admissibility consequence stated per criterion</td></tr>
+    <tr><td class="id">02-03</td><td class="lab">Hybrid assembly, differential-coverage <b>and Hi-C binning</b>, MAG quality thresholds; <code>SPEC-145</code> &ge;2,000 MAGs</td><td>Constrains input integrity and library type here. <b>The Hi-C dependency is the subject of &sect;9.1</b></td></tr>
+    <tr class="total"><td class="id">02-05</td><td>Direct-RNA metatranscriptomics and DIA metaproteomics</td><td>&sect;8 &mdash; and the honest statement that the standard RNA integrity metric does not apply to this material at all</td></tr>
+  </table>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <div class="shead"><span class="num">2</span><h2>The Substrate</h2><span class="tag">IH-1 to IH-5 &middot; Five Inhibitor Classes That Fight Each Other's Remedies</span></div>
+
+  <p class="intro">
+    Ganga sediment in the programme's geography is humic-rich, clay-bearing and metal-loaded, and in the
+    <code>STR-6</code> industrial strata it is additionally saline, sulphidic and surfactant-laden. Each inhibitor
+    class has a specific mechanism and a specific remedy. <b>The difficulty is that the remedies interfere</b>, and
+    the chapter's protocol structure is a direct consequence of that interference rather than of any preference.
+  </p>
+
+  <table>
+    <tr><th style="width:7%">&nbsp;</th><th style="width:16%">Class</th><th style="width:28%">Mechanism of interference</th><th style="width:22%">Specific remedy</th><th>What the remedy costs</th></tr>
+    <tr class="hard"><td class="id">IH-1</td><td class="lab"><b>Humic and fulvic acids</b></td><td>Polyanionic aromatic polymers of similar charge density and hydrodynamic size to DNA, so they <b>co-purify by every property a purification exploits</b>. They chelate Mg<sup>2+</sup>, bind polymerase directly, and quench intercalating fluorophores</td><td><b>PVPP</b>, which binds humics by hydrogen bonding to the pyrrolidone carbonyl &mdash; one of the few chemistries that separates them from DNA on a basis other than charge or size. Caesium-chloride density gradient for the demanding subset</td><td>PVPP retains some DNA. CsCl is slow, low-throughput and needs microgram input. <b>Repeated bead cleanups shear HMW DNA</b>, so the obvious high-throughput answer costs the property &sect;3 says is scarcest</td></tr>
+    <tr class="hard"><td class="id">IH-2</td><td class="lab"><b>Clay minerals</b> &mdash; smectite and montmorillonite particularly</td><td>DNA adsorbs to clay faces by <b>divalent-cation bridging</b> between the phosphate backbone and the mineral surface. Adsorbed DNA is not inhibited &mdash; it is <b>never recovered</b>, and the loss is selective: cells that lyse early surrender their DNA while free surface is still available, cells that lyse late do not</td><td><b>Blocking agents</b> &mdash; phosphate buffer or skim milk &mdash; which compete for the same binding sites</td><td>Added phosphate inhibits downstream ligation and polymerase steps; added milk protein adds an <code>IH-5</code> load. <b>And the remedy does not undo the selectivity</b>, it only reduces its magnitude &mdash; which is why &sect;6's internal standard is not optional</td></tr>
+    <tr><td class="id">IH-3</td><td class="lab">Polyvalent metals &mdash; Fe, Mn, Cu, Cr</td><td>Fe(III) with ambient peroxide drives <b>Fenton chemistry</b>, producing strand breaks, abasic sites and 8-oxoguanine lesions. The breaks destroy HMW integrity; the lesions stall polymerases and are read as <b>sequencing errors rather than as damage</b>. Mn<sup>2+</sup> substitutes for Mg<sup>2+</sup> and degrades polymerase fidelity</td><td>Chelation during lysis; antioxidant in the lysis buffer; minimising the time between lysis and cleanup</td><td>EDTA inhibits library-preparation enzymes and must itself be removed. <b>Damage already present in the sample cannot be chelated away</b> &mdash; which is the <code>AC-2</code> integrity criterion's real purpose</td></tr>
+    <tr><td class="id">IH-4</td><td class="lab">Extracellular polymeric substance and polysaccharide</td><td>Raises lysate viscosity, co-precipitates with nucleic acid in alcohol, and inhibits tagmentation and ligation. Abundant in the <code>CP-2</code> biofilm compartment, which is precisely where the oxidative targets live</td><td>CTAB with high salt; selective alcohol precipitation</td><td>CTAB requires a chloroform step and a further cleanup; each cleanup round costs yield and HMW length</td></tr>
+    <tr><td class="id">IH-5</td><td class="lab">Protein and nuclease</td><td>Indigenous nucleases degrade DNA during the lysis window itself. The problem is largest in the warm, high-biomass sediment the programme most wants &mdash; <code>STR-6</code> outfall channels at ambient 30&nbsp;&deg;C</td><td>Rapid denaturant and proteinase in the lysis buffer; short, cold lysis</td><td><b>Directly opposed to the gentle, extended enzymatic lysis that &sect;3 requires for HMW DNA.</b> This is the sharpest of the five conflicts and &sect;4.1 resolves it by changing the lysis chemistry rather than its duration</td></tr>
+  </table>
+
+  <div class="note warn">
+    <b>The structural point, which is why this chapter cannot be a single SOP.</b> Read the right-hand column:
+    four of the five remedies cost either HMW length, yield, or the introduction of another inhibitor, and
+    <code>IH-5</code>'s remedy is in direct opposition to the lysis condition HMW DNA requires. <b>There is no
+    setting of the dials that is simultaneously best for long-read assembly, for total yield and for taxonomic
+    representation.</b> &sect;3 states that trade formally; &sect;4 resolves it by running two protocols rather than
+    by compromising one.
+  </div>
+
+  <h3 class="sub">2.1 &mdash; And the inhibitors are not uniform across the design</h3>
+  <p class="intro">
+    This matters more than it first appears. The <code>STR-1</code> reference stratum is agricultural-catchment
+    sediment: moderate organic carbon, moderate clay, low metals. The <code>STR-6</code> tannery outfall channel is
+    high organic carbon, high clay, <b>high chromium, high sulphide and 2% salinity</b>. The
+    <code>STR-7</code> legacy horizons are anoxic, sulphidic and metal-saturated.
+  </p>
+  <div class="note rose">
+    <b>So extraction efficiency is a function of stratum, and stratum is the independent variable of the primary
+    contrast.</b> An extraction bias that differs between arms is <b>mathematically indistinguishable from the
+    biological enrichment the programme is trying to measure</b>, and it moves in the same direction: the exposed
+    stratum has more clay and more metal, so it loses more DNA, so a gene genuinely enriched there is measured as
+    less enriched than it is &mdash; or, if the lysis-resistant taxa happen to be the carriers, as more. <b>The
+    sign of the error is not even predictable without measurement.</b> This is the whole case for
+    <code>SPEC-127</code> in &sect;9.3, and it is the reason the internal standard must be spiked
+    <i>per stratum</i> and its recovery <i>reported per stratum</i>, not pooled into a single laboratory-wide
+    efficiency figure.
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <div class="shead"><span class="num">3</span><h2>The Trilemma</h2><span class="tag">Integrity, Yield, Representation &mdash; Choose Two</span></div>
+
+  <p class="intro">
+    Lysis energy is the single dial that most determines what comes out, and it trades three properties against
+    each other. The trade is not a matter of technique quality; it is mechanical.
+  </p>
+
+  <div class="eq">
+<span class="cm">Lysis energy increases &rarr;</span>
+
+  <b>representation</b>   up    <span class="cm">tough cells open: Gram-positives, spores, fungi, mineral-attached cells</span>
+  <b>yield</b>           up    <span class="cm">more cells opened, more DNA released per gram</span>
+  <b>integrity</b>       DOWN  <span class="cm">shear scales with energy input; HMW is destroyed first</span>
+
+<span class="cm">Lysis energy decreases &rarr;</span>
+
+  <b>integrity</b>       up    <span class="cm">fragment N50 rises into the range long reads and Hi-C require</span>
+  <b>yield</b>          down   <span class="cm">and the nuclease window (IH-5) lengthens, compounding the loss</span>
+  <b>representation</b>  DOWN  <span class="cm">and NOT randomly &mdash; biased toward easily lysed taxa</span>
+
+<u>&rarr; The two extremes serve different downstream chapters. A single compromise protocol
+   serves neither well and, worse, serves them with an UNDECLARED bias in both directions.</u>
+  </div>
+
+  <table>
+    <tr><th style="width:21%">Downstream requirement</th><th style="width:21%">What it needs</th><th style="width:16%">Lysis regime</th><th>Consequence if served by a compromise protocol</th></tr>
+    <tr class="hard"><td class="lab"><b>Long-read hybrid assembly</b> &mdash; <span class="pend-ref">II-03</span></td><td>Input fragment N50 well above the repeat lengths being spanned; microgram-scale input</td><td class="c pos">Gentle, enzymatic</td><td>Assembly contiguity collapses. <b>Short contigs do not bin reliably</b>, so the <code>SPEC-145</code> MAG target is attacked at its foundation rather than at its threshold</td></tr>
+    <tr class="hard"><td class="lab"><b>Hi-C proximity ligation</b> &mdash; <span class="pend-ref">II-03</span></td><td><b>Intact crosslinked cells</b>, not extracted DNA &mdash; see &sect;9.1</td><td class="c neg">Separate workflow</td><td><b>Not served by any lysis regime, because the crosslinking must precede lysis entirely.</b> This is the finding</td></tr>
+    <tr><td class="lab">Deep short-read coverage and differential-coverage binning</td><td>Broad representation, high yield, fragment length irrelevant</td><td class="c">Harsh, mechanical</td><td>Rare and hard-to-lyse taxa under-represented; the MAG catalogue is skewed toward whatever lyses easily, and the skew is invisible</td></tr>
+    <tr><td class="lab">Amplicon community profiling</td><td>Representation above all; amplifiability</td><td class="c">Harsh, mechanical</td><td>The community composition reported is the <i>extractable</i> community, presented as the community</td></tr>
+    <tr class="total"><td>Functional gene mining &mdash; <span class="pend-ref">II-04</span></td><td>Both &mdash; depth for sensitivity, contiguity for genomic context</td><td class="c amb">Both</td><td><b>Needs the genomic neighbourhood of a hit, not just the hit.</b> A catabolic gene's value depends on what it sits next to, which is a contiguity question</td></tr>
+  </table>
+
+  <div class="note gold">
+    <b>The resolution, and it costs less than it sounds.</b> One field aliquot is homogenised once, under
+    conditions that do not themselves lyse (cold, brief, no bead energy), and <b>split</b>. The split then feeds two
+    protocols &mdash; <code>EP-1</code> gentle and <code>EP-2</code> harsh &mdash; whose products go to different
+    downstream chapters, and whose <b>biases are separately measured by the same internal standard</b> (&sect;6).
+    The marginal cost is one extra extraction per sample on a subset, not a doubled campaign: <b><code>EP-1</code>
+    is required only for the samples that feed assembly and binning</b>, which &sect;4.4 sizes at roughly a fifth
+    of the library budget. The remaining four-fifths run <code>EP-2</code> alone.
+    <br><br>
+    <span class="hi">And because both protocols run on splits of one homogenate, the comparison between them is
+    itself a measurement</span> &mdash; the difference in recovered community composition between
+    <code>EP-1</code> and <code>EP-2</code> on the same material <b>is the lysis bias</b>, directly observed rather
+    than inferred from a mock community alone. That is a free diagnostic available only because the split happens
+    after homogenisation rather than before.
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <div class="shead"><span class="num">4</span><h2>The Protocols</h2><span class="tag">EP-1 to EP-4 &middot; Four Routes From One Homogenate</span></div>
+
+  <h3 class="sub">4.1 &mdash; EP-1 &middot; High-molecular-weight, gentle enzymatic</h3>
+  <p class="intro">
+    Serves long-read assembly and, once <code>AQ-11</code> exists, the extracted-DNA stages downstream of
+    crosslinking. The design problem is the <code>IH-5</code> conflict of &sect;2: gentle lysis means a long lysis
+    window, and a long window at 30&nbsp;&deg;C in nuclease-rich sediment destroys the very length the protocol
+    exists to preserve. <b>The resolution is to change the lysis chemistry rather than extend its duration.</b>
+  </p>
+  <ul class="spec">
+    <li><b>Cold homogenisation without bead energy</b> &mdash; manual disaggregation at 4 &deg;C, sieved to remove
+    gravel, split immediately. <b>The split is the only point at which <code>EP-1</code> and <code>EP-2</code>
+    share material, and it is what makes the &sect;3 free diagnostic available</b></li>
+    <li><b>Enzymatic wall digestion rather than mechanical</b> &mdash; lysozyme for Gram-negative peptidoglycan plus
+    an <b>achromopeptidase-class lysyl endopeptidase</b>, which opens Gram-positive walls that lysozyme alone
+    cannot, <i>without</i> shear. This is the step that buys representation at low energy, and it is why
+    <code>EP-1</code>'s taxonomic bias is smaller than a simple gentle protocol's would be &mdash; though &sect;6
+    measures it rather than assuming it</li>
+    <li><b>Denaturant and proteinase from the first second</b>, not after an incubation, so the nuclease window is
+    closed by chemistry at the outset. Mild anionic detergent; no vortexing; wide-bore tips throughout</li>
+    <li><b>Clay blocking and PVPP in the lysis buffer</b> rather than as a later cleanup, because DNA adsorbed to
+    clay during lysis is never recovered and a downstream step cannot retrieve it</li>
+    <li><b>Cleanup tiered by destination.</b> Caesium-chloride density gradient or in-gel agarose-plug lysis for the
+    assembly and binning subset, where humic removal and length retention both have to be excellent and throughput
+    does not matter; <b>large-fragment size-selective bead cleanup</b> for the remainder. <b>Repeated small-fragment
+    bead rounds are prohibited in <code>EP-1</code></b> &mdash; each round shears</li>
+    <li><b>Acceptance:</b> <code>AC-2</code> fragment-length distribution by pulsed-field or capillary sizing, with
+    the N50 reported and the <b>input requirement set by <span class="pend-ref">Vol II-03</span>'s assembly design,
+    not by this chapter</b></li>
+  </ul>
+
+  <h3 class="sub">4.2 &mdash; EP-2 &middot; Bulk yield and representation</h3>
+  <ul class="spec">
+    <li><b>Bead beating at declared energy, bead composition and duration</b> &mdash; recorded per batch, because
+    these three parameters <i>are</i> the bias determinant and an undeclared change mid-campaign is the batch
+    effect of &sect;9.4 in miniature</li>
+    <li><b>CTAB with high salt and a chloroform partition</b> for the <code>IH-4</code> polysaccharide load,
+    which is heaviest in the <code>CP-2</code> biofilm compartment</li>
+    <li><b>PVPP for <code>IH-1</code></b>, chelation and antioxidant for <code>IH-3</code>, two rounds of bead
+    cleanup &mdash; length is not being preserved here, so the cleanup is unconstrained</li>
+    <li><b>Acceptance:</b> <code>AC-1</code> yield and <code>AC-5</code> amplifiability. <b>N50 is explicitly not
+    an acceptance criterion for <code>EP-2</code></b>, and recording it as one would push the protocol toward the
+    compromise &sect;3 rejects</li>
+  </ul>
+
+  <h3 class="sub">4.3 &mdash; EP-3 &middot; RNA, and EP-4 &middot; low-biomass water</h3>
+  <table>
+    <tr><th style="width:11%">Protocol</th><th style="width:16%">Input</th><th style="width:30%">Distinguishing requirement</th><th>Declared limitation</th></tr>
+    <tr><td class="id">EP-3</td><td class="lab"><code>AQ-2</code> &mdash; stabilised within 60 s</td><td>Immediate denaturation; <b>on-column and in-solution DNase to completion</b>, verified rather than assumed; cold chain unbroken throughout. Yield is secondary to the absence of DNA carryover</td><td><b>Residual genomic DNA in an RNA library is read as transcription.</b> The verification is the no-reverse-transcriptase control of &sect;8.2, which is non-negotiable and is a sequenced control, not a qPCR check</td></tr>
+    <tr><td class="id">EP-4</td><td class="lab"><code>CP-1</code> water filters</td><td><b>Whole-filter lysis in the collection vessel</b> &mdash; no transfer of the filter between tubes, because at this biomass the material lost to a tube wall is a material fraction of the sample</td><td><b>Input mass will not reach the PCR-free threshold</b> (&sect;7.1), so amplification and its GC bias are unavoidable here and are declared per library rather than noted once. Reagent contamination can rival the signal, making <code>AC-7</code> load-bearing rather than routine</td></tr>
+  </table>
+
+  <h3 class="sub">4.4 &mdash; Which protocol runs on what, and at what cost</h3>
+  <table>
+    <tr><th style="width:17%">Material</th><th class="c" style="width:11%">EP-1</th><th class="c" style="width:11%">EP-2</th><th class="c" style="width:11%">EP-3</th><th class="c" style="width:11%">EP-4</th><th>Note</th></tr>
+    <tr><td class="lab">Sediment &mdash; <code>CP-3</code>, <code>CP-4</code>, <code>CP-5</code></td><td class="c pos">Subset</td><td class="c pos">All</td><td class="c">Subset</td><td class="c">&mdash;</td><td>The <code>EP-1</code> subset is the assembly and binning set</td></tr>
+    <tr><td class="lab">Biofilm &mdash; <code>CP-2</code></td><td class="c pos">Subset</td><td class="c pos">All</td><td class="c pos">Priority</td><td class="c">&mdash;</td><td><b>Highest <code>IH-4</code> load and the oxidative-target compartment</b>, so both the hardest substrate and the most valuable</td></tr>
+    <tr><td class="lab">Legacy cores &mdash; <code>STR-7</code></td><td class="c pos">All</td><td class="c pos">All</td><td class="c neg">No</td><td class="c">&mdash;</td><td><b><code>EP-1</code> on every legacy sample</b>, because the chronosequence value of <a href="02-01-sampling-design.html"><code>Vol II-01</code></a> &sect;3.3 is a genomic-context value and context requires contiguity. No RNA &mdash; palaeo-community material has no meaningful transcriptome</td></tr>
+    <tr><td class="lab">Water &mdash; <code>CP-1</code></td><td class="c">&mdash;</td><td class="c">&mdash;</td><td class="c">Subset</td><td class="c pos">All</td><td>Biomass precludes <code>EP-1</code> entirely</td></tr>
+    <tr class="total"><td><b>Share of library budget</b></td><td class="c pos"><b>~20%</b></td><td class="c"><b>~55%</b></td><td class="c"><b>~15%</b></td><td class="c"><b>~10%</b></td><td><b>The two-protocol design costs roughly one extra extraction on a fifth of samples</b> &mdash; not a doubled campaign. &sect;3's resolution is cheap because it is applied selectively</td></tr>
+  </table>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <div class="shead"><span class="num">5</span><h2>Quantification</h2><span class="tag">Three Methods Measuring Three Different Things</span></div>
+
+  <p class="intro">
+    &ldquo;How much DNA is in this tube&rdquo; has three answers and they do not agree, because each method
+    measures a different quantity. The programme needs all three, and &mdash; more importantly &mdash; it needs the
+    <b>ratios between them</b>, which is where the diagnostic information actually sits.
+  </p>
+
+  <table>
+    <tr><th style="width:17%">Method</th><th style="width:21%">Measures</th><th style="width:26%">What it misses</th><th>Role here</th></tr>
+    <tr><td class="lab">Spectrophotometric, A<sub>260</sub></td><td>Total nucleic acid <b>plus anything else absorbing at 260 nm</b></td><td>Over-reads in the presence of <code>IH-1</code>, because humic substances absorb broadly through this region</td><td><b>Not a quantification method here.</b> Retained only for its ratios, below</td></tr>
+    <tr><td class="lab">Fluorometric, dsDNA-binding dye</td><td>Mass of double-stranded DNA</td><td>Reads nicked and lesion-bearing DNA as intact; quenched by <code>IH-1</code> carryover, so it <i>under</i>-reads exactly when A<sub>260</sub> over-reads</td><td>The working mass figure for library input</td></tr>
+    <tr class="ok"><td class="lab"><b>qPCR of a conserved locus</b></td><td><b>Amplifiable template</b></td><td>Taxon-biased by primer coverage, so it is not a community-composition measure</td><td><b>The only method that measures the property library preparation actually requires</b>, and the basis of the inhibition test below</td></tr>
+  </table>
+
+  <h3 class="sub">5.1 &mdash; The standard purity metric is blind to the dominant inhibitor</h3>
+
+  <div class="note rose big">
+    <b>A<sub>260</sub>/A<sub>280</sub> &mdash; the ratio every laboratory reports and every protocol specifies
+    &mdash; is a <i>protein</i> diagnostic. It is close to useless for humic contamination.</b>
+    <br><br>
+    Humic and fulvic substances absorb strongly in the region around 230 nm with a broad tail extending through
+    260 nm. The arithmetic consequence is specific: a sample carrying enough humic material to fail amplification
+    outright can present an A<sub>260</sub>/A<sub>280</sub> comfortably inside the 1.8&ndash;2.0 window that is
+    universally read as &ldquo;clean DNA&rdquo;, while its <b>A<sub>260</sub>/A<sub>230</sub></b> is depressed far
+    below the 2.0&ndash;2.2 a clean preparation gives.
+    <br><br>
+    <b>So the default acceptance criterion passes the sample that will fail.</b> And it fails in a particular
+    direction &mdash; the <code>STR-6</code> and <code>STR-7</code> strata carry the most humic material, so the
+    samples most likely to be wrongly passed are the <b>discovery strata</b>, the ones carrying the primary
+    contrast.
+    <br><br>
+    <span class="hi">This is the same defect class as the three vocabulary failures of the first amendment pass and
+    the <code>DG-04</code> defect of <a href="02-01-sampling-design.html"><code>Vol II-01</code></a> &sect;7.3:
+    a measurement that is correct, standard, precisely executed, and insensitive to the failure mode it is being
+    used to exclude.</span> The general rule it argues for &mdash; that an acceptance criterion must be
+    demonstrably sensitive to the failure it is meant to catch &mdash; is raised as <code>SPEC-126</code> in
+    &sect;9.2.
+  </div>
+
+  <h3 class="sub">5.2 &mdash; The dilution-series inhibition test</h3>
+  <p class="intro">
+    Inhibition is detected not by measuring a sample but by measuring how it responds to dilution. A tenfold
+    dilution of an uninhibited template delays the quantification cycle by exactly log<sub>2</sub>(10) cycles. An
+    inhibited template is already delayed, so diluting it <b>recovers signal faster than dilution loses it</b>, and
+    the observed shift falls short.
+  </p>
+
+  <div class="eq">
+<span class="cm">Expected shift on a clean tenfold dilution:</span>
+
+  &Delta;<i>C</i><sub>q</sub>  =  log<sub>2</sub>(10)  =  <b>3.32 cycles</b>
+
+<span class="cm">Observed:</span>
+
+  &Delta;<i>C</i><sub>q</sub>  =  <i>C</i><sub>q</sub>(1:10)  &minus;  <i>C</i><sub>q</sub>(1:1)
+
+  &Delta;<i>C</i><sub>q</sub> &asymp; 3.32   <span class="cm">&rarr; no detectable inhibition</span>
+  &Delta;<i>C</i><sub>q</sub> &lt; 2.8    <span class="cm">&rarr; inhibited; the 1:1 result is not quantitative</span>
+  &Delta;<i>C</i><sub>q</sub> &le; 0      <span class="cm">&rarr; severe; dilution increases yield outright</span>
+
+<u>&rarr; AC-5 acceptance: 3.32 +/- 0.5 cycles across a tenfold dilution, measured on
+   EVERY extract, not on a per-batch representative. Inhibition is sample-specific
+   because the inhibitor load is sample-specific.</u>
+  </div>
+
+  <div class="note">
+    <b>And one derived quantity worth more than any of the three raw ones.</b> The ratio of
+    <b>qPCR-amplifiable template to fluorometric dsDNA mass</b> combines inhibition and damage into a single
+    figure, and it is the figure that predicts whether a library will succeed. A sample with high mass and low
+    amplifiability is carrying either <code>IH-1</code> carryover or <code>IH-3</code> lesion damage; the dilution
+    test of &sect;5.2 then separates the two, because dilution relieves inhibition and <b>does nothing for
+    damage</b>. <span class="hi">Two measurements, three diagnoses.</span>
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <div class="shead"><span class="num">6</span><h2>Lysis Bias and the Internal Standard</h2><span class="tag">The Laboratory's Control Reach</span></div>
+
+  <p class="intro">
+    &sect;1 argued that no extraction without an internal standard can distinguish <i>rare in the sediment</i> from
+    <i>hard to lyse</i>. This section specifies the standard, and the design has one feature that makes it
+    substantially more informative than a single spike: <b>two spike points, which between them isolate the lysis
+    term from everything else</b>.
+  </p>
+
+  <table>
+    <tr><th style="width:13%">Spike</th><th style="width:21%">What is added, and when</th><th style="width:26%">Process steps it experiences</th><th>What its recovery therefore measures</th></tr>
+    <tr class="ok"><td class="id"><b>Spike A</b></td><td class="lab"><b>Whole cells</b>, defined mock community, added to the homogenate <b>before</b> lysis</td><td>Lysis + clay adsorption + cleanup loss + inhibition</td><td><b>Total process recovery</b> &mdash; the figure that bounds every abundance statement made from this sample</td></tr>
+    <tr class="ok"><td class="id"><b>Spike B</b></td><td class="lab"><b>Purified DNA</b> of the same organisms, added to the lysate <b>after</b> lysis</td><td>Clay adsorption + cleanup loss + inhibition. <b>Not lysis</b></td><td>Everything except lysis</td></tr>
+    <tr class="hard"><td class="id"><b>A / B</b></td><td class="lab">The ratio</td><td>&mdash;</td><td><b>The lysis term alone, isolated by subtraction.</b> Per taxon, per protocol, per stratum &mdash; which is exactly the quantity &sect;2.1 showed is confounded with the primary contrast and which nothing in the register currently requires anyone to measure</td></tr>
+  </table>
+
+  <h3 class="sub">6.1 &mdash; Composition of the mock community</h3>
+  <ul class="spec">
+    <li><b>Spanning the lysis-difficulty range deliberately</b> &mdash; a Gram-negative, an easily lysed
+    Gram-positive, a <b>thick-walled Gram-positive</b>, a <b>spore-former in sporulated state</b>, and a
+    <b>high-GC actinobacterium</b>. The range is the point: a mock community of four easily lysed organisms
+    measures nothing</li>
+    <li><b>The high-GC member is not decorative.</b> &sect;7.2 shows that PCR amplification suppresses high-GC
+    templates, and high-GC actinobacteria are among the richest sources of the oxidative enzyme families that
+    <a href="01-04-discharge-standards.html"><code>Vol I-04</code></a> &sect;8 identified as the programme's only
+    differentiated, compliance-driven target. <b>This organism's recovery is a direct readout on whether the
+    campaign can see its most commercially important clade</b></li>
+    <li><b>Sequences absent from the sampled environment, or genetically marked</b>, so that spike reads are
+    unambiguously assignable and cannot inflate a native taxon's abundance</li>
+    <li><b>Spiked per sample, at a declared ratio, from a single characterised lot</b> for the whole campaign &mdash;
+    a lot change is a protocol change under &sect;9.4</li>
+  </ul>
+
+  <h3 class="sub">6.2 &mdash; What the acceptance criterion must be set on</h3>
+
+  <div class="note gold big">
+    <b>Not absolute recovery. Recovery <i>parity between the arms of the contrast</i>.</b>
+    <br><br>
+    A process that recovers 15% of the spiked community is poor, but if it recovers 15% in the reference stratum
+    and 15% in the exposed stratum, <b>the primary contrast of
+    <a href="02-01-sampling-design.html"><code>Vol II-01</code></a> &sect;5 is unaffected</b> &mdash; the bias
+    cancels, which is the ordinary and correct reason laboratories tolerate low recovery. A process that recovers
+    40% in the reference stratum and 12% in the exposed stratum is <i>better</i> on average and
+    <b>catastrophic for the inference</b>, because a factor of 3.3 has been introduced into precisely the
+    comparison the whole volume exists to make &mdash; and &sect;5's detectable fold change is 1.41.
+    <br><br>
+    <span class="hi">An extraction bias of 3.3&times; against a detectable effect of 1.41&times; does not degrade
+    the result. It replaces it.</span>
+    <br><br>
+    <b><code>AC-6</code> therefore sets its threshold on the ratio:</b> per-taxon total-process recovery between
+    any two strata entering an inferential comparison shall agree within twofold, or the comparison carries a
+    declared, spike-derived correction with its own propagated uncertainty. <b>Reported per stratum, never pooled
+    into a single laboratory efficiency figure</b> &mdash; a pooled figure is arithmetically incapable of showing
+    the disparity that matters.
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <div class="shead"><span class="num">7</span><h2>Library Preparation</h2><span class="tag">Where Input Mass Decides What Can Be Discovered</span></div>
+
+  <h3 class="sub">7.1 &mdash; The PCR-free threshold, and why it is a scientific boundary rather than a budget one</h3>
+  <p class="intro">
+    Library chemistry divides at an input-mass threshold. Above it, libraries can be built without amplification;
+    below it, amplification is compulsory. The threshold is a property of the chemistry, and which side of it a
+    sample falls on determines what biases its data carries for the rest of the programme's life.
+  </p>
+
+  <table>
+    <tr><th style="width:17%">Route</th><th style="width:15%">Input regime</th><th style="width:26%">Which material reaches it</th><th>Bias carried</th></tr>
+    <tr class="ok"><td class="lab"><b>PCR-free</b></td><td>Sub-microgram to microgram</td><td><b>Sediment and biofilm via <code>EP-1</code> and <code>EP-2</code></b> &mdash; comfortably, where extraction has performed</td><td>Minimal compositional bias. <b>Mandatory for any library feeding oxidative-target mining</b>, for the reason in &sect;7.2</td></tr>
+    <tr><td class="lab">Amplified, low cycle</td><td>Nanogram</td><td>Marginal sediment extracts; <code>CP-1</code> water via <code>EP-4</code></td><td>GC bias, duplicates, chimeras &mdash; all increasing with cycle number, which is therefore <b>recorded per library and not per batch</b></td></tr>
+    <tr class="hard"><td class="lab">Amplified, high cycle</td><td>Sub-nanogram</td><td><b>Low-biomass water and failed extractions</b></td><td><b>Severe.</b> At this input, reagent contamination also becomes competitive with signal, making <code>AC-7</code> decisive. <b>Permitted only with its own blank sequenced on the same run</b></td></tr>
+  </table>
+
+  <h3 class="sub">7.2 &mdash; The GC bias is aimed at the programme's most valuable clade</h3>
+
+  <div class="note rose big">
+    <b>PCR amplification under-represents both GC-extremes, and the high-GC end is where this programme's
+    compliance-driven chemistry lives.</b>
+    <br><br>
+    High-GC actinobacteria are among the richest known sources of laccases, peroxidases and the oxidative enzyme
+    families serving <code>TGT-03</code> &mdash; the one target family that
+    <a href="01-04-discharge-standards.html"><code>Vol I-04</code></a> &sect;8 found to be simultaneously
+    differentiated and compliance-driven, and therefore the one the commercial case rests on most heavily.
+    <b>A PCR-amplified library systematically under-samples exactly that clade</b>, and does so invisibly: the
+    reads that are present are correct, and the reads that are missing leave no trace.
+    <br><br>
+    The consequence is not a modest loss of sensitivity. Genome recovery requires coverage, and a clade whose
+    coverage is depressed <b>falls below the binning threshold entirely</b> &mdash; so the failure mode is not a
+    weaker signal from an actinobacterial MAG, it is <b>the absence of the MAG</b> from the catalogue, which then
+    reads as the absence of the organism from the river.
+    <br><br>
+    <b>Binding consequence:</b> PCR-free libraries for all material feeding oxidative-target mining, which makes
+    <code>EP-1</code> and <code>EP-2</code> yield a <i>scientific</i> requirement rather than a convenience &mdash;
+    an extraction that under-delivers mass forces the amplified route and costs the clade. And the mock
+    community's high-GC member (&sect;6.1) is the standing check that it has not happened.
+  </div>
+
+  <h3 class="sub">7.3 &mdash; Index hopping, and why it points the wrong way</h3>
+  <p class="intro">
+    On patterned flow cells, free adapter and index molecules can reassign a fragment to the wrong sample at a low
+    but non-zero rate. The rate is small. The structure of this campaign makes it consequential anyway.
+  </p>
+  <ul class="spec">
+    <li><b>The direction of the error is not random with respect to the hypothesis.</b> Hopping moves reads from
+    abundant libraries into sparse ones. The exposed strata carry high-abundance target-gene libraries; the
+    reference stratum carries the low-abundance ones. <b>So hopping transfers target-gene reads from the exposed arm
+    into the reference arm</b>, which <i>reduces</i> apparent enrichment &mdash; and in the converse case, where a
+    reference sample is deeply sequenced alongside a sparse exposed sample, it manufactures enrichment. Either way
+    the artefact lies along the axis of the primary contrast</li>
+    <li><b>Unique dual indexing is therefore mandatory, not recommended</b> &mdash; a hop must corrupt two
+    independent indexes to produce a false assignment, which reduces the rate by orders of magnitude</li>
+    <li><b>The hop rate is measured, not assumed</b>, from unassigned-index combinations and from the blank
+    libraries co-run on every flow cell. A declared ceiling, with libraries re-run above it</li>
+    <li><b>Run and lane structure randomises stratum</b>, so that if hopping or any other run-level effect survives,
+    it cannot align with the contrast. <b>Loading all reference samples on one lane and all exposed on another
+    would make a run effect indistinguishable from the biology</b> &mdash; the same confounding structure &sect;9.4
+    addresses for extraction batches</li>
+  </ul>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <div class="shead"><span class="num">8</span><h2>RNA</h2><span class="tag">Where The Standard Controls And The Standard Metric Both Fail</span></div>
+
+  <h3 class="sub">8.1 &mdash; Ribosomal depletion is a discovery bias, not a technical nuisance</h3>
+  <p class="intro">
+    Better than nine-tenths of total RNA in a microbial community is ribosomal, so a metatranscriptome without
+    depletion spends most of its reads on rRNA. The standard remedy is probe-based subtractive depletion. For this
+    programme the standard remedy has a specific and serious cost.
+  </p>
+
+  <div class="note rose">
+    <b>Depletion probes are designed against known sequences. This programme is looking for unknown organisms.</b>
+    <br><br>
+    A probe set built from characterised taxa depletes their rRNA efficiently and the rRNA of divergent, undescribed
+    organisms poorly &mdash; so after depletion, the surviving rRNA is <b>enriched for exactly the novel lineages
+    the campaign exists to find</b>, and the mRNA fraction is correspondingly depleted of them. The bias operates
+    along the axis of novelty, which is the axis of interest.
+    <br><br>
+    <b>Resolution by subset, with the choice declared per library:</b>
+    <b>(1)</b> the <b>discovery subset</b> &mdash; <code>STR-6</code>, <code>STR-7</code> and the
+    <code>CP-2</code> biofilm priority samples &mdash; is sequenced <b>without depletion, at greater depth</b>,
+    accepting the rRNA cost in exchange for an unbiased mRNA pool;
+    <b>(2)</b> the <b>differential-expression subset</b>, where the comparison is between conditions rather than a
+    search for novelty, is depleted, because there the bias is common to both arms and cancels.
+    <b>(3)</b> Polyadenylation selection is not available &mdash; it is a eukaryotic feature and does not apply to
+    this material.
+    <br><br>
+    <span class="hi">The subset choice is recorded per library and travels with the data</span>, because a depleted
+    and an undepleted library are not comparable and a later analyst cannot tell them apart from the reads alone.
+  </div>
+
+  <h3 class="sub">8.2 &mdash; The no-reverse-transcriptase control, which is sequenced</h3>
+  <ul class="spec">
+    <li><b>Residual genomic DNA in an RNA library is read as transcription.</b> Not as noise &mdash; as expression.
+    A DNase step that is 99% complete leaves a signal that is proportional to genome abundance, which looks exactly
+    like constitutive expression proportional to abundance, which is a plausible biological result</li>
+    <li><b>The control is a library built from the same material with the reverse transcriptase omitted</b>, taken
+    through the full preparation, <b>and sequenced on the same run.</b> Anything that appears in it is DNA
+    carryover. A qPCR check on a single locus does not substitute, because it interrogates one locus and the
+    carryover is genome-wide</li>
+    <li><b>This is the same principle as <a href="02-01-sampling-design.html"><code>Vol II-01</code></a> &sect;7.2's
+    rule that blanks are sequenced rather than merely collected</b>, applied to a different control. An
+    uncharacterised control is not a control &mdash; it is a reassurance</li>
+    <li><b>DNase completeness verified per batch</b> by the no-RT control's read count against a declared ceiling,
+    with the batch re-treated above it</li>
+  </ul>
+
+  <h3 class="sub">8.3 &mdash; And the standard integrity metric does not apply at all</h3>
+  <div class="note warn">
+    <b>The RNA integrity number is computed from the ratio and shape of the eukaryotic 18S and 28S ribosomal
+    peaks.</b> This material is prokaryote-dominated, so those peaks are not there; the algorithm is presented with
+    16S and 23S signal in different proportions, plus a variable mixture of genuinely degraded environmental RNA,
+    and <b>returns a number that is precise, reproducible and uninterpretable</b>.
+    <br><br>
+    So integrity is assessed here on the <b>fragment-size distribution directly</b> &mdash; the proportion of
+    material above a declared length threshold &mdash; rather than on a derived index built for a different sample
+    type. <b>This is the third instance in this chapter of a standard metric being inapplicable to this
+    material</b>: A<sub>260</sub>/A<sub>280</sub> for humic carryover in &sect;5.1, fragment N50 as an
+    <code>EP-2</code> acceptance criterion in &sect;4.2, and the integrity index here. Three instances is a pattern
+    rather than a coincidence, and the pattern is what <code>SPEC-126</code> in &sect;9.2 is written to catch.
+  </div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+  <div class="shead"><span class="num">9</span><h2>Findings Raised By This Chapter</h2><span class="tag">Five Defects &middot; One Of Them Time-Critical</span></div>
+
+  <p class="intro">
+    Raised and not carried, on the established pattern. <b>&sect;9.1 is different from every finding raised so far
+    in this document in one respect: it has an expiry date.</b> The others can be adopted at any amendment window
+    without loss. This one becomes uncorrectable the day the first sample is taken.
+  </p>
+
+  <h3 class="sub">9.1 &mdash; Finding 1 &middot; The campaign cannot deliver Hi-C binning, because no aliquot supports it</h3>
+
+  <div class="note rose big" style="margin-top:0">
+    <b>The register commits to Hi-C in four places.</b> The <code>02-03</code> scope specifies
+    &ldquo;differential-coverage <b>and Hi-C binning</b>&rdquo;;
+    <a href="00-01-executive-summary.html"><code>Vol 0-01</code></a> and
+    <a href="01-01-pollution-load.html"><code>Vol I-01</code></a> both commit to &ldquo;Hi-C host linkage&rdquo; as
+    part of the Stage 01 programme; and
+    <a href="00-03-glossary-nomenclature.html"><code>Vol 0-03</code></a> defines proximity ligation as a term of
+    art of this document.
+    <br><br>
+    <b>Hi-C requires formaldehyde crosslinking of intact cells in situ, before lysis.</b> The method works by
+    fixing spatial proximity within the nucleoid as a covalent linkage, then digesting and religating, so that
+    sequences that were physically close in the living cell are recovered as chimeric reads. <b>Extracted DNA
+    carries no spatial information whatever</b> &mdash; crosslinking it afterwards is not a degraded version of the
+    method, it is a meaningless operation. Freeze-thawed sediment is at best unvalidated for the purpose.
+    <br><br>
+    <b><a href="02-01-sampling-design.html"><code>Vol II-01</code></a> &sect;7 specifies ten aliquots.
+    None of them is crosslinked.</b> <code>AQ-1</code> is for DNA, <code>AQ-3</code> for viability with
+    cryoprotectant added at the laboratory, <code>AQ-10</code> is a frozen archive split. On the campaign as
+    designed, <b>Hi-C binning is not deliverable</b>, and that was true the moment that chapter was issued.
+    <br><br>
+    <b>Why it matters more than a lost binning method.</b> Hi-C's distinctive capability is <b>host assignment of
+    mobile elements</b> &mdash; linking a plasmid or integrative element to the chromosome it was physically
+    adjacent to.
+    <a href="01-05-incumbent-failure-analysis.html"><code>Vol I-05</code></a> &sect;4.5 established that catabolic
+    operons on mobile elements are <i>lost in the absence of selection</i>, and made that the central justification
+    for growth-coupled selection and chromosomal integration. <span class="hi">So whether a discovered catabolic
+    gene sits on a stable chromosome or a losable plasmid, and in which host, is load-bearing for target
+    triage</span> &mdash; it is the difference between a lead worth developing and a lead that the environment
+    itself is already discarding. Differential-coverage binning cannot resolve it; long-read linkage helps and does
+    not substitute, particularly for low-abundance host&ndash;plasmid pairs.
+    <br><br>
+    <b>The asymmetry of cost is the entire point.</b> Fixing this before season 1 costs one additional field
+    aliquot and the handling of a hazardous fixative &mdash; real, since formaldehyde in the field carries
+    transport, exposure and disposal obligations, but ordinary and manageable. Fixing it afterwards costs a field
+    season, which <code>G1-08</code> prices at a year. <b>This is the clearest instance available of
+    <a href="02-01-sampling-design.html"><code>Vol II-01</code></a> &sect;2's irreversibility principle, and it
+    was found by writing the chapter that depends on the aliquot plan rather than by reviewing the aliquot plan.</b>
+  </div>
+
+  <table>
+    <tr><th style="width:13%">Addition</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Owed to</th></tr>
+    <tr class="hard"><td class="id"><b>AQ-11</b><br><small>NEW</small></td><td class="lab"><b>Field-crosslinked aliquot.</b> Sediment or biofilm slurry fixed with formaldehyde at the point of collection and quenched, with the retrieval-to-fixation interval recorded per sample, on the <code>EP-1</code> subset at minimum and preferably on all sediment compartments. <b>Carries its own hazard, transport and disposal protocol</b></td><td class="c" style="color:var(--rose)">Hard</td><td><a href="02-01-sampling-design.html"><code>Vol II-01</code></a> &sect;7 aliquot plan &mdash; amendment required <b>before season 1</b></td></tr>
+    <tr class="hard"><td class="id"><b>EP-5</b><br><small>NEW</small></td><td class="lab">Crosslinked-material workflow &mdash; restriction digest and proximity ligation on the fixed slurry, followed by extraction. <b>A fifth protocol in this chapter, which exists only once <code>AQ-11</code> does</b></td><td class="c">&mdash;</td><td>This chapter, at the revision following the <code>AQ-11</code> amendment</td></tr>
+    <tr class="hard"><td class="id"><b>G0-18</b><br><small>NEW &middot; Phase 0</small></td><td class="lab"><b>Method-to-aliquot traceability complete before the first sample.</b> Every analytical method committed anywhere in the register shall trace to a named field aliquot and a preservation chain demonstrated to support it, certified before season 1 opens. <b>A committed method with no supporting aliquot is a failed criterion</b></td><td class="c" style="color:var(--rose)">Hard</td><td><a href="00-02-programme-logic-gates.html"><code>Vol 0-02</code></a> Phase 0. <b>This is the generalisation and the more valuable half of the finding</b> &mdash; the defect was not a forgotten reagent, it was that <b>nothing checked the aliquot plan against the method set</b>, and the same hole would swallow DNA-SIP, single-cell work or any other method with an unusual field requirement</td></tr>
+  </table>
+
+  <h3 class="sub">9.2 &mdash; Finding 2 &middot; Acceptance criteria are not required to be sensitive to what they exclude</h3>
+  <table>
+    <tr><th style="width:13%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-126</b><br><small>NEW</small></td><td class="lab"><b>An acceptance criterion shall be demonstrably sensitive to the failure mode it is used to exclude</b>, and the demonstration recorded. Where the conventional metric is insensitive, the conventional metric may be reported but may not be the criterion. For nucleic-acid purity this makes <b>A<sub>260</sub>/A<sub>230</sub> and the <code>AC-5</code> dilution test the criteria</b>, with A<sub>260</sub>/A<sub>280</sub> reported and non-binding</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;5.1 &mdash; a humic load sufficient to prevent amplification presents an A<sub>260</sub>/A<sub>280</sub> inside the conventional clean window. <b>Three independent instances in this chapter alone</b> (&sect;5.1, &sect;4.2, &sect;8.3), and the register's own <code>DG-04</code> defect is the same class. Generalises the <code>CR</code> rules of <a href="01-05-incumbent-failure-analysis.html"><code>Vol I-05</code></a> &sect;9.2 from claims to criteria</td></tr>
+  </table>
+
+  <h3 class="sub">9.3 &mdash; Finding 3 &middot; Extraction bias is unmeasured and confounded with the primary contrast</h3>
+  <table>
+    <tr><th style="width:13%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-127</b><br><small>NEW</small></td><td class="lab"><b>Two-point internal standard on every extraction</b> &mdash; whole cells before lysis and purified DNA after &mdash; spanning the lysis-difficulty range and including a high-GC member. <b>Per-taxon total-process recovery shall agree within twofold between any two strata entering an inferential comparison</b>, or the comparison carries a declared spike-derived correction with propagated uncertainty. Reported per stratum, never pooled</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;2.1 and &sect;6. Clay, metal and organic loading all differ systematically between the arms of the contrast, so the bias <b>does not cancel</b>. &sect;6.2: a 3.3&times; recovery disparity against <a href="02-01-sampling-design.html"><code>Vol II-01</code></a> &sect;5's detectable effect of 1.41&times; <b>replaces the result rather than degrading it</b>. The A/B ratio isolates the lysis term, which no single-spike design can</td></tr>
+  </table>
+
+  <h3 class="sub">9.4 &mdash; Finding 4 &middot; <code>DG-07</code> is circular, and protocol change is confounded with season</h3>
+
+  <div class="note rose">
+    <b>The circularity.</b> <code>DG-07</code> requires &ldquo;method development on real sediment before the main
+    campaigns&rdquo;. Real sediment of the relevant strata comes from the campaign. <b>The method cannot be
+    developed before the material exists, and the material cannot be extracted before the method exists.</b>
+    <br><br>
+    <b>The confounding this creates if left alone.</b> Suppose season 1 runs on a provisional protocol and the
+    optimised protocol is frozen afterwards. Then <b>every season-1-versus-later comparison contains a protocol
+    difference</b>, and since protocol change alters recovery per taxon (&sect;6), the artefact is a composition
+    shift &mdash; indistinguishable from the seasonal biological signal the four-season design was built to
+    measure. <code>G1-08</code> makes the seasonal series non-recoverable, so <b>the batch effect would be
+    permanent</b>.
+    <br><br>
+    <b>Resolution, which <a href="02-01-sampling-design.html"><code>Vol II-01</code></a> &sect;4.2 already paid
+    for without knowing it.</b> The archive exists: roughly 480 collected, preserved, unsequenced
+    compartment-events under <code>AQ-10</code>. That chapter justified it as schedule insurance against a target
+    added in Year 3. It turns out to be the instrument that dissolves this circularity as well &mdash;
+    <b>season 1 is re-extracted from archive under the frozen protocol</b>, so all four seasons share one method
+    and the development is permitted to use season-1 material without contaminating the series it serves.
+    <span class="hi">An option bought for one reason turning out to cover a second, unanticipated risk is the usual
+    return on insurance, and it is worth recording as a vindication of the irreversibility principle rather than as
+    luck.</span>
+  </div>
+
+  <table>
+    <tr><th style="width:13%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-128</b><br><small>NEW</small></td><td class="lab"><b>A single declared extraction protocol governs all samples entering any inferential comparison.</b> Protocol frozen under change control; material extracted before the freeze is <b>re-extracted from <code>AQ-10</code> archive</b> before entering a comparison. <b>Extraction batches randomise stratum</b> and carry a process control; batch identity is a recorded covariate in every model</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;9.4. Reagent lot, bead lot, mock-community lot and bead-beating parameters are all protocol under this definition. Batch randomisation is the extraction-stage counterpart of the run and lane randomisation in &sect;7.3</td></tr>
+  </table>
+
+  <h3 class="sub">9.5 &mdash; Finding 5 &middot; Library and sequencing controls are unspecified</h3>
+  <table>
+    <tr><th style="width:13%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-129</b><br><small>NEW</small></td><td class="lab"><b>Unique dual indexing on every library</b>; index-hopping rate measured per flow cell from unassigned combinations and co-run blanks, against a declared ceiling; <b>run and lane structure randomises stratum</b>. <b>PCR-free libraries mandatory for all material feeding oxidative-target mining</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;7.2 and &sect;7.3. Hopping moves reads along the axis of the primary contrast, and PCR GC bias suppresses the high-GC clade carrying <code>TGT-03</code> chemistry &mdash; <b>to the point of removing its MAGs from the catalogue rather than weakening them</b></td></tr>
+    <tr class="hard"><td class="id"><b>SPEC-130</b><br><small>NEW</small></td><td class="lab"><b>No-reverse-transcriptase control built and sequenced on the same run</b> as every RNA library batch; DNase completeness verified against a declared read-count ceiling; <b>ribosomal-depletion status declared per library</b> and depleted and undepleted libraries never compared</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;8.1 and &sect;8.2. Residual genomic DNA presents as expression proportional to abundance, which is a plausible biological result; depletion bias operates along the axis of novelty, which is the axis of interest</td></tr>
+    <tr class="total"><td>Also owed</td><td colspan="3">A <b>negative-control sequencing budget as a line item</b> &mdash; blanks, no-RT controls and process controls consume library and flow-cell capacity, and a control that is cut for capacity at the end of a run is a control that was never specified. Owed to <span class="pend-ref">Vol II-03</span> and the Phase-0 cost model</td></tr>
+  </table>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <div class="shead"><span class="num">10</span><h2>The Acceptance Pack</h2><span class="tag">AC-1 to AC-8 &middot; What Makes An Extract Admissible</span></div>
+
+  <p class="intro">
+    This discharges the pack owed by <a href="02-01-sampling-design.html"><code>Vol II-01</code></a> &sect;9.2 and
+    closes <code>DG-07</code>, subject to the circularity resolution of &sect;9.4. <b>Admissibility is per aliquot,
+    not per sample</b> &mdash; a failed RNA aliquot does not invalidate the DNA from the same event, which is why
+    the ten-aliquot structure is worth its logistics.
+  </p>
+
+  <table>
+    <tr><th style="width:7%">&nbsp;</th><th style="width:19%">Criterion</th><th style="width:25%">Threshold</th><th style="width:15%">Measured by</th><th>Consequence of failure</th></tr>
+    <tr><td class="id">AC-1</td><td class="lab">Yield</td><td>Declared per protocol and compartment, set from method development</td><td>Fluorometric</td><td>Below threshold, the library route changes (&sect;7.1) and the change is recorded. <b>Not inadmissible &mdash; reclassified</b></td></tr>
+    <tr class="hard"><td class="id">AC-2</td><td class="lab"><b>Fragment-length distribution</b></td><td>N50 above the <span class="pend-ref">Vol II-03</span> assembly requirement for <code>EP-1</code>. <b>Not an <code>EP-2</code> criterion</b></td><td>Pulsed-field or capillary sizing</td><td><code>EP-1</code> extract is inadmissible for long-read assembly and Hi-C; remains admissible for short-read use</td></tr>
+    <tr class="hard"><td class="id">AC-3</td><td class="lab"><b>Humic carryover</b> &mdash; A<sub>260</sub>/A<sub>230</sub></td><td>&ge;2.0</td><td>Spectrophotometric</td><td>Re-clean or re-extract. <b>This is the criterion; A<sub>260</sub>/A<sub>280</sub> is reported alongside and is not binding</b> (<code>SPEC-126</code>)</td></tr>
+    <tr><td class="id">AC-4</td><td class="lab">Protein carryover &mdash; A<sub>260</sub>/A<sub>280</sub></td><td>1.8&ndash;2.0, reported</td><td>Spectrophotometric</td><td>Advisory. Retained because it is diagnostic for <code>IH-5</code>, which is the one failure mode it <i>is</i> sensitive to</td></tr>
+    <tr class="hard"><td class="id">AC-5</td><td class="lab"><b>Inhibition</b> &mdash; dilution-series &Delta;<i>C</i><sub>q</sub></td><td><b>3.32 &plusmn; 0.5 cycles</b> across a tenfold dilution, <b>on every extract</b></td><td>qPCR, conserved locus</td><td><b>Inadmissible for any quantitative use until relieved</b> by further cleanup or by dilution within the sensitivity budget. The single most informative criterion in the pack</td></tr>
+    <tr class="hard"><td class="id">AC-6</td><td class="lab"><b>Internal-standard recovery</b></td><td>Within declared window, and <b>per-taxon recovery within twofold between strata</b> in an inferential comparison</td><td>Spike A, Spike B, A/B ratio</td><td>The comparison carries a declared correction with propagated uncertainty, or is not made. <b>Never silently pooled</b> (<code>SPEC-127</code>)</td></tr>
+    <tr class="hard"><td class="id">AC-7</td><td class="lab"><b>Blank characterised</b></td><td>Field, equipment, extraction and no-template blanks <b>sequenced</b>, not merely collected, on the same run</td><td>Sequencing</td><td>The whole batch's low-abundance calls become uninterpretable. <b>Decisive for <code>EP-4</code></b>, where contamination can rival signal</td></tr>
+    <tr class="total"><td class="id">AC-8</td><td><b>Batch process control within window</b></td><td>Declared reference material in every extraction batch; batch identity recorded as a covariate</td><td>All of the above</td><td>Batch quarantined pending investigation. <b>Detects the drift that <code>SPEC-128</code> exists to prevent</b></td></tr>
+  </table>
+
+  <h3 class="sub">10.1 &mdash; What <code>02-03</code> receives</h3>
+  <ul class="spec">
+    <li><b>Two library types from declared protocols</b> &mdash; <code>EP-1</code> long-read-capable on roughly a
+    fifth of the budget, <code>EP-2</code> short-read depth on the remainder &mdash; with the bias of each
+    <b>measured per stratum</b> rather than assumed, so that assembly and binning can be weighted on known rather
+    than hoped-for representation</li>
+    <li><b>An eight-criterion admissibility record per aliquot</b>, including the inhibition and recovery figures
+    that bound every abundance statement derived downstream</li>
+    <li><b>A declared protocol freeze and an archive re-extraction path</b>, so the four-season series is one method
+    throughout and <code>DG-07</code>'s development is not confounded with the data it serves</li>
+    <li><b>Sequenced blanks and no-RT controls</b> as part of the dataset, not as a quality appendix &mdash; which
+    makes the low-abundance end of the MAG catalogue defensible instead of merely reported</li>
+    <li><b>Five open findings, one of which expires.</b> <code>AQ-11</code>, <code>EP-5</code> and
+    <code>G0-18</code> must be adopted <b>before the first sample is taken</b>; the remaining four can be adopted
+    at any window</li>
+  </ul>
+
+  <div class="note rose big">
+    <b>Twenty-one defects have now been found in this register, all of them by writing a chapter that depended on
+    it.</b>
+    <br><br>
+    The distribution is stable and by now diagnostic: <b>most are absences</b> &mdash; here, a crosslinked
+    aliquot, a sensitivity requirement on acceptance criteria, a bias measurement, a protocol-freeze rule, a set of
+    library controls. The rest are quantities or methods stated without the context that gives them meaning. Both
+    kinds are invisible to review, the first because review examines what is present and the second because the
+    statement looks complete.
+    <br><br>
+    <b>But &sect;9.1 adds something the previous windows did not contain: a defect with an expiry date.</b> Every
+    finding before it could be adopted late at no cost. This one is cheap today, impossible once the first season
+    opens, and it was reachable only by writing the chapter that consumes the aliquot plan. <span class="hi">That
+    is the argument for continuing to build this document chapter by chapter in dependency order, and against any
+    attempt to issue the field protocol as a finished artefact before the chapters that depend on it
+    exist.</span>
+  </div>
+</section>
+
+<div class="sources">
+  <b>SOURCES &amp; BASIS FOR THIS CHAPTER</b> &mdash; <b>This chapter is a method design. No extraction has been
+  performed, no protocol has been validated, and no acceptance threshold in it has been established
+  experimentally.</b> The inhibitor mechanisms of Section 2, the lysis trade of Section 3, the protocol
+  constructions of Section 4, the quantification behaviour of Section 5 and the library and RNA treatments of
+  Sections 7 and 8 are the author's working knowledge of environmental molecular biology, <b>stated by mechanism
+  rather than by citation</b>, for the reason given in
+  <a href="01-04-discharge-standards.html"><span class="mono">Vol I-04</span></a> &sect;3: a described mechanism is
+  correctable by a reader who knows the field, whereas an incorrect citation is not. Reagents and classes of
+  reagent are named by function &mdash; a lysyl endopeptidase of the achromopeptidase class, a polyvinylpolypyrrolidone
+  humic binder, a density-gradient medium &mdash; and no proprietary kit, supplier or product is named anywhere.
+  <b>The <span class="mono">AC-5</span> value of 3.32 cycles is exact arithmetic</b>, being
+  log<sub>2</sub>(10) for a tenfold dilution, and is the one number in this chapter that is not a planning value;
+  the &plusmn;0.5 tolerance around it is a judgement. <b>All other thresholds &mdash; the A<sub>260</sub>/A<sub>230</sub>
+  floor, the twofold inter-stratum recovery window, the protocol share of the library budget, the input-mass
+  regimes &mdash; are planning values to be replaced by method-development results, which is what
+  <span class="mono">DG-07</span> is for and why &sect;10 states them as a pack to be confirmed rather than as
+  established criteria.</b> Mock-community composition is specified by lysis difficulty and GC content rather than
+  by organism, deliberately, so that the specification survives a change of available reference material. The
+  Hi-C requirement in &sect;9.1 rests on the method's mechanism &mdash; that proximity ligation fixes spatial
+  adjacency in intact cells and that extracted DNA retains none of it &mdash; and the commitments it is measured
+  against are those recorded in the <span class="mono">02-03</span> scope,
+  <a href="00-01-executive-summary.html"><span class="mono">Vol 0-01</span></a>,
+  <a href="01-01-pollution-load.html"><span class="mono">Vol I-01</span></a> and
+  <a href="00-03-glossary-nomenclature.html"><span class="mono">Vol 0-03</span></a> as published at Rev 1.1;
+  <b>the aliquot plan it is measured against is <a href="02-01-sampling-design.html"><span class="mono">Vol II-01</span></a>
+  &sect;7 as issued at Rev 1.0.</b> Matrix properties invoked in &sect;2.1 &mdash; chromium, sulphide and salinity
+  loading of the industrial strata &mdash; are the formulation targets of
+  <a href="01-03-reference-matrices.html"><span class="mono">Vol I-03</span></a>, class D and unreconciled against
+  authentic composition. Preservation and holding requirements remain owed for reconciliation against the governing
+  standard methods, to <span class="pend-ref">Vol IX-01</span>, as recorded in
+  <span class="mono">Vol II-01</span>. <b>The five findings of Section 9 are raised and not carried</b>, so the
+  register's Hi-C commitments stand as published notwithstanding the demonstration in &sect;9.1 that the campaign
+  as designed cannot meet them, and this chapter is the disclosure of that; <b>&sect;9.1 alone carries a deadline,
+  and the deadline is the first sampling event rather than an amendment window.</b>
+  <br><br>
+  <b>BASIS OF ESTIMATES</b> &mdash; All thresholds, tolerances, budget shares, input regimes and recovery windows
+  in this chapter are <b>forward-looking planning values prepared by the promoter</b>. They are not measurements,
+  validated criteria, commitments or quotations, and no value in this chapter may be used in a design freeze, a
+  procurement specification or an external claim. <span class="mono">AQ-11</span>,
+  <span class="mono">EP-5</span>, <span class="mono">G0-18</span>,
+  <span class="mono">SPEC-126</span>&ndash;<span class="mono">130</span>, the
+  <span class="mono">EP</span>, <span class="mono">IH</span> and <span class="mono">AC</span> schemes and the
+  <span class="mono">DG-07</span> closure are <b>proposals owed into the next amendment window and are not yet
+  binding</b>; they become binding only on adoption into <a href="index.html">index.html</a> Section F,
+  <a href="00-02-programme-logic-gates.html"><span class="mono">Vol 0-02</span></a>,
+  <a href="00-03-glossary-nomenclature.html"><span class="mono">Vol 0-03</span></a> and
+  <a href="02-01-sampling-design.html"><span class="mono">Vol II-01</span></a> &sect;7 through change control.
+  Formaldehyde handling, transport and disposal in a field setting carry regulatory and occupational-safety
+  obligations that are <b>not addressed in this chapter and are owed to <span class="pend-ref">Vol IX-02</span></b>;
+  nothing here is a safety assessment or an authorisation to handle a fixative in the field.
+</div>
+
+<div class="authorblock">
+  <div class="a-l">
+    <div class="a-k">Author</div>
+    <div class="a-n">Mainaksh NP Singh</div>
+    <div class="a-d">M.Tech &mdash; National University of Singapore</div>
+    <a class="a-e" href="mailto:mainaksh@u.nus.edu">mainaksh@u.nus.edu</a>
+  </div>
+  <div class="a-r">
+    <div class="a-k">Document</div>
+    <div class="a-d">BGH-DPR-02-02 &middot; Rev 1.0 &middot; 10 December 2026</div>
+    <div class="a-d">Volume II, Chapter 02 &mdash; Nucleic Acid Extraction &amp; Library Preparation</div>
+    <div class="a-d">Project BHAGIRATH &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Kannauj, Uttar Pradesh</div>
+    <div class="a-d">Method Design &middot; Closes DG-07 &middot; 5 Findings &middot; One With A Deadline</div>
+  </div>
+</div>
+
+<div class="foot">
+  <span>Project Bhagirath &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Volume II &middot; Chapter 02 &middot; Nucleic Acid Extraction &amp; Library Preparation</span>
+  <span class="r">Confidential &mdash; Not For Circulation</span>
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BHAGIRATH DPR 01-05 &mdash; Incumbent Technology Failure Analysis</title>
+<style>
+:root{
+  --bg:#050d08; --panel:#0a1811; --panel2:#0d1f15; --panel3:#081510;
+  --line:#1b3a28; --line2:#24503590;
+  --green:#6ee7a0; --green-dim:#3f9c68; --mint:#a9e9c2;
+  --gold:#d8b96a; --amber:#e0a44f; --cyan:#6fd4d0; --violet:#a894e0; --rose:#e08a8a;
+  --text:#c2d4c8; --muted:#7c9687; --faint:#55705f;
+  --mono:"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Helvetica Neue",Arial,"Segoe UI",sans-serif;font-size:13px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.sheet{max-width:1240px;margin:0 auto;padding:0 34px 70px}
+h1,h2,h3,h4,h5{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+a{color:var(--green);text-decoration:none;border-bottom:1px solid var(--line)}
+a:hover{border-bottom-color:var(--green)}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding:13px 0;margin-bottom:14px;font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--green-dim)}
+.topbar .dot{color:var(--green)} .topbar .r{color:var(--faint);text-align:right}
+.backnav{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:28px;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase}
+.backnav a{border:1px solid var(--line);background:var(--panel);border-radius:2px;padding:6px 10px;color:var(--muted)}
+.backnav a:hover{color:var(--green);border-color:var(--green-dim)}
+.backnav .pend{border:1px solid var(--line);background:var(--panel3);border-radius:2px;padding:6px 10px;color:var(--faint);opacity:.72}
+.backnav .pend:after{content:" \00B7 pending";color:var(--faint);letter-spacing:.1em}
+.backnav a.home{color:var(--gold);border-color:#3d3217}
+
+.crumb{font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.crumb i{color:var(--faint);font-style:normal;padding:0 10px}
+.chapno{font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:.14em;margin-bottom:10px}
+h1.word{font-size:52px;line-height:1.04;letter-spacing:-.02em;color:var(--green);margin-bottom:10px}
+.doctitle{font-family:Georgia,serif;font-size:21px;color:var(--mint);margin:0 0 18px;line-height:1.35}
+.lede{font-size:15px;line-height:1.72;max-width:930px;margin-bottom:26px}
+.lede b{color:var(--mint);font-weight:600}
+.lede em{color:var(--gold);font-style:normal;font-weight:600}
+.lede code{font-family:var(--mono);font-size:12px;color:var(--cyan)}
+
+.strip{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);background:var(--panel);border-radius:3px;overflow:hidden;margin-bottom:30px}
+.strip div{padding:14px 15px;border-right:1px solid var(--line)}
+.strip div:last-child{border-right:0}
+.strip .k{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+.strip .v{font-size:13px;color:var(--mint);font-weight:600}
+.strip .v.g{color:var(--green)} .strip .v.gold{color:var(--gold)} .strip .v.cy{color:var(--cyan)} .strip .v.ro{color:var(--rose)}
+
+.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:30px}
+.nav a{display:block;border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:9px 11px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.nav a:hover{color:var(--green);background:var(--panel2);border-color:var(--green-dim)}
+.nav a span{display:block;font-family:var(--mono);font-size:8px;color:var(--faint);margin-bottom:3px}
+
+section{margin-bottom:44px;scroll-margin-top:16px}
+.shead{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:18px}
+.num{font-family:var(--mono);font-size:9px;color:var(--green);border:1px solid var(--line);border-radius:2px;padding:4px 7px;letter-spacing:.08em;white-space:nowrap}
+.shead h2{font-size:26px;color:var(--mint);letter-spacing:-.01em;flex:1}
+.tag{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.intro{max-width:1020px;margin-bottom:18px}
+.intro b{color:var(--mint);font-weight:600}
+.intro code{font-family:var(--mono);font-size:11px;color:var(--cyan)}
+h3.sub{font-size:16px;color:var(--mint);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line2)}
+
+.cards{display:grid;gap:12px}
+.m4{grid-template-columns:repeat(4,1fr)} .m3{grid-template-columns:repeat(3,1fr)} .m2{grid-template-columns:repeat(2,1fr)}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:15px 16px}
+.chip{display:inline-block;font-size:7.5px;letter-spacing:.17em;text-transform:uppercase;border:1px solid var(--line);border-radius:2px;padding:3px 7px;margin-bottom:10px;color:var(--green);background:#0e2418}
+.chip.gold{color:var(--gold);border-color:#3d3217;background:#1c1609}
+.chip.cyan{color:var(--cyan);border-color:#17403e;background:#08201f}
+.chip.violet{color:var(--violet);border-color:#2e2545;background:#140f22}
+.chip.rose{color:var(--rose);border-color:#412424;background:#1e1010}
+.card h4{font-size:14.5px;color:var(--mint);margin-bottom:8px}
+.card p{font-size:11.2px;color:var(--muted);line-height:1.62}
+.card p+p{margin-top:8px}
+.card b{color:var(--text);font-weight:600}
+.card .hi{color:var(--green)}
+.card code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+
+.spec{list-style:none;margin-top:9px}
+.spec li{font-size:10.5px;color:var(--muted);line-height:1.55;padding:4px 0 4px 13px;border-top:1px solid var(--line2);position:relative}
+.spec li:first-child{border-top:0}
+.spec li:before{content:"\25B8";position:absolute;left:0;color:var(--green-dim);font-size:8px;top:5px}
+.spec li b{color:var(--text);font-weight:600}
+.spec li code{font-family:var(--mono);font-size:9.5px;color:var(--cyan)}
+
+table{width:100%;border-collapse:collapse;border:1px solid var(--line);background:var(--panel);border-radius:3px}
+th{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);text-align:left;padding:10px 12px;background:var(--panel2);border-bottom:1px solid var(--line);font-weight:400}
+td{padding:8px 12px;border-bottom:1px solid var(--line2);font-size:11.2px;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-family:var(--mono);font-size:10.6px;color:var(--mint)}
+th.n{text-align:right}
+td.c{text-align:center;font-family:var(--mono);font-size:10.4px;color:var(--cyan)}
+th.c{text-align:center}
+td.lab{color:var(--text)}
+td small{display:block;color:var(--faint);font-size:9.8px;margin-top:3px;line-height:1.45}
+tr.total td{background:var(--panel2);color:var(--gold);font-weight:600;border-top:1px solid var(--line)}
+tr.total td.n{color:var(--gold)}
+tr.sub td{background:var(--panel3);color:var(--mint);font-size:10.3px;letter-spacing:.06em;text-transform:uppercase}
+tr.sub td.n,tr.sub td.c{color:var(--mint)}
+tr.hard td{background:#140d0d}
+tr.ok td{background:#0c1d14}
+.pos{color:var(--green)} .neg{color:var(--rose)} .amb{color:var(--amber)}
+.mono{font-family:var(--mono);font-size:10.2px;color:var(--cyan)}
+.id{font-family:var(--mono);font-size:10px;color:var(--gold);white-space:nowrap}
+.vc{font-family:var(--mono);font-size:8.6px;letter-spacing:.08em;white-space:nowrap;text-transform:uppercase}
+.vc.v1{color:var(--cyan)} .vc.v2{color:var(--amber)} .vc.v3{color:var(--rose)}
+
+.note{border-left:2px solid var(--green-dim);background:#07140d;padding:11px 15px;margin-top:15px;font-size:10.5px;color:var(--muted);line-height:1.65}
+.note b{color:var(--mint);font-weight:600}
+.note code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+.note.warn{border-left-color:var(--amber)} .note.warn b{color:var(--amber)}
+.note.gold{border-left-color:var(--gold)} .note.gold b{color:var(--gold)}
+.note.rose{border-left-color:var(--rose)} .note.rose b{color:var(--rose)}
+.note.big{border-left-width:3px;font-size:11px;padding:14px 18px}
+
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}
+.two-eq{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+
+.eq{font-family:var(--mono);font-size:11px;color:var(--cyan);background:var(--panel3);border:1px solid var(--line);border-radius:3px;padding:11px 13px;margin:11px 0;overflow-x:auto;line-height:1.85;white-space:pre}
+.eq i{color:var(--mint);font-style:normal}
+.eq span.cm{color:var(--faint)}
+.eq b{color:var(--gold);font-weight:400}
+.eq u{color:var(--rose);text-decoration:none}
+
+.sources{font-size:9px;color:var(--faint);line-height:1.75;border-top:1px solid var(--line);padding-top:16px;margin-top:40px}
+.sources b{color:var(--muted);font-weight:600}
+.authorblock{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;
+  border:1px solid var(--line);border-left:2px solid var(--gold);background:var(--panel);
+  border-radius:3px;padding:18px 22px;margin-top:26px}
+.authorblock .a-k{font-size:7.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.authorblock .a-n{font-family:Georgia,serif;font-size:19px;color:var(--mint);margin-bottom:5px}
+.authorblock .a-d{font-size:11px;color:var(--muted);line-height:1.6}
+.authorblock .a-e{display:inline-block;margin-top:7px;font-size:11px;color:var(--green)}
+.authorblock .a-r{text-align:right}
+@media (max-width:1000px){.authorblock .a-r{text-align:left}}
+.foot{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:20px;padding-top:14px;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.foot .r{color:var(--gold)}
+
+@media (max-width:1100px){
+  .strip,.m4,.m3,.m2,.two,.two-eq,.nav{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr!important}
+  h1.word{font-size:34px}
+  .sheet{padding:0 18px 50px}
+  table{font-size:10px}
+}
+@media print{body{background:#fff} section{break-inside:avoid}}
+</style>
+<body>
+<div class="sheet">
+
+<div class="topbar">
+  <span><span class="dot">&#9679;</span> &nbsp;Detailed Project Report &middot; Volume I &middot; Chapter 05</span>
+  <span class="r">BGH-DPR-01-05 &middot; Rev 1.0 &middot; Confidential</span>
+</div>
+
+<div class="backnav">
+  <a class="home" href="index.html">&larr; Master Index</a>
+  <a href="01-04-discharge-standards.html">&larr; 01-04 Discharge Standards</a>
+  <a href="01-02-point-source-inventory.html">01-02 &sect;6 The Ceiling</a>
+  <a href="01-01-pollution-load.html">01-01 &sect;4 Dilution</a>
+  <a href="00-02-programme-logic-gates.html">00-02 Logic Gates</a>
+  <span class="pend">02-01 Sampling Design &rarr;</span>
+</div>
+
+<div class="crumb">BHAGIRATH <i>/</i> &#2349;&#2327;&#2368;&#2352;&#2341; <i>/</i> Volume I &mdash; Problem Definition, Baseline &amp; Regulatory Envelope</div>
+<div class="chapno">CHAPTER 01-05</div>
+<h1 class="word">Incumbent Technology<br>Failure Analysis</h1>
+<div class="doctitle">Why deployed drain bioremediation fails &mdash; the governing physics, the evidentiary architecture that lets unverifiable claims survive, and the test that asks whether this programme is exposed to the same failures</div>
+
+<p class="lede">
+This chapter does not argue that the incumbent industry is incompetent. It argues something harder and more useful:
+that <b>the dominant failure is physical and the dominant concealment is evidentiary</b>, that each is derivable
+without reference to any particular vendor, and that <em>a well-funded programme with better enzymes is exposed to
+every one of these failures unless specific architecture prevents it</em>. Section 3 shows, using this DPR's own
+specifications, that <b>no achievable growth rate rescues the open-drain dosing format</b> &mdash; and that the
+programme's own flagship rate specification is unattainable without a retention requirement the register does not
+yet contain. That is the chapter's first finding, and it was produced by writing this chapter against
+<a href="index.html">index.html</a> Section F rather than by reviewing it.
+</p>
+
+<div class="strip">
+  <div><div class="k">Status</div><div class="v ro">Derived &middot; first-principles</div></div>
+  <div><div class="k">Named Parties</div><div class="v g">None &middot; binding rule</div></div>
+  <div><div class="k">Failure Modes</div><div class="v gold">7 &middot; FM-01&ndash;FM-07</div></div>
+  <div><div class="k">Attribution Tiers</div><div class="v cy">AT-1 &ndash; AT-5</div></div>
+  <div><div class="k">Key Finding</div><div class="v ro">No retention spec</div></div>
+  <div><div class="k">Raised</div><div class="v ro">3 findings &middot; 1 spec family</div></div>
+</div>
+
+<div class="nav">
+  <a href="#s1"><span>1</span>Scope &amp; No-Attribution</a>
+  <a href="#s2"><span>2</span>Anatomy of a Claim</a>
+  <a href="#s3"><span>3</span>FM-01 Washout</a>
+  <a href="#s4"><span>4</span>FM-02 &ndash; FM-07</a>
+  <a href="#s5"><span>5</span>The Counterfactual</a>
+  <a href="#s6"><span>6</span>Attribution Tiers</a>
+  <a href="#s7"><span>7</span>Why It Is Rational</a>
+  <a href="#s8"><span>8</span>The Mirror Test</a>
+  <a href="#s9"><span>9</span>Findings</a>
+  <a href="#s10"><span>10</span>What Volume I Establishes</a>
+</div>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <div class="shead"><span class="num">1</span><h2>Scope and the No-Attribution Rule</h2><span class="tag">Binding on This Chapter and Every Later One</span></div>
+
+  <div class="note rose big" style="margin-top:0">
+    <b>No vendor, product, consortium, contractor, project or named deployment appears anywhere in this chapter, and
+    none may be introduced into it at any future revision.</b>
+    <br><br>
+    This is not timidity. It is the only position the chapter's own argument permits. The central claim here is that
+    <b>the incumbent evidentiary record is too weak to support attribution</b> &mdash; that one cannot tell from a
+    published performance figure whether an intervention worked, whether the measured change was caused by the
+    intervention, or whether anything was dosed at all. A chapter that then proceeds to attribute failure to a named
+    party would be making exactly the kind of claim it has just demonstrated the record cannot support. It would also
+    be defamatory in a document intended for circulation to investors, regulators and licensees.
+    <br><br>
+    The analysis is therefore conducted on <b>failure modes</b>, which are properties of a method and a deployment
+    format, not of a company. A failure mode is established when it can be derived from physics, chemistry or
+    measurement theory, and it applies to <b>any party using that format, including this one</b>. Section 8 applies
+    every mode to Project BHAGIRATH itself.
+  </div>
+
+  <h3 class="sub">1.1 &mdash; Epistemic status of this chapter</h3>
+  <p class="intro">
+    The chapter has <b>two distinct evidentiary layers</b> and the reader must keep them apart, because they are not
+    equally strong.
+  </p>
+
+  <table>
+    <tr><th style="width:12%">Layer</th><th style="width:26%">Content</th><th style="width:16%">Strength</th><th>How it may be used</th></tr>
+    <tr class="ok"><td class="id">Layer 1</td><td class="lab"><b>Derivations</b> &mdash; washout arithmetic, dilution arithmetic, reactor-volume arithmetic, sorption and speciation artefacts, measurement-convention artefacts, natural-attenuation magnitude</td><td class="c pos">Strong</td><td>These follow from chemostat theory, mass balance, Monod kinetics and analytical chemistry. They are <b>reproducible by the reader from the equations given</b> and do not depend on any citation. They may be relied upon for design decisions, with the stated input assumptions declared</td></tr>
+    <tr><td class="id">Layer 2</td><td class="lab"><b>Characterisations of the deployed record</b> &mdash; the approximate flow ceiling, the approximate outcome expectation, the prevalence of undisclosed compositions, the structure of performance contracts</td><td class="c neg">Recalled &middot; unverified</td><td><b>Indicative only.</b> These are the author's working knowledge of the Indian deployment and regulatory record, reconstructed without reading a primary document in preparing this revision. They establish that the failure modes are <i>relevant</i>; they do not establish their <i>frequency</i>. <b>No commercial, competitive or regulatory claim may rest on Layer 2</b></td></tr>
+    <tr class="total"><td>&mdash;</td><td colspan="3"><b>The chapter's conclusions are constructed to survive the complete failure of Layer 2.</b> If every characterisation of the deployed record proved wrong, the derivations of Sections 3, 5 and 6 would be unchanged, and so would the three findings in Section 9 &mdash; because those are raised against <i>this programme's own register</i>, not against anyone else's practice</td></tr>
+  </table>
+
+  <h3 class="sub">1.2 &mdash; What this chapter does not duplicate</h3>
+  <ul class="spec">
+    <li><b>The reactor-volume derivation of the flow ceiling</b> is <a href="01-02-point-source-inventory.html"><code>Vol I-02</code></a> &sect;6 and is not repeated. That section established the ceiling as a <i>consequence of</i> <i>V</i> = <i>Q</i>&middot;&Delta;[S]/<i>r</i><sub>V</sub>. This chapter adds the part &sect;6 deferred: <b>why the biology inside that volume does not persist</b>, which is a different constraint with a different remedy</li>
+    <li><b>The dilution arithmetic</b> &mdash; why in-river dosing is unaffordable by a factor of order 10<sup>5</sup> &mdash; is <a href="01-01-pollution-load.html"><code>Vol I-01</code></a> &sect;4. This chapter treats dosing into a <i>drain</i>, which is the format the incumbent industry actually uses and which the dilution arithmetic does not dispose of</li>
+    <li><b>The regulatory asymmetry</b> &mdash; which targets any party is legally obliged to buy &mdash; is <a href="01-04-discharge-standards.html"><code>Vol I-04</code></a> &sect;8. &sect;7 below draws a corollary from it that the earlier chapter did not state</li>
+    <li><b>The matrix hierarchy and abiotic control architecture</b> are <a href="01-03-reference-matrices.html"><code>Vol I-03</code></a> &sect;6.3 and <code>SPEC-140</code>. &sect;8 asks whether they extend to field scale, and concludes that they do not</li>
+  </ul>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <div class="shead"><span class="num">2</span><h2>The Anatomy of a Bioaugmentation Claim</h2><span class="tag">Five Claims Wearing One Sentence</span></div>
+
+  <p class="intro">
+    Before any failure can be analysed, the thing that fails has to be stated precisely. A sentence of the form
+    <i>&ldquo;dosing reduced organic load in the drain by sixty per cent&rdquo;</i> is not one claim. It is
+    <b>five logically independent claims compressed into one sentence</b>, each with its own evidentiary
+    requirement, and each capable of being false while the others are true. Almost the entire incumbent evidentiary
+    problem is that <b>only the first is ever demonstrated, and the sentence is read as though all five were</b>.
+  </p>
+
+  <table>
+    <tr><th style="width:6%">&nbsp;</th><th style="width:19%">Claim layer</th><th style="width:27%">What is actually asserted</th><th style="width:24%">Minimum evidence that would establish it</th><th>What is usually offered instead</th></tr>
+    <tr><td class="id">C1</td><td class="lab"><b>Delta</b></td><td>A measured quantity differed between two samples</td><td>Two analyses with declared method, declared convention, stated uncertainty, and chain of custody</td><td>Usually genuine. <b>This is the only layer routinely supported</b> &mdash; and it is the layer that carries the least information</td></tr>
+    <tr><td class="id">C2</td><td class="lab"><b>Counterfactual</b></td><td>The quantity <i>would not</i> have differed by that much without the intervention</td><td>A <b>control reach</b> or control period with comparable hydraulics and load, sampled identically and concurrently</td><td>Nothing. The baseline is almost always the same reach before dosing began &mdash; a different season, a different load, a different flow</td></tr>
+    <tr class="hard"><td class="id">C3</td><td class="lab"><b>Attribution</b></td><td>The difference was <i>caused by</i> the dosed agent, rather than by its carrier, its nutrients, sedimentation, sorption, dilution or the indigenous community</td><td>A <b>killed-inoculum arm and a carrier-only arm</b>, plus a closed mass balance distinguishing destruction from phase transfer</td><td>Nothing. This is the decisive layer and it is almost never addressed. <code>SPEC-140</code> and <code>MR-04</code> exist for exactly this reason at bench scale</td></tr>
+    <tr class="hard"><td class="id">C4</td><td class="lab"><b>Persistence</b></td><td>The dosed agent is <i>still present and still responsible</i> some weeks later</td><td>A <b>strain-specific molecular marker</b> tracked over time &mdash; ddPCR against a unique locus, or amplicon abundance of a declared taxon</td><td>Continued dosing. A monthly re-dose makes persistence untestable by construction, and converts a catalyst claim into a consumables contract</td></tr>
+    <tr><td class="id">C5</td><td class="lab"><b>Generalisation</b></td><td>The same result will occur at a different site, season, load and matrix</td><td>Replication across declared matrices with the <b>inlet envelope declared</b> (<code>DR-3</code>)</td><td>A single site, usually the most favourable one, usually in a dry-weather window</td></tr>
+  </table>
+
+  <div class="note gold">
+    <b>The C3/C4 distinction is the whole commercial question.</b> If an intervention works only while being dosed,
+    and the dosed material is consumed in proportion to the load it treats, then the economics are those of a
+    <b>reagent</b>, and the relevant figure of merit is &#8377; per kilogram of pollutant destroyed. If the agent
+    establishes and persists, the economics are those of a <b>catalyst</b>, and the relevant figure is turnover.
+    Section 3 shows that in an open drain, <b>C4 is not merely unproven but physically precluded</b> &mdash; which
+    means that every honest open-drain dosing claim is a reagent claim, and should be priced as one.
+  </div>
+
+  <h3 class="sub">2.1 &mdash; The asymmetry that keeps C1 in circulation</h3>
+  <p class="intro">
+    C1 is cheap: two samples and a laboratory. C2 doubles the sampling cost and may show that the intervention did
+    nothing. C3 requires control arms that can only reduce the measured effect. C4 requires a molecular assay and a
+    declared composition, which conflicts with trade-secret protection. C5 requires repetition at sites that may not
+    perform. <b>Every layer beyond C1 costs money and can only make the number worse.</b> Where no party to the
+    transaction is obliged to demand those layers, they will not be produced &mdash; and the market will clear at
+    C1. This is treated as a structural result, not a moral one, in &sect;7.
+  </p>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <div class="shead"><span class="num">3</span><h2>FM-01 &mdash; Washout: The Governing Constraint</h2><span class="tag">Chemostat Theory Applied to an Open Channel</span></div>
+
+  <p class="intro">
+    A flowing drain is a chemostat that no one designed. It has an inflow, an outflow, a working volume and a
+    dilution rate, and it obeys the same mass balance as a laboratory continuous culture. <b>Every property of a
+    chemostat that is inconvenient for the operator applies to it</b>, and the most inconvenient is washout: a
+    suspended population that cannot divide faster than the vessel empties cannot be maintained in the vessel, no
+    matter how metabolically gifted it is.
+  </p>
+
+  <div class="eq">
+<span class="cm">Mass balance on suspended biomass X in a reach of working volume V and flow Q:</span>
+
+  <i>dX</i>/<i>dt</i>  =  &mu;<i>X</i>  &minus;  <i>D</i><i>X</i>        where   <i>D</i> = <i>Q</i>/<i>V</i> = 1/HRT
+
+<span class="cm">Steady state requires &mu; = D. The population persists only if:</span>
+
+  <b>&mu;<sub>max</sub>  &ge;  <i>D</i>  =  <i>Q</i>/<i>V</i></b>
+
+<span class="cm">equivalently, in doubling time:</span>
+
+  <b><i>t</i><sub>d</sub>  =  ln2 / &mu;  &le;  ln2 &middot; HRT / 1  &rarr;  the organism must divide within the reach transit time</b>
+
+<u>&rarr; In an open channel, V is fixed by geometry and Q by the catchment.
+   The operator controls neither. D is therefore an imposed boundary condition,
+   and no property of the organism can change it.</u>
+  </div>
+
+  <h3 class="sub">3.1 &mdash; The dilution rate of a real drain reach</h3>
+  <p class="intro">
+    The reach geometry follows from the self-cleansing velocity constraint that governs how drains are built. A
+    channel is sized so that velocity stays high enough to keep solids in suspension &mdash; conventionally in the
+    region of 0.3 m/s &mdash; which fixes cross-sectional area once flow is known.
+  </p>
+
+  <table>
+    <tr><th style="width:17%">Reach case</th><th class="n" style="width:9%">Q (MLD)</th><th class="n" style="width:9%">v (m/s)</th><th class="n" style="width:9%">A (m&sup2;)</th><th class="n" style="width:9%">L (m)</th><th class="n" style="width:9%">V (m&sup3;)</th><th class="n" style="width:9%">HRT (h)</th><th class="n" style="width:9%">D (h&#8315;&sup1;)</th><th class="n">Required <i>t</i><sub>d</sub></th></tr>
+    <tr><td class="lab">Short reach, self-cleansing</td><td class="n">10</td><td class="n">0.30</td><td class="n">0.39</td><td class="n">2,000</td><td class="n">772</td><td class="n">1.85</td><td class="n neg">0.54</td><td class="n neg">1.28 h</td></tr>
+    <tr><td class="lab">Short reach, sluggish</td><td class="n">10</td><td class="n">0.15</td><td class="n">0.77</td><td class="n">2,000</td><td class="n">1,543</td><td class="n">3.70</td><td class="n amb">0.27</td><td class="n amb">2.56 h</td></tr>
+    <tr><td class="lab">Long reach, self-cleansing</td><td class="n">10</td><td class="n">0.30</td><td class="n">0.39</td><td class="n">5,000</td><td class="n">1,929</td><td class="n">4.63</td><td class="n amb">0.22</td><td class="n amb">3.21 h</td></tr>
+    <tr><td class="lab">Long reach, sluggish, impounded</td><td class="n">10</td><td class="n">0.10</td><td class="n">1.16</td><td class="n">5,000</td><td class="n">5,787</td><td class="n">13.9</td><td class="n">0.072</td><td class="n">9.6 h</td></tr>
+    <tr class="total"><td>Envelope</td><td class="n">&mdash;</td><td class="n">&mdash;</td><td class="n">&mdash;</td><td class="n">&mdash;</td><td class="n">&mdash;</td><td class="n">1.9&ndash;14</td><td class="n">0.07&ndash;0.54</td><td class="n"><b>1.3&ndash;9.6 h</b></td></tr>
+  </table>
+
+  <div class="note">
+    <b>Reading the table.</b> The right-hand column is the <b>entire biological requirement</b> for an open-drain
+    dosing product to establish: the dosed organism must complete a cell division in between 1.3 and 9.6 hours
+    <i>while growing on the drain's own chemistry</i>, in competition with an indigenous community already adapted
+    to it, under the oxygen, temperature and toxicant conditions actually present. The favourable end of that
+    envelope &mdash; the impounded sluggish reach &mdash; is also the reach with the lowest dissolved oxygen and the
+    highest sulphide, which depresses &mu; for exactly the aerobic organisms that would otherwise meet it.
+  </div>
+
+  <h3 class="sub">3.2 &mdash; The growth rates actually available</h3>
+  <table>
+    <tr><th style="width:30%">Organism class and substrate</th><th class="n" style="width:14%">&mu;<sub>max</sub> (h&#8315;&sup1;)</th><th class="n" style="width:12%"><i>t</i><sub>d</sub></th><th>Comment</th></tr>
+    <tr><td class="lab">Generic heterotrophs, readily biodegradable sewage organics, 25&ndash;30&nbsp;&deg;C</td><td class="n">0.12&ndash;0.25</td><td class="n">2.8&ndash;5.8 h</td><td>The indigenous community already occupies this niche. A dosed organism does not add capability here; it adds competition for a substrate already being consumed</td></tr>
+    <tr><td class="lab">Specialist degraders, recalcitrant aromatic as sole carbon source</td><td class="n neg">0.02&ndash;0.08</td><td class="n neg">8.7&ndash;35 h</td><td>The capability actually being sold. <b>Shortfall against even the most favourable reach is roughly an order of magnitude</b></td></tr>
+    <tr><td class="lab">Azo-dye reducers &mdash; dye as electron acceptor, co-substrate required</td><td class="n neg">&mdash;</td><td class="n neg">n/a</td><td>Growth is on the co-substrate, not the dye. Where the drain supplies no co-substrate the population does not grow at all, whatever the dye concentration</td></tr>
+    <tr><td class="lab">Chromate-reducing heterotrophs under Cr(VI) stress</td><td class="n neg">0.05&ndash;0.15</td><td class="n neg">4.6&ndash;14 h</td><td>Cr(VI) is itself growth-inhibitory, so &mu; falls as the target concentration rises &mdash; the opposite of the dependence a dosing model needs</td></tr>
+    <tr class="hard"><td class="lab"><b>This programme's selection-strain specification &mdash; <code>SPEC-112</code></b></td><td class="n">&ge;0.35</td><td class="n">1.98 h</td><td><b>An aggressive target set for a strain growing on the pollutant in a controlled vessel.</b> See the box below</td></tr>
+  </table>
+
+  <div class="note rose big">
+    <b>The decisive comparison, made with this programme's own number.</b>
+    <code>SPEC-112</code> sets &mu;<sub>max</sub> &ge; 0.35 h&#8315;&sup1; for a selection strain growing on the
+    pollutant &mdash; a demanding specification that the programme has set for itself and has not yet met.
+    <b>A strain that met it in full would have a doubling time of 1.98 hours, and would therefore fail to complete
+    a single cell division while in transit through the 1.85-hour reach of case 1.</b>
+    <br><br>
+    It would wash out. Not because it is a poor strain &mdash; because <i>D</i> &gt; &mu;<sub>max</sub> is a
+    property of the vessel, and the vessel here is a public drain whose dimensions were fixed by a municipal
+    engineer for reasons that have nothing to do with microbiology.
+    <br><br>
+    <b>This is the finding that disposes of the open-drain dosing format as a category.</b> It is not that existing
+    products are underpowered. It is that <b>no attainable growth rate makes the format work</b>, and therefore that
+    improving the biology &mdash; which is what this entire institute is for &mdash; would not rescue it either.
+    The remedy is not a better organism. The remedy is <b>a vessel whose solids retention time is decoupled from its
+    hydraulic retention time</b>, which is the definition of a reactor and is why
+    <a href="01-02-point-source-inventory.html"><code>Vol I-02</code></a> &sect;6 arrives at the same deployment
+    conclusion by an independent route.
+  </div>
+
+  <h3 class="sub">3.3 &mdash; What a dose actually does, then</h3>
+  <p class="intro">
+    The washout result does not say that dosing has <i>no</i> effect. It says the effect cannot be catalytic. Three
+    residual mechanisms remain, and all three are real:
+  </p>
+
+  <div class="cards m3">
+    <div class="card">
+      <span class="chip">Mechanism 1</span>
+      <h4>One-pass metabolic contribution</h4>
+      <p>The dosed biomass metabolises while in transit. The contribution is <b>stoichiometric in the mass dosed</b>,
+      not catalytic, and ceases when dosing ceases. <b>This is a reagent, and its figure of merit is
+      &#8377;/kg&nbsp;pollutant destroyed</b> &mdash; which for a live-culture product is very poor, because most of
+      the dosed mass is cell wall, not enzyme.</p>
+    </div>
+    <div class="card">
+      <span class="chip gold">Mechanism 2</span>
+      <h4>Biostimulation of the indigenous community</h4>
+      <p>Culture broth carries residual nutrients, trace metals, growth factors and often surfactant. These
+      stimulate the organisms <b>already attached to the channel</b>, which do not wash out. The measured
+      improvement is real and the dosed organisms contributed none of it. <b>A killed-inoculum arm separates these
+      two cases and nothing else does.</b></p>
+    </div>
+    <div class="card">
+      <span class="chip cyan">Mechanism 3</span>
+      <h4>Colonisation of the biofilm</h4>
+      <p>A minority of dosed cells attach and escape washout. This is the only route to genuine persistence, and it
+      is <b>unselected and uncontrolled</b> &mdash; attachment competence is not what the strain was chosen for, and
+      the attached fraction faces the full competitive pressure of an established community. Testable only by
+      strain-specific markers over time; i.e. by claim layer C4.</p>
+    </div>
+  </div>
+
+  <div class="note warn">
+    <b>Why this matters to the enzyme programme and not only to the critique.</b> Mechanism 1 is the honest ceiling
+    of any dosed-agent product, and it is <b>precisely the regime a cell-free enzyme product operates in</b>:
+    one-pass, stoichiometric in catalyst mass, no establishment, no persistence. The difference is turnover number.
+    A live cell dosed into a drain delivers perhaps 10<sup>3</sup>&ndash;10<sup>5</sup> catalytic events per unit
+    enzyme before it is swept away; a retained immobilised catalyst delivers 10<sup>7</sup> or more
+    (<code>SPEC-107</code>). <b>The programme's entire economic case rests on retention converting a reagent into a
+    catalyst</b> &mdash; which is why &sect;9.1 treats the absence of a retention specification as the most serious
+    omission yet found in the register.
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <div class="shead"><span class="num">4</span><h2>FM-02 to FM-07 &mdash; The Remaining Failure Modes</h2><span class="tag">Each Derived, Each Applicable To This Programme</span></div>
+
+  <p class="intro">
+    Washout is the governing constraint but not the only one. Six further modes are set out below. Each is stated
+    as a mechanism, quantified where it can be, and paired with the measurement that would detect it. <b>The
+    detection column is the operative one</b>: a failure mode that cannot be detected is not a technical problem
+    but an evidentiary one, and the two require different remedies.
+  </p>
+
+  <h3 class="sub">4.1 &mdash; FM-02 &middot; Reagent economics, honestly computed</h3>
+  <p class="intro">
+    <a href="01-01-pollution-load.html"><code>Vol I-01</code></a> &sect;4 disposed of <i>in-river</i> dosing by a
+    factor of order 10<sup>5</sup>. <b>That argument does not dispose of drain dosing, and this chapter will not
+    pretend it does.</b> At 10 MLD the dosed mass is tractable, which is exactly why the format exists. The failure
+    is subtler: the cost per unit of pollutant destroyed depends almost entirely on the attribution fraction &mdash;
+    the proportion of observed removal genuinely caused by the dosed agent &mdash; and that fraction is the one
+    quantity the incumbent evidentiary architecture never measures.
+  </p>
+
+  <div class="eq">
+<span class="cm">Dose mass at 1 mg/L into a 10 MLD drain:</span>
+
+  10,000 m&sup3;/d &times; 1 g/m&sup3;  =  <b>10 kg/d</b>        at &#8377;2,000/kg &rarr; &#8377;20,000/d &rarr; <b>&#8377;73 lakh/year</b>
+
+<span class="cm">Organic load through the same reach at 150 mg/L:</span>
+
+  10,000 m&sup3;/d &times; 150 g/m&sup3;  =  <b>1,500 kg/d</b>
+
+<span class="cm">Cost per kg destroyed, as a function of the attribution fraction &phi;:</span>
+
+  <b>&#8377;/kg  =  20,000 / ( 1,500 &middot; &phi; )</b>
+  </div>
+
+  <table>
+    <tr><th style="width:26%">Attribution fraction &phi; &mdash; the share of removal truly caused by the dose</th><th class="n" style="width:16%">kg/d attributable</th><th class="n" style="width:16%">&#8377; per kg destroyed</th><th>Against a conventional benchmark of roughly &#8377;50&ndash;60/kg BOD</th></tr>
+    <tr class="ok"><td class="lab">30% &mdash; the figure an optimistic claim implies</td><td class="n">450</td><td class="n pos">&#8377;44</td><td>Competitive. <b>This is the case the claim is priced on</b></td></tr>
+    <tr><td class="lab">10% &mdash; a plausible genuine effect</td><td class="n">150</td><td class="n amb">&#8377;133</td><td>Roughly 2.5&times; conventional. Marginal, defensible only where conventional treatment is unavailable</td></tr>
+    <tr><td class="lab">3% &mdash; dose contributing mostly biostimulation</td><td class="n">45</td><td class="n neg">&#8377;444</td><td>Roughly 8&times; conventional</td></tr>
+    <tr class="hard"><td class="lab"><b>0% &mdash; effect entirely natural attenuation, sorption and diurnal variation</b></td><td class="n neg">0</td><td class="n neg">undefined</td><td><b>Indistinguishable from the 30% case on C1 evidence alone.</b> &sect;5 shows this case is not hypothetical</td></tr>
+    <tr class="total"><td>Observation</td><td class="n">&mdash;</td><td class="n">&mdash;</td><td><b>The entire economic range from &ldquo;competitive&rdquo; to &ldquo;worthless&rdquo; lies inside a parameter that costs one control reach to measure and is never measured.</b> FM-02 is therefore not an economic failure mode at all &mdash; it is FM-04 wearing an economic disguise</td></tr>
+  </table>
+
+  <h3 class="sub">4.2 &mdash; FM-03 &middot; The unverifiable inoculum</h3>
+  <div class="two">
+    <div>
+      <p class="intro">
+        A product whose composition is withheld as a trade secret cannot be independently reproduced, cannot be
+        assessed for biosafety, and cannot be distinguished from a nutrient blend. These are three different
+        problems and only the first is commonly acknowledged.
+      </p>
+      <ul class="spec">
+        <li><b>Reproduction.</b> No third party can repeat the experiment. Every performance figure is therefore a
+        single-source assertion, and the normal scientific mechanism for correcting error is unavailable</li>
+        <li><b>Biosafety.</b> An undisclosed live consortium discharged continuously into a public watercourse is an
+        uncharacterised environmental release. Nothing establishes the absence of opportunistic pathogens, and
+        nothing establishes the <b>antibiotic-resistance gene content</b> &mdash; which matters acutely because
+        municipal drains carry sub-inhibitory antibiotic residues and are documented environments for horizontal
+        transfer. <code>SPEC-136</code> requires net reduction with no enrichment across this programme's reactors
+        precisely because the opposite outcome is plausible</li>
+        <li><b>Substitution.</b> A blend of nutrients, trace metals and surfactant will produce a genuine,
+        short-lived reduction in measured organic load by stimulating the attached indigenous community. <b>Without
+        a killed-inoculum arm there is no measurement that distinguishes it from a live consortium</b>, and the
+        cheaper product is the commercially rational one</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="chip gold">The programme's position</span>
+      <h4>Composition disclosure is the price of a verifiable claim</h4>
+      <p>Every strain whole-genome sequenced and deposited in an international depository
+      (<a href="index.html"><code>Vol II-06</code></a>); resistance-gene screening by digital PCR across the reactor
+      (<code>SPEC-136</code>); declared composition with drift tolerance (<code>SPEC-120</code>).</p>
+      <p><b>The commercial objection answers itself.</b> If value were held in the secret identity of an organism,
+      disclosure would destroy it. The programme's value is held in <b>engineered sequence, apparatus and
+      process</b> &mdash; which are patentable, and which
+      <a href="01-02-point-source-inventory.html"><code>Vol I-02</code></a> &sect;6 already argued should outrank
+      composition claims for an independent reason. The two arguments converge: <b>disclosure costs this programme
+      little and buys it the one asset the incumbent cannot have, which is a claim a regulator can check</b>.</p>
+    </div>
+  </div>
+
+  <h3 class="sub">4.3 &mdash; FM-04 &middot; Attribution failure in an open channel</h3>
+  <p class="intro">
+    This is the mode that converts all the others into undetectable ones. An open drain reach offers five
+    independent routes by which a measured concentration can fall without any treatment occurring, and a sixth by
+    which it can fall through treatment the dosed agent did not perform.
+  </p>
+
+  <table>
+    <tr><th style="width:5%">&nbsp;</th><th style="width:21%">Route</th><th style="width:34%">Mechanism</th><th>Control that detects it</th></tr>
+    <tr class="hard"><td class="id">R1</td><td class="lab"><b>Time-of-travel error</b></td><td>Upstream and downstream samples taken at the same clock time are <b>different parcels of water</b>. Over a 1.85 h transit, a domestic drain's diurnal load swing of 2&ndash;3&times; is fully available as apparent removal</td><td>Tracer-determined travel time (salt slug or fluorescent tracer) and <b>lag-corrected sampling</b>, or flow-proportional composites over &ge;24 h at both stations</td></tr>
+    <tr class="hard"><td class="id">R2</td><td class="lab"><b>Inlet non-stationarity</b></td><td>Industrial batch discharges are episodic. A &ldquo;before&rdquo; period containing a batch and an &ldquo;after&rdquo; period not containing one produces removal with no treatment</td><td>Concurrent control reach, not a before/after comparison on the same reach</td></tr>
+    <tr class="hard"><td class="id">R3</td><td class="lab"><b>Sorption and sedimentation</b></td><td>Dyes, metals and hydrophobic organics partition onto suspended solids and settle. <b>This is phase transfer, not destruction</b> &mdash; the pollutant is now in the sediment, available for re-release and re-oxidation</td><td>Report <b>total</b> and <b>dissolved</b> fractions separately; close a mass balance including the solid phase (<code>SPEC-135</code>)</td></tr>
+    <tr><td class="id">R4</td><td class="lab">Volatilisation and photolysis</td><td>Ammonia stripping at elevated pH; limited surface photolysis. Both small in a turbid drain but non-zero</td><td>Quantified in the control reach; see &sect;5</td></tr>
+    <tr><td class="id">R5</td><td class="lab">Infiltration and unmetered abstraction</td><td>A reach that loses water to seepage or informal irrigation offtake shows concentration unchanged but <b>load</b> reduced, and shows apparent dilution if groundwater enters</td><td>Flow metering at <b>both</b> stations, which <code>G3-12</code> now requires for the cost basis and which serves here too</td></tr>
+    <tr class="ok"><td class="id">R6</td><td class="lab">Indigenous biodegradation</td><td>The attached community degrades organics continuously. Any biostimulant accelerates it. <b>Real treatment, wrong agent</b></td><td><b>Killed-inoculum arm and carrier-only arm.</b> Nothing else separates R6 from a genuine dosed effect</td></tr>
+  </table>
+
+  <div class="note rose">
+    <b>A worked illustration of how an honest 60% is manufactured.</b> Grab samples at 09:00 at both ends of the
+    case-1 reach: upstream 220 mg/L, downstream 88 mg/L &rarr; &ldquo;60% reduction&rdquo;. But the downstream
+    parcel left the upstream station at <b>07:10</b>, before the morning load peak. If the 07:10 load was
+    90&nbsp;mg/L &mdash; entirely ordinary for a domestic-dominated drain &mdash; then the true change across that
+    parcel's transit was <b>&minus;2 mg/L</b>, and the reported 60% is the diurnal curve. <b>No one has done
+    anything dishonest.</b> The samples are real, the laboratory is competent, the arithmetic is correct. The
+    experiment is simply incapable of measuring what it is reported as measuring, and <b>R1 alone accounts for the
+    entire result</b>.
+  </div>
+
+  <h3 class="sub">4.4 &mdash; FM-05 &middot; Measurement convention and the wrong-quantity problem</h3>
+  <p class="intro">
+    A measurement can be executed perfectly and still not be evidence for the claim it is attached to. Four
+    instances matter enough to bind this programme's own reporting.
+  </p>
+
+  <table>
+    <tr><th style="width:18%">Quantity</th><th style="width:30%">The artefact</th><th style="width:24%">What it does to a claim</th><th>Register link</th></tr>
+    <tr class="hard"><td class="lab"><b>Colour</b></td><td><b>Decolourisation is not degradation.</b> Reductive azo cleavage destroys the chromophore and yields aromatic amines, several classes of which are <b>more toxic and more persistent than the parent dye</b>. A single-wavelength or ADMI colour measurement records the chromophore's loss and is blind to the products</td><td><b>A 95% colour-removal claim is compatible with a net increase in toxicity.</b> This is the single most consequential measurement artefact in the dye sector and it bears directly on <code>TGT-03</code>, the programme's only differentiated and compliance-driven family</td><td><code>SPEC-134</code> ecotoxicity; <code>SPEC-135</code> &ge;90% mass accounted. <b>Both exist. Neither forbids the colour claim being made alone</b> &mdash; see &sect;9.2</td></tr>
+    <tr class="hard"><td class="lab"><b>Cr(VI)</b></td><td>The diphenylcarbazide method is <b>specific to the hexavalent species</b>. Reduction to Cr(III) therefore reports as complete removal while total chromium is unchanged, and the Cr(III) &mdash; now in the solid phase &mdash; is re-oxidisable by manganese oxides under oxic conditions</td><td>&ldquo;Chromium removal&rdquo; and &ldquo;chromium reduction&rdquo; are different claims with different environmental meanings and different liabilities</td><td><b>Already anticipated.</b> The Rev 1.1 split of <code>SPEC-133</code> into <code>133a</code> (residual) and <code>133b</code> (mass balance) was made for precisely this reason &mdash; &sect;9.2 generalises it</td></tr>
+    <tr><td class="lab">COD on saline matrices</td><td>Chloride is oxidised by dichromate and inflates COD. Mercuric-sulphate masking is effective only to roughly 2,000 mg/L Cl&#8315;. <b>M3 at 1.98% NaCl carries about 12,000 mg/L Cl&#8315;; M2-C at 6% carries about 36,000</b></td><td>COD on the programme's own two hardest matrices is <b>unreliable without declared interference control</b>, and a treatment that removes chloride-free organics would show a disappointing COD change for reasons unconnected to the catalyst</td><td>Owed to <a href="index.html"><code>Vol V-07</code></a> assay validation and <code>Vol IX-01</code>; captured as <code>CR-05</code> in &sect;9.2</td></tr>
+    <tr><td class="lab">BOD</td><td>The Indian statutory convention and the international convention differ in both incubation period and temperature, and <b>the ratio between them is matrix-dependent and must be measured, never assumed</b></td><td>A reduction stated against one convention and compared to a limit written in the other is not a compliance statement</td><td>Resolved at Rev 1.1 as declaration rule <code>DR-2</code>; bare &ldquo;BOD&rdquo; is a prohibited term (<a href="00-03-glossary-nomenclature.html"><code>Vol 0-03</code></a>)</td></tr>
+  </table>
+
+  <h3 class="sub">4.5 &mdash; FM-06 &middot; Non-stationary performance</h3>
+  <div class="two-eq">
+    <div>
+      <p class="intro">
+        The characteristic incumbent signature is a strong first month and an unremarkable sixth. Four mechanisms
+        produce it, and they are additive:
+      </p>
+      <ul class="spec">
+        <li><b>Labile-fraction depletion.</b> The readily biodegradable share of the organic load is consumed first.
+        Early performance is measured against it and cannot be sustained once the recalcitrant remainder dominates</li>
+        <li><b>Predation and phage.</b> A dosed population dense enough to measure is dense enough to support
+        protozoan grazing and phage propagation. Both are density-dependent and both lag the dose by days to weeks</li>
+        <li><b>Loss of unselected function.</b> Catabolic operons carried on plasmids or mobile elements impose a
+        metabolic cost. <b>In the absence of selection, the cells that lose them grow faster and take over.</b>
+        Function is therefore lost on a timescale set by the growth-rate advantage, not by any failure of the
+        enzyme</li>
+        <li><b>Seasonality.</b> With a Q<sub>10</sub> near 2, a drop from 30&nbsp;&deg;C to 15&nbsp;&deg;C costs
+        roughly a factor of 3 in rate; monsoon brings dilution, scour and washout events together</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="chip violet">Why this programme chose growth-coupled selection</span>
+      <h4>The third mechanism is the method's entire justification</h4>
+      <p>A function that does not pay for itself is lost; a function the cell cannot live without is kept. That is
+      not a slogan, it is the selective arithmetic above, read in the opposite direction.</p>
+      <p>Hence <b>select on growth, operate on flux</b>: the catabolic pathway is placed on the chromosome and
+      coupled to a growth requirement during development, so that <b>retention of function is enforced by the same
+      mechanism that would otherwise destroy it</b>.</p>
+      <p>The incumbent format cannot use this remedy, because the remedy requires a vessel in which selection
+      pressure can be imposed and maintained &mdash; which is the same vessel FM-01 requires for a different
+      reason. <b>Two independent failure modes with one shared remedy is the strongest evidence available that the
+      reactor format is correct.</b></p>
+    </div>
+  </div>
+
+  <h3 class="sub">4.6 &mdash; FM-07 &middot; The reporting structure</h3>
+  <table>
+    <tr><th style="width:26%">Structural feature</th><th style="width:34%">Consequence</th><th>Counter-provision in this programme</th></tr>
+    <tr><td class="lab">Performance measured by the party being paid on it</td><td>The incentive acts on the measurement, which is cheap to influence, rather than on the outcome, which is expensive to achieve. No dishonesty is required &mdash; sampling time, sampling point and weather-day selection are all legitimate discretion</td><td><b>Third-party split samples</b> on every figure used in a gate certification; the splitting laboratory does not know which arm is which</td></tr>
+    <tr class="hard"><td class="lab"><b>Endpoint selected after data</b></td><td>With ten monitored parameters and a 5% criterion, the probability of at least one apparently significant improvement arising by chance alone is <b>1 &minus; 0.95<sup>10</sup> &asymp; 40%</b>. Reporting that one parameter is not fraud; it is the predictable output of an unregistered analysis</td><td><b>Pre-registered primary endpoint</b> declared before dosing begins, with the full parameter list and the analysis plan fixed in advance. Secondary endpoints reported as secondary, always</td></tr>
+    <tr><td class="lab">No control reach budgeted</td><td>C2 and C3 are unfundable, so they are unmeasured, so FM-04 is undetectable</td><td>Control reach is a <b>line item, not a contingency</b> &mdash; and &sect;9.3 finds that the programme has not yet made it a gate requirement</td></tr>
+    <tr class="total"><td>Single-site reporting</td><td>C5 untested; the favourable site is the published one</td><td>Declared inlet envelope (<code>DR-3</code>) and replication across declared matrices</td></tr>
+  </table>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <div class="shead"><span class="num">5</span><h2>The Counterfactual</h2><span class="tag">What an Untreated Reach Removes By Itself</span></div>
+
+  <p class="intro">
+    Every attribution argument above depends on one quantity: <b>how much a drain reach removes with no
+    intervention at all</b>. If that number is small, control reaches are a refinement. If it is comparable to the
+    claimed treatment effect, control reaches are the whole experiment. This section estimates it from first
+    principles for the case-1 reach &mdash; 2 km, 1.85 h transit, 10 MLD &mdash; and the answer determines how
+    seriously FM-04 must be taken.
+  </p>
+
+  <table>
+    <tr><th style="width:21%">Process</th><th style="width:30%">Basis of the estimate</th><th class="n" style="width:14%">BOD removed</th><th class="n" style="width:13%">Colour removed</th><th>Note</th></tr>
+    <tr><td class="lab">Particulate settling</td><td>Depth ~0.5 m, transit 1.85 h &rarr; particles with settling velocity above roughly 0.27 m/h are captured; by Stokes this includes most silt-sized and larger material. Particulate share of raw-sewage BOD commonly 40&ndash;60%</td><td class="n amb">5&ndash;25%</td><td class="n">5&ndash;15%</td><td>Phase transfer, not destruction. The load reappears on scour and during monsoon</td></tr>
+    <tr><td class="lab">Sorption to suspended and bed solids</td><td>Cationic and disperse dyes and most metals partition strongly onto organic-rich solids at the solids concentrations drains carry</td><td class="n">2&ndash;8%</td><td class="n amb">10&ndash;40%</td><td><b>The dominant colour-removal mechanism in an untreated reach</b>, and entirely reversible</td></tr>
+    <tr><td class="lab">Indigenous attached biodegradation</td><td>Established biofilm on channel walls and bed, not subject to washout, operating at ambient 25&ndash;30&nbsp;&deg;C with re-aeration supplying oxygen in turbulent sections</td><td class="n amb">5&ndash;15%</td><td class="n">&lt;2%</td><td>Real destruction &mdash; performed by organisms that were already there</td></tr>
+    <tr><td class="lab">Volatilisation</td><td>Free-ammonia fraction is a few per cent at pH 7.5&ndash;8; volatile organics largely already lost upstream</td><td class="n">&lt;2%</td><td class="n">0%</td><td>Minor except at elevated pH</td></tr>
+    <tr><td class="lab">Photolysis</td><td>Light penetration in water carrying 150&ndash;400 NTU is centimetres. The optical path is almost entirely dark</td><td class="n">&lt;1%</td><td class="n">&lt;3%</td><td>Frequently overestimated; in a turbid drain it is negligible</td></tr>
+    <tr class="total"><td><b>Plausible total, no intervention</b></td><td><b>Sum of the above, same reach, same day, nothing dosed</b></td><td class="n neg"><b>12&ndash;50%</b></td><td class="n neg"><b>15&ndash;60%</b></td><td><b>Derived, order-of-magnitude</b></td></tr>
+  </table>
+
+  <div class="note rose big">
+    <b>This is the chapter's second substantive result and it should be read slowly.</b>
+    <br><br>
+    The recalled characterisation of the deployed record is that intervention achieves something in the region of
+    <b>50% of the load</b>. The derivation above says that a 2 km reach with <i>nothing dosed into it whatsoever</i>
+    plausibly removes <b>12&ndash;50% of measured BOD and 15&ndash;60% of measured colour</b> &mdash; by
+    sedimentation, sorption and the activity of organisms that were already present.
+    <br><br>
+    <b>The two ranges overlap across most of their width.</b> That does not prove that deployed interventions do
+    nothing. It proves something narrower and more serious: <b>that the published evidentiary standard is
+    structurally incapable of distinguishing a working intervention from no intervention at all</b>. A measurement
+    that cannot separate the hypothesis from its negation is not weak evidence. It is not evidence.
+    <br><br>
+    It also disposes of a comfortable reading of the ~50% figure &mdash; that the technology half-works and needs
+    improving. <b>On this arithmetic the figure is equally consistent with the technology not working and the river
+    doing the work</b>, and no amount of improvement to the dosed organism would change a number that the organism
+    is not producing. The programme's differentiation therefore cannot be &ldquo;we reach 80% where they reach
+    50%&rdquo;. <b>It has to be: we can prove which fraction is ours.</b>
+  </div>
+
+  <div class="note warn">
+    <b>Caveat, stated with the same force.</b> The table is a derivation from first principles with assumed inputs,
+    not a measurement. Depth, velocity, solids concentration, particulate fraction and biofilm coverage are all
+    assumed and all vary by an order of magnitude between reaches. <b>The ranges are wide because the honest ranges
+    are wide</b>, and a narrower claim would be a false one. The correct response to this uncertainty is not a
+    better estimate &mdash; it is <b>the measurement</b>, which is <code>DG-11</code> below.
+  </div>
+
+  <div class="note gold">
+    <b>Raised as a new data gap, <code>DG-11</code>, owed to
+    <a href="01-01-pollution-load.html"><code>Vol I-01</code></a> &sect;9 and
+    <a href="index.html"><code>Vol II-01</code></a>.</b> <i>Natural attenuation across candidate deployment reaches,
+    measured &mdash; paired lag-corrected flow-proportional composites on an undosed reach across at least one dry
+    and one wet season, reporting total and dissolved fractions separately.</i> This is the single most valuable
+    field measurement available to the programme before any catalyst exists, it is cheap, it requires no engineered
+    organism, and <b>it is the baseline against which every subsequent performance claim this institute makes will
+    be judged</b>. It should begin in Phase 0, with the <code>RK-01</code> reference stations.
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <div class="shead"><span class="num">6</span><h2>The Attribution Tiers</h2><span class="tag">AT-1 to AT-5 &middot; A Reusable Instrument</span></div>
+
+  <p class="intro">
+    The preceding sections establish that attribution, not performance, is the discriminating variable. It follows
+    that the programme needs a <b>graded standard for how strongly a result is attributed</b>, in the same way that
+    <a href="01-01-pollution-load.html"><code>Vol I-01</code></a> established confidence classes A&ndash;D for data
+    provenance and <a href="01-04-discharge-standards.html"><code>Vol I-04</code></a> established V1&ndash;V3 for
+    regulatory values. The scheme below is binding on every field result this programme generates or reads.
+  </p>
+
+  <table>
+    <tr><th style="width:7%">Tier</th><th style="width:25%">Design</th><th style="width:22%">Claim layers supported</th><th style="width:16%">Defeated by</th><th>Permitted use</th></tr>
+    <tr class="hard"><td class="id">AT-1</td><td class="lab"><b>Paired grab samples, same clock time, one reach</b></td><td class="c neg">C1 only</td><td>R1, R2, R3, R6 &mdash; all of them</td><td><b>None.</b> May not be used in any internal report, gate certification, publication or external claim. May be recorded as an operational observation and labelled AT-1</td></tr>
+    <tr><td class="id">AT-2</td><td class="lab">24 h flow-proportional composites, one reach, before/after dosing periods</td><td class="c neg">C1; C2 weakly</td><td>R2, R3, R6; R1 controlled</td><td>Process monitoring and trend detection only. <b>Not a performance claim</b></td></tr>
+    <tr><td class="id">AT-3</td><td class="lab">Lag-corrected composites, <b>dosed reach and concurrent control reach</b>, total and dissolved reported</td><td class="c amb">C1, C2; C3 partially</td><td>R6 &mdash; cannot separate a biostimulant from a dosed catalyst</td><td>Internal performance tracking; <b>soft</b> gate criteria; a figure may be reported with the tier stated</td></tr>
+    <tr class="ok"><td class="id">AT-4</td><td class="lab">AT-3 <b>plus killed-inoculum and carrier-only arms</b>, plus closed mass balance across dissolved, particulate and sediment phases</td><td class="c pos">C1, C2, C3</td><td>C4 and C5 remain open</td><td><b>Minimum tier for any hard gate criterion certified on field data</b>, and for any performance figure in a licence or contract</td></tr>
+    <tr class="ok"><td class="id">AT-5</td><td class="lab">AT-4 <b>plus strain- or catalyst-specific marker tracked over time</b>, plus replication across &ge;2 declared matrices with the inlet envelope declared</td><td class="c pos">C1&ndash;C5</td><td>&mdash;</td><td><b>Required for any claim of persistence, catalysis or generalisation</b>, and for any public scientific publication of a field result</td></tr>
+  </table>
+
+  <div class="note">
+    <b>Two rules follow and both are binding.</b>
+    <b>(1)</b> <i>Every field figure carries its tier.</i> A number reported without a tier is an AT-1 number by
+    default, and AT-1 numbers may not be used. This mirrors <code>MR-01</code>, which requires a matrix identifier
+    on every activity record, and is enforced the same way &mdash; as a required field, not as a reviewer's
+    discretion.
+    <b>(2)</b> <i>The tier of a comparison is the lower of its two inputs.</i> An AT-4 result compared against an
+    AT-1 historical baseline is an AT-1 comparison, and inherits every one of AT-1's defeats.
+  </div>
+
+  <div class="note gold">
+    <b>Why this instrument is worth more than any single performance number.</b> The tiers are deliberately
+    constructed so that <b>a competitor's published claim can be graded by a reader who has only the published
+    methods section</b>. That is a durable asset: it converts the programme's evidentiary discipline from an
+    internal cost into an external comparison that the programme wins by construction, and it is checkable by the
+    regulator, the licensee and the sceptic alike. <a href="01-04-discharge-standards.html"><code>Vol I-04</code></a>
+    &sect;8 found that only one target family carries a genuine compliance driver; &sect;7 below argues that the
+    tiers are how the programme is paid for it.
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <div class="shead"><span class="num">7</span><h2>Why the Incumbent Model Is Rational</h2><span class="tag">And The Uncomfortable Corollary</span></div>
+
+  <p class="intro">
+    It would be convenient to conclude that the deployed industry is unscientific. The conclusion is false and,
+    worse, it is strategically misleading &mdash; because if the failure were incompetence, superior science would
+    be sufficient to displace it, and it is not. <b>The incumbent product is the optimal product for the constraints
+    the incumbent faces.</b> Set out those constraints and the product follows from them.
+  </p>
+
+  <table>
+    <tr><th style="width:24%">Constraint</th><th style="width:34%">Consequence for product design</th><th>What the incumbent would have to be irrational to do</th></tr>
+    <tr><td class="lab">Contracts awarded on lowest evaluated cost against a stated scope</td><td>Any cost not in the scope is a competitive disadvantage. Control reaches, split samples and molecular markers are never in the scope</td><td>Price in AT-4 evidence and lose the tender to a bidder who priced AT-1</td></tr>
+    <tr><td class="lab">No composition-of-matter position available</td><td>A naturally occurring consortium is not patentable as such. <b>Secrecy is the only available protection</b>, so disclosure is a direct transfer of the asset to competitors</td><td>Publish the strain list</td></tr>
+    <tr><td class="lab">No analytical capability in-house</td><td>Measurements are outsourced per sample, so the marginal cost of a control arm is fully visible and immediate, while its benefit is diffuse and deferred</td><td>Double the analytical budget to possibly reduce the headline number</td></tr>
+    <tr class="hard"><td class="lab"><b>No party to the transaction requires attribution</b></td><td>The buyer needs a defensible procurement file; the regulator needs a monitored parameter within a limit. <b>Neither needs to know why it improved.</b> C3 has no customer</td><td>Produce evidence no one is paying for, which can only reduce the reported effect</td></tr>
+    <tr class="total"><td>Result</td><td colspan="2"><b>An undisclosed live consortium, dosed into an open drain, reported on paired grab samples, is the cost-minimal product that satisfies every actual requirement.</b> It is not a failure of science. It is a correct response to a market that does not price attribution</td></tr>
+  </table>
+
+  <h3 class="sub">7.1 &mdash; The corollary, and it cuts against this programme</h3>
+
+  <div class="note rose big">
+    <b>If attribution has no customer, then the programme's evidentiary architecture has no revenue.</b>
+    <br><br>
+    <a href="01-04-discharge-standards.html"><code>Vol I-04</code></a> &sect;8 established that only one target
+    family is simultaneously differentiated and compliance-driven. This chapter establishes that the programme's
+    second differentiator &mdash; verifiable attribution at AT-4 and AT-5 &mdash; is subject to <b>exactly the same
+    asymmetry</b>. Proof is purchasable only where some party is obliged to obtain it. Everywhere else it is
+    overhead, and a rigorous entrant competing against a C1 incumbent on a lowest-cost drain contract <b>loses on
+    price while being right</b>.
+    <br><br>
+    That is not an argument against rigour. It is an argument about <b>where rigour is sold</b>, and it has three
+    consequences the commercial volumes must absorb:
+    <br><br>
+    <b>(1) The programme should not enter the drain-dosing service market at all.</b> It is a market for C1
+    evidence; the programme's cost base is built for AT-4. Entering it means subsidising a competitor's
+    evidentiary standard with this institute's capital.
+    <b>(2) The routes that do pay are those where the buyer's own exposure demands proof</b> &mdash; a
+    compliance-driven discharge consent with a monitored parameter and a penalty; a zero-liquid-discharge or
+    recovery installation where the buyer's own process economics depend on the number being true; and licensing
+    to parties who need the evidence for their own regulatory approvals and will pay for the dossier rather than
+    the dose.
+    <b>(3) The evidentiary architecture is itself an asset to be priced.</b> An AT-5 dossier on a declared matrix,
+    with mass balance closed and ecotoxicity resolved, is a document a licensee cannot assemble for itself without
+    building this institute. That is the thing being sold.
+    <br><br>
+    <b>Owed to <a href="index.html"><code>Vol X-08</code></a> market entry and
+    <a href="index.html"><code>Vol X-05</code></a> IP strategy</b>, which must now reconcile the compliance-driver
+    weighting from <code>Vol I-04</code> &sect;8 with the attribution-driver weighting raised here. They are the
+    same axis seen twice, and the portfolio should be weighted on it once, not twice.
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <div class="shead"><span class="num">8</span><h2>The Mirror Test</h2><span class="tag">Every Failure Mode, Turned Around</span></div>
+
+  <p class="intro">
+    A failure analysis that exempts its author is propaganda. Each of the seven modes is applied below to Project
+    BHAGIRATH as currently specified. <b>The column that matters is the third</b> &mdash; residual exposure &mdash;
+    because a mode the programme has answered is a mode it has merely moved, unless the answer is enforced by a
+    gate.
+  </p>
+
+  <table>
+    <tr><th style="width:8%">Mode</th><th style="width:27%">The programme's answer</th><th style="width:33%">Residual exposure &mdash; how BHAGIRATH could still fail this way</th><th>Status</th></tr>
+    <tr class="hard"><td class="id"><b>FM-01</b><br><small>Washout</small></td><td class="lab">Sidestream reactor, not drain dosing. Immobilisation and carrier media (<code>SPEC-121</code>), catalyst durability (<code>SPEC-103</code>, <code>-104</code>, <code>-107</code>)</td><td><b>No specification requires the catalyst or biomass to be retained in the vessel at all.</b> The register specifies how long a catalyst lasts and never that it stays. <code>SPEC-114</code>'s rate target implies HRT 0.33 h and therefore <i>D</i> = 3 h&#8315;&sup1;, which exceeds any attainable &mu; by an order of magnitude &mdash; <b>the flagship rate specification is unachievable in any format the register actually specifies</b></td><td class="c" style="color:var(--rose)"><b>OPEN</b><br>&sect;9.1</td></tr>
+    <tr><td class="id"><b>FM-02</b><br><small>Reagent economics</small></td><td class="lab">Reuse converts consumable into capital (<code>SPEC-104</code>); &#8377;/kL hard criterion (<code>SPEC-139</code>, <code>G3-02</code>) on metered field data (<code>G3-12</code>)</td><td>&#8377;/kL is a <b>cost</b> metric and says nothing about the attribution fraction &phi;. A programme could meet <code>SPEC-139</code> in full on a reach where &phi; was zero, and the cost figure would be true</td><td class="c amb">Partly<br>&sect;9.3</td></tr>
+    <tr><td class="id"><b>FM-03</b><br><small>Unverifiable inoculum</small></td><td class="lab">WGS and depository deposition (<code>Vol II-06</code>), resistance-gene screening (<code>SPEC-136</code>), declared composition with drift tolerance (<code>SPEC-120</code>), containment (<code>SPEC-137</code>)</td><td><b>Answered.</b> The residual risk is commercial rather than technical &mdash; a later decision to withhold composition for competitive reasons would reintroduce the mode in full. The disclosure position should be recorded as a standing commitment, not a current practice</td><td class="c pos">Closed</td></tr>
+    <tr class="hard"><td class="id"><b>FM-04</b><br><small>Attribution</small></td><td class="lab">Abiotic control architecture (<code>SPEC-140</code>) and the full control set where abiotic chemistry could produce the effect (<code>MR-04</code>); matrix tier hierarchy (<code>MR-02</code>, <code>MR-03</code>)</td><td><b><code>SPEC-140</code> and <code>MR-04</code> are bench-scale provisions.</b> Nothing extends them to field scale: no gate criterion requires a control reach, lag-corrected sampling, a killed-inoculum arm or total-and-dissolved reporting in a field trial. The programme could generate field data with <b>precisely the attribution weakness this chapter has spent six sections criticising</b></td><td class="c" style="color:var(--rose)"><b>OPEN</b><br>&sect;9.3</td></tr>
+    <tr class="hard"><td class="id"><b>FM-05</b><br><small>Measurement</small></td><td class="lab">Declaration rules <code>DR-1</code>&ndash;<code>DR-3</code>; 25 prohibited terms (<code>Vol 0-03</code>); ecotoxicity (<code>SPEC-134</code>) and transformation-product mass balance (<code>SPEC-135</code>); the <code>SPEC-133a</code>/<code>133b</code> split</td><td>The specifications exist but <b>nothing governs which measurement may support which word</b>. A colour figure can be reported as degradation, a reduction as a removal, a dissolved-phase result as destruction &mdash; each true as a measurement and false as a claim. The <code>133a</code>/<code>133b</code> split solved one instance of a general problem and was not generalised</td><td class="c" style="color:var(--rose)"><b>OPEN</b><br>&sect;9.2</td></tr>
+    <tr><td class="id"><b>FM-06</b><br><small>Non-stationarity</small></td><td class="lab">Growth-coupled selection with chromosomal integration; operational half-life (<code>SPEC-103</code>); composition drift (<code>SPEC-120</code>); lag on transfer (<code>SPEC-117</code>)</td><td>Strongly answered for the <i>mechanism</i>. Not answered for the <i>reporting</i>: no criterion requires a performance-versus-time curve rather than a single figure, so a decaying result could be certified at its peak</td><td class="c amb">Partly<br>&sect;9.3</td></tr>
+    <tr class="ok"><td class="id"><b>FM-07</b><br><small>Reporting structure</small></td><td class="lab">Anti-gaming provisions and falsifiers (<code>Vol 0-02</code>); hard criteria require AUTH matrices (<code>MR-03</code>); change control on the register</td><td>Third-party split samples and pre-registered primary endpoints are <b>implied by the anti-gaming architecture but not stated as requirements</b>. Named explicitly in <code>G3-14</code> below</td><td class="c amb">Partly<br>&sect;9.3</td></tr>
+  </table>
+
+  <div class="note warn big">
+    <b>Three of seven modes are open against this programme, and two of the three are open at the most serious
+    level.</b> That is the honest result and it is worth more than the critique that produced it. The programme is
+    not exposed because it was careless &mdash; <code>SPEC-140</code>, <code>MR-04</code> and the
+    <code>SPEC-133</code> split show the opposite &mdash; but because <b>every one of those provisions was written
+    for the laboratory, and the failure modes analysed here operate in the field</b>. The register has been built
+    from the bench outward and has not yet reached the drain. Sections 9.1 to 9.3 close that distance.
+  </div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+  <div class="shead"><span class="num">9</span><h2>Findings Raised By This Chapter</h2><span class="tag">Three Defects &middot; Owed Into The Next Amendment Window</span></div>
+
+  <p class="intro">
+    As with <a href="01-04-discharge-standards.html"><code>Vol I-04</code></a>, these findings are raised but not
+    carried: the register as published stands until amended through change control, and this chapter is the
+    disclosure. All three were produced by writing this chapter against
+    <a href="index.html">index.html</a> Section F. <b>None would have been found by reviewing the register, because
+    each is an absence, and absences are invisible to review.</b>
+  </p>
+
+  <h3 class="sub">9.1 &mdash; Finding 1 &middot; No catalyst or biomass retention specification exists</h3>
+
+  <div class="note rose big" style="margin-top:0">
+    <b>The defect.</b> The register specifies catalyst <i>durability</i> in three places &mdash;
+    <code>SPEC-103</code> operational half-life, <code>SPEC-104</code> reuse cycles, <code>SPEC-107</code> total
+    turnover &mdash; and specifies catalyst <i>retention</i> nowhere. Durability is how long a catalyst works;
+    retention is whether it is still in the vessel to work. <b>A catalyst with a 60-day half-life that leaves with
+    the effluent on the first pass satisfies every durability specification in the register and treats nothing.</b>
+    For whole-cell formats the gap is total: there is no solids retention time, no washout margin, and no effluent
+    biomass limit anywhere in the register, although the programme's selection platform
+    (<code>SPEC-112</code>, <code>-115</code>, <code>-116</code>) is entirely whole-cell.
+    <br><br>
+    <b>Why it is serious rather than tidy.</b> <code>SPEC-114</code> requires
+    <i>r</i><sub>V</sub> &ge; 450 mg&middot;L&#8315;&sup1;&middot;h&#8315;&sup1;. At the design &Delta;[S] of
+    150 mg/L that is an HRT of 0.333 h and therefore a dilution rate of <b><i>D</i> = 3.0 h&#8315;&sup1;</b>,
+    requiring a doubling time of <b>13.9 minutes</b> to avoid washout &mdash; faster than the fastest heterotroph
+    known under ideal laboratory conditions on rich medium, and unattainable by any organism on industrial effluent.
+    <b>The register's flagship rate specification is therefore physically unachievable in any configuration the
+    register specifies.</b> It is achievable only with retention, and retention is unspecified. The two most
+    prominent numbers in the programme &mdash; the rate and the reuse count &mdash; are connected by a quantity
+    that was never written down.
+  </div>
+
+  <table>
+    <tr><th style="width:11%">Spec</th><th style="width:26%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis and verification</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-110</b><br><small>NEW &middot; parent</small></td><td class="lab"><b>Washout and retention check, mandatory before any continuous-flow trial.</b> For every deployment format, <i>D</i> = 1/HRT at design flow shall be computed and compared against the demonstrated &mu; (whole-cell) or the demonstrated retention of catalytic inventory (cell-free). <b>A format in which <i>D</i> exceeds demonstrated &mu; without demonstrated retention is prohibited</b></td><td class="c" style="color:var(--rose)">Hard</td><td>A design-rule specification in the style of <code>SPEC-140</code>, not a number. Recorded in the design file and reproduced in any report citing a continuous-flow result. <b>Closes FM-01 against this programme</b></td></tr>
+    <tr class="hard"><td class="id"><b>SPEC-110a</b><br><small>NEW</small></td><td class="lab">Attached whole-cell &mdash; carrier or biofilm: <b>SRT &ge; 15 d at design HRT</b>; carrier-media inventory loss &le; 1% per 30 d; effluent VSS &le; 30 mg/L</td><td class="c" style="color:var(--rose)">Hard</td><td>Media inventory by drained volume; SRT from measured solids inventory and effluent solids flux. Pairs with <code>SPEC-121</code> colonisation time, which specifies how fast a biofilm forms and not that it stays</td></tr>
+    <tr class="hard"><td class="id"><b>SPEC-110b</b><br><small>NEW</small></td><td class="lab">Suspended whole-cell with separation: <b>SRT &ge; 10 d</b>, equivalently SRT/HRT &ge; 700 at the <code>SPEC-114</code> design HRT; effluent VSS &le; 25 mg/L</td><td class="c" style="color:var(--rose)">Hard</td><td>The ratio is stated as well as the absolute because the ratio is what the washout argument constrains; the absolute is what the process engineer designs to</td></tr>
+    <tr class="hard"><td class="id"><b>SPEC-110c</b><br><small>NEW</small></td><td class="lab">Immobilised cell-free: <b>loss of catalytic protein inventory &le; 0.05% per hydraulic pass</b>, measured as active catalyst in effluent by titration, not by total protein</td><td class="c" style="color:var(--rose)">Hard</td><td>At the <code>SPEC-114</code> HRT this is roughly 3.5% of inventory per operating day, which is the leaching rate consistent with <code>SPEC-104</code>'s &ge;80 reuse cycles. <b>Active-site titration, not Bradford</b> &mdash; leached inactive protein is not a retention failure and leached active protein is</td></tr>
+    <tr class="total"><td>Owed to</td><td colspan="3"><a href="index.html"><code>Vol VIII-04</code></a> reactor engineering, which must adopt <code>SPEC-110a&ndash;c</code> as design inputs and carry the Thiele-modulus analysis already owed to it; and <a href="index.html">index.html</a> Section F for the register entries. <code>SPEC-114</code> itself requires a note recording that it presupposes <code>SPEC-110</code></td></tr>
+  </table>
+
+  <h3 class="sub">9.2 &mdash; Finding 2 &middot; No rule governs which measurement may support which claim</h3>
+
+  <p class="intro">
+    The <code>SPEC-133</code> split at Rev 1.1 separated chromium <i>reduction</i> from chromium <i>removal</i>
+    because they are different claims. <b>That was the correct treatment of one instance of a general problem, and
+    the general problem was not addressed.</b> The register specifies what must be measured and how well; nothing
+    specifies what may be <i>said</i> on the strength of a given measurement. The gap is filled below by a rule
+    family in the style of the matrix rules <code>MR-01</code>&ndash;<code>MR-08</code>.
+  </p>
+
+  <table>
+    <tr><th style="width:8%">Rule</th><th style="width:34%">Statement</th><th>Rationale and enforcement</th></tr>
+    <tr class="hard"><td class="id">CR-01</td><td class="lab"><b>A colour measurement supports a colour claim and nothing else.</b> The words degradation, destruction, mineralisation or treatment may not be attached to a result whose only evidence is loss of absorbance</td><td>Reductive azo cleavage removes the chromophore and yields aromatic amines. <b>The claim and the toxicity can move in opposite directions.</b> Degradation claims require <code>SPEC-135</code> mass balance; safety claims require <code>SPEC-134</code></td></tr>
+    <tr class="hard"><td class="id">CR-02</td><td class="lab"><b>A species-specific measurement supports a species claim and nothing else.</b> Cr(VI) by diphenylcarbazide supports a Cr(VI) reduction claim; a chromium <i>removal</i> claim requires total chromium and the fate of the solid phase</td><td>Generalises the <code>SPEC-133a</code>/<code>133b</code> split to every speciated analyte, including metal oxidation states, free versus complexed metals, and parent compound versus total residue</td></tr>
+    <tr class="hard"><td class="id">CR-03</td><td class="lab"><b>A dissolved-phase result may not support a destruction claim.</b> Where sorption is plausible, total and dissolved shall both be reported, and the difference attributed</td><td>Sorption is the most common false positive in dye and metal work. Consistent with <code>MR-06</code>, which already requires kinetics against measured free concentration in sorptive matrices</td></tr>
+    <tr><td class="id">CR-04</td><td class="lab">A single-timepoint result may not support a persistence or stability claim; those require a performance-versus-time series with the decay reported</td><td>Closes the FM-06 reporting exposure identified in &sect;8. A decaying result certified at its peak is a true measurement and a false claim</td></tr>
+    <tr><td class="id">CR-05</td><td class="lab">COD may not be reported on a matrix above 2,000 mg/L chloride without a declared interference control &mdash; dilution, an alternative oxidant, or a validated correction with the correction stated</td><td><b>M3 carries roughly 12,000 mg/L Cl&#8315; and M2-C roughly 36,000</b>, both far beyond mercuric-sulphate masking. Owed to <a href="index.html"><code>Vol V-07</code></a> assay validation</td></tr>
+    <tr><td class="id">CR-06</td><td class="lab">A result from a buffer or M-series matrix may not support a field-performance claim</td><td>Already enforced for specifications by <code>MR-02</code> and <code>MR-03</code>; <code>CR-06</code> extends the same discipline to narrative claims, which are not covered by those rules</td></tr>
+    <tr class="total"><td class="id">CR-07</td><td><b>Every field figure carries its attribution tier (&sect;6), and an untiered figure is AT-1 by default.</b> The tier of a comparison is the lower of its two inputs</td><td>Enforced as a required field in the reporting template, in the same manner as <code>MR-01</code></td></tr>
+  </table>
+
+  <div class="note">
+    <b>Owed to <a href="00-03-glossary-nomenclature.html"><code>Vol 0-03</code></a></b>, which holds the prohibited-terms
+    list and the declaration rules, and which should adopt <code>CR-01</code>&ndash;<code>CR-07</code> and the
+    <code>AT-1</code>&ndash;<code>AT-5</code> scheme alongside <code>DR-1</code>&ndash;<code>DR-3</code>; and to
+    <a href="index.html">index.html</a> Section F for the binding-rules table. <b>This is a tenth critical
+    disambiguation in the <code>Vol 0-03</code> sense</b> &mdash; measurement versus claim &mdash; and arguably the
+    broadest, since it applies to every analyte in the programme rather than to one pair of terms.
+  </div>
+
+  <h3 class="sub">9.3 &mdash; Finding 3 &middot; No gate criterion governs field-trial attribution</h3>
+
+  <p class="intro">
+    <code>G3-02</code> requires a cost basis from field data and <code>G3-12</code>, added at Rev 1.1, requires the
+    metering that makes it measurable. <b>Neither requires that the field data mean anything.</b> A Phase 3 trial
+    could satisfy both in full on a single dosed reach with paired grab samples &mdash; an AT-1 design, defeated by
+    every route in &sect;4.3. The omission is the field-scale twin of the one <code>SPEC-140</code> closed at bench
+    scale, and it is proposed as a hard criterion in the same phase.
+  </p>
+
+  <table>
+    <tr><th style="width:11%">Criterion</th><th style="width:40%">Statement</th><th class="c" style="width:7%">Hard</th><th>Evidence required</th></tr>
+    <tr class="hard"><td class="id"><b>G3-14</b><br><small>NEW &middot; Phase 3</small></td><td class="lab"><b>No field performance figure may be certified below AT-4.</b> Every field trial generating a figure used in a gate certification, a licence, a contract or an external claim shall run: a <b>concurrent control reach</b> of comparable hydraulics and load; <b>lag-corrected flow-proportional composite sampling</b> with transit time established by tracer; a <b>killed-inoculum arm and a carrier- or vehicle-only arm</b>; <b>total and dissolved fractions</b> reported separately with a mass balance closed across dissolved, particulate and sediment phases; a <b>pre-registered primary endpoint</b> and analysis plan declared before dosing; and <b>third-party split samples</b> on every certified figure</td><td class="c" style="color:var(--rose)">Hard</td><td>Trial protocol lodged under change control before the first dose; tracer records; both reaches' composite records; the pre-registration document with its date; the splitting laboratory's independent report. <b>A trial that returns a null result against its control reach is a passed gate, not a failed one</b> &mdash; it has measured &phi; honestly, which is the criterion's purpose</td></tr>
+  </table>
+
+  <div class="note gold">
+    <b>And one data gap.</b> <code>DG-11</code>, raised at &sect;5: natural attenuation measured across candidate
+    deployment reaches, over at least one dry and one wet season, at <code>RK-01</code> and the reference stations.
+    It precedes every catalyst, costs little, requires no engineered organism, and <b>without it the programme has
+    no denominator for any field claim it will ever make</b>. Owed to
+    <a href="01-01-pollution-load.html"><code>Vol I-01</code></a> &sect;9 and
+    <a href="index.html"><code>Vol II-01</code></a>, and it should open in Phase 0.
+  </div>
+
+  <h3 class="sub">9.4 &mdash; Summary of register additions owed</h3>
+  <table>
+    <tr><th style="width:16%">Addition</th><th style="width:12%">Class</th><th style="width:30%">Closes</th><th>Owed to</th></tr>
+    <tr class="hard"><td class="id">SPEC-110, 110a&ndash;c</td><td class="c" style="color:var(--rose)">4 hard</td><td>FM-01 washout; makes <code>SPEC-114</code> achievable</td><td><code>Vol VIII-04</code>; Section F</td></tr>
+    <tr class="hard"><td class="id">CR-01 &ndash; CR-07</td><td class="c" style="color:var(--rose)">3 hard, 4 binding</td><td>FM-05 measurement-versus-claim; generalises the <code>SPEC-133</code> split</td><td><code>Vol 0-03</code>; Section F</td></tr>
+    <tr class="hard"><td class="id">AT-1 &ndash; AT-5</td><td class="c">Scheme</td><td>Grades every field result and every competitor claim</td><td><code>Vol 0-03</code> naming schemes</td></tr>
+    <tr class="hard"><td class="id">G3-14</td><td class="c" style="color:var(--rose)">1 hard</td><td>FM-04 field attribution; FM-07 reporting structure</td><td><a href="00-02-programme-logic-gates.html"><code>Vol 0-02</code></a> Phase 3</td></tr>
+    <tr><td class="id">DG-11</td><td class="c">Data gap</td><td>Supplies the counterfactual for every later field claim</td><td><code>Vol I-01</code> &sect;9; <code>Vol II-01</code></td></tr>
+    <tr class="total"><td>Note on <code>SPEC-114</code></td><td class="c">Annotation</td><td>Records that the rate target presupposes retention</td><td>Section F</td></tr>
+  </table>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <div class="shead"><span class="num">10</span><h2>What Volume I Establishes</h2><span class="tag">Five Chapters, One Argument</span></div>
+
+  <p class="intro">
+    Volume I closes here. Read as a whole, its five chapters are not five topics but one argument assembled in
+    order, and the order matters because each chapter constrains the next.
+  </p>
+
+  <div class="cards m2">
+    <div class="card">
+      <span class="chip">Chapters 01 and 02</span>
+      <h4>Where the intervention must happen</h4>
+      <p><a href="01-01-pollution-load.html"><code>Vol I-01</code></a> &sect;4 removed the river as a venue by a
+      factor of order 10<sup>5</sup>. <a href="01-02-point-source-inventory.html"><code>Vol I-02</code></a>
+      &sect;6 derived the incumbent's flow ceiling from reactor volume and showed that a rate gain does not treat
+      the river better &mdash; <b>it makes the reactor smaller</b>, which is what makes it a product.</p>
+      <p>Together: <b>the venue is a sidestream reactor on an addressable point source</b>, and the figure of merit
+      is volumetric rate.</p>
+    </div>
+    <div class="card">
+      <span class="chip gold">Chapters 03 and 04</span>
+      <h4>What it must survive and what it must reach</h4>
+      <p><a href="01-03-reference-matrices.html"><code>Vol I-03</code></a> wrote the matrices out in full and the
+      act of writing them produced per-matrix tolerance envelopes, a sulphide specification and an honest statement
+      that one envelope may be unachievable. <a href="01-04-discharge-standards.html"><code>Vol I-04</code></a>
+      derived the compliance envelope and found the asymmetry: <b>exactly one target family is both differentiated
+      and compliance-driven</b>.</p>
+      <p>Together: <b>the chemistry is matrix-specific and the commercial value is regulation-specific</b>, and
+      neither is uniform across the portfolio.</p>
+    </div>
+  </div>
+
+  <div class="note rose big">
+    <b>And this chapter supplies the fifth constraint, which is the one most easily mistaken for rhetoric.</b>
+    <br><br>
+    The incumbent does not fail because its organisms are weak. It fails because <b>an open drain is a chemostat
+    whose dilution rate no organism can outgrow</b> (&sect;3), and it survives that failure because <b>the
+    evidentiary standard the market pays for cannot distinguish a working intervention from a river doing its own
+    work</b> (&sect;5). Both results are derivations, neither depends on any citation, and the second is the
+    harder one: it means the gap this institute must close is not a performance gap but an <b>attribution</b> gap.
+    <br><br>
+    Which is why the chapter ends by turning the analysis inward and finding <b>three open exposures in this
+    programme's own register</b> &mdash; a missing retention specification that makes the flagship rate target
+    unachievable, a missing rule family that lets a true measurement support a false claim, and a missing gate that
+    would let this institute generate field data with the same weakness it has just finished criticising. All three
+    were invisible until the chapter was written against the register.
+    <br><br>
+    <b>Volume I therefore hands Volume II a narrower brief than it began with:</b> find enzymes for matrix-specific
+    chemistry, destined for a retained-catalyst sidestream reactor, on targets someone is obliged to buy, with
+    every claim graded by what it can actually support. That brief is the product of five chapters of elimination,
+    and <b>each elimination was a cost avoided before a rupee was committed to it</b>.
+  </div>
+
+  <div class="note">
+    <b>Volume II opens at <code>02-01</code> sampling design</b> &mdash; &ge;120 sites across four seasons,
+    including the <code>RK-01</code> reference stations established in <code>Vol I-01</code> &sect;7 and now
+    carrying the <code>DG-11</code> natural-attenuation measurement raised here. The first field activity of this
+    programme is therefore <b>a measurement of what the river does without us</b>, which is the correct place for a
+    bioremediation institute to start.
+  </div>
+</section>
+
+<div class="sources">
+  <b>SOURCES &amp; BASIS FOR THIS CHAPTER</b> &mdash; This chapter has two evidentiary layers, distinguished in
+  &sect;1.1 and reproduced here. <b>Layer 1 &mdash; the derivations &mdash; are the author's own and are
+  reproducible by the reader from the equations and stated inputs.</b> The washout treatment of &sect;3 is the
+  standard chemostat mass balance applied to an open channel, with reach geometry fixed by the self-cleansing
+  velocity convention; the growth rates in &sect;3.2 are the author's working ranges for the organism classes named
+  and are not drawn from a cited compilation. The reagent economics of &sect;4.1, the natural-attenuation estimate
+  of &sect;5 and the multiple-comparisons figure in &sect;4.6 are arithmetic from stated assumptions, and the
+  assumptions &mdash; depth, velocity, particulate fraction, solids concentration, biofilm coverage, unit cost
+  &mdash; are planning values of the promoter, not measurements. <b>The &sect;5 ranges are wide because the honest
+  ranges are wide; they are an argument for making the measurement, not a substitute for it, and that measurement is
+  raised as <span class="mono">DG-11</span>.</b> <b>Layer 2 &mdash; the characterisations of the deployed Indian
+  record</b>, namely the approximate flow ceiling, the approximate outcome expectation, the prevalence of undisclosed
+  compositions and the structure of performance contracts &mdash; <b>is recalled, unverified, and carried forward
+  from <a href="01-02-point-source-inventory.html"><span class="mono">Vol I-02</span></a> &sect;6 where it is
+  likewise recorded as recalled. No primary document, tender, report, order or publication was read in preparing this
+  revision.</b> Layer 2 establishes that the failure modes are relevant; it does not establish their frequency, and
+  no commercial, competitive or regulatory claim may rest on it. The chapter is constructed so that its conclusions
+  and all three findings survive the complete failure of Layer 2, because the findings are raised against this
+  programme's own register and not against anyone else's practice. <b>No vendor, product, consortium, contractor,
+  project or named deployment appears in this chapter, by the binding rule of &sect;1, and none may be introduced at
+  any future revision.</b> Matrix chloride figures in &sect;4.4 and <span class="mono">CR-05</span> are computed from
+  the formulation salinities of <a href="01-03-reference-matrices.html"><span class="mono">Vol I-03</span></a>,
+  themselves class D and unreconciled against authentic composition. The specifications referenced throughout are as
+  published in <a href="index.html">index.html</a> Section F at Rev 1.1; <b>the three findings of Section 9 are
+  raised and not carried, so <span class="mono">SPEC-114</span> stands as written notwithstanding the demonstration
+  in &sect;9.1 that it presupposes a retention specification that does not exist, and this chapter is the disclosure
+  of that</b>. The attribution tiers of Section 6 and the claim rules of &sect;9.2 are the author's own instruments,
+  offered as this chapter's principal reusable contribution.
+  <br><br>
+  <b>BASIS OF ESTIMATES</b> &mdash; All rates, ranges, costs, removal fractions, retention thresholds and
+  attenuation estimates in this chapter are <b>derived or forward-looking planning values prepared by the
+  promoter</b>. They are not measurements, citations, quotations, benchmarks or commitments, and no value in this
+  chapter may be used in a design freeze, a consent application, a performance contract, a licence document or any
+  external claim. The proposed <span class="mono">SPEC-110</span> family, the
+  <span class="mono">CR-01</span>&ndash;<span class="mono">CR-07</span> rules, the
+  <span class="mono">AT</span> tiers, <span class="mono">G3-14</span> and <span class="mono">DG-11</span> are
+  <b>proposals owed into the next amendment window and are not yet binding</b>; they become binding only on
+  adoption into <a href="index.html">index.html</a> Section F and
+  <a href="00-02-programme-logic-gates.html"><span class="mono">Vol 0-02</span></a> through change control.
+  Nothing in this chapter is legal advice, and nothing in it is a statement about any identifiable party.
+</div>
+
+<div class="authorblock">
+  <div class="a-l">
+    <div class="a-k">Author</div>
+    <div class="a-n">Mainaksh NP Singh</div>
+    <div class="a-d">M.Tech &mdash; National University of Singapore</div>
+    <a class="a-e" href="mailto:mainaksh@u.nus.edu">mainaksh@u.nus.edu</a>
+  </div>
+  <div class="a-r">
+    <div class="a-k">Document</div>
+    <div class="a-d">BGH-DPR-01-05 &middot; Rev 1.0 &middot; 09 December 2026</div>
+    <div class="a-d">Volume I, Chapter 05 &mdash; Incumbent Technology Failure Analysis</div>
+    <div class="a-d">Project BHAGIRATH &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Kannauj, Uttar Pradesh</div>
+    <div class="a-d">Derived &middot; No Named Parties &middot; 7 Failure Modes &middot; 3 Findings &middot; Closes Volume I</div>
+  </div>
+</div>
+
+<div class="foot">
+  <span>Project Bhagirath &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Volume I &middot; Chapter 05 &middot; Incumbent Technology Failure Analysis</span>
+  <span class="r">Confidential &mdash; Not For Circulation</span>
+</div>
+
+</div>
+</body>
+</html>

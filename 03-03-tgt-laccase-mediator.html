@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BHAGIRATH DPR 03-03 &#8212; TGT-03 Laccase&ndash;Mediator Systems</title>
+<style>
+:root{
+  --bg:#050d08; --panel:#0a1811; --panel2:#0d1f15; --panel3:#081510;
+  --line:#1b3a28; --line2:#24503590;
+  --green:#6ee7a0; --green-dim:#3f9c68; --mint:#a9e9c2;
+  --gold:#d8b96a; --amber:#e0a44f; --cyan:#6fd4d0; --violet:#a894e0; --rose:#e08a8a;
+  --text:#c2d4c8; --muted:#7c9687; --faint:#55705f;
+  --mono:"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Helvetica Neue",Arial,"Segoe UI",sans-serif;font-size:13px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.sheet{max-width:1240px;margin:0 auto;padding:0 34px 70px}
+h1,h2,h3,h4,h5{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+a{color:var(--green);text-decoration:none;border-bottom:1px solid var(--line)}
+a:hover{border-bottom-color:var(--green)}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding:13px 0;margin-bottom:14px;font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--green-dim)}
+.topbar .dot{color:var(--green)} .topbar .r{color:var(--faint);text-align:right}
+.backnav{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:28px;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase}
+.backnav a{border:1px solid var(--line);background:var(--panel);border-radius:2px;padding:6px 10px;color:var(--muted)}
+.backnav a:hover{color:var(--green);border-color:var(--green-dim)}
+.backnav .pend{border:1px solid var(--line);background:var(--panel3);border-radius:2px;padding:6px 10px;color:var(--faint);opacity:.72}
+.backnav .pend:after{content:" \00B7 pending";color:var(--faint);letter-spacing:.1em}
+.pend-ref{color:var(--faint);border-bottom:1px dotted var(--line2);font-family:var(--mono);font-size:.94em}
+.pend-ref:after{content:"\00A0\00B7\00A0pend";font-size:.78em;letter-spacing:.08em;color:var(--faint);opacity:.8}
+.backnav a.home{color:var(--gold);border-color:#3d3217}
+
+.crumb{font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.crumb i{color:var(--faint);font-style:normal;padding:0 10px}
+.chapno{font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:.14em;margin-bottom:10px}
+h1.word{font-size:52px;line-height:1.04;letter-spacing:-.02em;color:var(--green);margin-bottom:10px}
+.doctitle{font-family:Georgia,serif;font-size:21px;color:var(--mint);margin:0 0 18px;line-height:1.35}
+.lede{font-size:15px;line-height:1.72;max-width:930px;margin-bottom:26px}
+.lede b{color:var(--mint);font-weight:600}
+.lede em{color:var(--gold);font-style:normal;font-weight:600}
+.lede code{font-family:var(--mono);font-size:12px;color:var(--cyan)}
+
+.strip{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);background:var(--panel);border-radius:3px;overflow:hidden;margin-bottom:30px}
+.strip div{padding:14px 15px;border-right:1px solid var(--line)}
+.strip div:last-child{border-right:0}
+.strip .k{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+.strip .v{font-size:13px;color:var(--mint);font-weight:600}
+.strip .v.g{color:var(--green)} .strip .v.gold{color:var(--gold)} .strip .v.cy{color:var(--cyan)} .strip .v.ro{color:var(--rose)}
+
+.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:30px}
+.nav a{display:block;border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:9px 11px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.nav a:hover{color:var(--green);background:var(--panel2);border-color:var(--green-dim)}
+.nav a span{display:block;font-family:var(--mono);font-size:8px;color:var(--faint);margin-bottom:3px}
+
+section{margin-bottom:44px;scroll-margin-top:16px}
+.shead{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:18px}
+.num{font-family:var(--mono);font-size:9px;color:var(--green);border:1px solid var(--line);border-radius:2px;padding:4px 7px;letter-spacing:.08em;white-space:nowrap}
+.shead h2{font-size:26px;color:var(--mint);letter-spacing:-.01em;flex:1}
+.tag{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.intro{max-width:1020px;margin-bottom:18px}
+.intro b{color:var(--mint);font-weight:600}
+.intro code{font-family:var(--mono);font-size:11px;color:var(--cyan)}
+h3.sub{font-size:16px;color:var(--mint);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line2)}
+
+.cards{display:grid;gap:12px}
+.m4{grid-template-columns:repeat(4,1fr)} .m3{grid-template-columns:repeat(3,1fr)} .m2{grid-template-columns:repeat(2,1fr)}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:15px 16px}
+.chip{display:inline-block;font-size:7.5px;letter-spacing:.17em;text-transform:uppercase;border:1px solid var(--line);border-radius:2px;padding:3px 7px;margin-bottom:10px;color:var(--green);background:#0e2418}
+.chip.gold{color:var(--gold);border-color:#3d3217;background:#1c1609}
+.chip.cyan{color:var(--cyan);border-color:#17403e;background:#08201f}
+.chip.violet{color:var(--violet);border-color:#2e2545;background:#140f22}
+.chip.rose{color:var(--rose);border-color:#412424;background:#1e1010}
+.card h4{font-size:14.5px;color:var(--mint);margin-bottom:8px}
+.card p{font-size:11.2px;color:var(--muted);line-height:1.62}
+.card p+p{margin-top:8px}
+.card b{color:var(--text);font-weight:600}
+.card .hi{color:var(--green)}
+.card code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+
+.spec{list-style:none;margin-top:9px}
+.spec li{font-size:10.5px;color:var(--muted);line-height:1.55;padding:4px 0 4px 13px;border-top:1px solid var(--line2);position:relative}
+.spec li:first-child{border-top:0}
+.spec li:before{content:"\25B8";position:absolute;left:0;color:var(--green-dim);font-size:8px;top:5px}
+.spec li b{color:var(--text);font-weight:600}
+.spec li code{font-family:var(--mono);font-size:9.5px;color:var(--cyan)}
+
+table{width:100%;border-collapse:collapse;border:1px solid var(--line);background:var(--panel);border-radius:3px}
+th{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);text-align:left;padding:10px 12px;background:var(--panel2);border-bottom:1px solid var(--line);font-weight:400}
+td{padding:8px 12px;border-bottom:1px solid var(--line2);font-size:11.2px;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-family:var(--mono);font-size:10.6px;color:var(--mint)}
+th.n{text-align:right}
+td.c{text-align:center;font-family:var(--mono);font-size:10.4px;color:var(--cyan)}
+th.c{text-align:center}
+td.lab{color:var(--text)}
+td small{display:block;color:var(--faint);font-size:9.8px;margin-top:3px;line-height:1.45}
+tr.total td{background:var(--panel2);color:var(--gold);font-weight:600;border-top:1px solid var(--line)}
+tr.total td.n{color:var(--gold)}
+tr.sub td{background:var(--panel3);color:var(--mint);font-size:10.3px;letter-spacing:.06em;text-transform:uppercase}
+tr.sub td.n,tr.sub td.c{color:var(--mint)}
+tr.hard td{background:#140d0d}
+tr.ok td{background:#0c1d14}
+.pos{color:var(--green)} .neg{color:var(--rose)} .amb{color:var(--amber)}
+.mono{font-family:var(--mono);font-size:10.2px;color:var(--cyan)}
+.id{font-family:var(--mono);font-size:10px;color:var(--gold);white-space:nowrap}
+.vc{font-family:var(--mono);font-size:8.6px;letter-spacing:.08em;white-space:nowrap;text-transform:uppercase}
+.vc.v1{color:var(--cyan)} .vc.v2{color:var(--amber)} .vc.v3{color:var(--rose)}
+
+.note{border-left:2px solid var(--green-dim);background:#07140d;padding:11px 15px;margin-top:15px;font-size:10.5px;color:var(--muted);line-height:1.65}
+.note b{color:var(--mint);font-weight:600}
+.note code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+.note.warn{border-left-color:var(--amber)} .note.warn b{color:var(--amber)}
+.note.gold{border-left-color:var(--gold)} .note.gold b{color:var(--gold)}
+.note.rose{border-left-color:var(--rose)} .note.rose b{color:var(--rose)}
+.note.big{border-left-width:3px;font-size:11px;padding:14px 18px}
+
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}
+.two-eq{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+
+.eq{font-family:var(--mono);font-size:11px;color:var(--cyan);background:var(--panel3);border:1px solid var(--line);border-radius:3px;padding:11px 13px;margin:11px 0;overflow-x:auto;line-height:1.85;white-space:pre}
+.eq i{color:var(--mint);font-style:normal}
+.eq span.cm{color:var(--faint)}
+.eq b{color:var(--gold);font-weight:400}
+.eq u{color:var(--rose);text-decoration:none}
+
+.sources{font-size:9px;color:var(--faint);line-height:1.75;border-top:1px solid var(--line);padding-top:16px;margin-top:40px}
+.sources b{color:var(--muted);font-weight:600}
+.authorblock{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;
+  border:1px solid var(--line);border-left:2px solid var(--gold);background:var(--panel);
+  border-radius:3px;padding:18px 22px;margin-top:26px}
+.authorblock .a-k{font-size:7.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.authorblock .a-n{font-family:Georgia,serif;font-size:19px;color:var(--mint);margin-bottom:5px}
+.authorblock .a-d{font-size:11px;color:var(--muted);line-height:1.6}
+.authorblock .a-e{display:inline-block;margin-top:7px;font-size:11px;color:var(--green)}
+.authorblock .a-r{text-align:right}
+@media (max-width:1000px){.authorblock .a-r{text-align:left}}
+.foot{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:20px;padding-top:14px;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.foot .r{color:var(--gold)}
+
+@media (max-width:1100px){
+  .strip,.m4,.m3,.m2,.two,.two-eq,.nav{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr!important}
+  h1.word{font-size:34px}
+  .sheet{padding:0 18px 50px}
+  table{font-size:10px}
+}
+@media print{body{background:#fff} section{break-inside:avoid}}
+</style>
+<body>
+<div class="sheet">
+
+<div class="topbar">
+  <span><span class="dot">&#9679;</span> &nbsp;Detailed Project Report &middot; Volume III &middot; Dossier 03</span>
+  <span class="r">BGH-DPR-03-03 &middot; Rev 1.0 &middot; Confidential</span>
+</div>
+
+<div class="backnav">
+  <a class="home" href="index.html">&larr; Master Index</a>
+  <a href="03-02-tgt-azoreductase.html">&larr; 03-02 TGT-02 Azoreductases</a>
+  <a href="01-03-reference-matrices.html">01-03 &sect;5.3 M2-C &amp; The Hedge</a>
+  <a href="01-04-discharge-standards.html">01-04 &sect;8 The Asymmetry</a>
+  <a href="01-02-point-source-inventory.html">01-02 &sect;6 Volume</a>
+  <span class="pend">03-04 TGT-04 Peroxidases &rarr;</span>
+</div>
+
+<div class="crumb">BHAGIRATH <i>/</i> &#2349;&#2327;&#2368;&#2352;&#2341; <i>/</i> Volume III &mdash; Target Dossiers &middot; The Enzyme Development Core</div>
+<div class="chapno">DOSSIER 03-03 &middot; TGT-03</div>
+<h1 class="word">Laccase&ndash;Mediator<br>Systems</h1>
+<div class="doctitle">The only differentiated capability with a real driver &mdash; and the one whose binding constraint is not the enzyme at all, but the turnover number of a small molecule nobody has specified and the redox potential a kinetic specification cannot express</div>
+
+<p class="lede">
+<b>This is the target the commercial case leans on hardest.</b>
+<a href="01-04-discharge-standards.html"><code>Vol I-04</code></a> &sect;8 found it the only family in the portfolio
+that is simultaneously differentiated and compliance-driven; its ceiling was raised to 11% at Rev 1.1 for that
+reason; and <a href="03-00-target-portfolio.html"><code>Vol III-00</code></a> &sect;10.2 nominated it to open
+first. Its Section E gating question reads: <b>&ldquo;Mediator recovery, and survival in M2-C at 6%
+NaCl.&rdquo;</b>
+<br><br>
+Following this document's own drafting rule &mdash; <em>treat a gating question as a prior finding rather than as a
+research question</em> &mdash; both halves resolve further than expected. <b>The envelope risk is already stated
+and bounded</b> in <a href="01-03-reference-matrices.html"><code>Vol I-03</code></a> &sect;5.3, with a
+materials-based hedge owed to <code>Vol VIII-03</code> and a kill criterion that closes the segregated line
+without killing the target. <em>Mediator recovery is the one that opens up.</em> <b><code>SPEC-107</code>
+specifies enzyme total turnover at &ge;10<sup>7</sup> and nothing anywhere specifies the mediator's &mdash; and on
+a mediated system the mediator's turnover, not the enzyme's, is what sets the cost per kilolitre.</b> &sect;4 puts
+that requirement at order 10<sup>4</sup> and shows the whole economics turning on it.
+<span class="hi">And &sect;3 finds something the register cannot express at all: whether a mediator is needed is a
+<i>thermodynamic</i> question, and <code>SPEC-101</code> is a kinetic specification.</span>
+</p>
+
+<div class="strip">
+  <div><div class="k">Tier</div><div class="v g">PT-1</div></div>
+  <div><div class="k">Ceiling</div><div class="v gold">11% &middot; highest</div></div>
+  <div><div class="k">Route</div><div class="v cy">RT-1 &middot; best conditioned</div></div>
+  <div><div class="k">Mediator TTN Needed</div><div class="v ro">~10&#8308;</div></div>
+  <div><div class="k">Envelope</div><div class="v ro">May be unachievable</div></div>
+  <div><div class="k">Raised</div><div class="v ro">5 findings &middot; 1 new spec</div></div>
+</div>
+
+<div class="nav">
+  <a href="#s1"><span>1</span>Opening Conditions</a>
+  <a href="#s2"><span>2</span>The Gating Question</a>
+  <a href="#s3"><span>3</span>Why A Mediator</a>
+  <a href="#s4"><span>4</span>Mediator Economics</a>
+  <a href="#s5"><span>5</span>Segregation</a>
+  <a href="#s6"><span>6</span>The Envelope</a>
+  <a href="#s7"><span>7</span>Candidates &amp; Evidence</a>
+  <a href="#s8"><span>8</span>Claims &amp; Economics</a>
+  <a href="#s9"><span>9</span>Findings</a>
+  <a href="#s10"><span>10</span>Handover</a>
+</div>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <div class="shead"><span class="num">1</span><h2>Opening Conditions</h2><span class="tag">D1 to D4</span></div>
+
+  <h3 class="sub">1.1 &mdash; D1 &middot; Gates and tier</h3>
+  <table>
+    <tr><th style="width:13%">Gate</th><th class="c" style="width:17%">Status</th><th style="width:19%">Route</th><th>Evidence and dependency</th></tr>
+    <tr class="ok"><td class="lab"><b>Buyer</b></td><td class="c pos"><b>Passed &mdash; B1</b></td><td class="lab">Regulatory obligation on colour</td><td><b>The strongest and least qualified buyer position in the portfolio.</b> Colour is regulated in the textile sector standard, conventional treatment removes it poorly, and the programme's chemistry suits it &mdash; <b>a combination <code>Vol I-04</code> &sect;8 found nowhere else in the twelve targets</b>. <b>Unlike <code>TGT-02</code> this gate is <i>not</i> conditional</b>: oxidative degradation improves the effluent, so <code>SPEC-134</code> is a criterion the target can meet rather than one that forecloses it</td></tr>
+    <tr><td class="lab">Access</td><td class="c amb"><b>Open &mdash; unassessed</b></td><td class="lab">&mdash;</td><td><code>RV-12</code>, <code>RV-14</code>. No commercial position asserted here</td></tr>
+    <tr class="ok"><td class="lab">Route</td><td class="c pos"><b>Open &mdash; RT-1</b></td><td class="lab">Mine, motif-validate, express</td><td><b>The best-conditioned target in the portfolio for sequence mining</b> &mdash; <a href="02-04-functional-annotation.html"><code>Vol II-04</code></a> &sect;4. The copper-centre complement is diagnostic, so the motif filter of &sect;3 of that chapter does real work here</td></tr>
+    <tr class="hard"><td class="lab"><b>Risk flag</b></td><td class="c neg"><b>Not a gate &mdash; and it should be visible</b></td><td class="lab">&mdash;</td><td><b><code>Vol III-00</code> &sect;5.1 passed this target on every gate without qualification</b>, and <code>Vol I-03</code> &sect;5.3 had already recorded that <code>SPEC-106c</code> may prove unachievable. <b>The gate table has no way to carry a bounded risk on a passing gate</b> &mdash; &sect;9.5</td></tr>
+    <tr class="total"><td><b>Tier</b></td><td class="c pos"><b>PT-1</b></td><td colspan="2"><b>Fundable, highest ceiling, and the target the portfolio can least afford to lose.</b> Which is why &sect;2 reads its gating question as hard rather than as reassurance</td></tr>
+  </table>
+
+  <h3 class="sub">1.2 &mdash; D2 &middot; Specification allocation</h3>
+  <table>
+    <tr><th style="width:17%">Specification</th><th style="width:21%">Allocated member</th><th>Note</th></tr>
+    <tr><td class="lab">Titre</td><td class="c pos"><b>105b</b> &mdash; secreted multi-copper oxidases, &ge;1.5 g/L</td><td>Baseline 1&ndash;50 mg/L, so a 30&ndash;1,500&times; ask. <b>The register's own note says laccases secrete poorly and require copper loading and correct folding &mdash; so the ceiling is <i>copper incorporation</i>, not transcription</b>, and that is a host-engineering problem owed to <span class="pend-ref">Vol IV</span> and <span class="pend-ref">Vol VII-02</span></td></tr>
+    <tr><td class="lab">Specific rate</td><td class="c pos"><b>114c</b> &mdash; immobilised cell-free</td><td>&ge;2.5 g&middot;g cat&#8315;&sup1;&middot;h&#8315;&sup1;, denominator the total immobilised catalyst including carrier. <b>Correctly allocated &mdash; the format is immobilised cell-free and the denominator matches</b>, unlike <code>TGT-01</code>'s case at <a href="03-01-tgt-hydrolases-bod-cod.html"><code>Vol III-01</code></a> &sect;9.1</td></tr>
+    <tr><td class="lab">Volumetric rate &middot; retention</td><td class="c pos"><code>SPEC-114</code> parent; <code>110c</code></td><td>&ge;450 mg&middot;L&#8315;&sup1;&middot;h&#8315;&sup1;; leaching &le;0.05% of active catalyst inventory per pass, by titration</td></tr>
+    <tr class="hard"><td class="lab"><b>Tolerance envelope</b></td><td class="c neg"><b>106c</b> &mdash; M2-C, <b>at risk</b></td><td>pH 10&ndash;11.5, &le;6% NaCl, &le;400 mg/L surfactant. <b>The register calls this &ldquo;the commercially important envelope &mdash; segregated dyebath&rdquo; and <code>Vol I-03</code> &sect;5.3 says it may be unachievable.</b> Fallback <code>106b</code> on M2 composite at 0.8% NaCl, pH 10.4. &sect;6</td></tr>
+    <tr><td class="lab">Turnover &middot; stability &middot; reuse</td><td class="c pos"><code>107</code>, <code>103</code>, <code>104</code></td><td>Enzyme TTN &ge;10<sup>7</sup>; operational half-life; &ge;80 reuse cycles</td></tr>
+    <tr class="hard"><td class="lab"><b>Mediator</b></td><td class="c neg"><b><code>SPEC-178</code> proposed; <i>turnover</i> unspecified</b></td><td><a href="03-02-tgt-azoreductase.html"><code>Vol III-02</code></a> &sect;9.5 raised loss rate, recovery and mass-balance accounting. <b>It did not raise mediator <i>turnover number</i>, and &sect;4 finds that is the binding economic constraint on this target</b></td></tr>
+    <tr class="total"><td><b>Redox potential</b></td><td class="c neg"><b>No specification exists</b></td><td><b>&sect;3 &mdash; whether a mediator is needed at all is set by the enzyme's type-1 copper potential against the substrate set, and <code>SPEC-101</code> is a kinetic specification that cannot express a thermodynamic constraint</b></td></tr>
+  </table>
+
+  <h3 class="sub">1.3 &mdash; D3 &middot; Kill questions, per line</h3>
+  <div class="note rose">
+    <b>This target has two deployment lines with different kill criteria, and
+    <code>SPEC-174</code> provides for one kill question per dossier.</b>
+    <code>Vol I-03</code> &sect;5.3 already recognised the distinction: <i>&ldquo;that is a target-level kill
+    criterion for the segregated line, not for <code>TGT-03</code> as a whole&rdquo;</i>. Stated as two:
+    <br><br>
+    <b>Line A &mdash; segregated dyebath (M2-C).</b> <i>Measurement:</i> &ge;60% activity retention across the
+    <code>SPEC-106c</code> envelope on AUTH dyebath, with the catalyst in its deployed immobilisation format
+    &mdash; not the free enzyme, per &sect;6.2. <i>Date:</i> Phase 2. <i>Consequence, pre-committed:</i>
+    <b>failure closes Line A and does not stop the target</b>; the programme retreats to Line B and the
+    &#8377;/kL case is re-struck on the composite stream.
+    <br><br>
+    <b>Line B &mdash; composite effluent (M2) and polishing (M1-S).</b> <i>Measurement:</i> &#8377;/kL under
+    <code>SPEC-139</code> on AUTH composite at <code>G3-14</code> attribution, <b>with the mediator cost included
+    at its measured turnover</b> &mdash; which &sect;4 shows is the term that decides it. <i>Date:</i> Phase 3.
+    <i>Consequence:</i> <b>failure stops the target.</b>
+    <br><br>
+    <span class="hi">Both lines fail together only if the mediator problem is unsolved, because that failure is
+    common to both. Which is why &sect;4 and not &sect;6 is this dossier's centre of gravity.</span>
+  </div>
+
+  <h3 class="sub">1.4 &mdash; D4 &middot; Ceiling</h3>
+  <p class="intro">
+    <b>11% of the target-directed R&amp;D envelope</b>, raised from 9% at Rev 1.1 on the compliance-driver finding,
+    per <code>Vol I-03</code>'s amendment record and <code>Vol III-00</code> &sect;6.1. <b>The second-largest
+    single allocation after <code>TGT-01</code>'s 12%</b>, and the largest on a single-enzyme target.
+  </p>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <div class="shead"><span class="num">2</span><h2>The Gating Question, Read As A Prior Finding</h2><span class="tag">Both Halves Were Already Answered Further Than They Looked</span></div>
+
+  <p class="intro">
+    <a href="03-02-tgt-azoreductase.html"><code>Vol III-02</code></a> &sect;10.2 set a drafting rule for the
+    remaining dossiers: Section E's gating questions are not open research questions but <b>statements that
+    something about the target as scoped does not work</b>, written by whoever drafted the register. Applied here,
+    the two halves behave very differently.
+  </p>
+
+  <table>
+    <tr><th style="width:21%">Half</th><th style="width:26%">Status when this dossier opened</th><th>What this dossier adds</th></tr>
+    <tr><td class="lab"><b>&ldquo;Survival in M2-C at 6% NaCl&rdquo;</b></td><td class="c amb"><b>Already analysed and bounded.</b> <a href="01-03-reference-matrices.html"><code>Vol I-03</code></a> &sect;5.3 states the risk, names the engineering routes, records the consequence of failure, and owes a materials-based hedge to <code>Vol VIII-03</code></td><td><b>Little. One correction of substance</b> &mdash; &sect;6.2 argues the envelope specification is being applied to the wrong object &mdash; and one gate-table consequence at &sect;9.5. <b>The chapter that wrote the matrix did the work</b></td></tr>
+    <tr class="hard"><td class="lab"><b>&ldquo;Mediator recovery&rdquo;</b></td><td class="c neg"><b>Named and unanalysed.</b> <code>Vol III-02</code> &sect;9.5 raised <code>SPEC-178</code> &mdash; loss rate, recovery, mass-balance accounting &mdash; from the reductive side</td><td><b>The whole of &sect;3 and &sect;4.</b> Recovery is not the primary problem; <b>turnover is</b>. A mediator that survives ten cycles cannot be recovered into profitability, and one that survives ten thousand barely needs recovering</td></tr>
+    <tr class="total"><td colspan="3"><b>So the drafting rule works, with a refinement: a gating question can be a prior finding that a <i>previous chapter has already acted on</i>.</b> Reading it as unanswered would have duplicated <code>Vol I-03</code>'s work and missed the half that was genuinely open. <b>The rule should be: read the gating question as a prior finding, then check who has already acted on it</b></td></tr>
+  </table>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <div class="shead"><span class="num">3</span><h2>Why A Mediator At All</h2><span class="tag">A Thermodynamic Constraint In A Kinetic Register</span></div>
+
+  <p class="intro">
+    A laccase oxidises a substrate by removing an electron at its type-1 copper centre. <b>It can only do so if its
+    own redox potential exceeds the substrate's oxidation potential.</b> Many of the dye structures this target
+    must address sit above the potential of the laccases most readily available, and for those the enzyme is not
+    slow &mdash; it is <b>thermodynamically unable</b> to perform the reaction.
+  </p>
+
+  <div class="eq">
+<span class="cm">The mediator's function:</span>
+
+  laccase  +  mediator        &rarr;  laccase  +  mediator-radical       <span class="cm">accessible to the enzyme</span>
+  mediator-radical  +  dye    &rarr;  mediator  +  oxidised dye          <span class="cm">accessible to the radical</span>
+
+<u>&rarr; The mediator is not an accelerant. It is an ELECTRON SHUTTLE that extends the
+   enzyme's reach to substrates it cannot touch directly, and it does so by being a
+   stronger oxidant than the enzyme that made it.</u>
+  </div>
+
+  <div class="note rose big">
+    <b>Which means the register cannot currently express the question that decides this target's architecture.</b>
+    <br><br>
+    <code>SPEC-101</code> specifies catalytic efficiency &mdash; <i>k</i><sub>cat</sub>/<i>K</i><sub>M</sub>. That
+    is a <b>kinetic</b> quantity, and it presupposes that the reaction happens. <b>For a substrate above the
+    enzyme's redox potential, <i>k</i><sub>cat</sub>/<i>K</i><sub>M</sub> is not small &mdash; it is zero, and no
+    amount of protein engineering directed at rate will change it.</b> A specification written in kinetic units
+    cannot express a thermodynamic bar.
+    <br><br>
+    <span class="hi">So &ldquo;does this target need a mediator?&rdquo; is not an engineering preference. It is
+    determined by the enzyme's type-1 potential against the declared substrate set, and nothing in the register
+    requires either quantity to be declared.</span>
+    <br><br>
+    <b>And the consequence runs the right way for the programme.</b> High-redox-potential laccases exist, the
+    property is engineerable, and <b>raising the enzyme's potential removes or reduces the mediator requirement
+    &mdash; which &sect;4 shows is the dominant cost term.</b> So the engineering priority on this target is not
+    rate. <b>It is potential</b>, and the register's specification set points the programme at the wrong
+    property. Raised as <code>SPEC-180</code>.
+  </div>
+
+  <h3 class="sub">3.1 &mdash; The three architectures, and what each costs</h3>
+  <table>
+    <tr><th style="width:9%">&nbsp;</th><th style="width:21%">Architecture</th><th style="width:21%">Requires</th><th>Cost and risk</th></tr>
+    <tr class="ok"><td class="id">A1</td><td class="lab"><b>Direct oxidation</b> &mdash; high-potential laccase, no mediator</td><td>Enzyme potential above the substrate set</td><td><b>No consumable at all.</b> The cleanest economics in the portfolio and the hardest protein-engineering ask. <b>Narrows the addressable dye set to whatever the achieved potential reaches</b> &mdash; which is a declared scope rather than a failure</td></tr>
+    <tr><td class="id">A2</td><td class="lab"><b>Synthetic mediator</b> &mdash; high turnover required</td><td>Mediator TTN of order 10<sup>4</sup>, &sect;4</td><td>Broadest substrate reach. <b>Economics turn entirely on turnover</b>, and the mediator radical is reactive, so turnover is bounded by the mediator's own stability against self-destruction</td></tr>
+    <tr class="ok"><td class="id">A3</td><td class="lab"><b>Natural mediator</b> &mdash; phenolic, cheap, lower turnover tolerable</td><td>A cheap source &mdash; plausibly agricultural or lignin residue</td><td><b>Changes the arithmetic rather than solving it:</b> at a hundredth of the unit cost, a hundredth of the turnover is affordable. <b>Costs an added organic load and a transformation-product inventory</b> that <code>SPEC-135</code> must account for and <code>SPEC-134</code>'s battery will see</td></tr>
+    <tr class="total"><td colspan="4"><b>The dossier's recommendation: develop A1 as the primary engineering objective and A3 as the deployment hedge, and treat A2 as the fallback it is.</b> A1 removes a consumable; A3 makes the consumable cheap enough not to matter; <b>A2 asks a small molecule to do something small molecules are bad at</b></td></tr>
+  </table>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <div class="shead"><span class="num">4</span><h2>Mediator Economics</h2><span class="tag">The Turnover Nobody Specified</span></div>
+
+  <div class="eq">
+<span class="cm">Mediator cycles required, for a segregated dyebath at 1,500 mg/L and nominal
+molar mass 800, assuming ~6 electron transfers per dye molecule for colour destruction:</span>
+
+  dye            =  1.88 mmol/L
+  cycles needed  =  1.88 &times; 6  =  <b>11.3 mmol/L per pass</b>
+
+<span class="cm">Mediator inventory consumed per pass, as a function of its own turnover number:</span>
+
+  <b>mediator  =  11.3 mmol/L  &divide;  TTN<sub>mediator</sub></b>
+
+<span class="cm">at nominal mediator molar mass 500, for a 100 m&sup3;/d segregated line:</span>
+
+  TTN 10&sup2;  &rarr;  56 mg/L   &rarr;  5.6 kg/d
+  TTN 10&sup3;  &rarr;  5.6 mg/L  &rarr;  0.56 kg/d
+  TTN 10&#8308;  &rarr;  0.56 mg/L &rarr;  0.056 kg/d
+  </div>
+
+  <table>
+    <tr><th style="width:17%">Mediator TTN</th><th class="n" style="width:19%">At &#8377;5,000/kg<br><small>synthetic</small></th><th class="n" style="width:19%">At &#8377;200/kg<br><small>natural, bulk</small></th><th>Verdict against <code>SPEC-139</code>'s &#8377;4&ndash;9/kL</th></tr>
+    <tr class="hard"><td class="lab">10<sup>2</sup></td><td class="n neg">&#8377;280/kL</td><td class="n amb">&#8377;11/kL</td><td><b>Synthetic: hopeless by a factor of thirty.</b> Natural: marginal, and workable once the &sect;4.1 denominator is declared</td></tr>
+    <tr><td class="lab">10<sup>3</sup></td><td class="n amb">&#8377;28/kL</td><td class="n pos">&#8377;1.1/kL</td><td><b>Synthetic: marginal. Natural: comfortable</b></td></tr>
+    <tr class="ok"><td class="lab">10<sup>4</sup></td><td class="n pos">&#8377;2.8/kL</td><td class="n pos">&#8377;0.11/kL</td><td><b>Both comfortable.</b> This is the turnover at which the mediator stops mattering</td></tr>
+    <tr class="ok"><td class="lab">10<sup>5</sup></td><td class="n pos">&#8377;0.28/kL</td><td class="n pos">&#8377;0.01/kL</td><td>Irrelevant to the cost case</td></tr>
+    <tr class="total"><td colspan="4"><b>Requirement: TTN of order 10<sup>3</sup>&ndash;10<sup>4</sup> for a synthetic mediator, or 10<sup>2</sup> for a cheap natural one.</b> Four decades of range decide whether this target's economics work &mdash; and <b>no specification anywhere in the register names the quantity</b></td></tr>
+  </table>
+
+  <div class="note rose big">
+    <b>The finding, stated as plainly as it deserves.</b>
+    <br><br>
+    <code>SPEC-107</code> requires an enzyme total turnover number of <b>&ge;10<sup>7</sup></b>. That is a demanding
+    and correct specification, and on a mediated system <b>the enzyme is not the component that limits</b>. The
+    mediator cycles through the same reaction the enzyme does, carries a reactive radical intermediate, and is
+    partly destroyed in the process &mdash; <b>so the mediator has a turnover number of its own, three to five
+    orders of magnitude below the enzyme's, and it is the one the cost per kilolitre is divided by.</b>
+    <br><br>
+    <span class="hi">The register specifies turnover to 10<sup>7</sup> for the component that is not limiting and
+    says nothing at all about the component that is.</span>
+    <br><br>
+    <b>And the mediator's turnover is bounded by chemistry rather than by engineering effort.</b> A mediator
+    radical strong enough to oxidise a dye the enzyme cannot reach is, by the same token, strong enough to attack
+    the mediator's own structure and anything else nearby. <b>Raising mediator stability and raising mediator
+    potential pull against each other</b> &mdash; which is why &sect;3's architecture A1, raising the <i>enzyme's</i>
+    potential and dispensing with the shuttle, is the engineering objective this dossier recommends rather than a
+    purist preference.
+    <br><br>
+    <b>Raised as an extension of <code>SPEC-178</code></b>, which <code>Vol III-02</code> &sect;9.5 wrote for
+    mediator loss and recovery and which did not reach turnover.
+  </div>
+
+  <h3 class="sub">4.1 &mdash; And &#8377;/kL of what?</h3>
+  <div class="note warn">
+    <b>Every figure in the table above is per kilolitre <i>of the segregated stream</i>.</b> That stream is of
+    order a tenth of the mill's discharge, so <b>the mill's blended incremental cost is a tenth of the figure
+    shown</b> &mdash; &#8377;28/kL on a segregated line is &#8377;2.8/kL across the works, and the verdict in two
+    rows of that table flips.
+    <br><br>
+    <code>SPEC-139</code> is stated as &ldquo;incremental treatment cost, &#8377;4&ndash;9/kL&rdquo; with no
+    statement of whether the denominator is the treated stream or the total discharge. <b>For every target treating
+    a full flow the two are identical and the ambiguity is invisible. For a segregated line they differ by an order
+    of magnitude</b>, and this is the first target to treat one.
+    <br><br>
+    <span class="hi">Which makes this the fourth instance of the <code>DR-1</code> declared-denominator problem
+    &mdash; after <code>SPEC-114</code> at Rev 1.1, the portfolio ceilings at <code>Vol III-00</code> &sect;9.3,
+    and the solids-duty cost basis at <code>Vol III-01</code> &sect;9.5.</span> Four instances in four different
+    families says what <code>Vol III-01</code> &sect;9.5 already concluded: <b>the declaration rule is applied
+    when an old specification is found broken and not when a new one is written</b>.
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <div class="shead"><span class="num">5</span><h2>Segregation</h2><span class="tag">One Decision, Four Benefits &mdash; And Not The One You Would Guess</span></div>
+
+  <p class="intro">
+    The register already calls M2-C <b>&ldquo;the commercially important envelope &mdash; segregated
+    dyebath&rdquo;</b>. This section quantifies why, and the first result is a correction to the obvious
+    intuition.
+  </p>
+
+  <h3 class="sub">5.1 &mdash; Segregation does not shrink the reactor much</h3>
+  <div class="eq">
+<span class="cm">From Vol I-02 section 6:   V = Q &middot; dS / r_V  =  (mass removal rate) / r_V</span>
+
+<span class="cm">For a mill at 1,000 m&sup3;/d composite, 200 mg/L dye, with ~75% of the colour mass
+in a segregated dyebath of 100 m&sup3;/d at 1,500 mg/L:</span>
+
+  composite, all 200 kg/d    V  =  200 / 10.8  =  <b>18.5 m&sup3;</b>
+  segregated, 150 kg/d       V  =  150 / 10.8  =  <b>13.9 m&sup3;</b>
+
+<u>&rarr; 25% smaller, not ten times smaller. V scales with MASS removed, not with
+   concentration. The volume intuition is wrong and should not be claimed.</u>
+  </div>
+
+  <h3 class="sub">5.2 &mdash; What it does do, in order of value</h3>
+  <table>
+    <tr><th style="width:9%">&nbsp;</th><th style="width:21%">Benefit</th><th class="c" style="width:13%">Magnitude</th><th>Why</th></tr>
+    <tr class="hard"><td class="id">S1</td><td class="lab"><b>Mediator containment becomes possible</b></td><td class="c pos"><b>Decisive</b></td><td><b>A mediator dosed into 1,000 m&sup3;/d of composite is diluted and gone. Dosed into a 100 m&sup3; segregated batch it can be retained, recycled or immobilised</b> &mdash; which is the difference between a consumable at the &sect;4 cost and a catalyst. <span class="hi">Segregation does not reduce the mediator's turnover requirement; it makes recovery capable of substituting for turnover.</span> This is the real prize and it couples the two halves of the gating question</td></tr>
+    <tr class="ok"><td class="id">S2</td><td class="lab"><b>Batch operation relaxes the rate specification</b></td><td class="c pos"><b>~2.4&times;</b></td><td><b>A dyebath is already discharged in batches into a tank, so the holding volume is free.</b> 150 kg of dye in a 100 m&sup3; vessel over an 8-hour contact needs <b><i>r</i><sub>V</sub> &asymp; 188 mg&middot;L&#8315;&sup1;&middot;h&#8315;&sup1;</b> &mdash; about 42% of <code>SPEC-114</code>'s &ge;450. <b>The hardest kinetic specification in the programme becomes 2.4&times; easier by treating the stream where it is already standing still</b></td></tr>
+    <tr class="ok"><td class="id">S3</td><td class="lab"><b>Pre-conditioning becomes affordable</b></td><td class="c pos"><b>10&times; cheaper</b></td><td>pH adjustment and partial desalting of 100 m&sup3;/d is a modest unit; of 1,000 m&sup3;/d it is a plant. <b><code>Vol I-03</code> &sect;5.3 considered two answers to the envelope problem &mdash; protein engineering and materials. Stream conditioning is a third, and it is the cheapest</b> &mdash; &sect;6.3</td></tr>
+    <tr><td class="id">S4</td><td class="lab">Hydraulic plant shrinks</td><td class="c pos">10&times;</td><td>Pumps, screening, instrumentation and civil works all size on the segregated flow</td></tr>
+    <tr class="total"><td class="id">S5</td><td>Reactor volume</td><td class="c amb">1.3&times;</td><td><b>The benefit everyone assumes is the smallest one</b>, and it comes with removing 25% less mass</td></tr>
+  </table>
+
+  <div class="note gold big">
+    <b>So the dossier's central structural result: one decision addresses all three of this target's open
+    problems.</b>
+    <br><br>
+    <b>The mediator problem</b> &mdash; <code>S1</code>, because recovery can substitute for turnover once the
+    stream is small enough to contain.
+    <b>The envelope problem</b> &mdash; <code>S3</code>, because conditioning 10% of the flow is affordable and
+    conditioning all of it is not.
+    <b>The rate problem</b> &mdash; <code>S2</code>, because a batch already sitting in a tank gives contact time
+    for nothing.
+    <br><br>
+    <span class="hi">And the register had already identified the segregated dyebath as the commercially important
+    envelope, on value-per-litre grounds, without noticing that it is also the technical answer to the two
+    questions in the target's own gating line.</span>
+    <br><br>
+    <b>Which inverts the risk reading.</b> <code>Vol I-03</code> &sect;5.3 treats the segregated line as the
+    <i>at-risk</i> option &mdash; the one that closes if <code>SPEC-106c</code> proves unachievable &mdash; and
+    the composite retreat as the safe fallback. <b>On this analysis the segregated line is where three problems
+    become tractable and the composite is where the mediator is lost, the rate specification binds in full and the
+    envelope cannot be conditioned.</b> The fallback is safer only on tolerance, and worse on everything else.
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <div class="shead"><span class="num">6</span><h2>The Envelope</h2><span class="tag">Already Analysed &mdash; With One Correction Of Substance</span></div>
+
+  <h3 class="sub">6.1 &mdash; What <code>Vol I-03</code> established, cited rather than re-derived</h3>
+  <ul class="spec">
+    <li><b>The ask is at the limit of what any protein tolerates:</b> high ionic strength, high pH, surfactant and
+    a chelator attacking the copper centre, simultaneously. <b>Halophilic and alkaliphilic enzymes exist and
+    halotolerance is engineerable</b> &mdash; consensus design, surface-charge redesign, sourcing from
+    haloalkaliphiles &mdash; and <span class="pend-ref">Vol IV-05</span> owns those routes. <b>The combination is
+    a harder ask than any single component</b></li>
+    <li><b>The consequence of failure is bounded:</b> the segregated dyebath opportunity closes and the target
+    retreats to M2 composite at 0.8% NaCl and pH 10.4 &mdash; <b>a target-level kill criterion for the segregated
+    line, not for <code>TGT-03</code> as a whole</b>, recorded in <code>Vol 0-02</code> &sect;6</li>
+    <li><b>A materials hedge is owed to <span class="pend-ref">Vol VIII-03</span>:</b> an immobilisation format
+    that <i>excludes the electrolyte from the catalyst microenvironment</i> rather than a protein that tolerates it
+    &mdash; a charged membrane or selectively permeable encapsulation. <b>Solving a tolerance problem with
+    materials rather than with protein engineering is a legitimate answer</b></li>
+  </ul>
+
+  <h3 class="sub">6.2 &mdash; The correction: the specification names no object</h3>
+  <div class="note rose big">
+    <b><code>SPEC-106c</code> requires &ge;60% activity retention across the M2-C envelope. Across the envelope
+    <i>by what</i>?</b>
+    <br><br>
+    If the object is the <b>free enzyme</b>, then the materials hedge <code>Vol I-03</code> owed to
+    <code>Vol VIII-03</code> <b>cannot satisfy the specification</b>, because the hedge works precisely by making
+    the enzyme's local environment different from the bulk. A charged encapsulation that holds the catalyst at
+    pH 9 inside a bulk at pH 11.5 is a complete engineering success and <b>a free-enzyme specification would record
+    it as a failure</b>.
+    <br><br>
+    If the object is the <b>deployed catalyst system</b> &mdash; enzyme plus carrier plus whatever local
+    microenvironment it maintains &mdash; then the hedge satisfies it, and the specification measures the thing the
+    customer actually buys.
+    <br><br>
+    <span class="hi">The second is obviously correct and the specification does not say so.</span> So the envelope
+    is being applied to the wrong object, and the chapter that identified the materials hedge did not notice that
+    its own envelope specification would disqualify it. <b>This is the same defect class as the four declared
+    denominator instances &mdash; a quantity stated without the context that gives it meaning &mdash; and it is the
+    first instance where the missing context is <i>what is being measured</i> rather than <i>what it is divided
+    by</i>.</b> &sect;9.3.
+  </div>
+
+  <h3 class="sub">6.3 &mdash; And a third route <code>Vol I-03</code> did not consider</h3>
+  <table>
+    <tr><th style="width:21%">Route</th><th style="width:21%">Owner</th><th>Assessment</th></tr>
+    <tr><td class="lab">Protein engineering</td><td class="c"><span class="pend-ref">Vol IV-05</span></td><td>Real routes exist. <b>The hardest of the three and the one with the longest timeline</b></td></tr>
+    <tr><td class="lab">Materials &mdash; exclude the electrolyte</td><td class="c"><span class="pend-ref">Vol VIII-03</span></td><td><code>Vol I-03</code>'s hedge. <b>Blocked until <code>SPEC-106c</code>'s object is declared</b>, per &sect;6.2</td></tr>
+    <tr class="ok"><td class="lab"><b>Stream conditioning</b> &mdash; change the bulk, not the catalyst</td><td class="c pos"><b>Unassigned</b></td><td><b>pH adjustment and partial desalting of a 100 m&sup3;/d segregated stream, per <code>S3</code>.</b> Cheapest, fastest, and uses no novel science &mdash; <b>and it is the only one of the three that is <i>enabled</i> by segregation rather than independent of it</b>. Needs costing against the value of the colour load it unlocks, which is a <span class="pend-ref">Vol VIII-04</span> and <span class="pend-ref">Vol X-06</span> question and belongs in the Line A kill-gate of &sect;1.3</td></tr>
+    <tr class="total"><td colspan="3"><b>Three routes, none exclusive, and they should be run in parallel because they fail independently.</b> The cheapest is unassigned and the only one that was analysed is blocked on a specification wording</td></tr>
+  </table>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <div class="shead"><span class="num">7</span><h2>Candidates and Evidence</h2><span class="tag">D7 to D9 &middot; And Where The Allele Spectrum Pays Off</span></div>
+
+  <h3 class="sub">7.1 &mdash; Discovery</h3>
+  <ul class="spec">
+    <li><b>Route <code>RT-1</code>, and the best-conditioned case in the portfolio.</b> The copper-centre
+    complement &mdash; mononuclear type-1 site with its cysteine, plus the trinuclear cluster across the family's
+    conserved histidine-rich motifs &mdash; is <b>diagnostic</b>, so <code>Vol II-04</code> &sect;3's motif filter
+    removes a large share of nominal hits on a principled basis rather than on a score</li>
+    <li><b>Provenance: <code>STR-6</code> dyehouse outfall channels and the <code>STR-7</code> legacy horizons
+    beneath them.</b> Here the <code>SPEC-153</code> criterion as originally written is correct &mdash; which is
+    why it looked right until <code>Vol III-01</code> &sect;9.4 tested it on a municipal target</li>
+    <li><b>Compartment <code>CP-2</code>, hard-substrate biofilm</b> &mdash; the oxidative compartment, the
+    community that does not wash out, and the destination of the largest share of the <code>G0-17</code> reserve
+    released at <code>Vol III-00</code> &sect;10.1</li>
+    <li><b>And the clade disadvantage bites hardest here.</b>
+    <a href="02-03-assembly-binning-mags.html"><code>Vol II-03</code></a> &sect;8.2 found high-GC actinobacteria
+    disadvantaged three times over &mdash; PCR GC bias, large genomes raising the assembly floor, and marker-set
+    bias on the novel members &mdash; <b>and they are among the richest sources of exactly these families</b>.
+    PCR-free libraries are mandatory under <code>SPEC-129</code>, co-assembly lowers the floor, and
+    <b>cultivation removes all three disadvantages at once</b>, which makes <code>Vol II-06</code>'s programme
+    load-bearing for this target specifically</li>
+  </ul>
+
+  <h3 class="sub">7.2 &mdash; Where <code>SPEC-148</code> turns out to matter most</h3>
+  <div class="note gold big">
+    <b>&sect;3 made redox potential the engineering objective. Redox potential varies substantially between natural
+    laccase alleles.</b>
+    <br><br>
+    <a href="02-03-assembly-binning-mags.html"><code>Vol II-03</code></a> &sect;4 argued that a consensus assembly
+    discards the allele spectrum, and that the spectrum is a variant library selection already built and tested in
+    the matrix. <b>On this target that library is specifically a <i>potential</i> library</b> &mdash; the property
+    that decides whether a mediator is needed at all, and therefore the property that decides &sect;4's
+    economics.
+    <br><br>
+    <span class="hi">So <code>SPEC-148</code>'s allele spectrum is not a general-purpose enrichment of the
+    candidate set here. It is the natural source of the one property this target's whole architecture turns
+    on.</span> And &sect;4.2 of that chapter's point about <b>linked haplotypes</b> applies with force: the
+    residues that set a laccase's potential act together, so <b>position-wise variant frequencies would be close to
+    useless and the long-read haplotype data is what carries the information.</b>
+    <br><br>
+    <b>Which raises the stakes on <code>EP-1</code> yield and the <code>AC-2</code> upper tail one more time</b>,
+    and gives the long-read subset a third justification after assembly contiguity and mobile-element linkage.
+  </div>
+
+  <h3 class="sub">7.3 &mdash; Evidence plan</h3>
+  <table>
+    <tr><th style="width:17%">Instrument</th><th class="c" style="width:15%">Applicable?</th><th>Note</th></tr>
+    <tr class="hard"><td class="lab"><b>SIP &mdash; carbon-13</b></td><td class="c neg"><b>Not applicable</b></td><td><a href="02-05-expression-evidence.html"><code>Vol II-05</code></a> &sect;7.2: <b>laccase dye oxidation is characteristically co-metabolic</b> &mdash; the enzyme transforms the molecule and the organism assimilates none of its carbon. <b>SIP would show nothing while the enzyme works perfectly, and a null result is the expected result rather than evidence of absence.</b> This is the target that finding was written about</td></tr>
+    <tr><td class="lab">Challenge transcriptomics</td><td class="c amb"><b>Moderate</b></td><td>The dye is discrete and dosable, so <code>MC-1</code>&ndash;<code>MC-5</code> is clean. <b>But laccases are frequently constitutive or lignin-induced rather than dye-induced</b>, so a weak or absent induction response is uninformative. <b><code>UE-4</code> may be the honest ceiling</b>, and <code>SPEC-156</code>'s promote-never-demote rule is what makes that acceptable</td></tr>
+    <tr class="ok"><td class="lab">Metaproteomics</td><td class="c pos">Usable</td><td><b>A secreted enzyme in a dye-exposed biofilm is a relatively favourable case</b> for the dynamic range of <code>Vol II-05</code> &sect;6.2 &mdash; secreted, and the organisms carrying it are enriched in the compartment</td></tr>
+    <tr class="total"><td><b>Direct assay</b></td><td class="c pos"><b>The discriminator</b></td><td><b>And unusually, the assay is also the screen</b> &mdash; decolourisation is droplet-sortable, so the <code>RT-1</code> mining route and a functional sort can run on the same readout. <b>Rare economy: one assay serves discovery, screening and verification</b></td></tr>
+  </table>
+
+  <h3 class="sub">7.4 &mdash; Attribution</h3>
+  <ul class="spec">
+    <li><b><code>CR-01</code> binds here as hard as on <code>TGT-02</code>, and this target can satisfy it.</b>
+    Oxidative degradation can be shown to mineralise or to produce less toxic products, so the
+    <code>SPEC-134</code> and <code>SPEC-135</code> evidence is <i>obtainable</i> &mdash; which is the whole reason
+    the buyer gate is unconditional here and conditional there</li>
+    <li><b>The abiotic control set is required and will not be empty.</b> M2-C carries a chelator and an
+    oxidising bleach residue; <b>colour loss by chemical oxidation in a dyebath matrix is entirely plausible</b>,
+    so <code>SPEC-140</code>'s set does real work and a killed-catalyst arm is not a formality</li>
+    <li><b>And the mediator is an analyte, not just a reagent.</b> Under <code>SPEC-178</code> as extended here, the
+    mediator and its degradation products enter the <code>SPEC-135</code> mass balance and the
+    <code>SPEC-134</code> battery &mdash; <b>a mediator that solves the colour problem and fails the ecotoxicity
+    gate has solved nothing</b>, and on architecture <code>A3</code> with a cheap natural mediator at high dose
+    this is a live risk</li>
+  </ul>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <div class="shead"><span class="num">8</span><h2>Claims and Economics</h2><span class="tag">D10 to D11 &middot; Where Science And Claim Align</span></div>
+
+  <table>
+    <tr><th style="width:21%">Claim type</th><th class="c" style="width:15%">Availability</th><th>Assessment</th></tr>
+    <tr class="ok"><td class="lab"><b>Composition &mdash; high-potential laccase</b></td><td class="c pos"><b>Strong</b></td><td>Laccases are well described; <b>engineered high-redox-potential variants are a different and much better claim object</b>, and &sect;3 makes potential the engineering objective. <span class="hi">The one target so far where the strongest claim and the strongest science point at the same property</span> &mdash; and the <code>SPEC-148</code> allele spectrum is where the starting variants come from</td></tr>
+    <tr class="ok"><td class="lab"><b>Process &mdash; segregated-dyebath skid with mediator containment</b></td><td class="c pos"><b>Strong</b></td><td><b>&sect;5's four benefits are an apparatus and process position, not a scientific one</b> &mdash; batch contact, conditioning, containment and recovery in one unit at the dyebath drain. <b>Exactly the claim class <code>Vol I-02</code> &sect;6 argued should outrank composition</b></td></tr>
+    <tr><td class="lab">Mediator system</td><td class="c amb">Moderate, joint</td><td>A recovered or immobilised mediator system, drafted jointly with <code>TGT-02</code> under <code>SPEC-178</code>. <b>And if architecture <code>A1</code> succeeds, this claim is not needed &mdash; which is a reason to pursue <code>A1</code> and not a reason to skip the filing</b></td></tr>
+    <tr class="total"><td>Immobilisation format</td><td class="c amb">Moderate</td><td>The electrolyte-excluding format of &sect;6.1 is claimable if it works, and it is owed to <code>Vol VIII-03</code>. <b>Note it would be claimable across several targets, not just this one</b></td></tr>
+  </table>
+
+  <h3 class="sub">8.1 &mdash; The cost case, assembled</h3>
+  <table>
+    <tr><th style="width:21%">Term</th><th class="c" style="width:17%">Magnitude</th><th>Basis</th></tr>
+    <tr class="hard"><td class="lab"><b>Mediator</b></td><td class="c neg"><b>&#8377;0.01&ndash;280/kL</b></td><td><b>Four decades of range, set by an unspecified turnover number.</b> &sect;4 &mdash; and the dominant term at every TTN below 10<sup>4</sup></td></tr>
+    <tr><td class="lab">Catalyst</td><td class="c amb">Minor</td><td>By the <code>Vol III-01</code> &sect;2.1 method: at <code>SPEC-114c</code> rates and <code>SPEC-138</code> costs the enzyme is a small share. <b>But <code>SPEC-105b</code>'s titre is 30&ndash;1,500&times; its baseline, so manufacturing cost here is far less certain than on a hydrolase</b></td></tr>
+    <tr class="ok"><td class="lab">Reactor capital</td><td class="c pos"><b>Low &mdash; the batch advantage</b></td><td><b><code>S2</code>: the dyebath holding tank is already there, so the contact volume is largely free</b> and the required rate drops to ~42% of <code>SPEC-114</code></td></tr>
+    <tr><td class="lab">Stream conditioning</td><td class="c amb">Unknown</td><td><b><code>S3</code> &mdash; unassigned and uncosted, and it is on the Line A kill-gate</b></td></tr>
+    <tr class="total"><td><b>Against</b></td><td class="c">&mdash;</td><td><b>The incumbent for colour is coagulation&ndash;flocculation with chemical sludge, or adsorption on activated carbon.</b> Both work, both generate a disposal stream, and <b>neither destroys the chromophore</b> &mdash; which is where <code>SPEC-134</code> and <code>SPEC-135</code> become a selling position rather than overhead, exactly as <code>Vol I-04</code> &sect;8 predicted</td></tr>
+  </table>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+  <div class="shead"><span class="num">9</span><h2>Findings Raised By This Dossier</h2><span class="tag">Five &middot; On The Target The Portfolio Can Least Afford To Lose</span></div>
+
+  <p class="intro">
+    Raised and not carried. <b>All five land on the single target <code>Vol I-04</code> &sect;8 identified as the
+    only one both differentiated and compliance-driven</b>, which is uncomfortable and is the reason it was
+    nominated to open first.
+  </p>
+
+  <h3 class="sub">9.1 &mdash; Finding 1 &middot; The mediator's turnover is the binding constraint and is unspecified</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-178</b><br><small>extended</small></td><td class="lab"><b>A mediated system declares the mediator's total turnover number</b> alongside its loss rate and recovery provision. <b>For a synthetic mediator the requirement is of order 10<sup>3</sup>&ndash;10<sup>4</sup>; for a cheap natural mediator, 10<sup>2</sup>.</b> The architecture &mdash; direct oxidation, synthetic mediator, natural mediator &mdash; is declared per target with its turnover requirement attached</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;4. <b><code>SPEC-107</code> requires an enzyme turnover of &ge;10<sup>7</sup>, and on a mediated system the enzyme is not what limits.</b> The mediator cycles through the same reaction, carries a reactive radical, and is partly destroyed doing it &mdash; <b>so its turnover is three to five orders below the enzyme's and it is the number the cost per kilolitre is divided by</b>. <span class="hi">The register specifies turnover to 10<sup>7</sup> for the component that is not limiting and says nothing about the component that is.</span> <b>And the bound is chemical, not effortful</b>: a radical strong enough to reach a substrate the enzyme cannot is strong enough to attack its own structure, so mediator potential and mediator stability pull against each other</td></tr>
+  </table>
+
+  <h3 class="sub">9.2 &mdash; Finding 2 &middot; No redox-potential specification exists</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-180</b><br><small>NEW</small></td><td class="lab"><b>Where a target's chemistry is redox-limited, the dossier declares the catalyst's operative redox potential and the oxidation-potential range of its declared substrate set</b>, and the specification is stated on the gap between them. <b>Applies to every oxidative target, not only this one</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;3. <b>A laccase can only oxidise a substrate whose potential its type-1 copper centre exceeds.</b> For a substrate above that bar the enzyme is not slow &mdash; it is thermodynamically unable, so <b><code>SPEC-101</code>'s <i>k</i><sub>cat</sub>/<i>K</i><sub>M</sub> is not small but zero, and no rate-directed engineering changes it</b>. <span class="hi">A specification written in kinetic units cannot express a thermodynamic bar.</span> <b>And the consequence redirects the programme: raising the enzyme's potential removes the mediator requirement, which &sect;4 shows is the dominant cost term &mdash; so the engineering priority on this target is potential, not rate, and the register's specification set points at the wrong property</b></td></tr>
+  </table>
+
+  <h3 class="sub">9.3 &mdash; Finding 3 &middot; <code>SPEC-106c</code> names no object, and would disqualify its own hedge</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-106</b><br><small>amendment, family-wide</small></td><td class="lab"><b>Every envelope member declares the object measured: the free enzyme, or the deployed catalyst system including carrier and any local microenvironment it maintains.</b> For deployment envelopes the object is the deployed system</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;6.2. <code>SPEC-106c</code> requires &ge;60% activity retention across the M2-C envelope and <b>does not say across the envelope <i>by what</i></b>. <b>If the object is the free enzyme, the materials hedge <code>Vol I-03</code> &sect;5.3 owed to <code>Vol VIII-03</code> cannot satisfy it</b> &mdash; a charged encapsulation holding the catalyst at pH 9 inside a bulk at pH 11.5 is a complete engineering success that <b>a free-enzyme specification records as a failure</b>. <span class="hi">The chapter that identified the hedge did not notice that its own envelope specification would disqualify it.</span> <b>Same defect class as the four declared-denominator instances &mdash; a quantity stated without the context that gives it meaning &mdash; and the first where the missing context is <i>what is measured</i> rather than <i>what it is divided by</i></b></td></tr>
+  </table>
+
+  <h3 class="sub">9.4 &mdash; Finding 4 &middot; One dossier, two deployment lines, one kill-gate slot</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-174</b><br><small>extended</small></td><td class="lab"><b>Where a target has more than one deployment line, the dossier declares a kill-gate per line</b> &mdash; each with its own measurement, matrix, date and pre-committed consequence &mdash; <b>and states which line's failure stops the target and which only closes a line</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;1.3. <b><code>Vol I-03</code> &sect;5.3 already drew the distinction</b> &mdash; <i>&ldquo;a target-level kill criterion for the segregated line, not for <code>TGT-03</code> as a whole&rdquo;</i> &mdash; and <code>SPEC-174</code>, written one chapter ago, <b>provides one kill question per dossier</b>. This target has two lines with different criteria, different matrices and different consequences, <b>and without the extension the line-level criterion has nowhere to live except in a matrix chapter</b></td></tr>
+  </table>
+
+  <h3 class="sub">9.5 &mdash; Finding 5 &middot; Two register items the gate and cost tables cannot carry</h3>
+  <table>
+    <tr><th style="width:12%">Item</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-139</b><br><small>amendment</small></td><td class="lab"><b>The cost specification declares whether its denominator is the treated stream or the total discharge</b>, and a segregated-line cost is reported on both bases</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;4.1. <b>For every target treating a full flow the two are identical and the ambiguity is invisible; for a segregated line they differ by an order of magnitude</b>, and this is the first target to treat one &mdash; &#8377;28/kL on the segregated stream is &#8377;2.8/kL across the works, <b>and the verdict in two rows of &sect;4's table flips</b>. <span class="hi">Fourth instance of the <code>DR-1</code> problem, in a fourth family &mdash; after <code>SPEC-114</code>, the portfolio ceilings and the solids cost basis</span></td></tr>
+    <tr class="hard"><td class="id"><b>Gate risk flag</b><br><small>amends <code>SPEC-172</code></small></td><td class="lab"><b>The gate table carries a bounded-risk flag on a passing gate</b>, naming the risk, its consequence and where it is analysed</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;1.1. <b><code>Vol III-00</code> &sect;5.1 passed this target on every gate without qualification</b>, and <code>Vol I-03</code> &sect;5.3 had already recorded that its commercially important envelope may be unachievable with a bounded consequence. <b>A gate is binary and a risk is not, so the table expressed the gate and lost the risk</b> &mdash; on the one target the portfolio can least afford to lose</td></tr>
+  </table>
+
+  <h3 class="sub">9.6 &mdash; Summary</h3>
+  <table>
+    <tr><th style="width:17%">Addition</th><th style="width:11%">Class</th><th style="width:30%">Closes</th><th>Owed to</th></tr>
+    <tr class="hard"><td class="id">SPEC-178 ext.</td><td class="c" style="color:var(--rose)">1 hard</td><td>Mediator turnover unspecified while the enzyme's is specified to 10<sup>7</sup></td><td>Section F; drafted with <code>03-02</code></td></tr>
+    <tr class="hard"><td class="id">SPEC-180</td><td class="c" style="color:var(--rose)">1 hard</td><td>No redox-potential specification; kinetic units cannot express a thermodynamic bar; engineering priority misdirected</td><td>Section F; binding on all oxidative targets; <span class="pend-ref">Vol IV-05</span></td></tr>
+    <tr class="hard"><td class="id">SPEC-106 amd.</td><td class="c" style="color:var(--rose)">1 hard</td><td>Envelope object undeclared; would disqualify the materials hedge the register itself owes</td><td>Section F, family-wide; unblocks <span class="pend-ref">Vol VIII-03</span></td></tr>
+    <tr class="hard"><td class="id">SPEC-174 ext.</td><td class="c" style="color:var(--rose)">1 hard</td><td>One kill-gate slot for a two-line target</td><td>Section F; binding on <code>03-04</code> onward</td></tr>
+    <tr class="hard"><td class="id">SPEC-139 amd. &middot; gate flag</td><td class="c" style="color:var(--rose)">2 hard</td><td>Cost denominator undeclared for a segregated line; gate table cannot carry a bounded risk</td><td>Section F; <code>Vol III-00</code> &sect;5.1</td></tr>
+    <tr class="total"><td><b>Stream conditioning</b></td><td class="c" style="color:var(--gold)"><b>Unassigned work</b></td><td><b>The cheapest of the three routes to the envelope &mdash; change the bulk, not the catalyst &mdash; and the only one enabled by segregation. <code>Vol I-03</code> considered protein and materials and not this</b></td><td><span class="pend-ref">Vol VIII-04</span> to own it; <span class="pend-ref">Vol X-06</span> to cost it; on the Line A kill-gate</td></tr>
+  </table>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <div class="shead"><span class="num">10</span><h2>Handover</h2><span class="tag">What Three Dossiers Have Established About The Register</span></div>
+
+  <h3 class="sub">10.1 &mdash; What <code>03-04</code> inherits</h3>
+  <ul class="spec">
+    <li><b><code>SPEC-180</code>, which binds on it too.</b> <code>TGT-04</code>'s peroxidases and peroxygenases are
+    also redox-limited, and their accessible potential differs from a laccase's &mdash; <b>so the
+    division of the dye substrate set between <code>TGT-03</code> and <code>TGT-04</code> is a
+    <i>potential</i> boundary, not a preference</b>, and <code>03-04</code> is the dossier that should draw it</li>
+    <li><b>Three boundaries, not two.</b> <code>Vol III-01</code> &sect;10.2 owed it a boundary against
+    <code>TGT-01</code>'s residual-COD duty; <code>Vol III-02</code> &sect;10.1 owed it the amine inventory from
+    upstream; <b>and this dossier adds the redox boundary against <code>TGT-03</code></b>. It is the right dossier
+    for all three, being second to each &mdash; <b>and that is now a substantial drafting load that should be
+    recognised in its sequencing</b></li>
+    <li><b>The mediator question, in its own form.</b> Peroxygenases need peroxide, which is
+    <code>TGT-04</code>'s own gating question, and <b>peroxide supply is the same class of problem as mediator
+    supply: a consumable that must either be cheap or be generated in situ</b>. <code>SPEC-178</code> as extended
+    here is the template</li>
+    <li><b>And the shared polishing position</b> of <code>Vol III-01</code> &sect;3, which needs
+    <code>M1-S</code> before any of the four targets on it can be assessed</li>
+  </ul>
+
+  <h3 class="sub">10.2 &mdash; The pattern, now three dossiers deep</h3>
+  <div class="note gold big">
+    <b>Three dossiers, three different relationships between the target and its register entry.</b>
+    <br><br>
+    <b><code>03-01</code>: the framing was wrong.</b> The target was pointed at the one duty where a cheap mature
+    incumbent is excellent. The chemistry was never in doubt; two re-scopes fixed it.
+    <br><br>
+    <b><code>03-02</code>: the framing was right and incomplete.</b> The target works and cannot be sold alone,
+    and the programme's own standard is what forecloses it. The fix was a governance structure, not a re-scope.
+    <br><br>
+    <b><code>03-03</code>: the framing was right and the <i>specifications</i> point at the wrong property.</b>
+    Nothing about this target's scope needs changing. <b>But the register specifies rate where potential decides,
+    specifies the enzyme's turnover where the mediator's binds, specifies an envelope without saying what is
+    measured, and costs a segregated line in units that differ tenfold from the ones it means.</b>
+    <br><br>
+    <span class="hi">So the dossiers are not finding three kinds of defect. They are finding one &mdash; a
+    specification or a framing stated without the context that makes it mean what it was intended to mean &mdash;
+    at three different levels: the target's scope, its governance, and its measurement.</span>
+    <br><br>
+    <b>And the three levels have a common signature worth stating for <code>03-04</code> onward:</b> in every
+    case the register contained the right instinct and the wrong instrument. &ldquo;Cheap incumbents compete
+    here&rdquo;, &ldquo;mineralised downstream?&rdquo;, &ldquo;the commercially important envelope &mdash;
+    segregated dyebath&rdquo;. <b>Whoever drafted Section E saw all three problems. The specifications written to
+    serve those entries did not inherit what the entries knew.</b>
+  </div>
+
+  <div class="note rose">
+    <b>Sixty-nine defects have now been found in this register.</b> This dossier's distinguishing feature is
+    &sect;9.2: <b>the first finding that a specification measures the wrong <i>physical quantity</i></b> &mdash;
+    not an undeclared basis, not a missing class, but a kinetic specification standing where a thermodynamic one is
+    needed. <span class="hi">On this target, an engineering programme executed perfectly against
+    <code>SPEC-101</code> could leave the commercially important substrates untouched and the specification fully
+    met.</span> That is a harder class of defect than any of the sixty-eight before it, and it was reachable only
+    by asking why the register's own entry names &ldquo;mediator systems&rdquo; alongside the enzyme at all.
+  </div>
+</section>
+
+<div class="sources">
+  <b>SOURCES &amp; BASIS FOR THIS DOSSIER</b> &mdash; <b>This is a target dossier, not a report of results. No
+  enzyme has been expressed, no dye oxidised, no mediator turnover measured and no envelope tested.</b> Its inputs
+  are this document's own chapters: the target definition, enzyme family and EC assignment, format, phase and
+  science-risk ratings, compliance-driver rating and gating question are quoted as published in
+  <a href="index.html">index.html</a> Section E and
+  <a href="00-01-executive-summary.html"><span class="mono">Vol 0-01</span></a> &sect;5 at Rev 1.1; the 11% ceiling
+  and its Rev 1.1 increase are recorded in
+  <a href="01-03-reference-matrices.html"><span class="mono">Vol I-03</span></a>'s amendment record and
+  <a href="03-00-target-portfolio.html"><span class="mono">Vol III-00</span></a> &sect;6.1; <b>the M2-C envelope,
+  its unachievability risk, the bounded consequence, the retreat to M2 at 0.8% NaCl and pH 10.4, and the
+  materials-based hedge owed to <span class="mono">Vol VIII-03</span> are all <span class="mono">Vol I-03</span>
+  &sect;5.3 and are cited rather than re-derived</b>. <b>Section E's EC assignment carries no verification tier and
+  is subject to the <span class="mono">EV-01</span> series; this dossier takes no position on it.</b>
+  <br><br>
+  <b>The mediator arithmetic in Section 4 is exact given its inputs and reproducible by the reader; three of the
+  inputs are assumptions and the conclusion is stated as a requirement on a range rather than as a
+  number.</b> Dye concentration and molar mass are the <span class="mono">Vol I-03</span> M2-C formulation values;
+  <b>the figure of about six electron transfers per dye molecule for colour destruction is the author's working
+  mid-estimate and the true value is substrate-dependent</b>; mediator molar mass and the two unit costs are
+  illustrative. <b>The finding does not depend on them</b>: it is that a turnover number three to five orders below
+  the enzyme's is the quantity the cost is divided by, and that no specification names it. The volume arithmetic in
+  &sect;5.1 uses the <span class="mono">Vol I-02</span> &sect;6 relation and <b>corrects an intuition rather than
+  supporting one</b> &mdash; segregation gives about 25% volume reduction, not an order of magnitude, and that is
+  stated because the opposite is the natural assumption. The <code>S2</code> batch calculation assumes an
+  eight-hour contact in a 100 m&sup3; vessel and <b>the holding volume being free is an assumption about how a
+  dyebath is already handled, not a design</b>. The redox arguments of Section 3 &mdash; that a laccase oxidises
+  only substrates below its type-1 potential, that a mediator extends reach by being a stronger oxidant than the
+  enzyme that made it, and that mediator potential and mediator stability pull against each other &mdash; are the
+  author's working knowledge of the chemistry, <b>stated by mechanism rather than by citation</b>, and no potential
+  value, dye structure, mediator compound or supplier is named anywhere.
+  <br><br>
+  <b>BASIS OF ESTIMATES</b> &mdash; All concentrations, turnover requirements, costs, volumes, rates and
+  architecture recommendations in this dossier are <b>forward-looking planning values prepared by the
+  promoter</b>. They are not measurements, commitments, quotations or approvals, and <b>no value may be used in a
+  design freeze, a procurement specification, a licence discussion or any external claim</b>. <b>The access gate
+  reads <i>open</i> rather than <i>passed</i></b> pending <span class="mono">RV-12</span> and
+  <span class="mono">RV-14</span>. <b>No colour-removal result from this target may be described as treatment,
+  degradation, destruction or mineralisation</b> except on <span class="mono">SPEC-135</span> mass-balance and
+  <span class="mono">SPEC-134</span> ecotoxicity evidence, under <span class="mono">CR-01</span>.
+  <span class="mono">SPEC-180</span>, the <span class="mono">SPEC-178</span>,
+  <span class="mono">SPEC-174</span> and <span class="mono">SPEC-106</span> extensions, the
+  <span class="mono">SPEC-139</span> amendment and the gate risk flag are <b>proposals owed into the next
+  amendment window and are not yet binding</b>; they become binding only on adoption into
+  <a href="index.html">index.html</a> Sections E and F and
+  <span class="mono">Vol III-00</span> &sect;5.1 through change control. <b>The <span class="mono">SPEC-106c</span>
+  envelope stands as published, so the materials hedge remains unable to satisfy it until the object is
+  declared</b>, and that is this dossier's disclosure of the fact.
+</div>
+
+<div class="authorblock">
+  <div class="a-l">
+    <div class="a-k">Author</div>
+    <div class="a-n">Mainaksh NP Singh</div>
+    <div class="a-d">M.Tech &mdash; National University of Singapore</div>
+    <a class="a-e" href="mailto:mainaksh@u.nus.edu">mainaksh@u.nus.edu</a>
+  </div>
+  <div class="a-r">
+    <div class="a-k">Document</div>
+    <div class="a-d">BGH-DPR-03-03 &middot; Rev 1.0 &middot; 11 December 2026</div>
+    <div class="a-d">Volume III, Dossier 03 &mdash; TGT-03 &middot; Laccase&ndash;Mediator Systems</div>
+    <div class="a-d">Project BHAGIRATH &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Kannauj, Uttar Pradesh</div>
+    <div class="a-d">PT-1 &middot; 11% &middot; Two Lines &middot; 5 Findings &middot; Potential, Not Rate</div>
+  </div>
+</div>
+
+<div class="foot">
+  <span>Project Bhagirath &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Volume III &middot; Dossier 03 &middot; TGT-03 Laccase&ndash;Mediator Systems</span>
+  <span class="r">Confidential &mdash; Not For Circulation</span>
+</div>
+
+</div>
+</body>
+</html>

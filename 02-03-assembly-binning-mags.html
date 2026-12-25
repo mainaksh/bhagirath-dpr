@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BHAGIRATH DPR 02-03 &#8212; Assembly, Binning &amp; MAG Quality</title>
+<style>
+:root{
+  --bg:#050d08; --panel:#0a1811; --panel2:#0d1f15; --panel3:#081510;
+  --line:#1b3a28; --line2:#24503590;
+  --green:#6ee7a0; --green-dim:#3f9c68; --mint:#a9e9c2;
+  --gold:#d8b96a; --amber:#e0a44f; --cyan:#6fd4d0; --violet:#a894e0; --rose:#e08a8a;
+  --text:#c2d4c8; --muted:#7c9687; --faint:#55705f;
+  --mono:"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Helvetica Neue",Arial,"Segoe UI",sans-serif;font-size:13px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.sheet{max-width:1240px;margin:0 auto;padding:0 34px 70px}
+h1,h2,h3,h4,h5{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+a{color:var(--green);text-decoration:none;border-bottom:1px solid var(--line)}
+a:hover{border-bottom-color:var(--green)}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding:13px 0;margin-bottom:14px;font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--green-dim)}
+.topbar .dot{color:var(--green)} .topbar .r{color:var(--faint);text-align:right}
+.backnav{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:28px;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase}
+.backnav a{border:1px solid var(--line);background:var(--panel);border-radius:2px;padding:6px 10px;color:var(--muted)}
+.backnav a:hover{color:var(--green);border-color:var(--green-dim)}
+.backnav .pend{border:1px solid var(--line);background:var(--panel3);border-radius:2px;padding:6px 10px;color:var(--faint);opacity:.72}
+.backnav .pend:after{content:" \00B7 pending";color:var(--faint);letter-spacing:.1em}
+.pend-ref{color:var(--faint);border-bottom:1px dotted var(--line2);font-family:var(--mono);font-size:.94em}
+.pend-ref:after{content:"\00A0\00B7\00A0pend";font-size:.78em;letter-spacing:.08em;color:var(--faint);opacity:.8}
+.backnav a.home{color:var(--gold);border-color:#3d3217}
+
+.crumb{font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.crumb i{color:var(--faint);font-style:normal;padding:0 10px}
+.chapno{font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:.14em;margin-bottom:10px}
+h1.word{font-size:52px;line-height:1.04;letter-spacing:-.02em;color:var(--green);margin-bottom:10px}
+.doctitle{font-family:Georgia,serif;font-size:21px;color:var(--mint);margin:0 0 18px;line-height:1.35}
+.lede{font-size:15px;line-height:1.72;max-width:930px;margin-bottom:26px}
+.lede b{color:var(--mint);font-weight:600}
+.lede em{color:var(--gold);font-style:normal;font-weight:600}
+.lede code{font-family:var(--mono);font-size:12px;color:var(--cyan)}
+
+.strip{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);background:var(--panel);border-radius:3px;overflow:hidden;margin-bottom:30px}
+.strip div{padding:14px 15px;border-right:1px solid var(--line)}
+.strip div:last-child{border-right:0}
+.strip .k{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+.strip .v{font-size:13px;color:var(--mint);font-weight:600}
+.strip .v.g{color:var(--green)} .strip .v.gold{color:var(--gold)} .strip .v.cy{color:var(--cyan)} .strip .v.ro{color:var(--rose)}
+
+.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:30px}
+.nav a{display:block;border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:9px 11px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.nav a:hover{color:var(--green);background:var(--panel2);border-color:var(--green-dim)}
+.nav a span{display:block;font-family:var(--mono);font-size:8px;color:var(--faint);margin-bottom:3px}
+
+section{margin-bottom:44px;scroll-margin-top:16px}
+.shead{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:18px}
+.num{font-family:var(--mono);font-size:9px;color:var(--green);border:1px solid var(--line);border-radius:2px;padding:4px 7px;letter-spacing:.08em;white-space:nowrap}
+.shead h2{font-size:26px;color:var(--mint);letter-spacing:-.01em;flex:1}
+.tag{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.intro{max-width:1020px;margin-bottom:18px}
+.intro b{color:var(--mint);font-weight:600}
+.intro code{font-family:var(--mono);font-size:11px;color:var(--cyan)}
+h3.sub{font-size:16px;color:var(--mint);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line2)}
+
+.cards{display:grid;gap:12px}
+.m4{grid-template-columns:repeat(4,1fr)} .m3{grid-template-columns:repeat(3,1fr)} .m2{grid-template-columns:repeat(2,1fr)}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:15px 16px}
+.chip{display:inline-block;font-size:7.5px;letter-spacing:.17em;text-transform:uppercase;border:1px solid var(--line);border-radius:2px;padding:3px 7px;margin-bottom:10px;color:var(--green);background:#0e2418}
+.chip.gold{color:var(--gold);border-color:#3d3217;background:#1c1609}
+.chip.cyan{color:var(--cyan);border-color:#17403e;background:#08201f}
+.chip.violet{color:var(--violet);border-color:#2e2545;background:#140f22}
+.chip.rose{color:var(--rose);border-color:#412424;background:#1e1010}
+.card h4{font-size:14.5px;color:var(--mint);margin-bottom:8px}
+.card p{font-size:11.2px;color:var(--muted);line-height:1.62}
+.card p+p{margin-top:8px}
+.card b{color:var(--text);font-weight:600}
+.card .hi{color:var(--green)}
+.card code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+
+.spec{list-style:none;margin-top:9px}
+.spec li{font-size:10.5px;color:var(--muted);line-height:1.55;padding:4px 0 4px 13px;border-top:1px solid var(--line2);position:relative}
+.spec li:first-child{border-top:0}
+.spec li:before{content:"\25B8";position:absolute;left:0;color:var(--green-dim);font-size:8px;top:5px}
+.spec li b{color:var(--text);font-weight:600}
+.spec li code{font-family:var(--mono);font-size:9.5px;color:var(--cyan)}
+
+table{width:100%;border-collapse:collapse;border:1px solid var(--line);background:var(--panel);border-radius:3px}
+th{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);text-align:left;padding:10px 12px;background:var(--panel2);border-bottom:1px solid var(--line);font-weight:400}
+td{padding:8px 12px;border-bottom:1px solid var(--line2);font-size:11.2px;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-family:var(--mono);font-size:10.6px;color:var(--mint)}
+th.n{text-align:right}
+td.c{text-align:center;font-family:var(--mono);font-size:10.4px;color:var(--cyan)}
+th.c{text-align:center}
+td.lab{color:var(--text)}
+td small{display:block;color:var(--faint);font-size:9.8px;margin-top:3px;line-height:1.45}
+tr.total td{background:var(--panel2);color:var(--gold);font-weight:600;border-top:1px solid var(--line)}
+tr.total td.n{color:var(--gold)}
+tr.sub td{background:var(--panel3);color:var(--mint);font-size:10.3px;letter-spacing:.06em;text-transform:uppercase}
+tr.sub td.n,tr.sub td.c{color:var(--mint)}
+tr.hard td{background:#140d0d}
+tr.ok td{background:#0c1d14}
+.pos{color:var(--green)} .neg{color:var(--rose)} .amb{color:var(--amber)}
+.mono{font-family:var(--mono);font-size:10.2px;color:var(--cyan)}
+.id{font-family:var(--mono);font-size:10px;color:var(--gold);white-space:nowrap}
+.vc{font-family:var(--mono);font-size:8.6px;letter-spacing:.08em;white-space:nowrap;text-transform:uppercase}
+.vc.v1{color:var(--cyan)} .vc.v2{color:var(--amber)} .vc.v3{color:var(--rose)}
+
+.note{border-left:2px solid var(--green-dim);background:#07140d;padding:11px 15px;margin-top:15px;font-size:10.5px;color:var(--muted);line-height:1.65}
+.note b{color:var(--mint);font-weight:600}
+.note code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+.note.warn{border-left-color:var(--amber)} .note.warn b{color:var(--amber)}
+.note.gold{border-left-color:var(--gold)} .note.gold b{color:var(--gold)}
+.note.rose{border-left-color:var(--rose)} .note.rose b{color:var(--rose)}
+.note.big{border-left-width:3px;font-size:11px;padding:14px 18px}
+
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}
+.two-eq{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+
+.eq{font-family:var(--mono);font-size:11px;color:var(--cyan);background:var(--panel3);border:1px solid var(--line);border-radius:3px;padding:11px 13px;margin:11px 0;overflow-x:auto;line-height:1.85;white-space:pre}
+.eq i{color:var(--mint);font-style:normal}
+.eq span.cm{color:var(--faint)}
+.eq b{color:var(--gold);font-weight:400}
+.eq u{color:var(--rose);text-decoration:none}
+
+.sources{font-size:9px;color:var(--faint);line-height:1.75;border-top:1px solid var(--line);padding-top:16px;margin-top:40px}
+.sources b{color:var(--muted);font-weight:600}
+.authorblock{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;
+  border:1px solid var(--line);border-left:2px solid var(--gold);background:var(--panel);
+  border-radius:3px;padding:18px 22px;margin-top:26px}
+.authorblock .a-k{font-size:7.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.authorblock .a-n{font-family:Georgia,serif;font-size:19px;color:var(--mint);margin-bottom:5px}
+.authorblock .a-d{font-size:11px;color:var(--muted);line-height:1.6}
+.authorblock .a-e{display:inline-block;margin-top:7px;font-size:11px;color:var(--green)}
+.authorblock .a-r{text-align:right}
+@media (max-width:1000px){.authorblock .a-r{text-align:left}}
+.foot{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:20px;padding-top:14px;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.foot .r{color:var(--gold)}
+
+@media (max-width:1100px){
+  .strip,.m4,.m3,.m2,.two,.two-eq,.nav{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr!important}
+  h1.word{font-size:34px}
+  .sheet{padding:0 18px 50px}
+  table{font-size:10px}
+}
+@media print{body{background:#fff} section{break-inside:avoid}}
+</style>
+<body>
+<div class="sheet">
+
+<div class="topbar">
+  <span><span class="dot">&#9679;</span> &nbsp;Detailed Project Report &middot; Volume II &middot; Chapter 03</span>
+  <span class="r">BGH-DPR-02-03 &middot; Rev 1.0 &middot; Confidential</span>
+</div>
+
+<div class="backnav">
+  <a class="home" href="index.html">&larr; Master Index</a>
+  <a href="02-02-extraction-library-prep.html">&larr; 02-02 Extraction &amp; Libraries</a>
+  <a href="02-01-sampling-design.html">02-01 &sect;5 Power</a>
+  <a href="01-05-incumbent-failure-analysis.html">01-05 &sect;4.5 Mobile Elements</a>
+  <span class="pend">02-04 Functional Annotation &rarr;</span>
+  <span class="pend">02-07 ABS &amp; Sequence Sovereignty</span>
+</div>
+
+<div class="crumb">BHAGIRATH <i>/</i> &#2349;&#2327;&#2368;&#2352;&#2341; <i>/</i> Volume II &mdash; Bioprospecting, Metagenomics &amp; Strain Resources</div>
+<div class="chapno">CHAPTER 02-03</div>
+<h1 class="word">Assembly, Binning<br>&amp; MAG Quality</h1>
+<div class="doctitle">What a metagenome-assembled genome is actually for in an enzyme-engineering programme &mdash; the coverage floor that decides what can be assembled at all, the strain problem that pits the assembly objective against the discovery objective, and the quality definition that <code>SPEC-145</code> does not contain</div>
+
+<p class="lede">
+<b><code>SPEC-145</code> requires &ge;2,000 metagenome-assembled genomes. It states no completeness threshold, no
+contamination ceiling, and no definition of what makes two genomes different.</b> As written it is satisfiable by
+two thousand half-finished copies of the same abundant organism, and the shortest route to satisfying it is to
+lower the quality bar &mdash; which is the <code>FM-07</code> incentive structure of
+<a href="01-05-incumbent-failure-analysis.html"><code>Vol I-05</code></a> &sect;4.6 pointed at the programme's own
+headline metric. That is this chapter's first finding and it was reachable only by asking what the number means.
+<em>Its second finding cuts deeper.</em> The standard objective of genome assembly is one clean consensus sequence
+per organism, and the standard pipeline achieves it by collapsing closely related strains. <b>But the allelic
+variation between those strains is a variant library that selection has already built and tested in the river
+&mdash; the single most valuable thing in the data for an enzyme-engineering programme &mdash; and a consensus
+pipeline discards it by construction.</b>
+</p>
+
+<div class="strip">
+  <div><div class="k">Assembly Floor</div><div class="v ro">0.4% single-sample</div></div>
+  <div><div class="k">Strategies</div><div class="v g">4 &middot; AS-1&ndash;AS-4</div></div>
+  <div><div class="k">Quality Tiers</div><div class="v cy">4 &middot; MQ-1&ndash;MQ-4</div></div>
+  <div><div class="k">SPEC-145</div><div class="v ro">Count, no floor</div></div>
+  <div><div class="k">Hi-C Dependency</div><div class="v ro">AQ-11 unresolved</div></div>
+  <div><div class="k">Raised</div><div class="v ro">5 findings &middot; 5 specs</div></div>
+</div>
+
+<div class="nav">
+  <a href="#s1"><span>1</span>What A MAG Is For</a>
+  <a href="#s2"><span>2</span>The Assembly Floor</a>
+  <a href="#s3"><span>3</span>Strategies AS-1&ndash;4</a>
+  <a href="#s4"><span>4</span>The Strain Problem</a>
+  <a href="#s5"><span>5</span>Binning</a>
+  <a href="#s6"><span>6</span>Quality MQ-1&ndash;4</a>
+  <a href="#s7"><span>7</span>Non-Redundancy</a>
+  <a href="#s8"><span>8</span>Taxonomy</a>
+  <a href="#s9"><span>9</span>Deposition &amp; Embargo</a>
+  <a href="#s10"><span>10</span>Findings</a>
+</div>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <div class="shead"><span class="num">1</span><h2>What a MAG Is For Here</h2><span class="tag">Instrumental, Not Terminal</span></div>
+
+  <p class="intro">
+    This programme is not a genome survey. Its deliverable is an enzyme, and the honest starting point is that
+    <b>most enzyme candidates will be found on contigs that never get binned into a genome at all</b>. A gene is
+    discoverable from an unbinned contig; a protein can be expressed from a sequence with no known host. So the
+    first question a chapter on MAG recovery has to answer is why the programme should want two thousand of them.
+  </p>
+
+  <div class="cards m2">
+    <div class="card">
+      <span class="chip rose">What a MAG is not</span>
+      <h4>A prerequisite for discovery</h4>
+      <p>Functional mining (<span class="pend-ref">II-04</span>) operates on predicted genes, and the great majority
+      of annotated candidate genes in a sediment metagenome sit on contigs below the length and coverage a bin
+      requires. <b>A programme that mined only binned contigs would discard most of its own search space.</b></p>
+      <p>Nor is a MAG count a measure of discovery. Two thousand genomes of abundant, well-characterised organisms
+      is a weaker asset for enzyme discovery than fifty genomes from the rare, chronically selected tail.</p>
+    </div>
+    <div class="card">
+      <span class="chip gold">What a MAG is for</span>
+      <h4>Four specific jobs, each load-bearing</h4>
+      <p><b>(1) Context.</b> A catabolic gene's value depends on its neighbourhood &mdash; operon structure,
+      regulators, transporters, the cofactor machinery the host supplies. Context is a contiguity property.</p>
+      <p><b>(2) Mobility.</b> Whether a target gene is chromosomal or plasmid-borne, and in which host &mdash;
+      load-bearing for triage, per &sect;5.3.</p>
+      <p><b>(3) Expression design.</b> Host GC content, codon usage, signal-peptide context and chaperone
+      requirements all inform whether a sequence can be expressed heterologously at the titres
+      <code>SPEC-105a&ndash;d</code> demand.</p>
+      <p><b>(4) Provenance.</b> The <span class="pend-ref">II-07</span> benefit-sharing chain and any later patent
+      application need a traceable organism of origin, not an orphan sequence.</p>
+    </div>
+  </div>
+
+  <div class="note gold">
+    <b>So the MAG catalogue is a triage and context instrument, plus a scientific-credibility asset, and it should
+    be specified as those rather than as a number.</b> That reframing is not a softening of
+    <code>SPEC-145</code> &mdash; it is what makes a count meaningful. A catalogue of 2,000 genomes serves jobs
+    (1) to (4) only if the genomes are complete enough to show operon context, clean enough that the context is
+    real, and distinct enough that 2,000 means two thousand organisms. <b>None of those three conditions is
+    currently written down.</b> &sect;6, &sect;7 and &sect;10.1 supply them.
+  </div>
+
+  <h3 class="sub">1.1 &mdash; What this chapter receives and owes</h3>
+  <table>
+    <tr><th style="width:15%">From</th><th style="width:30%">Input or obligation</th><th>Treatment here</th></tr>
+    <tr class="hard"><td class="id">02-02 &sect;4.1</td><td class="lab"><b>The <code>AC-2</code> assembly input requirement</b> &mdash; explicitly deferred: &ldquo;set by <code>Vol II-03</code>'s assembly design, not by this chapter&rdquo;</td><td>Set in &sect;3.4, derived from the long-read strategy rather than asserted</td></tr>
+    <tr><td class="id">02-02 &sect;9.5</td><td class="lab">Negative-control sequencing budget as a line item</td><td>&sect;3.5 &mdash; quantified as a share of flow-cell capacity, not absorbed</td></tr>
+    <tr><td class="id">02-01 &sect;5.3</td><td class="lab">Dispersion &phi; re-estimated per stratum from season 1, and the power table recomputed</td><td>&sect;10.5 &mdash; and the finding that <b>nothing requires the recomputation to happen</b></td></tr>
+    <tr class="hard"><td class="id">02-02 &sect;9.1</td><td class="lab"><b><code>AQ-11</code> crosslinked aliquot unresolved</b>, deadline at season 1</td><td>&sect;5.3 states precisely which deliverables fail without it, so the decision can be priced rather than deferred</td></tr>
+    <tr><td class="id">00-03</td><td class="lab">Accession <code>BGH-MAG-&lt;site&gt;-&lt;season&gt;-&lt;serial&gt;</code>; deposition &ldquo;timed after patent priority&rdquo;</td><td><b>Both are inadequate as written</b> &mdash; &sect;7.3 and &sect;9. The accession cannot express a species cluster; the deposition rule is operationally contradictory for bulk metagenomic data</td></tr>
+    <tr class="total"><td class="id">02-04</td><td>Functional annotation and enzyme mining</td><td>Receives the catalogue, the unbinned contig set, and &mdash; per &sect;4 &mdash; <b>the allele spectrum, which is a deliverable this chapter has to invent</b></td></tr>
+  </table>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <div class="shead"><span class="num">2</span><h2>The Assembly Floor</h2><span class="tag">Coverage Decides What Exists</span></div>
+
+  <p class="intro">
+    Assembly is not a matter of algorithm quality below a certain coverage; it is impossible. An organism whose
+    reads do not overlap cannot be assembled by any method, and in a community spanning four or five orders of
+    magnitude in abundance, <b>the great majority of species fall below that line at any affordable depth</b>. The
+    arithmetic is elementary and it governs every later decision in the chapter.
+  </p>
+
+  <div class="eq">
+<span class="cm">Coverage of an organism in a metagenome:</span>
+
+  <i>C</i>  =  <i>D</i> &middot; <i>a</i> / <i>G</i>
+
+  <i>D</i>  sequencing depth delivered to the sample   [bp]
+  <i>a</i>  relative abundance of the organism         [fraction of DNA]
+  <i>G</i>  genome size                                [bp]
+
+<span class="cm">Assembly requires roughly C &ge; 10. Rearranged, the minimum detectable abundance is:</span>
+
+  <b><i>a</i><sub>min</sub>  =  10 &middot; <i>G</i> / <i>D</i></b>
+
+<u>&rarr; a_min falls only by increasing D. It cannot be improved by better software,
+   longer reads or more careful library preparation. It is a counting limit.</u>
+  </div>
+
+  <table>
+    <tr><th style="width:21%">Depth available</th><th class="n" style="width:14%">Coverage at 1%</th><th class="n" style="width:14%">at 0.1%</th><th class="n" style="width:14%">at 0.01%</th><th class="n" style="width:14%"><i>a</i><sub>min</sub></th><th>Regime</th></tr>
+    <tr><td class="lab">10 Gbp &mdash; one sample, routine</td><td class="n pos">25&times;</td><td class="n neg">2.5&times;</td><td class="n neg">0.25&times;</td><td class="n neg"><b>0.4%</b></td><td>Only the abundant head of the community assembles. <b>This is the single-sample regime</b></td></tr>
+    <tr><td class="lab">100 Gbp &mdash; one sample, deep</td><td class="n pos">250&times;</td><td class="n pos">25&times;</td><td class="n neg">2.5&times;</td><td class="n amb">0.04%</td><td>Tenfold cost for one decade of abundance. <b>Diminishing and expensive</b></td></tr>
+    <tr class="ok"><td class="lab"><b>200 Gbp &mdash; co-assembly, 20 samples</b></td><td class="n pos">500&times;</td><td class="n pos">50&times;</td><td class="n pos">5&times;</td><td class="n pos"><b>0.02%</b></td><td>Same total sequencing as 20 routine samples, <b>no extra cost</b>, twentyfold better floor. &sect;3.2</td></tr>
+    <tr class="ok"><td class="lab"><b>600 Gbp &mdash; co-assembly, 60 samples</b></td><td class="n pos">1,500&times;</td><td class="n pos">150&times;</td><td class="n pos">15&times;</td><td class="n pos"><b>0.007%</b></td><td>The stratum-scale co-assembly. <b>Reaches the rare tail where chronically selected variants live</b></td></tr>
+    <tr class="total"><td colspan="5"><b>Taking <i>G</i> = 4 Mbp. A 6 Mbp genome raises every <i>a</i><sub>min</sub> by half; a 2 Mbp streamlined genome halves it</b></td><td><b>Genome size is a term, so large-genome organisms are systematically harder to recover &mdash; including the actinobacteria of &sect;8.2</b></td></tr>
+  </table>
+
+  <div class="note rose big">
+    <b>Two conclusions, and the second is the one that shapes the whole chapter.</b>
+    <br><br>
+    <b>(1) Depth alone is a bad investment.</b> Going from 10 to 100 Gbp on a single sample costs ten times as much
+    and buys one decade of abundance. <b>Co-assembling twenty samples that were each sequenced routinely buys two
+    decades at no additional sequencing cost at all</b> &mdash; the same reads, grouped differently. Grouping is
+    therefore worth more than depth, which is why &sect;3 treats the grouping decision as the chapter's central
+    design choice.
+    <br><br>
+    <b>(2) But co-assembly buys the floor only for organisms present throughout the group.</b> If an organism sits
+    at 0.01% in three of twenty pooled samples and is absent from the rest, the depth it actually receives is
+    30 Gbp, not 200 &mdash; so its coverage is 0.75&times; and it does not assemble. <span class="hi">Co-assembly
+    rescues the <i>cosmopolitan</i> rare, and does nothing for the <i>patchy</i> rare.</span> And the patchy rare is
+    exactly what a chronically selected industrial outfall contains: organisms enriched by one specific discharge,
+    absent two kilometres away. <b>So the grouping must be tight enough that the pooled samples share a community
+    &mdash; which means co-assembling within a stratum, never across the load gradient</b>, and it means some of
+    the most valuable organisms in the programme will not assemble at all and must be reached by the methods in
+    &sect;3.3 instead.
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <div class="shead"><span class="num">3</span><h2>Assembly Strategies</h2><span class="tag">AS-1 to AS-4 &middot; And The Tension Between Assembly And Binning</span></div>
+
+  <p class="intro">
+    Four strategies run in parallel on the same read set, because they fail in different places. The critical
+    point, developed in &sect;3.2, is that <b>the grouping that helps assembly hurts binning</b>, so the choice is
+    not a single setting but a deliberate pair of runs.
+  </p>
+
+  <table>
+    <tr><th style="width:9%">&nbsp;</th><th style="width:19%">Strategy</th><th style="width:25%">What it recovers</th><th>Where it fails</th></tr>
+    <tr><td class="id">AS-1</td><td class="lab">Per-sample assembly</td><td>The abundant head, cleanly. <b>Preserves the per-sample coverage signal that binning needs</b>, and preserves strain structure because only one community is present</td><td>Floor at 0.4% (&sect;2). Misses the rare tail entirely</td></tr>
+    <tr class="ok"><td class="id">AS-2</td><td class="lab"><b>Within-stratum co-assembly</b></td><td>The cosmopolitan rare tail, down to 0.02% or below. <b>The strategy that makes the rare tail exist at all</b></td><td><b>Strain collapse and chimeric contigs</b> where closely related strains differ between pooled samples &mdash; &sect;4. And nothing for the patchy rare</td></tr>
+    <tr><td class="id">AS-3</td><td class="lab">Compartment-matched cross-stratum co-assembly</td><td>Organisms shared across the load gradient in one compartment &mdash; used specifically to build the reference set against which enrichment is measured</td><td><b>Pools communities that differ by design</b>, so chimerism risk is highest here. Restricted to a declared, limited use</td></tr>
+    <tr class="ok"><td class="id">AS-4</td><td class="lab"><b>Long-read hybrid</b> &mdash; <code>EP-1</code> material scaffolded with <code>EP-2</code> short-read depth</td><td><b>Contiguity.</b> Spans repeats, resolves operon structure, recovers mobile elements and rRNA operons that short reads collapse. The route to <code>MQ-1</code> quality in &sect;6</td><td>Input-mass and integrity limited &mdash; available only on the <code>EP-1</code> subset, roughly a fifth of the budget. Higher per-base error, requiring short-read polishing</td></tr>
+  </table>
+
+  <h3 class="sub">3.1 &mdash; Why both AS-1 and AS-2 must run</h3>
+  <p class="intro">
+    Differential-coverage binning works by grouping contigs whose abundance rises and falls together across
+    samples. It therefore requires two things that pull in opposite directions: <b>a contig set long enough to
+    bin</b>, which favours co-assembly, and <b>coverage variation across many samples</b>, which requires mapping
+    each sample individually against that set.
+  </p>
+  <div class="note">
+    <b>The resolution is standard and worth stating explicitly because getting it backwards is common.</b>
+    Co-assemble to build the contig reference (<code>AS-2</code>), then <b>map every constituent sample back
+    against it separately</b> to recover per-sample coverage profiles. The coverage signal is not lost by
+    co-assembly &mdash; it is lost only by failing to re-map. <b>What co-assembly genuinely does cost is strain
+    resolution</b>, because the assembler must choose one consensus path through a graph that contains several
+    strains. That cost is the subject of &sect;4 and it is not recoverable by re-mapping.
+  </div>
+
+  <h3 class="sub">3.2 &mdash; The grouping rule</h3>
+  <ul class="spec">
+    <li><b>Co-assembly groups are within-stratum</b>, pooling across season, site and compartment within one
+    stratum. This keeps the pooled community similar enough that the depth is real (&sect;2, conclusion 2) and keeps
+    the strata &mdash; the independent variable of the primary contrast &mdash; unmixed</li>
+    <li><b>Never across strata, except under <code>AS-3</code>'s declared restriction.</b> Pooling reference and
+    exposed sediment produces a contig set whose composition is a blend of the two arms, and any abundance
+    comparison made on it inherits the blend</li>
+    <li><b>Group membership is recorded with every contig and every bin</b>, because a bin's quality, chimerism risk
+    and strain status all depend on which strategy produced it. <b>A MAG without its assembly provenance cannot be
+    interpreted</b></li>
+    <li><b>Grouping is fixed before the main sequencing run</b>, not after, because it determines the per-sample
+    depth needed to reach a target floor. It is nonetheless <i>reversible</i> in the
+    <a href="02-01-sampling-design.html"><code>Vol II-01</code></a> &sect;2 sense &mdash; a group can be
+    re-assembled, and a shallow library topped up &mdash; which is why it sits in the reversible column and the
+    aliquot plan does not</li>
+  </ul>
+
+  <h3 class="sub">3.3 &mdash; And for the patchy rare, which no grouping rescues</h3>
+  <p class="intro">
+    &sect;2 established that an organism enriched by one specific discharge and absent nearby cannot be reached by
+    co-assembly. Three routes remain, and they are the reason the campaign is not a sequencing exercise alone:
+  </p>
+  <ul class="spec">
+    <li><b>Targeted deep sequencing of single high-value samples</b> &mdash; the <code>STR-6</code> and
+    <code>STR-7</code> material where the selection history is strongest. Expensive per sample and justified by
+    the prior, not by the breadth</li>
+    <li><b>Cultivation</b> &mdash; <span class="pend-ref">II-06</span>. An isolate converts a 0.01% community member
+    into a pure culture at 100% abundance, which is a coverage gain of four orders of magnitude for the cost of
+    growing it. <b>This is the strongest argument for the culturomics programme and it is an assembly argument
+    rather than a physiology one</b></li>
+    <li><b>Enrichment before extraction</b> &mdash; a declared, reported deviation, since an enrichment culture is
+    no longer the community. Useful for discovery, inadmissible for abundance claims under
+    <code>SPEC-124</code></li>
+  </ul>
+
+  <h3 class="sub">3.4 &mdash; The AC-2 input requirement, discharged</h3>
+  <div class="note gold">
+    <b><a href="02-02-extraction-library-prep.html"><code>Vol II-02</code></a> &sect;4.1 deferred the
+    <code>AC-2</code> fragment-length threshold to this chapter. It is set by what <code>AS-4</code> needs to
+    span, not by what an instrument accepts.</b>
+    <br><br>
+    The features <code>AS-4</code> exists to resolve are rRNA operons, transposase-flanked mobile elements,
+    multi-gene catabolic operons and the repeat structures that fragment short-read assemblies. <b>The input
+    fragment distribution must therefore have substantial mass above the length of those features, and the
+    criterion is stated as a mass fraction rather than as an N50</b> &mdash; because N50 is a median-like statistic
+    and an assembly is improved by the long tail, not by the median. A preparation whose N50 is adequate but whose
+    upper tail has been sheared away delivers less than one with a lower N50 and an intact tail.
+    <br><br>
+    <b><code>AC-2</code> as discharged:</b> for <code>EP-1</code> material, a declared minimum mass fraction above
+    a declared length, both fixed in method development against the longest feature class
+    <span class="pend-ref">Vol II-04</span> requires resolved, with the distribution reported in full rather than
+    summarised to a single number. <b>Reported, not just thresholded</b> &mdash; the shape is the information.
+  </div>
+
+  <h3 class="sub">3.5 &mdash; The control sequencing budget, quantified</h3>
+  <p class="intro">
+    <a href="02-02-extraction-library-prep.html"><code>Vol II-02</code></a> &sect;9.5 noted that a control cut for
+    capacity at the end of a run is a control that was never specified. Stated as a share, so it cannot be absorbed:
+    <b>field, equipment, extraction and no-template blanks plus the no-RT controls and batch process controls
+    together hold a declared minimum share of flow-cell capacity on every run</b>, with blanks loaded on the same
+    run as the samples they control &mdash; not batched onto a cheap run of their own, which would make the
+    index-hopping measurement of <code>SPEC-129</code> meaningless.
+  </p>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <div class="shead"><span class="num">4</span><h2>The Strain Problem</h2><span class="tag">Where The Assembly Objective Opposes The Discovery Objective</span></div>
+
+  <p class="intro">
+    A natural community contains, at any gene locus, a population of related variants &mdash; different species,
+    different strains, different alleles of the same gene. A consensus assembler must choose a single path through
+    a graph that contains all of them. It therefore does one of three things at every divergence, and all three
+    are usually described as problems.
+  </p>
+
+  <table>
+    <tr><th style="width:21%">What the assembler does</th><th style="width:30%">Conventional description</th><th>What is actually lost</th></tr>
+    <tr><td class="lab">Takes the majority path</td><td>&ldquo;Resolved to consensus&rdquo; &mdash; counted as success</td><td><b>Every minority allele at that locus</b>, silently. The output is one sequence and there is nothing in it to indicate that twenty others were discarded</td></tr>
+    <tr><td class="lab">Breaks the contig</td><td>&ldquo;Strain heterogeneity degraded assembly contiguity&rdquo; &mdash; counted as failure</td><td>Contiguity, and therefore operon context. <b>But the variation itself survives in the reads</b></td></tr>
+    <tr class="hard"><td class="lab">Switches paths mid-contig</td><td>Usually undetected</td><td><b>Nothing is lost; something false is created.</b> A chimeric gene sequence that exists in no organism. Worst case for an enzyme programme, because the chimera is a plausible protein that will express and may not work, and the error is invisible to every standard quality metric</td></tr>
+  </table>
+
+  <h3 class="sub">4.1 &mdash; Why the first row is the serious one</h3>
+
+  <div class="note rose big">
+    <b>The allelic variation that a consensus assembly discards is a variant library that natural selection has
+    already built and tested, at scale, under precisely the conditions this programme cares about.</b>
+    <br><br>
+    Consider a laccase or peroxidase family in the sediment beneath a dyehouse outfall. The locus has been under
+    continuous selection for decades, in a matrix at the pH, salinity, surfactant load and substrate composition
+    that <a href="01-03-reference-matrices.html"><code>Vol I-03</code></a> spent a chapter formulating. The alleles
+    present are the survivors of that selection. <b>They are pre-screened for the operating envelope the programme
+    is trying to engineer toward</b> &mdash; which is the same envelope <code>SPEC-106a&ndash;e</code> defines and
+    the same activity target <code>SPEC-101</code> sets.
+    <br><br>
+    Now set that against what the programme plans to spend to generate variants itself: <code>SPEC-111</code>
+    requires &ge;10<sup>6</sup> variants assessed per selection round, <code>SPEC-116</code> a 72-hour sweep per
+    round, <code>SPEC-118</code> a sub-fortnight design&ndash;build&ndash;test&ndash;learn cycle. That machinery is
+    a substantial share of the institute's capital and operating cost, and its purpose is to make and test
+    variants.
+    <br><br>
+    <span class="hi">The river has already made and tested a library, for free, over a timescale no laboratory can
+    reproduce. A consensus-only pipeline throws it away before anyone has looked at it.</span> That is not a
+    tolerable loss of resolution &mdash; measured against the cost of generating variants in-house, <b>it is
+    plausibly the most expensive omission available anywhere in this data pipeline</b>, and nothing in the register
+    currently prevents it.
+  </div>
+
+  <h3 class="sub">4.2 &mdash; And linkage matters more than frequency</h3>
+  <p class="intro">
+    There is a second, sharper reason to care about how the variation is retained rather than merely that it is.
+  </p>
+  <ul class="spec">
+    <li><b>Short-read variant calling gives allele <i>frequencies</i> at positions.</b> It tells you that residue
+    212 is variable and that residue 287 is variable. It does not tell you whether the variants co-occur</li>
+    <li><b>Long reads spanning a whole gene give <i>haplotypes</i></b> &mdash; the actual combinations present in
+    actual organisms</li>
+    <li><b>For an enzyme, the combination is frequently the whole point.</b> Two substitutions that are
+    individually neutral or mildly deleterious and jointly beneficial are a commonplace of protein engineering, and
+    they are invisible to position-wise frequency data. A natural haplotype carrying both is a <b>tested epistatic
+    pair</b> &mdash; information that a laboratory library discovers only by building and screening the
+    combination</li>
+    <li><b>So <code>AS-4</code>'s value extends well beyond contiguity.</b> The long-read subset is not only how
+    operon context and mobile elements are resolved; it is <b>how co-varying residue combinations are recovered at
+    all</b>. That raises the stakes on <code>EP-1</code> yield in
+    <a href="02-02-extraction-library-prep.html"><code>Vol II-02</code></a> &sect;4.1 and on the
+    <code>AC-2</code> upper-tail requirement of &sect;3.4, both of which were previously justified by assembly
+    contiguity alone</li>
+  </ul>
+
+  <div class="note gold">
+    <b>The deliverable this argues for does not currently exist in the register, and it is not a MAG.</b> It is an
+    <b>allele spectrum</b>: per target gene family, per sample or stratum, the set of variants observed with their
+    frequencies, and &mdash; where long reads permit &mdash; their linked haplotypes, with the residue-numbering
+    basis declared per the <code>BGH-V</code> variant-naming rule of
+    <a href="00-03-glossary-nomenclature.html"><code>Vol 0-03</code></a>. Raised as <code>SPEC-148</code> in
+    &sect;10.2 and owed as an input to <span class="pend-ref">Vol II-04</span> mining and
+    <span class="pend-ref">Vol III-00</span> triage. <b>The chimerism risk of row 3 above is the reason it must be
+    derived from read mapping rather than from assembled sequences</b> &mdash; reads are observations, consensus
+    contigs are inferences, and here the inference destroys the signal.
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <div class="shead"><span class="num">5</span><h2>Binning</h2><span class="tag">Three Signals, One Of Them Currently Unavailable</span></div>
+
+  <p class="intro">
+    Binning groups contigs into putative genomes using three largely independent signals. Their independence is the
+    point: agreement between them is what converts a bin from a clustering artefact into a genome hypothesis.
+  </p>
+
+  <table>
+    <tr><th style="width:9%">&nbsp;</th><th style="width:19%">Signal</th><th style="width:27%">Basis</th><th>Strength and limit</th></tr>
+    <tr><td class="id">B1</td><td class="lab">Composition</td><td>Oligonucleotide frequency and GC content, which are relatively uniform within a genome and differ between genomes</td><td>Works on a single sample with no replication. <b>Weak alone</b> &mdash; related organisms have similar composition, and horizontally acquired regions have the composition of their donor, so <b>mobile elements are systematically mis-binned by this signal</b></td></tr>
+    <tr class="ok"><td class="id">B2</td><td class="lab"><b>Differential coverage</b></td><td>Contigs from one genome rise and fall in abundance together across samples</td><td><b>The workhorse, and the reason the 480-event design is valuable beyond its statistical power.</b> Requires many samples with genuinely different compositions. Fails for organisms whose abundances co-vary &mdash; obligate partners, or a plasmid and its host, which is precisely the pair of interest</td></tr>
+    <tr class="hard"><td class="id">B3</td><td class="lab"><b>Physical linkage</b> &mdash; Hi-C</td><td>Sequences physically adjacent in the living cell recovered as chimeric reads after in-cell crosslinking</td><td><b>The only signal that is direct rather than statistical.</b> Resolves strains, assigns plasmids and mobile elements to hosts, and rescues low-abundance bins that neither B1 nor B2 can separate. <b>Unavailable on the campaign as currently designed &mdash; &sect;5.3</b></td></tr>
+  </table>
+
+  <h3 class="sub">5.1 &mdash; A bin is a hypothesis, and its quality metrics cannot see its worst failure</h3>
+  <div class="note warn">
+    <b>Completeness and contamination are estimated from the presence and duplication of lineage-specific
+    single-copy marker genes.</b> That estimator is good at detecting one failure mode &mdash; two
+    <i>distantly</i> related genomes merged, which duplicates markers and shows as contamination &mdash; and it is
+    close to blind to another: <b>two <i>closely</i> related strains merged</b>. Strains share one copy of each
+    marker, so a two-strain chimera can report as 98% complete with 1% contamination while being a genome that no
+    organism possesses.
+    <br><br>
+    <b>So strain heterogeneity is reported alongside completeness and contamination, not instead of them</b>, and a
+    bin above a declared heterogeneity threshold is flagged and re-derived from <code>AS-1</code> per-sample
+    assemblies &mdash; where only one community was present and the strains were therefore never pooled. <b>This is
+    the third instance in Volume II of a standard metric being insensitive to the failure it is relied on to
+    exclude</b>, after A<sub>260</sub>/A<sub>280</sub> and the RNA integrity index in
+    <a href="02-02-extraction-library-prep.html"><code>Vol II-02</code></a>, and it is why
+    <code>SPEC-126</code> was written as a general rule rather than as a purity criterion.
+  </div>
+
+  <h3 class="sub">5.2 &mdash; Why mobility is a triage question and not a curiosity</h3>
+  <p class="intro">
+    <a href="01-05-incumbent-failure-analysis.html"><code>Vol I-05</code></a> &sect;4.5 established that catabolic
+    operons carried on plasmids and other mobile elements impose a metabolic cost and are <b>lost in the absence of
+    selection</b>, because the cells that shed them grow faster. That argument is the central justification for
+    growth-coupled selection and chromosomal integration in this programme's method.
+  </p>
+  <div class="note gold big">
+    <b>Run the argument forward and it becomes a filter on discovery.</b>
+    <br><br>
+    A candidate catabolic gene found on a <b>chromosome</b> is a gene its host has retained through whatever
+    selection regimes the environment imposed &mdash; evidence of stable, cost-tolerable function.
+    <br><br>
+    The same gene found on a <b>plasmid</b> is a gene the environment maintains only under present selection and
+    will discard when that selection lifts. It is still a perfectly good enzyme &mdash; and it tells the programme
+    something important about cost, host burden and what chromosomal integration will have to overcome.
+    <br><br>
+    <span class="hi">Either answer is useful. Not knowing which is the problem.</span> It leaves
+    <span class="pend-ref">Vol III-00</span> ranking a lead without knowing whether the environment itself has been
+    keeping it or merely tolerating it &mdash; and mobility bears directly on expression host choice, on burden,
+    and on the <code>SPEC-115</code> yield specification that deliberately minimises growth cost.
+    <br><br>
+    <b>B2 cannot answer it</b>, because a plasmid and its host co-vary in abundance by definition, which is exactly
+    the condition under which differential coverage fails. <b>B1 cannot answer it</b>, because a horizontally
+    acquired element carries its donor's composition. <b>B3 answers it directly</b>, by physical adjacency.
+  </div>
+
+  <h3 class="sub">5.3 &mdash; The two scenarios, priced</h3>
+  <p class="intro">
+    <a href="02-02-extraction-library-prep.html"><code>Vol II-02</code></a> &sect;9.1 found that no field aliquot
+    supports Hi-C and raised <code>AQ-11</code>, <code>EP-5</code> and <code>G0-18</code> with a deadline at
+    season 1. This section states what each scenario delivers, so that the decision is a priced one rather than a
+    deferred one.
+  </p>
+
+  <table>
+    <tr><th style="width:26%">Deliverable</th><th style="width:26%">With <code>AQ-11</code> &mdash; B1+B2+B3</th><th style="width:26%">Without &mdash; B1+B2+<code>AS-4</code> linkage</th><th>Verdict</th></tr>
+    <tr><td class="lab">Species-level MAG catalogue</td><td class="c pos">Delivered</td><td class="c pos">Delivered</td><td>Unaffected. <b><code>SPEC-145</code>'s count survives either way</b> &mdash; which is precisely why a count is a poor specification</td></tr>
+    <tr><td class="lab">Operon and genomic context</td><td class="c pos">Delivered</td><td class="c amb">Largely delivered by long reads</td><td>Modest loss, confined to the non-<code>EP-1</code> majority of samples</td></tr>
+    <tr class="hard"><td class="lab"><b>Plasmid and mobile-element host assignment</b></td><td class="c pos">Delivered, including low-abundance pairs</td><td class="c neg"><b>Not delivered</b> for low-abundance pairs; partial where a long read spans the junction</td><td><b>The &sect;5.2 triage question goes unanswered for most leads.</b> This is the substantive loss</td></tr>
+    <tr class="hard"><td class="lab">Strain-resolved binning</td><td class="c pos">Delivered</td><td class="c neg">Not delivered</td><td>Compounds &sect;4 &mdash; the pipeline both collapses strains in assembly and cannot separate them in binning</td></tr>
+    <tr><td class="lab">Low-abundance bin rescue</td><td class="c pos">Materially improved</td><td class="c amb">Differential coverage only</td><td>Fewer <code>MQ-1</code> and <code>MQ-2</code> genomes from the rare tail &mdash; the stratum the programme most values</td></tr>
+    <tr class="total"><td><b>Register commitments</b></td><td class="c pos">Met</td><td class="c neg"><b>Not met</b></td><td>The <code>02-03</code> scope, <a href="00-01-executive-summary.html"><code>Vol 0-01</code></a> and <a href="01-01-pollution-load.html"><code>Vol I-01</code></a> all commit to Hi-C host linkage. <b>Without <code>AQ-11</code> this chapter cannot deliver what the register says it delivers, and the shortfall is permanent once season 1 opens</b></td></tr>
+  </table>
+
+  <div class="note rose">
+    <b>Stated plainly for the decision record:</b> the MAG count is unaffected, so the headline specification is met
+    in either scenario. <b>What is lost is the ability to tell whether a discovered catabolic gene sits on something
+    its host is keeping or something its host is shedding</b> &mdash; which is the question
+    <code>Vol I-05</code> &sect;4.5 made load-bearing and which no other signal available to the programme can
+    answer. <span class="hi">The deliverable that fails is not a genome count. It is a triage criterion.</span>
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <div class="shead"><span class="num">6</span><h2>MAG Quality</h2><span class="tag">MQ-1 to MQ-4 &middot; And A Threshold That Penalises Novelty</span></div>
+
+  <p class="intro">
+    <code>G0-06</code> requires MAGs &ldquo;at defined quality&rdquo; with completeness and contamination
+    &ldquo;reported against community genome-reporting standards&rdquo;. <b>Reporting a metric is not the same as
+    setting a threshold on it</b>, and the register contains no threshold. The tiers below supply one, and
+    &sect;6.2 explains why a single hard threshold would be the wrong instrument.
+  </p>
+
+  <table>
+    <tr><th style="width:9%">Tier</th><th style="width:26%">Definition</th><th style="width:21%">Serves</th><th>Role in the catalogue</th></tr>
+    <tr class="ok"><td class="id"><b>MQ-1</b></td><td class="lab"><b>Near-complete and context-reliable</b> &mdash; high completeness, low contamination, full ribosomal and transfer-RNA complement, long-read scaffolded, strain heterogeneity below the &sect;5.1 flag</td><td class="c pos">All four jobs of &sect;1</td><td><b>The genomes that can carry an operon-context or mobility claim.</b> The tier that matters for triage, and the one <code>AQ-11</code> and <code>AS-4</code> exist to produce</td></tr>
+    <tr class="ok"><td class="id"><b>MQ-2</b></td><td class="lab">High-quality draft &mdash; same completeness and contamination, <b>without</b> the full ribosomal and transfer-RNA complement</td><td class="c pos">Context, expression design, provenance</td><td>Fully usable. The missing complement is an artefact of short-read collapse of ribosomal operons rather than a genome defect, which is <b>itself an argument for <code>AS-4</code></b></td></tr>
+    <tr><td class="id"><b>MQ-3</b></td><td class="lab">Medium-quality draft &mdash; moderate completeness, contamination within the community-standard ceiling</td><td class="c amb">Gene context with caution; provenance</td><td><b>Countable toward <code>SPEC-145</code>.</b> Not sufficient for an operon-completeness claim or a mobility determination</td></tr>
+    <tr class="hard"><td class="id"><b>MQ-4</b></td><td class="lab">Below the medium-quality floor, or above the contamination ceiling</td><td class="c neg">Nothing claimed at genome level</td><td><b>Not reported as a MAG and not counted.</b> Retained and mined as a contig set &mdash; the genes in it are perfectly real and &sect;1 already established that most candidates live on unbinned contigs</td></tr>
+  </table>
+
+  <div class="note">
+    <b>Numeric thresholds are stated by reference rather than asserted here.</b> The completeness and contamination
+    boundaries are those of the community genome-reporting standard that
+    <a href="00-03-glossary-nomenclature.html"><code>Vol 0-03</code></a> already adopts by function, and this
+    chapter deliberately does not restate them as numbers &mdash; for the same reason
+    <a href="01-04-discharge-standards.html"><code>Vol I-04</code></a> &sect;3 names regulatory instruments by
+    function: <b>a misquoted threshold in a controlled document is worse than a referenced one</b>, and the
+    standard's own definitions are authoritative and revisable. <b>What this chapter contributes is the tier
+    structure, the strain-heterogeneity requirement, the ribosomal-complement distinction between
+    <code>MQ-1</code> and <code>MQ-2</code>, and the rule about which tiers may support which claims</b> &mdash;
+    none of which the standard provides and none of which the register contains.
+  </div>
+
+  <h3 class="sub">6.1 &mdash; Which tiers may support which claims</h3>
+  <ul class="spec">
+    <li><b>An operon-context or gene-neighbourhood claim requires <code>MQ-1</code> or <code>MQ-2</code>.</b> An
+    operon that appears incomplete in a 60%-complete genome is uninformative &mdash; the absence is probably the
+    assembly's</li>
+    <li><b>A mobility determination requires <code>MQ-1</code> with B3 linkage.</b> Nothing less, per &sect;5.3</li>
+    <li><b>An abundance or enrichment claim does not require a MAG at all</b> and is made on read mapping under
+    <code>SPEC-124</code>. <b>Binning quality and abundance inference are independent</b>, and conflating them
+    would import binning artefacts into the primary contrast</li>
+    <li><b>Every citation of a genome carries its tier and its completeness, contamination and heterogeneity
+    figures</b> &mdash; already required by <a href="00-03-glossary-nomenclature.html"><code>Vol 0-03</code></a>'s
+    accession rule, and extended here to the tier</li>
+  </ul>
+
+  <h3 class="sub">6.2 &mdash; The estimator penalises exactly the organisms the programme wants</h3>
+
+  <div class="note rose big">
+    <b>Completeness is estimated by looking for marker genes expected to be present in single copy in the bin's
+    lineage. The marker set is chosen from the bin's taxonomic placement. For a deeply-branching novel lineage,
+    that placement is poor and the marker set is therefore wrong.</b>
+    <br><br>
+    The consequence is directional and severe. Markers that are genuinely absent from the novel lineage &mdash;
+    because that lineage diverged before they were acquired, or lost them &mdash; are scored as <i>missing from the
+    genome</i>. <b>Completeness is therefore systematically under-estimated for novel organisms</b>, and the
+    under-estimation grows with novelty.
+    <br><br>
+    So a single hard completeness threshold applied across the catalogue does not filter on genome quality. <b>It
+    filters on how well-characterised the organism's relatives are</b> &mdash; and it preferentially discards the
+    deeply novel lineages that a chronically selected industrial sediment is the most likely place on earth to
+    contain. <span class="hi">The programme would be rejecting its best material for being unfamiliar.</span>
+    <br><br>
+    <b>Resolution:</b> where a bin's taxonomic placement falls below a declared confidence, completeness is
+    additionally estimated by a <b>marker-independent method</b> &mdash; comparison against the bin's own closest
+    assembled relatives in the catalogue, or a model-based estimate that does not presuppose a reference lineage
+    &mdash; and <b>both estimates are reported, with tier assignment made on the higher</b>. Raised as
+    <code>SPEC-149</code>. This is <code>SPEC-126</code>'s rule read in the other direction: an acceptance
+    criterion must not be <i>systematically insensitive</i> to the thing it excludes, and here the insensitivity
+    runs against novelty rather than against failure.
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <div class="shead"><span class="num">7</span><h2>Non-Redundancy</h2><span class="tag">What Makes Two Thousand Genomes Two Thousand Organisms</span></div>
+
+  <p class="intro">
+    The campaign will produce roughly 1,200 sequenced libraries from 480 collection events across 120 sites. An
+    abundant, cosmopolitan organism will be recovered as a genome in hundreds of them. <b>Counting those
+    recoveries separately would satisfy <code>SPEC-145</code> several times over from a few dozen organisms.</b>
+  </p>
+
+  <table>
+    <tr><th style="width:21%">Level</th><th style="width:21%">Clustering basis</th><th style="width:21%">What a member is</th><th>Why the programme needs it</th></tr>
+    <tr class="ok"><td class="lab"><b>Species cluster</b></td><td>Average nucleotide identity at the conventional species boundary, with alignment-fraction constraint</td><td>All genomes of one species, from any site, season or compartment</td><td><b>The unit <code>SPEC-145</code> should count.</b> Also the unit for diversity statements and for the <span class="pend-ref">II-07</span> benefit-sharing record</td></tr>
+    <tr class="ok"><td class="lab"><b>Strain member</b></td><td>Higher identity threshold within a species cluster</td><td>One recovered genome, with its site, season and compartment</td><td><b>Where the &sect;4 allele spectrum lives.</b> Strain structure within a species across the load gradient is a selection signal in its own right &mdash; the same species carrying different alleles in reference and exposed sediment is direct evidence of local adaptation</td></tr>
+    <tr><td class="lab">Representative genome</td><td>Highest-tier member of each cluster</td><td>One genome per species</td><td>The reference used for read mapping, annotation and deposition. <b>Chosen on tier, not on recovery order</b></td></tr>
+    <tr class="total"><td><b>Pangenome</b></td><td>Gene presence across cluster members</td><td>Core and accessory gene sets</td><td><b>The accessory genome is where catabolic function concentrates</b>, so a species present in both arms of the contrast may carry the target gene in only one &mdash; detectable at pangenome level and invisible at species level</td></tr>
+  </table>
+
+  <h3 class="sub">7.1 &mdash; What <code>SPEC-145</code> should say</h3>
+  <div class="note gold">
+    <b>&ge;2,000 species-level clusters at <code>MQ-3</code> or better, non-redundant at the declared identity
+    threshold, of which a declared sub-target at <code>MQ-1</code> or <code>MQ-2</code>.</b>
+    <br><br>
+    The structure matters more than the numbers. <b>A single count with no quality floor rewards lowering the
+    floor; a single count with a high floor discards usable material and, per &sect;6.2, discards novelty
+    preferentially.</b> A count at a modest floor plus a sub-target at a high one rewards neither &mdash; the
+    headline number stays achievable and the quality tier that actually serves triage is specified separately and
+    cannot be met by inflating the easy one. Raised as <code>SPEC-147</code> in &sect;10.1, with the sub-target
+    value owed to the Phase-0 cost model rather than invented here.
+  </div>
+
+  <h3 class="sub">7.2 &mdash; Redundancy is information, not waste</h3>
+  <p class="intro">
+    One caution against over-enthusiastic deduplication. The three hundred recoveries of one species are
+    <b>collapsed for counting and retained for analysis</b>. Their coverage across sites and seasons is the
+    differential-coverage signal of &sect;5; their strain structure is the &sect;4 allele spectrum; their presence
+    and absence pattern across strata is the primary contrast. <b>Deduplicating the archive rather than the count
+    would destroy the data that makes the catalogue useful.</b>
+  </p>
+
+  <h3 class="sub">7.3 &mdash; The accession scheme cannot express any of this</h3>
+  <div class="note rose">
+    <b><a href="00-03-glossary-nomenclature.html"><code>Vol 0-03</code></a> defines the genome accession as
+    <code>BGH-MAG-&lt;site&gt;-&lt;season&gt;-&lt;serial&gt;</code>.</b> That identifies a <i>recovery</i> &mdash;
+    this genome, from this site, in this season. It has <b>no field for a species cluster</b>, so there is no name
+    for the entity <code>SPEC-145</code> is supposed to count, no name for a representative genome, and no name for
+    a pangenome. Three hundred recoveries of one organism would have three hundred accessions and the organism
+    itself would have none.
+    <br><br>
+    <b>Raised as a scheme addition:</b> a species-cluster accession of the form
+    <code>BGH-SP-nnnnn</code>, with <code>BGH-MAG</code> accessions as its members, a designated representative,
+    and the clustering threshold recorded with the cluster so that a later change of threshold is a traceable
+    re-clustering rather than a silent redefinition.
+    <br><br>
+    <b>And a consistency item found in passing.</b> <code>Vol 0-03</code> gives the sample accession as
+    <code>BGH-S-&lt;site&gt;-&lt;season&gt;-&lt;replicate&gt;</code>, while
+    <a href="02-01-sampling-design.html"><code>Vol II-01</code></a> &sect;8.2 defines the richer
+    <code>BGH-S-&lt;stratum&gt;-&lt;site&gt;-&lt;compartment&gt;-&lt;transect&gt;-&lt;aliquot&gt;-&lt;season&gt;</code>.
+    The second supersedes the first and <code>Vol 0-03</code> has not been updated. <b>Two live forms of one
+    accession scheme in a controlled document is the kind of drift that is trivial to fix now and expensive to
+    reconcile across 1,200 libraries later.</b>
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <div class="shead"><span class="num">8</span><h2>Taxonomy</h2><span class="tag">A Navigation Aid That Feeds Back Into Quality</span></div>
+
+  <h3 class="sub">8.1 &mdash; Placement, and the discipline of not naming things</h3>
+  <ul class="spec">
+    <li><b>Placement by concatenated-marker phylogeny with insertion into a reference tree</b>, reporting the rank
+    to which placement is confident rather than forcing an assignment to species. A genome placed confidently to
+    phylum and no further is correctly described that way</li>
+    <li><b>No invented names.</b> <a href="00-03-glossary-nomenclature.html"><code>Vol 0-03</code></a> already
+    establishes this discipline for enzymes &mdash; activities without an assignment are described by family and
+    reaction and <i>never given an invented number</i>. The same rule applies to organisms: novel lineages carry
+    <b>provisional designations tied to the <code>BGH-SP</code> accession</b>, and formal nomenclature is pursued
+    only through the proper route for uncultivated taxa, if at all. <b>A name invented in a project document
+    becomes an unresolvable synonym in the literature</b></li>
+    <li><b>Taxonomy is not a deliverable here.</b> It earns its place in this chapter for two reasons only: the
+    <span class="pend-ref">II-07</span> benefit-sharing record requires an identified organism of origin, and
+    patent prior-art searching requires knowing what is already described</li>
+    <li><b>And it feeds back into &sect;6.2.</b> Placement selects the marker set; the marker set determines the
+    completeness estimate; the estimate determines the tier. <b>So a placement error propagates into a quality
+    error, and the two cannot be assessed independently</b> &mdash; which is a second, structural reason the
+    marker-independent estimate of <code>SPEC-149</code> is needed rather than merely desirable</li>
+  </ul>
+
+  <h3 class="sub">8.2 &mdash; The clade that matters most is disadvantaged three times over</h3>
+
+  <div class="note rose big">
+    <b>High-GC actinobacteria are among the richest sources of the laccases, peroxidases and oxidative enzyme
+    families serving <code>TGT-03</code> &mdash; the one target family
+    <a href="01-04-discharge-standards.html"><code>Vol I-04</code></a> &sect;8 found to be simultaneously
+    differentiated and compliance-driven, and therefore the family the commercial case leans on hardest.</b>
+    <br><br>
+    Three independent mechanisms, each established in a different chapter, happen to act against that clade at
+    once:
+    <br><br>
+    <b>(1) PCR GC bias</b> &mdash;
+    <a href="02-02-extraction-library-prep.html"><code>Vol II-02</code></a> &sect;7.2. Amplified libraries
+    under-represent high-GC templates, and the shortfall is in coverage, which means bins fall below threshold
+    rather than merely weakening.
+    <b>(2) Genome size</b> &mdash; &sect;2 of this chapter. Actinobacterial genomes commonly run to twice the
+    4 Mbp used in the coverage table, and genome size is a term in <i>a</i><sub>min</sub>, so the assembly floor for
+    this clade is roughly <b>double</b> what the table states: of order 0.8% in a single sample rather than 0.4%.
+    <b>(3) Marker-set bias</b> &mdash; &sect;6.2, for the novel members specifically.
+    <br><br>
+    <span class="hi">Three unrelated technical choices, made for unrelated reasons in three different chapters,
+    compound against the programme's most commercially important organisms. None of the three was visible from
+    within the chapter that made it.</span>
+    <br><br>
+    <b>Mitigations, all already specified and now jointly justified:</b> PCR-free libraries for oxidative-target
+    material (<code>SPEC-129</code>); within-stratum co-assembly to lower the floor (<code>AS-2</code>); targeted
+    deep sequencing of the <code>CP-2</code> biofilm compartment where the clade concentrates; and
+    <b>cultivation</b> &mdash; <span class="pend-ref">II-06</span> &mdash; which is a particular advantage here
+    because actinobacteria are comparatively tractable to culture, and an isolate removes all three disadvantages
+    at once. The high-GC member of the <code>Vol II-02</code> &sect;6.1 mock community is the standing check that
+    the compounding has not happened silently.
+  </div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+  <div class="shead"><span class="num">9</span><h2>Deposition and the Embargo Problem</h2><span class="tag">Three Obligations That Cannot All Be Met By One Timing Rule</span></div>
+
+  <p class="intro">
+    <a href="00-03-glossary-nomenclature.html"><code>Vol 0-03</code></a> states the deposition principle:
+    sequence and structure deposition <b>&ldquo;timed after patent priority&rdquo;</b>. The principle is correct
+    and, for bulk metagenomic data, <b>it is not implementable as written</b>. Three obligations bear on the same
+    dataset and they pull in different directions.
+  </p>
+
+  <table>
+    <tr><th style="width:21%">Obligation</th><th style="width:30%">What it requires</th><th>What it forbids</th></tr>
+    <tr class="hard"><td class="lab"><b>Patent novelty</b></td><td>Priority filed before any public disclosure of the sequence. <code>SPEC-146</code> targets 95 families filed and 28 granted by Year 5</td><td><b>Deposition of a candidate sequence before its filing decision.</b> The loss is absolute and permanent &mdash; novelty once destroyed cannot be restored by withdrawing the record</td></tr>
+    <tr class="hard"><td class="lab"><b>Benefit-sharing and sequence sovereignty</b></td><td>Transparency and data-sharing commitments under the biodiversity-law regime that makes the sampling lawful at all &mdash; <span class="pend-ref">II-07</span>, marked non-optional in the register</td><td><b>Open-ended withholding.</b> The approvals that permit collection are granted against sharing commitments, and an indefinite embargo is a breach of the instrument the samples depend on</td></tr>
+    <tr><td class="lab">Scientific publication</td><td>Archive deposition as a condition of publication. And the programme's whole differentiation strategy, per <a href="01-05-incumbent-failure-analysis.html"><code>Vol I-05</code></a> &sect;7.1, is a <b>verifiable evidentiary standard</b> &mdash; which is worthless unpublished</td><td>Publishing a dataset that cannot be deposited</td></tr>
+  </table>
+
+  <div class="note rose big">
+    <b>Why &ldquo;after patent priority&rdquo; cannot be executed on this data.</b>
+    <br><br>
+    A metagenome is deposited as a dataset: raw reads, assemblies, genomes. <b>At the moment of deposition nobody
+    knows which of two thousand genomes, or which of several million predicted genes, contains a sequence the
+    programme will later want to claim.</b> Triage takes years and runs through
+    <span class="pend-ref">II-04</span> mining and <span class="pend-ref">III-00</span> ranking.
+    <br><br>
+    So the rule as written admits only two readings, and both fail. <b>Read strictly</b>, it embargoes the entire
+    dataset until every filing decision across the whole programme is made &mdash; breaching obligation 2 and
+    forfeiting obligation 3. <b>Read loosely</b>, it deposits promptly and destroys novelty on every candidate not
+    yet identified &mdash; forfeiting obligation 1 on an unknown but possibly large fraction of the portfolio.
+    <br><br>
+    <span class="hi">A principle that cannot be executed is not a safeguard. It is an unallocated risk wearing the
+    appearance of a policy.</span>
+  </div>
+
+  <h3 class="sub">9.1 &mdash; Tiered deposition with a bounded embargo</h3>
+  <table>
+    <tr><th style="width:9%">Tier</th><th style="width:23%">Content</th><th style="width:21%">Timing</th><th>Rationale</th></tr>
+    <tr class="ok"><td class="id">D1</td><td class="lab"><b>Metadata and the collection record</b> &mdash; sites, strata, seasons, compartments, physico-chemistry, methods</td><td class="c pos">Immediate</td><td><b>Carries no sequence and therefore no novelty exposure</b>, while discharging a substantial part of the transparency obligation and establishing the programme's evidentiary standing early. The cheapest goodwill available</td></tr>
+    <tr><td class="id">D2</td><td class="lab">Raw reads, assemblies, genome catalogue</td><td class="c amb">On a declared schedule after a bounded triage window</td><td>The window is <b>declared in advance and the same for every campaign</b>, so it is a policy rather than a per-dataset negotiation</td></tr>
+    <tr class="hard"><td class="id">D3</td><td class="lab"><b>Specifically listed candidate sequences under active triage</b></td><td class="c neg">Embargoed to a <b>hard decision deadline</b> &mdash; file or release</td><td><b>Embargo by explicit listing only, never by default</b>, and with no mechanism to extend. A candidate that reaches its deadline without a filing decision is <b>released</b>, which forces triage to be a scheduled activity rather than an open one</td></tr>
+    <tr class="total"><td class="id">D4</td><td><b>Pre-deposition screen</b></td><td class="c">Before every submission</td><td><b>Automated check of every submission against the live embargo list.</b> An accidental deposition is irreversible, so the control has to be mechanical rather than procedural &mdash; nothing in the register currently requires it</td></tr>
+  </table>
+
+  <h3 class="sub">9.2 &mdash; Two consequences worth stating</h3>
+  <div class="note gold">
+    <b>First: the deposition policy sets a deadline on the annotation and triage pipeline.</b> The <code>D3</code>
+    embargo window must be long enough for triage and short enough to satisfy the sharing obligation, so the two
+    constraints together <b>fix a maximum time from sequence to filing decision</b>. That is a schedule constraint
+    on <span class="pend-ref">II-04</span> and <span class="pend-ref">III-00</span>, not merely a legal policy,
+    and it should appear in their plans as a dated commitment rather than as a background obligation.
+    <br><br>
+    <b>Second: the IP strategy already reduces this exposure, and neither chapter noticed.</b>
+    <a href="01-02-point-source-inventory.html"><code>Vol I-02</code></a> &sect;6 argued on reactor-volume grounds
+    that <b>apparatus and process claims may outrank composition-of-matter claims</b> for this programme. A process
+    or apparatus claim is <b>not destroyed by disclosure of a gene sequence</b>. So the tilt toward apparatus and
+    process &mdash; adopted for an entirely unrelated reason &mdash; is also a deposition-risk mitigation, and it
+    means the <code>D3</code> list should be short: <b>confined to sequences whose value is genuinely
+    composition-based</b>, rather than reflexively covering every interesting gene. <span class="hi">A shorter
+    embargo list is both cheaper to administer and more defensible to the authority that granted the collection
+    approvals.</span>
+  </div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <div class="shead"><span class="num">10</span><h2>Findings Raised By This Chapter</h2><span class="tag">Five Defects &middot; Including The Programme's Headline Metric</span></div>
+
+  <p class="intro">
+    Raised and not carried. <b>&sect;10.1 is the first finding in this document to concern a number that appears in
+    the executive summary</b>, which is a reminder that prominence and specification quality are unrelated.
+  </p>
+
+  <h3 class="sub">10.1 &mdash; Finding 1 &middot; <code>SPEC-145</code> is a count with no floor and no unit</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-147</b><br><small>NEW &middot; revises <code>SPEC-145</code></small></td><td class="lab"><b>&ge;2,000 species-level clusters at <code>MQ-3</code> or better, non-redundant at the declared identity threshold</b>, of which a declared sub-target at <code>MQ-1</code> or <code>MQ-2</code>. Every genome citation carries its tier and its completeness, contamination and <b>strain-heterogeneity</b> figures</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;6, &sect;7. <code>SPEC-145</code> states no completeness threshold, no contamination ceiling and <b>no definition of what makes two genomes different</b> &mdash; so it is satisfiable by two thousand partial copies of a few dozen abundant organisms, and the cheapest route to satisfying it is to lower the quality bar. <b>A sub-target at a high tier removes that incentive without making the headline number unachievable</b></td></tr>
+  </table>
+
+  <h3 class="sub">10.2 &mdash; Finding 2 &middot; The allele spectrum is discarded by construction</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-148</b><br><small>NEW</small></td><td class="lab"><b>Allele spectrum retained and reported per target gene family</b> &mdash; variants with frequencies, derived from <b>read mapping rather than from assembled consensus</b>, with <b>linked haplotypes wherever long reads span the locus</b>, and the residue-numbering basis declared per the <code>BGH-V</code> rule</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;4. A consensus assembly takes the majority path at every divergence and <b>silently discards every minority allele</b>. Those alleles are a variant library selection has already built and tested in the matrix the programme is engineering toward &mdash; set against <code>SPEC-111</code>'s 10<sup>6</sup> variants per round and the cost of the machinery that generates them, <b>discarding it is plausibly the most expensive omission available in this pipeline</b>. Haplotypes matter beyond frequencies because <b>epistatic residue pairs are invisible to position-wise data</b></td></tr>
+  </table>
+
+  <h3 class="sub">10.3 &mdash; Finding 3 &middot; The completeness estimator penalises novelty</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-149</b><br><small>NEW</small></td><td class="lab">Where taxonomic placement falls below a declared confidence, completeness shall <b>additionally be estimated by a marker-independent method</b>, both estimates reported and <b>tier assigned on the higher</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;6.2, &sect;8.1. Marker sets are selected by placement, so for a deeply-branching lineage the set is wrong and genuinely-absent markers score as missing. <b>A single hard threshold therefore filters on how well-characterised an organism's relatives are, not on genome quality</b> &mdash; preferentially discarding the novel lineages a chronically selected industrial sediment is most likely to contain. <code>SPEC-126</code>'s rule read in the other direction</td></tr>
+  </table>
+
+  <h3 class="sub">10.4 &mdash; Finding 4 &middot; The deposition rule is unexecutable on bulk metagenomic data</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-150</b><br><small>NEW</small></td><td class="lab"><b>Tiered deposition <code>D1</code>&ndash;<code>D4</code>:</b> metadata immediately; reads, assemblies and catalogue on a declared schedule; <b>named candidate sequences embargoed by explicit listing only, to a hard file-or-release deadline with no extension mechanism</b>; and an <b>automated pre-deposition screen</b> against the live embargo list before every submission</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;9. &ldquo;Timed after patent priority&rdquo; cannot be executed when nobody knows at deposition time which of millions of genes will be claimed: read strictly it embargoes everything indefinitely and breaches the biodiversity-law commitments the sampling depends on; read loosely it destroys novelty on untriaged candidates. <b>The screen must be mechanical because an accidental deposition is irreversible.</b> Sets a schedule constraint on <span class="pend-ref">II-04</span> and <span class="pend-ref">III-00</span></td></tr>
+  </table>
+
+  <h3 class="sub">10.5 &mdash; Finding 5 &middot; Nothing requires the power table to be recomputed</h3>
+  <table>
+    <tr><th style="width:12%">Criterion</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>G0-19</b><br><small>NEW &middot; Phase 0</small></td><td class="lab"><b>Dispersion re-estimated per stratum from season-1 data and the power table recomputed</b> before any enrichment claim is made or any gate certified on one. The declared primary contrast is <b>re-justified or revised</b> against the measured dispersion, and the revision recorded</td><td class="c" style="color:var(--rose)">Hard</td><td><a href="02-01-sampling-design.html"><code>Vol II-01</code></a> &sect;5.3 made this an explicit second objective of the exploratory season and <b>owed it to this chapter &mdash; but nothing required it to happen</b>. The whole power table turns on an assumed dispersion of 0.4: at 0.2 the primary contrast detects 1.30&times;, at 0.8 it detects 1.59&times;. <b>An unrecomputed table leaves <code>SPEC-124</code>'s minimum-detectable-effect reporting resting on a planning assumption for the life of the programme</b></td></tr>
+  </table>
+
+  <h3 class="sub">10.6 &mdash; Summary of register additions owed</h3>
+  <table>
+    <tr><th style="width:17%">Addition</th><th style="width:11%">Class</th><th style="width:30%">Closes</th><th>Owed to</th></tr>
+    <tr class="hard"><td class="id">SPEC-147</td><td class="c" style="color:var(--rose)">1 hard</td><td>The headline MAG count has no quality floor and no non-redundancy unit</td><td>Section F &mdash; <b>revises <code>SPEC-145</code></b>; <code>G0-06</code> and <code>G1-09</code> thresholds restated with it</td></tr>
+    <tr class="hard"><td class="id">SPEC-148</td><td class="c" style="color:var(--rose)">1 hard</td><td>Natural allelic variation discarded by a consensus-only pipeline</td><td>Section F; <span class="pend-ref">Vol II-04</span>, <span class="pend-ref">Vol III-00</span></td></tr>
+    <tr class="hard"><td class="id">SPEC-149</td><td class="c" style="color:var(--rose)">1 hard</td><td>Completeness estimation biased against novel lineages</td><td>Section F</td></tr>
+    <tr class="hard"><td class="id">SPEC-150</td><td class="c" style="color:var(--rose)">1 hard</td><td>Deposition principle unexecutable; accidental disclosure uncontrolled</td><td>Section F; <a href="00-03-glossary-nomenclature.html"><code>Vol 0-03</code></a> deposition rule; <span class="pend-ref">Vol II-07</span>, <span class="pend-ref">Vol X-05</span></td></tr>
+    <tr class="hard"><td class="id">G0-19</td><td class="c" style="color:var(--rose)">1 hard</td><td>Power table never required to be recomputed from measured dispersion</td><td><a href="00-02-programme-logic-gates.html"><code>Vol 0-02</code></a> Phase 0</td></tr>
+    <tr><td class="id">AS, MQ, <code>BGH-SP</code></td><td class="c">3 schemes</td><td>Assembly strategies, quality tiers and <b>species clusters</b> had no identifiers &mdash; the entity <code>SPEC-145</code> counts had no name</td><td><a href="00-03-glossary-nomenclature.html"><code>Vol 0-03</code></a> naming schemes</td></tr>
+    <tr class="total"><td>Accession reconciliation</td><td class="c">Consistency</td><td><b>Two live forms of the sample accession</b> &mdash; <code>Vol 0-03</code>'s original and <code>Vol II-01</code> &sect;8.2's richer superseding form</td><td><code>Vol 0-03</code> &mdash; trivial now, expensive across 1,200 libraries later</td></tr>
+  </table>
+
+  <h3 class="sub">10.7 &mdash; What <code>02-04</code> receives</h3>
+  <ul class="spec">
+    <li><b>A tiered, non-redundant species catalogue</b> with assembly provenance on every genome, so a mining hit
+    can be read with the chimerism and strain-collapse risk of its own assembly strategy in view</li>
+    <li><b>The unbinned contig set, explicitly as a first-class input</b> rather than as residue &mdash; &sect;1
+    established that most candidates live there</li>
+    <li><b>The allele spectrum</b>, if <code>SPEC-148</code> is adopted: the pre-screened natural variant library,
+    with haplotypes where long reads reach. <b>Without it, <code>02-04</code> mines consensus sequences and the
+    variation is gone</b></li>
+    <li><b>Mobility determinations on the <code>MQ-1</code> subset</b> &mdash; or, without <code>AQ-11</code>, an
+    explicit gap where the &sect;5.2 triage criterion should be</li>
+    <li><b>A deposition embargo list and a decision deadline</b>, which makes triage speed a scheduled commitment
+    rather than an open-ended activity</li>
+  </ul>
+
+  <div class="note rose big">
+    <b>Twenty-six defects have now been found in this register, every one by writing a chapter that depended on
+    it.</b>
+    <br><br>
+    Two features of this window are worth recording. <b>First, &sect;10.1 reaches the executive summary.</b>
+    <code>SPEC-145</code>'s two thousand genomes is among the most quoted numbers in the document and it had no
+    quality floor and no unit of count &mdash; which says that prominence and specification quality are unrelated,
+    and that the most-cited figures deserve the same interrogation as the obscure ones rather than less.
+    <br><br>
+    <b>Second, &sect;8.2 is a compounding finding rather than a defect.</b> Three choices made for unrelated
+    reasons in three different chapters &mdash; a library chemistry, a coverage threshold, a quality estimator
+    &mdash; act together against the clade carrying the programme's only compliance-driven target, and
+    <b>none of the three was visible from inside the chapter that made it</b>. <span class="hi">Single-chapter
+    review cannot find a defect that exists only in the interaction between chapters.</span> That is a sharper
+    version of the conclusion standing in Section F.7 and it argues for a periodic cross-chapter interaction
+    review, which the change-control process does not currently contain.
+  </div>
+</section>
+
+<div class="sources">
+  <b>SOURCES &amp; BASIS FOR THIS CHAPTER</b> &mdash; <b>This chapter is a method and specification design. No
+  sequencing has been performed, no assembly run and no genome recovered.</b> The coverage arithmetic of Section 2
+  is elementary and exact given its inputs &mdash; <i>C</i> = <i>D</i>&middot;<i>a</i>/<i>G</i> and the derived
+  <i>a</i><sub>min</sub> = 10<i>G</i>/<i>D</i> &mdash; and is reproducible by the reader; <b>the inputs are
+  planning values</b>: a 4 Mbp reference genome size, a nominal 10 Gbp per-sample depth and a coverage requirement
+  of roughly tenfold for assembly, all of which shift the table and none of which changes its structure. The
+  behaviour of assemblers at strain divergence in Section 4, the three binning signals of Section 5, the
+  marker-set bias of &sect;6.2 and the clade disadvantages of &sect;8.2 are the author's working knowledge of
+  metagenomic practice, <b>stated by mechanism rather than by citation</b>, on the standing convention of this
+  document that a described mechanism is correctable by a reader who knows the field while an incorrect citation is
+  not. <b>No software, pipeline, database or vendor is named anywhere in this chapter, deliberately</b> &mdash;
+  tools change faster than the document's revision cycle, and a named tool in a controlled specification becomes a
+  constraint rather than a choice. <b>Completeness, contamination and identity thresholds are stated by reference
+  to the community genome-reporting and species-boundary standards that
+  <a href="00-03-glossary-nomenclature.html"><span class="mono">Vol 0-03</span></a> already adopts by function, and
+  are deliberately not restated as numbers here</b>, for the reason given at &sect;6: a misquoted threshold in a
+  controlled document is worse than a referenced one, and the standards' own definitions are authoritative and
+  revisable. What this chapter contributes beyond those standards is the <span class="mono">MQ</span> tier
+  structure, the strain-heterogeneity requirement, the <span class="mono">MQ-1</span>/<span class="mono">MQ-2</span>
+  ribosomal-complement distinction, the claim-eligibility rules of &sect;6.1, the species-cluster accession and the
+  deposition tiers &mdash; none of which the standards provide and none of which the register contains. The
+  <span class="mono">SPEC-145</span>, <span class="mono">SPEC-146</span>, <span class="mono">G0-06</span> and
+  <span class="mono">G1-09</span> statements interrogated here are as published in
+  <a href="index.html">index.html</a> Section F and
+  <a href="00-02-programme-logic-gates.html"><span class="mono">Vol 0-02</span></a> at Rev 1.1; the accession and
+  deposition rules are as published in <span class="mono">Vol 0-03</span> at Rev 1.1; the aliquot position is
+  <a href="02-01-sampling-design.html"><span class="mono">Vol II-01</span></a> &sect;7 as issued, with the
+  <span class="mono">AQ-11</span> finding of
+  <a href="02-02-extraction-library-prep.html"><span class="mono">Vol II-02</span></a> &sect;9.1 unresolved.
+  <b>The five findings of Section 10 are raised and not carried, so <span class="mono">SPEC-145</span> stands as
+  published notwithstanding the demonstration in &sect;10.1 that it is satisfiable without recovering two thousand
+  organisms, and this chapter is the disclosure of that.</b> Nothing in Section 9 is legal advice; the patent,
+  biodiversity-law and digital-sequence-information requirements it reasons about are owed in full to
+  <span class="pend-ref">Vol II-07</span> and <span class="pend-ref">Vol X-05</span>, and the embargo architecture
+  proposed here is a programme-design proposal requiring confirmation by counsel before any deposition occurs.
+  <br><br>
+  <b>BASIS OF ESTIMATES</b> &mdash; All depths, coverage figures, abundance floors, genome sizes, tier definitions,
+  budget shares and embargo structures in this chapter are <b>forward-looking planning values prepared by the
+  promoter</b>. They are not measurements, validated thresholds, commitments or quotations, and no value in this
+  chapter may be used in a design freeze, a procurement specification, a deposition decision or an external claim.
+  <span class="mono">SPEC-147</span>&ndash;<span class="mono">150</span>, <span class="mono">G0-19</span>, the
+  <span class="mono">AS</span>, <span class="mono">MQ</span> and <span class="mono">BGH-SP</span> schemes, the
+  <span class="mono">AC-2</span> discharge in &sect;3.4 and the accession reconciliation are <b>proposals owed into
+  the next amendment window and are not yet binding</b>; they become binding only on adoption into
+  <a href="index.html">index.html</a> Section F,
+  <a href="00-02-programme-logic-gates.html"><span class="mono">Vol 0-02</span></a> and
+  <a href="00-03-glossary-nomenclature.html"><span class="mono">Vol 0-03</span></a> through change control.
+  <b>The sub-target value in <span class="mono">SPEC-147</span> is deliberately left undeclared</b> and is owed to
+  the Phase-0 cost model, because it is a budget decision disguised as a quality one and inventing it here would
+  repeat the defect the finding identifies.
+</div>
+
+<div class="authorblock">
+  <div class="a-l">
+    <div class="a-k">Author</div>
+    <div class="a-n">Mainaksh NP Singh</div>
+    <div class="a-d">M.Tech &mdash; National University of Singapore</div>
+    <a class="a-e" href="mailto:mainaksh@u.nus.edu">mainaksh@u.nus.edu</a>
+  </div>
+  <div class="a-r">
+    <div class="a-k">Document</div>
+    <div class="a-d">BGH-DPR-02-03 &middot; Rev 1.0 &middot; 10 December 2026</div>
+    <div class="a-d">Volume II, Chapter 03 &mdash; Assembly, Binning &amp; MAG Quality</div>
+    <div class="a-d">Project BHAGIRATH &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Kannauj, Uttar Pradesh</div>
+    <div class="a-d">Method Design &middot; Revises SPEC-145 &middot; 5 Findings &middot; 1 Compounding Interaction</div>
+  </div>
+</div>
+
+<div class="foot">
+  <span>Project Bhagirath &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Volume II &middot; Chapter 03 &middot; Assembly, Binning &amp; MAG Quality</span>
+  <span class="r">Confidential &mdash; Not For Circulation</span>
+</div>
+
+</div>
+</body>
+</html>

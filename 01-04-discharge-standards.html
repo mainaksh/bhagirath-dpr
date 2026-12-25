@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BHAGIRATH DPR 01-04 — Discharge Standards &amp; Compliance Targets</title>
+<style>
+:root{
+  --bg:#050d08; --panel:#0a1811; --panel2:#0d1f15; --panel3:#081510;
+  --line:#1b3a28; --line2:#24503590;
+  --green:#6ee7a0; --green-dim:#3f9c68; --mint:#a9e9c2;
+  --gold:#d8b96a; --amber:#e0a44f; --cyan:#6fd4d0; --violet:#a894e0; --rose:#e08a8a;
+  --text:#c2d4c8; --muted:#7c9687; --faint:#55705f;
+  --mono:"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Helvetica Neue",Arial,"Segoe UI",sans-serif;font-size:13px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.sheet{max-width:1240px;margin:0 auto;padding:0 34px 70px}
+h1,h2,h3,h4,h5{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+a{color:var(--green);text-decoration:none;border-bottom:1px solid var(--line)}
+a:hover{border-bottom-color:var(--green)}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding:13px 0;margin-bottom:14px;font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--green-dim)}
+.topbar .dot{color:var(--green)} .topbar .r{color:var(--faint);text-align:right}
+.backnav{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:28px;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase}
+.backnav a{border:1px solid var(--line);background:var(--panel);border-radius:2px;padding:6px 10px;color:var(--muted)}
+.backnav a:hover{color:var(--green);border-color:var(--green-dim)}
+.backnav a.home{color:var(--gold);border-color:#3d3217}
+
+.crumb{font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.crumb i{color:var(--faint);font-style:normal;padding:0 10px}
+.chapno{font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:.14em;margin-bottom:10px}
+h1.word{font-size:52px;line-height:1.04;letter-spacing:-.02em;color:var(--green);margin-bottom:10px}
+.doctitle{font-family:Georgia,serif;font-size:21px;color:var(--mint);margin:0 0 18px;line-height:1.35}
+.lede{font-size:15px;line-height:1.72;max-width:930px;margin-bottom:26px}
+.lede b{color:var(--mint);font-weight:600}
+.lede em{color:var(--gold);font-style:normal;font-weight:600}
+.lede code{font-family:var(--mono);font-size:12px;color:var(--cyan)}
+
+.strip{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);background:var(--panel);border-radius:3px;overflow:hidden;margin-bottom:30px}
+.strip div{padding:14px 15px;border-right:1px solid var(--line)}
+.strip div:last-child{border-right:0}
+.strip .k{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+.strip .v{font-size:13px;color:var(--mint);font-weight:600}
+.strip .v.g{color:var(--green)} .strip .v.gold{color:var(--gold)} .strip .v.cy{color:var(--cyan)} .strip .v.ro{color:var(--rose)}
+
+.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:30px}
+.nav a{display:block;border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:9px 11px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.nav a:hover{color:var(--green);background:var(--panel2);border-color:var(--green-dim)}
+.nav a span{display:block;font-family:var(--mono);font-size:8px;color:var(--faint);margin-bottom:3px}
+
+section{margin-bottom:44px;scroll-margin-top:16px}
+.shead{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:18px}
+.num{font-family:var(--mono);font-size:9px;color:var(--green);border:1px solid var(--line);border-radius:2px;padding:4px 7px;letter-spacing:.08em;white-space:nowrap}
+.shead h2{font-size:26px;color:var(--mint);letter-spacing:-.01em;flex:1}
+.tag{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.intro{max-width:1020px;margin-bottom:18px}
+.intro b{color:var(--mint);font-weight:600}
+.intro code{font-family:var(--mono);font-size:11px;color:var(--cyan)}
+h3.sub{font-size:16px;color:var(--mint);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line2)}
+
+.cards{display:grid;gap:12px}
+.m4{grid-template-columns:repeat(4,1fr)} .m3{grid-template-columns:repeat(3,1fr)} .m2{grid-template-columns:repeat(2,1fr)}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:15px 16px}
+.chip{display:inline-block;font-size:7.5px;letter-spacing:.17em;text-transform:uppercase;border:1px solid var(--line);border-radius:2px;padding:3px 7px;margin-bottom:10px;color:var(--green);background:#0e2418}
+.chip.gold{color:var(--gold);border-color:#3d3217;background:#1c1609}
+.chip.cyan{color:var(--cyan);border-color:#17403e;background:#08201f}
+.chip.violet{color:var(--violet);border-color:#2e2545;background:#140f22}
+.chip.rose{color:var(--rose);border-color:#412424;background:#1e1010}
+.card h4{font-size:14.5px;color:var(--mint);margin-bottom:8px}
+.card p{font-size:11.2px;color:var(--muted);line-height:1.62}
+.card p+p{margin-top:8px}
+.card b{color:var(--text);font-weight:600}
+.card .hi{color:var(--green)}
+.card code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+
+.spec{list-style:none;margin-top:9px}
+.spec li{font-size:10.5px;color:var(--muted);line-height:1.55;padding:4px 0 4px 13px;border-top:1px solid var(--line2);position:relative}
+.spec li:first-child{border-top:0}
+.spec li:before{content:"\25B8";position:absolute;left:0;color:var(--green-dim);font-size:8px;top:5px}
+.spec li b{color:var(--text);font-weight:600}
+.spec li code{font-family:var(--mono);font-size:9.5px;color:var(--cyan)}
+
+table{width:100%;border-collapse:collapse;border:1px solid var(--line);background:var(--panel);border-radius:3px}
+th{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);text-align:left;padding:10px 12px;background:var(--panel2);border-bottom:1px solid var(--line);font-weight:400}
+td{padding:8px 12px;border-bottom:1px solid var(--line2);font-size:11.2px;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-family:var(--mono);font-size:10.6px;color:var(--mint)}
+th.n{text-align:right}
+td.c{text-align:center;font-family:var(--mono);font-size:10.4px;color:var(--cyan)}
+th.c{text-align:center}
+td.lab{color:var(--text)}
+td small{display:block;color:var(--faint);font-size:9.8px;margin-top:3px;line-height:1.45}
+tr.total td{background:var(--panel2);color:var(--gold);font-weight:600;border-top:1px solid var(--line)}
+tr.total td.n{color:var(--gold)}
+tr.sub td{background:var(--panel3);color:var(--mint);font-size:10.3px;letter-spacing:.06em;text-transform:uppercase}
+tr.sub td.n,tr.sub td.c{color:var(--mint)}
+tr.hard td{background:#140d0d}
+tr.ok td{background:#0c1d14}
+.pos{color:var(--green)} .neg{color:var(--rose)} .amb{color:var(--amber)}
+.mono{font-family:var(--mono);font-size:10.2px;color:var(--cyan)}
+.id{font-family:var(--mono);font-size:10px;color:var(--gold);white-space:nowrap}
+.vc{font-family:var(--mono);font-size:8.6px;letter-spacing:.08em;white-space:nowrap;text-transform:uppercase}
+.vc.v1{color:var(--cyan)} .vc.v2{color:var(--amber)} .vc.v3{color:var(--rose)}
+
+.note{border-left:2px solid var(--green-dim);background:#07140d;padding:11px 15px;margin-top:15px;font-size:10.5px;color:var(--muted);line-height:1.65}
+.note b{color:var(--mint);font-weight:600}
+.note code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+.note.warn{border-left-color:var(--amber)} .note.warn b{color:var(--amber)}
+.note.gold{border-left-color:var(--gold)} .note.gold b{color:var(--gold)}
+.note.rose{border-left-color:var(--rose)} .note.rose b{color:var(--rose)}
+.note.big{border-left-width:3px;font-size:11px;padding:14px 18px}
+
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}
+.two-eq{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+
+.eq{font-family:var(--mono);font-size:11px;color:var(--cyan);background:var(--panel3);border:1px solid var(--line);border-radius:3px;padding:11px 13px;margin:11px 0;overflow-x:auto;line-height:1.85;white-space:pre}
+.eq i{color:var(--mint);font-style:normal}
+.eq span.cm{color:var(--faint)}
+.eq b{color:var(--gold);font-weight:400}
+.eq u{color:var(--rose);text-decoration:none}
+
+.sources{font-size:9px;color:var(--faint);line-height:1.75;border-top:1px solid var(--line);padding-top:16px;margin-top:40px}
+.sources b{color:var(--muted);font-weight:600}
+.authorblock{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;
+  border:1px solid var(--line);border-left:2px solid var(--gold);background:var(--panel);
+  border-radius:3px;padding:18px 22px;margin-top:26px}
+.authorblock .a-k{font-size:7.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.authorblock .a-n{font-family:Georgia,serif;font-size:19px;color:var(--mint);margin-bottom:5px}
+.authorblock .a-d{font-size:11px;color:var(--muted);line-height:1.6}
+.authorblock .a-e{display:inline-block;margin-top:7px;font-size:11px;color:var(--green)}
+.authorblock .a-r{text-align:right}
+@media (max-width:1000px){.authorblock .a-r{text-align:left}}
+.foot{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:20px;padding-top:14px;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.foot .r{color:var(--gold)}
+
+@media (max-width:1100px){
+  .strip,.m4,.m3,.m2,.two,.two-eq,.nav{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr!important}
+  h1.word{font-size:34px}
+  .sheet{padding:0 18px 50px}
+  table{font-size:10px}
+}
+@media print{body{background:#fff} section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<div class="topbar">
+  <span><span class="dot">&#9679;</span> &nbsp;Detailed Project Report &middot; Volume I &middot; Chapter 04</span>
+  <span class="r">BGH-DPR-01-04 &middot; Rev 1.0 &middot; Confidential</span>
+</div>
+
+<div class="backnav">
+  <a class="home" href="index.html">&larr; Master Index</a>
+  <a href="01-03-reference-matrices.html">&larr; 01-03 Reference Matrices</a>
+  <a href="01-05-incumbent-failure-analysis.html">01-05 Incumbent Failure &rarr;</a>
+  <a href="09-03-regulatory-pathway.html">09-03 Regulatory Pathway</a>
+  <a href="08-06-verification-ecotoxicity.html">08-06 Verification</a>
+  <a href="03-00-target-portfolio.html">03-00 Target Portfolio</a>
+</div>
+
+<div class="crumb">BHAGIRATH <i>/</i> &#2349;&#2327;&#2368;&#2352;&#2341; <i>/</i> Volume I &mdash; Problem Definition, Baseline &amp; Regulatory Envelope</div>
+<div class="chapno">CHAPTER 01-04</div>
+<h1 class="word">Discharge Standards<br>&amp; Compliance Targets</h1>
+<div class="doctitle">The compliance envelope each target must close &mdash; the derivation method, the gap analysis, the regulatory asymmetry that shapes the commercial model, and an explicit warning about the numbers in this chapter</div>
+
+<p class="lede">
+<b>This chapter is derived, not sourced.</b> Its numeric limits are reconstructed from working knowledge of the
+Indian regulatory framework and are presented with a per-value verification class. They are adequate to establish the
+<i>shape</i> of the compliance problem and the <i>method</i> by which a standard becomes a programme specification.
+<b>They are not adequate to make a compliance statement, and may not be used for one.</b>
+<em>What this chapter contributes that is genuinely new is in Sections 7 and 8: a target-by-target gap analysis, and
+the regulatory asymmetry that explains why the programme's most valuable capabilities have the weakest compliance
+drivers.</em>
+</p>
+
+<div class="strip">
+  <div><div class="k">Status</div><div class="v ro">Derived &middot; unverified</div></div>
+  <div><div class="k">Binding Content</div><div class="v">Framework, not values</div></div>
+  <div><div class="k">Verification Classes</div><div class="v cy">V1 / V2 / V3</div></div>
+  <div><div class="k">Gap Analysis</div><div class="v gold">12 targets mapped</div></div>
+  <div><div class="k">Key Finding</div><div class="v ro">Regulatory asymmetry</div></div>
+  <div><div class="k">Spec Gaps Found</div><div class="v ro">3 &middot; incl. SPEC-133</div></div>
+</div>
+
+<div class="nav">
+  <a href="#s1"><span>1</span>Status Warning</a>
+  <a href="#s2"><span>2</span>Precedence</a>
+  <a href="#s3"><span>3</span>Architecture</a>
+  <a href="#s4"><span>4</span>General Standards</a>
+  <a href="#s5"><span>5</span>Receiving Water</a>
+  <a href="#s6"><span>6</span>Sector Standards</a>
+  <a href="#s7"><span>7</span>Gap Analysis</a>
+  <a href="#s8"><span>8</span>The Asymmetry</a>
+  <a href="#s9"><span>9</span>Findings</a>
+  <a href="#s10"><span>10</span>P0 Verification</a>
+</div>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <div class="shead"><span class="num">1</span><h2>Status Warning</h2><span class="tag">Read Before Using Any Number Here</span></div>
+
+  <div class="note rose big" style="margin-top:0">
+    <b>Every numeric limit in this chapter is reconstructed from the author's working knowledge of the Indian
+    environmental regulatory framework. None has been read from the gazetted instrument in preparing this
+    revision.</b>
+    <br><br>
+    That is a materially different epistemic position from the rest of Volume I. A pollution-load range that is
+    20% wrong is a scoping imprecision. <b>A discharge limit that is wrong is a compliance failure</b> &mdash; it can
+    cause a reactor to be designed to the wrong target, a performance contract to be written against an incorrect
+    threshold, and a claim of compliance to be made that is false. Regulatory limits are also <b>amended by
+    notification</b> and are frequently the subject of litigation, so even a correctly recalled value may be
+    superseded.
+    <br><br>
+    <b>The operative rules for this chapter, which are themselves binding:</b>
+    <br>
+    <b>(1)</b> No value in this chapter may be used in a design freeze, a consent application, a performance
+    contract, a licence document or any external claim.
+    <b>(2)</b> Every value carries a verification class and all of them require clause-level confirmation against the
+    gazetted text during Phase 0 &mdash; Section 10.
+    <b>(3)</b> For any compliance statement, <b>the gazetted instrument as in force at the time governs</b>, and
+    where this chapter and the instrument differ the instrument governs absolutely.
+    <b>(4)</b> The <b>framework</b> of this chapter &mdash; the precedence rules in Section 2, the derivation method
+    in Section 7, the asymmetry analysis in Section 8 and the findings in Section 9 &mdash; is binding and does not
+    depend on the numeric values being exact.
+  </div>
+
+  <div class="two" style="margin-top:14px">
+    <div>
+      <table>
+        <tr><th class="c" style="width:9%">Class</th><th style="width:26%">Meaning</th><th>Treatment</th></tr>
+        <tr><td class="c"><span class="vc v1">V1</span></td><td class="lab">Widely cited, stable for many years, recalled with high confidence</td><td>Usable for <b>design orientation and gap analysis</b>. Still requires Phase-0 confirmation before any design freeze</td></tr>
+        <tr><td class="c"><span class="vc v2">V2</span></td><td class="lab">Recalled with moderate confidence; value or applicability may be misremembered</td><td><b>Scoping only.</b> Treat the order of magnitude as indicative and the exact figure as unknown</td></tr>
+        <tr class="hard"><td class="c"><span class="vc v3">V3</span></td><td class="lab">Low confidence, or known to have been revised, contested or litigated</td><td><b>Flag only &mdash; the parameter is identified as existing, the value is not asserted.</b> Must be read from the instrument before any use whatsoever</td></tr>
+      </table>
+      <div class="note warn">
+        <b>Why the chapter is written at all, rather than deferred to Phase 0.</b> Because the <b>structure</b> of the
+        compliance envelope determines what the programme should build, and that structure is knowable now with
+        confidence even where individual values are not. The existence of a general-standards schedule covering
+        conventional parameters and metals, the existence of sector-specific standards that override it, the
+        existence of receiving-water use classifications, and above all the <b>near-absence of standards for the
+        parameters biocatalysis is uniquely good at</b> &mdash; those facts are robust, and they drive the commercial
+        model. <span class="hi">Section 8 would be the same analysis even if every number in Section 4 were
+        wrong.</span>
+      </div>
+    </div>
+    <div>
+      <div class="note gold" style="margin-top:0">
+        <b>This chapter also establishes a precedent for how the DPR handles derived regulatory content generally.</b>
+        <code>Vol IX-03</code> faces the same problem at greater depth &mdash; the biosafety rules, the committee
+        architecture, the submission requirements and the import permissions. The same discipline applies there:
+        <b>framework asserted, values flagged, clause-level verification scheduled, and the instrument governing
+        absolutely.</b>
+        <br><br>
+        The alternative &mdash; writing confident regulatory tables and hoping &mdash; is how DPRs end up quoting
+        limits that were revised three years earlier. <span class="hi">A reviewer who finds one wrong number in a
+        regulatory table reasonably stops trusting the whole table; a reviewer who finds the table labelled
+        unverified reads it for what it is.</span>
+      </div>
+      <div class="note">
+        <b>Phase-0 closure is cheap and is budgeted.</b> Clause-level verification of the instruments in Section 3 is
+        a few weeks of work for a competent environmental-law adviser plus a consultant familiar with state board
+        practice, and it is scheduled in Section 10 against <code>G0-02</code>. <b>It is one of the least expensive
+        risk reductions in the programme</b> and it converts this chapter from V1&ndash;V3 to a usable compliance
+        reference in a single pass.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <div class="shead"><span class="num">2</span><h2>Precedence</h2><span class="tag">The One Place Statute Overrides The Glossary</span></div>
+
+  <p class="intro">
+    <code>Vol 0-03</code> &sect;1 established that statutory definitions take precedence over the programme's own
+    vocabulary <b>where the statement is a compliance statement</b>. This chapter is where that rule operates, and
+    the consequences are not trivial.
+  </p>
+
+  <table>
+    <tr><th style="width:8%">Rank</th><th style="width:24%">Authority</th><th style="width:26%">Governs</th><th>Where it overrides programme convention</th></tr>
+    <tr class="hard"><td class="c">1</td><td class="lab"><b>Site consent conditions</b></td><td>That installation, that discharge, that period</td><td><b>Absolutely, and this is the most commonly overlooked rank.</b> A consent may impose a tighter limit than the general standard, an additional parameter, a monitoring frequency, or <b>full-flow treatment</b> &mdash; which overrides the <code>Q85</code> sizing logic of <code>Vol I-02</code> &sect;5.2. The consent, not the schedule, is what the operator is prosecuted against</td></tr>
+    <tr class="hard"><td class="c">2</td><td class="lab"><b>Sector-specific standards</b></td><td>Notified industry categories</td><td>Override the general standards for that category. A tannery or textile unit is judged against its sector standard where one is notified, not against the general schedule</td></tr>
+    <tr><td class="c">3</td><td class="lab">General discharge standards</td><td>All other discharges, by receiving medium</td><td>The default envelope. Different limits apply by destination &mdash; inland surface water, public sewer, land for irrigation, marine</td></tr>
+    <tr><td class="c">4</td><td class="lab">Receiving-water use criteria</td><td>Ambient water quality by designated use</td><td><b>Not directly enforceable against a discharger</b>, but it is what the discharge standard exists to protect and what a tightened consent condition is usually justified by</td></tr>
+    <tr class="total"><td class="c">5</td><td>Programme conventions</td><td>Everything internal</td><td>Yield where ranks 1&ndash;4 speak. <b>Analytical method, units, averaging basis and detection-limit treatment all follow the instrument for a compliance statement</b>, even where the programme's own convention is scientifically preferable</td></tr>
+  </table>
+
+  <div class="note rose">
+    <b>The practical bite of rank 5, and it is sharper than it looks.</b> <code>Vol 0-03</code> &sect;3 prohibits
+    reporting concentrations in ppm and requires mg/L; it caps percentages at integer precision; it bans
+    unsubscripted &ldquo;yield&rdquo;; and it requires that below-detection results be reported as
+    &ldquo;&lt; LOD&rdquo; rather than as zero or a substituted value.
+    <br><br>
+    <b>A statutory return may require otherwise on every one of those points</b> &mdash; a prescribed form, a
+    prescribed method with its own detection convention, a prescribed averaging period, a prescribed substitution
+    rule. Where it does, <b>the programme files what the instrument requires and records the programme-convention
+    value alongside in its own records.</b>
+    <span class="hi">What is never acceptable is converting silently in either direction: a figure moving between a
+    statutory return and an internal record must carry its basis with it, or the two datasets diverge without anyone
+    noticing.</span>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <div class="shead"><span class="num">3</span><h2>Regulatory Architecture</h2><span class="tag">Instruments And Who Sets What</span></div>
+
+  <table>
+    <tr><th style="width:26%">Instrument class</th><th style="width:20%">Set by</th><th class="c" style="width:9%">Conf.</th><th>Content relevant to this programme</th></tr>
+    <tr><td class="lab">Primary water-pollution legislation</td><td>Parliament</td><td class="c"><span class="vc v1">V1</span></td><td>Establishes the consent regime &mdash; <b>consent to establish and consent to operate</b> for any outlet discharging effluent &mdash; and the boards that administer it. Every field reactor needs a consent under this regime</td></tr>
+    <tr><td class="lab">Umbrella environmental legislation and rules</td><td>Parliament; central ministry</td><td class="c"><span class="vc v1">V1</span></td><td>Enables the <b>general standards schedule</b> for discharge of environmental pollutants, and the sector-specific standards. The source of the Section 4 table</td></tr>
+    <tr><td class="lab">Sector-specific standards notifications</td><td>Central ministry</td><td class="c"><span class="vc v2">V2</span></td><td>Category-wise limits, including for tanneries and textiles. <b>Override the general standards for notified categories</b> &mdash; Section 6</td></tr>
+    <tr><td class="lab">Sewage treatment plant standards</td><td>Central ministry</td><td class="c"><span class="vc v3">V3</span></td><td><b>Known to have been notified, challenged, and revised.</b> The applicable limits for an STP outfall, including any category distinction by city size, must be read from the instrument in force &mdash; this chapter asserts no values</td></tr>
+    <tr><td class="lab">Receiving-water use classification and criteria</td><td>Central board</td><td class="c"><span class="vc v1">V1</span></td><td>Designated-best-use classes with ambient criteria &mdash; Section 5. Not enforceable against a discharger but the basis for stretch-specific tightening</td></tr>
+    <tr><td class="lab">Drinking-water specification</td><td>National standards body</td><td class="c"><span class="vc v1">V1</span></td><td>Defines what &ldquo;clean&rdquo; has to mean downstream. <b>Materially tighter than discharge standards for several metals</b> &mdash; Section 5.2</td></tr>
+    <tr><td class="lab">Hazardous waste rules</td><td>Central ministry</td><td class="c"><span class="vc v1">V1</span></td><td>Governs chromium-bearing sludge and spent catalyst. <b>A residue route is a siting prerequisite</b>, per <code>Vol I-02</code> &sect;7</td></tr>
+    <tr><td class="lab">Consent conditions, site-specific</td><td>State board</td><td class="c"><span class="vc v1">V1</span></td><td><b>Rank 1 in the precedence order.</b> Variable, negotiated, and the actual operative standard at every field site</td></tr>
+    <tr class="total"><td>Tribunal and court directions</td><td>Judiciary</td><td class="c"><span class="vc v2">V2</span></td><td>Can impose stretch-specific or cluster-specific obligations more stringent than the general regime, and have repeatedly done so for this river. <b>A live source of change that no table can be assumed to reflect</b></td></tr>
+  </table>
+
+  <div class="note warn">
+    <b>Two architectural features matter more than any individual limit.</b>
+    <br><br>
+    <b>First, limits are by receiving medium, not just by pollutant.</b> The same effluent faces different limits
+    discharged to inland surface water, to a public sewer, or to land for irrigation. For this programme that is a
+    genuine design variable: a reactor whose product stream goes to a sewer for onward treatment faces a different
+    target from one discharging to the river, and <b>the easier target is sometimes available by changing the
+    destination rather than the chemistry.</b>
+    <br><br>
+    <b>Second, the regime is concentration-based.</b> Section 9.3 treats the consequence, which is the most
+    commercially threatening fact in this chapter.
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <div class="shead"><span class="num">4</span><h2>General Discharge Standards</h2><span class="tag">Reconstructed &middot; Inland Surface Water</span></div>
+
+  <p class="intro">
+    Reconstructed general standards for discharge into inland surface water, restricted to parameters relevant to this
+    programme. <b>Read Section 1 before using this table.</b> Parameters the programme does not address are omitted
+    rather than guessed at.
+  </p>
+
+  <table>
+    <tr><th style="width:24%">Parameter</th><th class="n" style="width:14%">Recalled limit</th><th class="c" style="width:8%">Class</th><th style="width:16%">Programme relevance</th><th>Note</th></tr>
+
+    <tr class="sub"><td colspan="5">Conventional parameters</td></tr>
+    <tr><td class="lab">pH</td><td class="n">5.5&ndash;9.0</td><td class="c"><span class="vc v1">V1</span></td><td class="mono">all</td><td>Wide, and easily met. Note M2 at pH 9.8&ndash;10.4 is <b>outside</b> this range as discharged, so alkali neutralisation is part of the treatment train whether or not biocatalysis is used</td></tr>
+    <tr class="hard"><td class="lab"><b>BOD</b></td><td class="n">30 mg/L</td><td class="c"><span class="vc v1">V1</span></td><td class="mono">TGT-01</td><td><b>Expressed in the Indian convention as BOD over 3 days at 27 &deg;C, not 5 days at 20 &deg;C.</b> These are different measurements and not interchangeable &mdash; see finding &sect;9.2</td></tr>
+    <tr><td class="lab">COD</td><td class="n">250 mg/L</td><td class="c"><span class="vc v1">V1</span></td><td class="mono">TGT-01, 02, 05</td><td>The binding conventional parameter for high-COD:BOD streams such as M2 and M3, where biological treatment leaves recalcitrant COD</td></tr>
+    <tr><td class="lab">Total suspended solids</td><td class="n">100 mg/L</td><td class="c"><span class="vc v1">V1</span></td><td class="mono">all</td><td>Solids management, not biocatalysis. Relevant because a reactor that sheds biomass or carrier fines creates a compliance problem of its own</td></tr>
+    <tr><td class="lab">Oil and grease</td><td class="n">10 mg/L</td><td class="c"><span class="vc v1">V1</span></td><td class="mono">TGT-01</td><td>M3 at 150 mg/L requires substantial reduction; lipase duty plus physical separation</td></tr>
+    <tr><td class="lab">Temperature</td><td class="n">&le;5 &deg;C above ambient</td><td class="c"><span class="vc v1">V1</span></td><td class="mono">&mdash;</td><td>Relevant to M2 streams discharged hot, and a constraint on any thermally intensified process</td></tr>
+
+    <tr class="sub"><td colspan="5">Chromium &mdash; the <code>TGT-05</code> envelope</td></tr>
+    <tr class="hard"><td class="lab"><b>Hexavalent chromium</b></td><td class="n">0.1 mg/L</td><td class="c"><span class="vc v1">V1</span></td><td class="mono">TGT-05</td><td><b>The single most important limit in this chapter for the programme.</b> <code>SPEC-133</code> targets &ldquo;&lt;0.1 mg/L&rdquo; &mdash; i.e. exactly at the limit with no design margin. See finding &sect;9.1</td></tr>
+    <tr><td class="lab">Total chromium</td><td class="n">2.0 mg/L</td><td class="c"><span class="vc v1">V1</span></td><td class="mono">TGT-05</td><td>Twenty-fold more permissive than the Cr(VI) limit, <b>which is precisely why reduction of Cr(VI) to Cr(III) is a compliance strategy</b> and not merely a scientific one</td></tr>
+
+    <tr class="sub"><td colspan="5">Other inorganics relevant as inhibitors or co-contaminants</td></tr>
+    <tr><td class="lab">Sulphide</td><td class="n">2.0 mg/L</td><td class="c"><span class="vc v1">V1</span></td><td class="mono">TGT-05</td><td>M3 at 120 mg/L is sixty-fold above it. <b>Sulphide removal is already a compliance obligation at tanneries</b>, which is relevant to the <code>SPEC-109</code> proposal in <code>Vol I-03</code> &sect;10.2</td></tr>
+    <tr><td class="lab">Phenolic compounds</td><td class="n">1.0 mg/L</td><td class="c"><span class="vc v1">V1</span></td><td class="mono">TGT-03, 04</td><td>Relevant to oxidative transformation products: <b>phenolics can be generated as intermediates</b>, so a treatment step can create a regulated parameter</td></tr>
+    <tr><td class="lab">Ammoniacal nitrogen</td><td class="n">50 mg/L</td><td class="c"><span class="vc v2">V2</span></td><td class="mono">TGT-10</td><td>M3 and strong sewage exceed this. Nitrogen management is conventional technology; the programme's interest is recovery economics</td></tr>
+    <tr><td class="lab">Total Kjeldahl nitrogen</td><td class="n">100 mg/L</td><td class="c"><span class="vc v2">V2</span></td><td class="mono">TGT-10</td><td>&mdash;</td></tr>
+    <tr><td class="lab">Chloride</td><td class="n">1,000 mg/L</td><td class="c"><span class="vc v2">V2</span></td><td class="mono">TGT-02, 05</td><td><b>M2 at ~4,850 and M3 at ~12,000 mg/L are far above this, and biocatalysis does not remove chloride at all.</b> A saline stream needs dilution, segregation, or evaporation &mdash; see &sect;9.3</td></tr>
+    <tr><td class="lab">Total dissolved solids</td><td class="n">2,100 mg/L</td><td class="c"><span class="vc v2">V2</span></td><td class="mono">TGT-02, 05</td><td>Same structural point as chloride, and the reason zero-liquid-discharge mandates exist in saline sectors</td></tr>
+    <tr><td class="lab">Lead</td><td class="n">0.1 mg/L</td><td class="c"><span class="vc v2">V2</span></td><td class="mono">&mdash;</td><td>Inhibitor inventory relevance only</td></tr>
+    <tr><td class="lab">Mercury</td><td class="n">0.01 mg/L</td><td class="c"><span class="vc v2">V2</span></td><td class="mono">&mdash;</td><td>Inhibitor inventory relevance only</td></tr>
+    <tr><td class="lab">Copper, zinc, nickel</td><td class="n">units of mg/L</td><td class="c"><span class="vc v2">V2</span></td><td class="mono">TGT-03</td><td><b>Values not asserted individually.</b> Relevant because copper is a laccase cofactor &mdash; a stream with chelators may strip it, and one with excess may inhibit</td></tr>
+    <tr><td class="lab">Fluoride</td><td class="n">2.0 mg/L</td><td class="c"><span class="vc v2">V2</span></td><td class="mono">TGT-12</td><td>Relevant only as the detection context for defluorination: <b>released fluoride enters a regulated parameter</b></td></tr>
+
+    <tr class="sub"><td colspan="5">Parameters the programme treats that are <b>not in this schedule</b></td></tr>
+    <tr class="hard"><td class="lab"><b>Colour</b></td><td class="n neg">not in general schedule</td><td class="c"><span class="vc v2">V2</span></td><td class="mono">TGT-02, 03, 04</td><td>Believed to appear in <b>sector-specific</b> textile standards rather than the general schedule. Value not asserted &mdash; Section 6</td></tr>
+    <tr class="hard"><td class="lab"><b>Pharmaceutical residues</b></td><td class="n neg">no limit</td><td class="c"><span class="vc v1">V1</span></td><td class="mono">TGT-08</td><td><b>Unregulated in the discharge schedule.</b> The basis of the asymmetry in Section 8</td></tr>
+    <tr class="hard"><td class="lab"><b>Antibiotic resistance genes</b></td><td class="n neg">no limit</td><td class="c"><span class="vc v1">V1</span></td><td class="mono">TGT-08</td><td><b>Unregulated anywhere.</b> <code>SPEC-136</code> measures something no standard requires</td></tr>
+    <tr><td class="lab">Pesticide residues, specific</td><td class="n neg">not in general schedule</td><td class="c"><span class="vc v2">V2</span></td><td class="mono">TGT-06, 07</td><td>Pesticide-manufacturing sector standards exist; general effluent schedule does not set individual residue limits</td></tr>
+    <tr><td class="lab">Microplastics</td><td class="n neg">no limit</td><td class="c"><span class="vc v1">V1</span></td><td class="mono">TGT-11</td><td>Unregulated. High public salience, zero compliance driver</td></tr>
+    <tr class="total"><td><b>Ecotoxicity</b></td><td class="n neg">no general requirement</td><td class="c"><span class="vc v2">V2</span></td><td class="mono">all</td><td><b>The programme's hardest gate, <code>SPEC-134</code>, has no general statutory counterpart.</b> It is a self-imposed standard &mdash; which Section 8 argues is a commercial asset, not an overhead</td></tr>
+  </table>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <div class="shead"><span class="num">5</span><h2>Receiving Water and Downstream Limits</h2><span class="tag">What &ldquo;Clean&rdquo; Has To Mean</span></div>
+
+  <div class="two">
+    <div>
+      <h3 class="sub">5.1 &mdash; Designated best use</h3>
+      <table>
+        <tr><th class="c" style="width:9%">Class</th><th style="width:30%">Designated use</th><th class="c" style="width:9%">Conf.</th><th>Indicative criteria and programme relevance</th></tr>
+        <tr><td class="c">A</td><td class="lab">Drinking source without conventional treatment, after disinfection</td><td class="c"><span class="vc v2">V2</span></td><td>Most stringent ambient class; BOD and coliform criteria very low. Not a realistic classification for the programme's reaches</td></tr>
+        <tr><td class="c">B</td><td class="lab">Outdoor bathing</td><td class="c"><span class="vc v1">V1</span></td><td><b>The politically operative class for the Ganga.</b> Criteria include a low BOD, a minimum dissolved oxygen and a coliform ceiling. Coliform is routinely the parameter in greatest exceedance &mdash; and is <b>not</b> a programme target</td></tr>
+        <tr><td class="c">C</td><td class="lab">Drinking source after conventional treatment and disinfection</td><td class="c"><span class="vc v2">V2</span></td><td>The realistic target class for much of the middle Ganga</td></tr>
+        <tr><td class="c">D</td><td class="lab">Propagation of wildlife and fisheries</td><td class="c"><span class="vc v2">V2</span></td><td>Includes a free-ammonia criterion; relevant to <code>TGT-10</code> and to the ecotoxicity framing</td></tr>
+        <tr class="total"><td class="c">E</td><td>Irrigation, industrial cooling, controlled disposal</td><td class="c"><span class="vc v2">V2</span></td><td>Criteria on conductivity, sodium adsorption ratio and boron &mdash; <b>salinity-focused, which is where M2 and M3 streams actually bite</b></td></tr>
+      </table>
+
+      <div class="note warn">
+        <b>Why the class system matters to a programme that treats drains rather than rivers.</b> It does not bind the
+        discharger directly, but it is <b>the justification a board uses to tighten a consent condition</b> on a
+        stretch that is failing its designated class. A reach classified for bathing and failing on BOD will see
+        stricter consents on BOD dischargers into it.
+        <br><br>
+        <b>The commercially relevant consequence:</b> tightening follows the parameters in the class criteria &mdash;
+        BOD, DO, coliform, ammonia &mdash; which are <b>conventional parameters</b>. <span class="hi">So regulatory
+        pressure intensifies precisely where conventional treatment competes, and not where this programme is
+        differentiated.</span> That is the first half of the asymmetry in Section 8.
+      </div>
+    </div>
+    <div>
+      <h3 class="sub">5.2 &mdash; The drinking-water tension</h3>
+      <table>
+        <tr><th style="width:30%">Parameter</th><th class="n" style="width:20%">Discharge limit</th><th class="n" style="width:20%">Drinking water</th><th class="c">Ratio</th></tr>
+        <tr class="hard"><td class="lab"><b>Total chromium</b></td><td class="n">2.0 mg/L</td><td class="n">0.05 mg/L</td><td class="c neg">40&times;</td></tr>
+        <tr><td class="lab">Hexavalent chromium</td><td class="n">0.1 mg/L</td><td class="n">(within total)</td><td class="c neg">&ge;2&times;</td></tr>
+        <tr><td class="lab">Lead</td><td class="n">0.1 mg/L</td><td class="n">0.01 mg/L</td><td class="c neg">10&times;</td></tr>
+        <tr><td class="lab">Mercury</td><td class="n">0.01 mg/L</td><td class="n">0.001 mg/L</td><td class="c neg">10&times;</td></tr>
+        <tr><td class="lab">Fluoride</td><td class="n">2.0 mg/L</td><td class="n">~1.0 mg/L</td><td class="c neg">2&times;</td></tr>
+        <tr class="total"><td>Confidence</td><td class="c"><span class="vc v2">V2</span></td><td class="c"><span class="vc v1">V1</span></td><td class="c">&mdash;</td></tr>
+      </table>
+
+      <div class="note rose">
+        <b>The structural point, and it is robust even if the exact ratios are wrong.</b> A <b>fully compliant
+        discharge can exceed the drinking-water limit for the same metal by one to two orders of magnitude.</b> The
+        discharge regime relies on dilution and dispersion in the receiving water to close that gap.
+        <br><br>
+        <code>Vol I-01</code> &sect;3 established that in the lean season, in this reach, <b>dilution capacity
+        approaches zero</b>. The two facts together mean that compliance with discharge standards does not imply
+        safety of the receiving water during the eight months of the year when it matters most.
+        <br><br>
+        <b>Programme consequence, and it is a genuine commercial argument:</b> a licensee treating to the discharge
+        limit is compliant; a licensee treating to the drinking-water limit is <b>defensible against future
+        tightening and against litigation</b>. For chromium the gap between those two positions is a factor of forty,
+        and closing it is exactly what the <code>TGT-05</code> recovery strategy does.
+        <span class="hi">Selling anticipatory compliance rather than current compliance is the only way to sell a
+        capability that exceeds the current standard, and Section 8 develops it.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <div class="shead"><span class="num">6</span><h2>Sector-Specific Standards</h2><span class="tag">Framework Asserted &middot; Values Not</span></div>
+
+  <p class="intro">
+    Sector-specific standards override the general schedule for notified categories and are therefore <b>the operative
+    envelope at the programme's two primary industrial targets</b>. This section states what must be established
+    rather than asserting limits, because these are precisely the values most likely to be misremembered and most
+    consequential if wrong.
+  </p>
+
+  <table>
+    <tr><th style="width:17%">Sector</th><th style="width:16%">Programme relevance</th><th class="c" style="width:9%">Conf.</th><th>What is believed to be true, and what must be read from the instrument</th></tr>
+
+    <tr class="hard"><td class="lab"><b>Tanneries</b></td><td class="mono">TGT-05, TGT-01<br>M3 &middot; PS-A</td><td class="c"><span class="vc v2">V2</span></td><td><b>Believed:</b> a notified category with its own limits; distinct limits by destination, including discharge to inland surface water versus to a common treatment facility versus onto land; chromium and sulphide specifically addressed; chrome recovery encouraged or required in some configurations. <b>Must be read:</b> every numeric limit; whether limits apply to the individual tannery or the CETP or both; the TDS and chloride position, which is the hardest parameter for this sector and the one most likely to carry a relaxation or a separate instrument</td></tr>
+
+    <tr class="hard"><td class="lab"><b>Textiles</b></td><td class="mono">TGT-02, 03, 04<br>M2 &middot; PS-E</td><td class="c"><span class="vc v2">V2</span></td><td><b>Believed:</b> a notified category; <b>a colour limit exists for this sector</b> expressed in a visual colour scale, which is the only place colour is regulated and is therefore the only compliance driver for the programme's dye lines. <b>Must be read:</b> the colour limit value and its scale; whether it applies at the unit or the CETP; the COD limit, which for a high-COD:BOD stream binds before BOD does</td></tr>
+
+    <tr><td class="lab">Sewage treatment plants</td><td class="mono">TGT-01, 10<br>M1 &middot; PS-D</td><td class="c"><span class="vc v3">V3</span></td><td><b>Believed:</b> standards have been notified, challenged and revised, and may distinguish categories by city size or population served. <b>No values asserted.</b> This matters because PS-D polishing is identified in <code>Vol I-02</code> &sect;3 as the most tractable first deployment, and <b>its entire commercial case is the gap between the outfall's actual quality and its applicable standard</b> &mdash; which cannot be sized until the standard is known</td></tr>
+
+    <tr><td class="lab">Pharmaceutical manufacture</td><td class="mono">TGT-08<br>M5 &middot; PS-E</td><td class="c"><span class="vc v2">V2</span></td><td><b>Believed:</b> a notified category with conventional-parameter limits. <b>Believed absent:</b> limits on specific active residues or on resistance determinants. If correct, the pharmaceutical line has a strong capability and <b>no compliance driver</b> &mdash; Section 8</td></tr>
+
+    <tr><td class="lab">Pesticide manufacture and formulation</td><td class="mono">TGT-06, 07<br>M4 &middot; PS-E</td><td class="c"><span class="vc v2">V2</span></td><td><b>Believed:</b> a notified category which may include limits on specific pesticide residues &mdash; if so, this is one of the few places a programme target maps to a named regulated analyte. <b>Must be read:</b> which residues, at what limits</td></tr>
+
+    <tr class="total"><td>Sugar, distillery, pulp and paper</td><td class="mono">TGT-01</td><td class="c"><span class="vc v2">V2</span></td><td>Notified categories with high-strength organic limits. Seasonal operation; relevant as a licensing market for the bulk hydrolase line rather than as a programme deployment</td></tr>
+  </table>
+
+  <div class="note gold">
+    <b>The one conclusion in this section that is safe to draw now.</b> <b>Colour is regulated only in the textile
+    sector standard, and only there.</b> That single fact does more to shape the dye-line commercial strategy than
+    any other regulatory detail in this chapter: it means <code>TGT-02/03/04</code> has a <b>real, nameable
+    compliance driver at textile units and CETPs serving them</b>, and essentially none anywhere else.
+    <span class="hi">Where there is a colour standard there is a buyer; where there is not, colour removal is an
+    aesthetic improvement that nobody is obliged to purchase.</span> Confirming that limit and its scale is therefore
+    the highest-value single item in the Section 10 verification list.
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <div class="shead"><span class="num">7</span><h2>Gap Analysis</h2><span class="tag">The Derived Core &middot; What Each Target Must Close</span></div>
+
+  <p class="intro">
+    This is the method by which a discharge standard becomes a programme specification. <b>The method is binding even
+    where the values are not.</b> For each target: the matrix inlet condition from <code>Vol I-03</code>, the
+    applicable limit, the required reduction, and whether biocatalysis is the right instrument for it.
+  </p>
+
+  <div class="eq">
+<span class="cm">Required reduction, from inlet to compliance:</span>
+
+<i>R</i><sub>req</sub> = 1 &minus; ( <i>C</i><sub>limit</sub> / <i>C</i><sub>inlet</sub> )        <span class="cm">and the design target applies a margin:</span>
+
+<i>C</i><sub>design</sub> = <i>f</i> &middot; <i>C</i><sub>limit</sub>        <b>f = 0.5 default design margin</b>
+
+<u>&rarr; A design that targets exactly C_limit has zero margin for analytical uncertainty,
+   process variability and catalyst ageing. SPEC-133 does precisely this. See §9.1.</u>
+  </div>
+
+  <table style="margin-top:14px">
+    <tr><th style="width:9%">Target</th><th style="width:14%">Parameter</th><th class="n" style="width:12%">Matrix inlet</th><th class="n" style="width:11%">Limit</th><th class="n" style="width:9%">R req.</th><th class="c" style="width:10%">Right tool?</th><th>Assessment</th></tr>
+
+    <tr><td class="id">TGT-01</td><td class="lab">BOD</td><td class="n">200 mg/L (M1)</td><td class="n">30</td><td class="n">85%</td><td class="c amb">Partly</td><td>Conventional treatment already achieves this cheaply. <b>Biocatalysis competes on rate and footprint, not on capability</b> &mdash; which is exactly the <code>Vol I-02</code> &sect;6 argument</td></tr>
+    <tr><td class="id">TGT-01</td><td class="lab">COD</td><td class="n">3,500 mg/L (M3)</td><td class="n">250</td><td class="n">93%</td><td class="c pos">Yes</td><td><b>The recalcitrant COD fraction is where conventional treatment stalls</b> &mdash; syntans, aromatic sulphonates. Genuine differentiation</td></tr>
+    <tr class="ok"><td class="id">TGT-02/03/04</td><td class="lab">Colour</td><td class="n">1,200 Pt&ndash;Co (M2)</td><td class="n">sector</td><td class="n">~70%+</td><td class="c pos">Yes</td><td><b>Strong fit and a real compliance driver</b> &mdash; the only place colour is regulated. <code>SPEC-131</code> at &ge;85% exceeds a plausible requirement, which is the right place to be</td></tr>
+    <tr><td class="id">TGT-02/03/04</td><td class="lab">COD, dye stream</td><td class="n">900 mg/L (M2)</td><td class="n">250</td><td class="n">72%</td><td class="c pos">Yes</td><td>High COD:BOD means conventional biology leaves residual COD. <code>SPEC-132</code> at &ge;60% incremental is appropriately scoped</td></tr>
+    <tr class="hard"><td class="id">TGT-05</td><td class="lab"><b>Cr(VI)</b></td><td class="n">25 mg/L (M3-H)</td><td class="n">0.1</td><td class="n neg">99.6%</td><td class="c pos">Yes</td><td><b>The most demanding reduction in the portfolio</b>, and <code>SPEC-133</code> at &ge;95% does not reach it. See &sect;9.1 &mdash; a serious inconsistency</td></tr>
+    <tr><td class="id">TGT-05</td><td class="lab">Total Cr</td><td class="n">85 mg/L (M3)</td><td class="n">2.0</td><td class="n">98%</td><td class="c amb">Partly</td><td><b>Requires physical removal, not reduction.</b> Reduction converts species; it does not remove chromium. Precipitation and recovery close this gap, which is why the dossier is reduction <i>plus recovery</i></td></tr>
+    <tr><td class="id">TGT-05</td><td class="lab">Sulphide</td><td class="n">120 mg/L (M3)</td><td class="n">2.0</td><td class="n">98%</td><td class="c neg">No</td><td><b>Chemical oxidation or stripping, not biocatalysis.</b> Named because it is an existing tannery obligation and an inlet condition the catalyst must survive</td></tr>
+    <tr class="hard"><td class="id">TGT-05</td><td class="lab">Chloride / TDS</td><td class="n">12,000 / 22,000 (M3)</td><td class="n">1,000 / 2,100</td><td class="n neg">~92%</td><td class="c neg">No</td><td><b>Biocatalysis removes neither, at all.</b> This is the hardest compliance problem at a tannery and the programme does not address it. Stating that plainly is the point &mdash; see &sect;9.3</td></tr>
+    <tr><td class="id">TGT-06/07</td><td class="lab">Pesticide residues</td><td class="n">8&ndash;20 mg/L (M4)</td><td class="n">sector</td><td class="n">high</td><td class="c pos">Yes</td><td>Strong chemistry fit. Compliance driver depends on whether sector standards name specific residues &mdash; Section 6</td></tr>
+    <tr class="hard"><td class="id">TGT-08</td><td class="lab">Pharmaceutical residues</td><td class="n">&micro;g/L (M5)</td><td class="n neg">none</td><td class="n neg">n/a</td><td class="c pos">Yes</td><td><b>Excellent capability, no compliance driver.</b> The defining commercial problem of the portfolio &mdash; Section 8</td></tr>
+    <tr class="hard"><td class="id">TGT-08</td><td class="lab">Resistance genes</td><td class="n">n/a</td><td class="n neg">none</td><td class="n neg">n/a</td><td class="c pos">Yes</td><td><b>Unregulated anywhere.</b> <code>SPEC-136</code> is a self-imposed standard measuring something no authority requires</td></tr>
+    <tr><td class="id">TGT-10</td><td class="lab">Ammoniacal N</td><td class="n">25&ndash;250 mg/L</td><td class="n">50</td><td class="n">varies</td><td class="c amb">Partly</td><td>Conventional nitrification&ndash;denitrification is mature. Programme interest is <b>recovery economics</b>, not compliance</td></tr>
+    <tr><td class="id">TGT-11</td><td class="lab">Microplastics</td><td class="n">n/a</td><td class="n neg">none</td><td class="n neg">n/a</td><td class="c amb">Partly</td><td>No driver, high salience. Capped and framed as contained-reactor processing of collected waste</td></tr>
+    <tr class="total"><td class="id">TGT-12</td><td>PFAS</td><td class="n">n/a</td><td class="n neg">none</td><td class="n neg">n/a</td><td class="c neg">No</td><td>No enzyme known to mineralise at practical rates; no limit; capped exploratory line. <b>Released fluoride would itself enter a regulated parameter</b></td></tr>
+  </table>
+
+  <div class="note rose">
+    <b>Three patterns emerge from this table and all three matter more than the individual rows.</b>
+    <br><br>
+    <b>1 &middot; Where there is a standard, there is usually a cheap incumbent.</b> BOD, suspended solids, ammonia
+    &mdash; all regulated, all handled by mature, inexpensive technology. The programme competes on footprint and
+    rate, not capability.
+    <br>
+    <b>2 &middot; Where the programme is uniquely strong, there is often no standard.</b> Pharmaceuticals, resistance
+    genes, microplastics, ecotoxicity &mdash; genuine differentiation, no obligation to buy.
+    <br>
+    <b>3 &middot; Some of the hardest compliance problems at the programme's own target sites are ones biocatalysis
+    cannot touch.</b> Chloride and TDS at a tannery are the binding constraint, and no enzyme removes a chloride ion.
+    <span class="hi">A DPR that omitted row 8 of this table would be describing a solution to the wrong
+    problem.</span>
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <div class="shead"><span class="num">8</span><h2>The Regulatory Asymmetry</h2><span class="tag">The Commercial Finding Of This Chapter</span></div>
+
+  <div class="two">
+    <div>
+      <div class="eq">
+<span class="cm">Mapping capability against compliance driver:</span>
+
+                  STRONG DRIVER      WEAK / NO DRIVER
+                  ───────────────    ─────────────────
+ CONVENTIONAL     <b>BOD, COD, TSS,</b>   <span class="cm">—</span>
+ CAPABILITY       <b>ammonia, pH</b>
+                  <u>cheap incumbents</u>
+                  <u>compete here</u>
+
+ DIFFERENTIATED   <b>Colour</b>            <b>Pharmaceuticals</b>
+ CAPABILITY       <i>(textile sector</i>    <b>Resistance genes</b>
+                  <i>standard only)</i>    <b>Microplastics</b>
+                                     <b>Ecotoxicity</b>
+                  <u>the only quadrant</u>  <u>capability without</u>
+                  <u>with both</u>          <u>obligation</u>
+
+<span class="cm">Conclusion:</span>
+
+<u>The programme has exactly one target family that
+is both differentiated and compliance-driven.</u>
+      </div>
+
+      <div class="note rose" style="margin-top:13px">
+        <b>This is the most commercially consequential finding in Volume I, and it has not been stated anywhere else
+        in the DPR.</b> The portfolio was constructed on scientific tractability and patentability
+        (<code>Vol 0-01</code> &sect;5). It was <b>not</b> constructed on whether anyone is legally obliged to buy
+        the result &mdash; and on that axis it is unbalanced.
+        <br><br>
+        <b>The dye lines are the exception and are therefore more important than their risk rating suggests.</b>
+        Colour is regulated in the textile sector standard, conventional treatment removes it poorly, and the
+        programme's chemistry is well suited to it. <span class="hi">That combination exists nowhere else in the
+        twelve targets.</span>
+      </div>
+    </div>
+    <div>
+      <h3 class="sub" style="margin-top:0">8.1 &mdash; How to sell a capability with no compliance driver</h3>
+      <table>
+        <tr><th style="width:26%">Mechanism</th><th class="c" style="width:11%">Strength</th><th>Basis, and the honest limit</th></tr>
+        <tr class="ok"><td class="lab"><b>Anticipatory compliance</b></td><td class="c pos">Strong</td><td>Standards tighten; retrofitting later costs more than designing now. <b>Credible for pharmaceuticals</b>, where international regulatory attention to manufacturing discharge is increasing. <b>Limit:</b> requires the buyer to believe a specific future, and capital committees discount that heavily</td></tr>
+        <tr class="ok"><td class="lab"><b>Supply-chain requirement</b></td><td class="c pos">Strong</td><td><b>The most underrated mechanism in this table.</b> A multinational pharmaceutical or apparel buyer can impose discharge requirements on an Indian supplier that exceed Indian law, as a condition of the contract. That is a <b>commercial</b> obligation with the force of a regulatory one, and it already operates in apparel</td></tr>
+        <tr><td class="lab">Litigation and tribunal exposure</td><td class="c amb">Moderate</td><td>This river has a documented history of judicial intervention imposing obligations beyond the general regime. A demonstrable best-available-technique position is a defence. <b>Limit:</b> sells insurance, and buyers under-purchase insurance</td></tr>
+        <tr><td class="lab">Consent negotiation leverage</td><td class="c amb">Moderate</td><td>An operator seeking expansion or renewal may offer enhanced treatment to secure a consent. <b>Specific, timed, and real</b> &mdash; but episodic rather than a market</td></tr>
+        <tr><td class="lab">Recovered-product value</td><td class="c amb">Moderate</td><td>Chromium recovery, nutrient recovery and water reuse pay independently of compliance. <b>The strongest mechanism where it applies</b>, and it applies to <code>TGT-05</code> and <code>TGT-10</code> only</td></tr>
+        <tr class="total"><td>Reputation and reporting</td><td class="c neg">Weak</td><td>Genuine for listed and export-facing operators; <b>will not alone fund a capital item</b>, and a DPR that leans on it is substituting hope for a buyer</td></tr>
+      </table>
+
+      <div class="note gold">
+        <b>And the one place the asymmetry inverts into an advantage.</b> <code>SPEC-134</code>, the ecotoxicity gate,
+        has no general statutory counterpart &mdash; the programme imposes it on itself. That looks like pure
+        overhead.
+        <br><br>
+        It is not, for a specific reason: <b>the incumbent industry's recorded weakness is that its claims cannot be
+        verified</b>. A supplier arriving with third-party ecotoxicity data at every reactor exit, speciated
+        chromium, closed mass balance and transformation-product screening is not meeting a standard &mdash; <b>it is
+        defining one.</b> For a CETP operator facing judicial scrutiny, buying from the supplier whose claims survive
+        examination is worth a premium that no regulation requires.
+        <span class="hi">Self-imposed verification is the commercial answer to an unregulated parameter, because it
+        converts &ldquo;nobody requires this&rdquo; into &ldquo;nobody else can prove this&rdquo;.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="note warn">
+    <b>Portfolio consequence, recorded for <code>Vol III-00</code> and <code>Vol X-08</code>.</b> The target
+    ranking in <code>Vol 0-01</code> &sect;5 sequences on tractability and patentability. This chapter establishes a
+    third axis &mdash; <b>compliance driver strength</b> &mdash; on which the ranking would change: the dye lines
+    rise, <code>TGT-05</code> holds on recovered-product value, <code>TGT-01</code> holds as the credibility anchor,
+    and <code>TGT-08</code> and <code>TGT-11</code> fall on commercial readiness while retaining their strategic and
+    patent value. <b>This is a re-weighting recommendation, not a re-scoping one</b>, and it is owed to
+    <code>Vol III-00</code> alongside the <code>SPEC-114</code> disaggregation from <code>Vol I-02</code> &sect;6.1.
+  </div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+  <div class="shead"><span class="num">9</span><h2>Findings</h2><span class="tag">Three &middot; One Serious</span></div>
+
+  <h3 class="sub">9.1 &mdash; <code>SPEC-133</code> is internally inconsistent and has no design margin</h3>
+  <div class="note rose">
+    <b>The finding.</b> <code>SPEC-133</code> reads: <i>Cr(VI) reduction, tannery stream &mdash; &ge;95%, to
+    &lt;0.1 mg/L</i>. Two problems, and the second is serious.
+    <br><br>
+    <b>(1) No design margin.</b> 0.1 mg/L is the recalled statutory limit itself. A design target set <i>at</i> a
+    limit has no allowance for analytical uncertainty, process variability, diurnal load swing or catalyst ageing
+    &mdash; so a plant meeting its design target will breach its consent roughly half the time. <b>Standard practice
+    is a design target at 50% of limit</b>, giving <code>&lt;0.05 mg/L</code> &mdash; which also aligns with the
+    recalled drinking-water total-chromium limit, a strategically useful coincidence.
+    <br><br>
+    <b>(2) The two clauses contradict each other.</b> From the M3-H inlet of 25 mg/L Cr(VI), reaching 0.1 mg/L
+    requires <b>99.6% reduction</b>, not 95%. At 95% the residual is 1.25 mg/L &mdash; <b>more than twelve times the
+    limit.</b> As written, a catalyst could satisfy the percentage clause and fail the concentration clause by an
+    order of magnitude, and both are in the same hard specification.
+    <br><br>
+    <b>Recommended correction, raised to <code>Vol III-05</code> and the board:</b> restate as
+    <i>residual Cr(VI) &lt;0.05 mg/L at the reactor exit, from an inlet of up to 30 mg/L, with closed chromium mass
+    balance &mdash; equivalent to &ge;99.8% reduction</i>. <b>Specify the outcome as a concentration with a stated
+    inlet envelope, and drop the percentage</b>, because a percentage without an inlet is unfalsifiable.
+    <span class="hi">This is the most substantive specification error found so far, and the gap analysis method of
+    Section 7 is what exposed it.</span>
+  </div>
+
+  <h3 class="sub">9.2 &mdash; The BOD convention is not declared, and the two conventions are not interchangeable</h3>
+  <div class="two">
+    <div>
+      <div class="note rose" style="margin-top:0">
+        <b>The finding.</b> Indian discharge standards express BOD, on recollection, as <b>BOD over 3 days at
+        27 &deg;C</b>. International literature and the reference matrices of <code>Vol I-03</code> use <b>BOD over
+        5 days at 20 &deg;C</b>. <b>These are different measurements of different things and the numbers are not
+        equal.</b>
+        <br><br>
+        M1 is specified at BOD&#8325; 200 mg/L at 20 &deg;C. Comparing that to a 30 mg/L limit expressed as
+        BOD&#8323; at 27 &deg;C and computing an 85% required reduction &mdash; as Section 7 does &mdash; is
+        <b>mixing conventions</b>. The error is modest in magnitude and real in kind, and it is exactly the class of
+        unit mismatch that <code>Vol 0-03</code> &sect;3 exists to prevent.
+        <br><br>
+        <b>Recommended correction, two parts.</b> <b>(a)</b> <code>Vol 0-03</code> &sect;3 to require that every BOD
+        figure declare its incubation period and temperature as a subscript and suffix, with no bare
+        &ldquo;BOD&rdquo; permitted anywhere in the document set. <b>(b)</b> <code>Vol I-03</code> to be re-issued at
+        <b>Rev 1.1</b> specifying <b>both</b> conventions in every matrix property envelope, with the relationship
+        established empirically per matrix rather than by a literature conversion factor.
+      </div>
+    </div>
+    <div>
+      <div class="note warn" style="margin-top:0">
+        <b>Why an empirical relationship rather than a conversion factor.</b> The ratio between the two
+        measurements depends on the <b>biodegradation kinetics of the specific matrix</b> &mdash; readily degradable
+        substrate approaches its ultimate demand faster than recalcitrant substrate does. So the ratio differs
+        between M1 (readily degradable sewage), M2 (high COD:BOD dye effluent) and M3 (protein plus recalcitrant
+        syntans).
+        <br><br>
+        <b>A single conversion factor applied across all five matrices would reintroduce the same error in a less
+        visible form.</b> Measuring both for each certified matrix costs one additional determination per batch and
+        removes the ambiguity permanently.
+        <span class="hi">It also means the programme can report compliance in the statutory convention and
+        engineering performance in the international one, which is precisely the rank-5 precedence situation of
+        Section 2.</span>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="sub">9.3 &mdash; Dilution is a competing technology, and the concentration-based regime permits it</h3>
+  <div class="note rose">
+    <b>The finding, and it is a commercial threat rather than a technical one.</b> Discharge standards are
+    <b>concentration-based</b>. A discharger can therefore achieve compliance by <b>dilution</b> &mdash; adding clean
+    water &mdash; without removing any load at all. For a treatment technology this is a competitor that costs
+    almost nothing, requires no process, and carries no performance risk.
+    <br><br>
+    <b>The chloride and TDS rows of Section 7 make this acute.</b> At a tannery, chloride and TDS are the binding
+    compliance parameters, biocatalysis removes neither, and <b>dilution is the only cheap answer</b> &mdash; so a
+    tannery operator may rationally dilute to meet TDS and find BOD, COD and chromium compliance delivered as a
+    by-product of the same water. <span class="hi">The programme's chromium technology would then be solving a
+    problem the operator had already solved for free.</span>
+    <br><br>
+    <b>Three genuine counters, and they are what the commercial case must rest on.</b>
+    <b>(1) Dilution water is not free</b> where groundwater is regulated or scarce, and in much of this geography it
+    is both. <b>(2) Zero-liquid-discharge mandates in saline sectors forbid it outright</b>, which is why ZLD exists
+    &mdash; and a ZLD plant pays per kilogram of dissolved solids it must evaporate, so <b>under ZLD, load removal
+    has direct economic value that concentration-based compliance never gave it.</b> <b>(3) Load-based consent
+    conditions</b>, where a board imposes them, close the loophole directly.
+    <br><br>
+    <b>Recorded consequence for <code>Vol X-08</code>:</b> the programme's addressable market is materially larger
+    inside ZLD-mandated or water-scarce settings than the general compliance market implies, and <b>the sales
+    argument in those settings is evaporation-load reduction rather than compliance.</b> That is a different pitch to
+    a different buyer, and it should be developed deliberately rather than discovered.
+  </div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <div class="shead"><span class="num">10</span><h2>Phase-0 Verification Programme</h2><span class="tag">How This Chapter Becomes Usable</span></div>
+
+  <table>
+    <tr><th style="width:7%">Item</th><th style="width:26%">To be established</th><th class="c" style="width:9%">Priority</th><th style="width:16%">By whom</th><th>Why it is ranked there</th></tr>
+    <tr class="hard"><td class="id">RV-01</td><td class="lab"><b>Textile sector colour limit and its scale</b></td><td class="c" style="color:var(--rose)">Critical</td><td>Environmental counsel</td><td><b>The only compliance driver for a differentiated capability in the entire portfolio</b> &mdash; Section 6. If it does not exist as recalled, the dye-line commercial case changes fundamentally</td></tr>
+    <tr class="hard"><td class="id">RV-02</td><td class="lab"><b>Cr(VI) and total Cr limits, and the applicable tannery sector instrument</b></td><td class="c" style="color:var(--rose)">Critical</td><td>Environmental counsel</td><td>Governs <code>SPEC-133</code>, which &sect;9.1 shows is already inconsistent. <b>The correction cannot be drafted until the limit is confirmed</b></td></tr>
+    <tr class="hard"><td class="id">RV-03</td><td class="lab"><b>BOD statutory convention &mdash; period and temperature</b></td><td class="c" style="color:var(--rose)">Critical</td><td>Analytical lead</td><td>&sect;9.2. Affects every BOD figure in the DPR and the re-issue of <code>Vol I-03</code> at Rev 1.1</td></tr>
+    <tr><td class="id">RV-04</td><td class="lab">STP outfall standards in force, including any category distinction</td><td class="c amb">High</td><td>Environmental counsel</td><td>PS-D polishing is the most tractable first deployment and <b>its commercial case is the compliance gap</b>, which cannot be sized without this</td></tr>
+    <tr><td class="id">RV-05</td><td class="lab">Chloride and TDS position for tanneries, including any relaxation or separate instrument</td><td class="c amb">High</td><td>Environmental counsel</td><td>&sect;9.3. Determines whether the tannery market is a compliance market or a ZLD market, which changes the buyer and the pitch</td></tr>
+    <tr><td class="id">RV-06</td><td class="lab">Whether sector limits apply at the unit, the CETP, or both</td><td class="c amb">High</td><td>Environmental counsel</td><td>Determines who the counterparty is &mdash; test T3 in <code>Vol I-02</code> &sect;2 &mdash; and therefore who signs</td></tr>
+    <tr><td class="id">RV-07</td><td class="lab">Pesticide sector standards &mdash; whether specific residues are named</td><td class="c amb">High</td><td>Environmental counsel</td><td>Determines whether <code>TGT-06/07</code> has a compliance driver or only a capability</td></tr>
+    <tr><td class="id">RV-08</td><td class="lab">Live tribunal and court directions applying to the programme's reaches and clusters</td><td class="c amb">High</td><td>Environmental counsel</td><td><b>Can impose obligations beyond the general regime</b>, and has repeatedly done so on this river. No table reflects these</td></tr>
+    <tr><td class="id">RV-09</td><td class="lab">General schedule confirmation, all parameters in Section 4</td><td class="c">Medium</td><td>Environmental counsel</td><td>Converts the Section 4 table from V1&ndash;V3 to usable. Mechanical once the instrument is in hand</td></tr>
+    <tr><td class="id">RV-10</td><td class="lab">Consent conditions at three to five candidate sites, as actually issued</td><td class="c amb">High</td><td>Consents lead</td><td><b>Rank 1 in the precedence order and the only standard that is actually enforced.</b> Obtaining real examples is worth more than reading the schedule</td></tr>
+    <tr class="total"><td class="id">RV-11</td><td>Hazardous waste classification and disposal route for chromium-bearing residue and spent catalyst</td><td class="c amb">High</td><td>Consents lead</td><td>A siting prerequisite per <code>Vol I-02</code> &sect;7. <b>A reactor that cannot lawfully dispose of its residue cannot operate</b></td></tr>
+  </table>
+
+  <div class="note gold">
+    <b>What this chapter settles, and what it admits.</b> It settles the precedence order &mdash; consent conditions
+    first, sector standards second, general standards third, and programme conventions yielding to all of them for a
+    compliance statement. It settles the derivation method by which a limit becomes a design target with a margin.
+    And it produces the asymmetry analysis, which is the most commercially consequential finding in Volume I and does
+    not depend on a single numeric value being correct.
+    <br><br>
+    <b>It admits that its numbers are reconstructed and unverified</b>, and it is the first chapter in the DPR whose
+    primary output is a verification programme rather than a design input. <span class="hi">Eleven items, a few weeks
+    of specialist time, and one of the cheapest risk reductions in the programme &mdash; and until they are closed,
+    nothing in Section 4 may be used for anything that matters.</span>
+    <br><br>
+    <b>Outstanding corrections now owed across the set:</b> <code>SPEC-114</code> disaggregation
+    (<code>Vol I-02</code> &sect;6.1) &rarr; <code>Vol III-00</code>; <code>SPEC-106</code> per-matrix envelopes and
+    the new <code>SPEC-109</code> sulphide criterion (<code>Vol I-03</code> &sect;10) &rarr; <code>Vol VI-03</code>;
+    <code>SPEC-133</code> restatement (&sect;9.1 here) &rarr; <code>Vol III-05</code>; BOD convention
+    (&sect;9.2 here) &rarr; <code>Vol 0-03</code> &sect;3 and <code>Vol I-03</code> Rev 1.1; portfolio re-weighting
+    on compliance-driver strength (&sect;8) &rarr; <code>Vol III-00</code> and <code>Vol X-08</code>.
+  </div>
+</section>
+
+<div class="sources">
+  <b>SOURCES &amp; BASIS FOR THIS CHAPTER</b> &mdash; <b>This chapter is derived from the author's working knowledge
+  of the Indian environmental regulatory framework. No gazetted instrument, notification, standard or judicial order
+  was read in preparing this revision, and no value in it has been verified against a primary source.</b> The
+  verification classes of Section 1 record the author's own confidence and are not external assessments: V1 denotes a
+  value recalled with high confidence as widely cited and long stable; V2 denotes moderate confidence where the value
+  or its applicability may be misremembered; V3 denotes low confidence or a parameter known to have been revised,
+  challenged or litigated, for which <b>no value is asserted at all</b>. Statutory limits in India are amended by
+  notification and are frequently the subject of litigation and tribunal direction, so a value recalled correctly as
+  at some earlier date may nonetheless be superseded; the sewage-treatment-plant standards are the clearest instance
+  and are recorded as V3 for that reason. The instrument classes named in Section 3 are described by function rather
+  than by citation, deliberately, because an incorrect citation is more damaging than a described function: the
+  primary water-pollution legislation establishing the consent regime, the umbrella environmental legislation and
+  rules enabling the general and sector standards, the central board's receiving-water use classification, the
+  national drinking-water specification and the hazardous-waste rules are each identified by what they do, and their
+  exact titles, sections, schedules and amendment status are to be established under
+  <span class="mono">RV-01</span> to <span class="mono">RV-11</span>. The Indian BOD convention of three days at
+  27 &deg;C, recorded in Section 4 and treated as a finding in &sect;9.2, is itself recalled and is listed for
+  confirmation as <span class="mono">RV-03</span>; <b>the finding stands regardless of which convention proves
+  correct, because the defect is the absence of a declared convention rather than the choice of one</b>. Matrix inlet
+  concentrations used in the Section 7 gap analysis are the formulation targets of
+  <span class="mono">Vol I-03</span>, themselves class D and unreconciled against authentic composition. The three
+  findings in Section 9 are raised by this chapter and are owed to <span class="mono">Vol III-05</span>,
+  <span class="mono">Vol 0-03</span>, <span class="mono">Vol I-03</span> and <span class="mono">Vol X-08</span> as
+  recorded; <b>until those corrections are made, <span class="mono">SPEC-133</span> stands as written in
+  <a href="index.html">index.html</a> Section F notwithstanding the internal inconsistency demonstrated in
+  &sect;9.1, and this chapter is the disclosure of it</b>. The asymmetry analysis in Section 8 is the author's own
+  and rests on the presence or absence of regulated parameters rather than on their values; it would be unchanged if
+  every limit in Section 4 were found to be wrong, and it is offered as the chapter's substantive contribution.
+  <br><br>
+  <b>BASIS OF ESTIMATES</b> &mdash; All limits, criteria, ratios, required reductions, design margins and
+  verification durations in this chapter are <b>reconstructed or forward-looking planning values prepared by the
+  promoter</b>. They are not citations, legal advice, compliance determinations, quotations or commitments.
+  <b>No value in this chapter may be used in a design freeze, a consent application, a performance contract, a
+  licence document or any external claim.</b> For any compliance statement the gazetted instrument as in force at the
+  time governs absolutely, and where this chapter and that instrument differ the instrument governs and this chapter
+  is to be corrected at the next revision. This chapter is not legal advice and the programme will obtain
+  environmental-law advice on every matter in it during Phase 0.
+</div>
+
+<div class="authorblock">
+  <div class="a-l">
+    <div class="a-k">Author</div>
+    <div class="a-n">Mainaksh NP Singh</div>
+    <div class="a-d">M.Tech &mdash; National University of Singapore</div>
+    <a class="a-e" href="mailto:mainaksh@u.nus.edu">mainaksh@u.nus.edu</a>
+  </div>
+  <div class="a-r">
+    <div class="a-k">Document</div>
+    <div class="a-d">BGH-DPR-01-04 &middot; Rev 1.0 &middot; 09 December 2026</div>
+    <div class="a-d">Volume I, Chapter 04 &mdash; Discharge Standards &amp; Compliance Targets</div>
+    <div class="a-d">Project BHAGIRATH &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Kannauj, Uttar Pradesh</div>
+    <div class="a-d">Derived &middot; Unverified &middot; 11 Verification Items &middot; 3 Findings</div>
+  </div>
+</div>
+
+<div class="foot">
+  <span>Project Bhagirath &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Volume I &middot; Chapter 04 &middot; Discharge Standards &amp; Compliance Targets</span>
+  <span class="r">Confidential &mdash; Not For Circulation</span>
+</div>
+
+</div>
+</body>
+</html>

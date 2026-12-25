@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BHAGIRATH DPR 03-04 &#8212; TGT-04 DyP Peroxidases &amp; Peroxygenases</title>
+<style>
+:root{
+  --bg:#050d08; --panel:#0a1811; --panel2:#0d1f15; --panel3:#081510;
+  --line:#1b3a28; --line2:#24503590;
+  --green:#6ee7a0; --green-dim:#3f9c68; --mint:#a9e9c2;
+  --gold:#d8b96a; --amber:#e0a44f; --cyan:#6fd4d0; --violet:#a894e0; --rose:#e08a8a;
+  --text:#c2d4c8; --muted:#7c9687; --faint:#55705f;
+  --mono:"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Helvetica Neue",Arial,"Segoe UI",sans-serif;font-size:13px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.sheet{max-width:1240px;margin:0 auto;padding:0 34px 70px}
+h1,h2,h3,h4,h5{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+a{color:var(--green);text-decoration:none;border-bottom:1px solid var(--line)}
+a:hover{border-bottom-color:var(--green)}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding:13px 0;margin-bottom:14px;font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--green-dim)}
+.topbar .dot{color:var(--green)} .topbar .r{color:var(--faint);text-align:right}
+.backnav{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:28px;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase}
+.backnav a{border:1px solid var(--line);background:var(--panel);border-radius:2px;padding:6px 10px;color:var(--muted)}
+.backnav a:hover{color:var(--green);border-color:var(--green-dim)}
+.backnav .pend{border:1px solid var(--line);background:var(--panel3);border-radius:2px;padding:6px 10px;color:var(--faint);opacity:.72}
+.backnav .pend:after{content:" \00B7 pending";color:var(--faint);letter-spacing:.1em}
+.pend-ref{color:var(--faint);border-bottom:1px dotted var(--line2);font-family:var(--mono);font-size:.94em}
+.pend-ref:after{content:"\00A0\00B7\00A0pend";font-size:.78em;letter-spacing:.08em;color:var(--faint);opacity:.8}
+.backnav a.home{color:var(--gold);border-color:#3d3217}
+
+.crumb{font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.crumb i{color:var(--faint);font-style:normal;padding:0 10px}
+.chapno{font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:.14em;margin-bottom:10px}
+h1.word{font-size:52px;line-height:1.04;letter-spacing:-.02em;color:var(--green);margin-bottom:10px}
+.doctitle{font-family:Georgia,serif;font-size:21px;color:var(--mint);margin:0 0 18px;line-height:1.35}
+.lede{font-size:15px;line-height:1.72;max-width:930px;margin-bottom:26px}
+.lede b{color:var(--mint);font-weight:600}
+.lede em{color:var(--gold);font-style:normal;font-weight:600}
+.lede code{font-family:var(--mono);font-size:12px;color:var(--cyan)}
+
+.strip{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);background:var(--panel);border-radius:3px;overflow:hidden;margin-bottom:30px}
+.strip div{padding:14px 15px;border-right:1px solid var(--line)}
+.strip div:last-child{border-right:0}
+.strip .k{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+.strip .v{font-size:13px;color:var(--mint);font-weight:600}
+.strip .v.g{color:var(--green)} .strip .v.gold{color:var(--gold)} .strip .v.cy{color:var(--cyan)} .strip .v.ro{color:var(--rose)}
+
+.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:30px}
+.nav a{display:block;border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:9px 11px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.nav a:hover{color:var(--green);background:var(--panel2);border-color:var(--green-dim)}
+.nav a span{display:block;font-family:var(--mono);font-size:8px;color:var(--faint);margin-bottom:3px}
+
+section{margin-bottom:44px;scroll-margin-top:16px}
+.shead{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:18px}
+.num{font-family:var(--mono);font-size:9px;color:var(--green);border:1px solid var(--line);border-radius:2px;padding:4px 7px;letter-spacing:.08em;white-space:nowrap}
+.shead h2{font-size:26px;color:var(--mint);letter-spacing:-.01em;flex:1}
+.tag{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.intro{max-width:1020px;margin-bottom:18px}
+.intro b{color:var(--mint);font-weight:600}
+.intro code{font-family:var(--mono);font-size:11px;color:var(--cyan)}
+h3.sub{font-size:16px;color:var(--mint);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line2)}
+
+.cards{display:grid;gap:12px}
+.m4{grid-template-columns:repeat(4,1fr)} .m3{grid-template-columns:repeat(3,1fr)} .m2{grid-template-columns:repeat(2,1fr)}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:15px 16px}
+.chip{display:inline-block;font-size:7.5px;letter-spacing:.17em;text-transform:uppercase;border:1px solid var(--line);border-radius:2px;padding:3px 7px;margin-bottom:10px;color:var(--green);background:#0e2418}
+.chip.gold{color:var(--gold);border-color:#3d3217;background:#1c1609}
+.chip.cyan{color:var(--cyan);border-color:#17403e;background:#08201f}
+.chip.violet{color:var(--violet);border-color:#2e2545;background:#140f22}
+.chip.rose{color:var(--rose);border-color:#412424;background:#1e1010}
+.card h4{font-size:14.5px;color:var(--mint);margin-bottom:8px}
+.card p{font-size:11.2px;color:var(--muted);line-height:1.62}
+.card p+p{margin-top:8px}
+.card b{color:var(--text);font-weight:600}
+.card .hi{color:var(--green)}
+.card code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+
+.spec{list-style:none;margin-top:9px}
+.spec li{font-size:10.5px;color:var(--muted);line-height:1.55;padding:4px 0 4px 13px;border-top:1px solid var(--line2);position:relative}
+.spec li:first-child{border-top:0}
+.spec li:before{content:"\25B8";position:absolute;left:0;color:var(--green-dim);font-size:8px;top:5px}
+.spec li b{color:var(--text);font-weight:600}
+.spec li code{font-family:var(--mono);font-size:9.5px;color:var(--cyan)}
+
+table{width:100%;border-collapse:collapse;border:1px solid var(--line);background:var(--panel);border-radius:3px}
+th{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);text-align:left;padding:10px 12px;background:var(--panel2);border-bottom:1px solid var(--line);font-weight:400}
+td{padding:8px 12px;border-bottom:1px solid var(--line2);font-size:11.2px;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-family:var(--mono);font-size:10.6px;color:var(--mint)}
+th.n{text-align:right}
+td.c{text-align:center;font-family:var(--mono);font-size:10.4px;color:var(--cyan)}
+th.c{text-align:center}
+td.lab{color:var(--text)}
+td small{display:block;color:var(--faint);font-size:9.8px;margin-top:3px;line-height:1.45}
+tr.total td{background:var(--panel2);color:var(--gold);font-weight:600;border-top:1px solid var(--line)}
+tr.total td.n{color:var(--gold)}
+tr.sub td{background:var(--panel3);color:var(--mint);font-size:10.3px;letter-spacing:.06em;text-transform:uppercase}
+tr.sub td.n,tr.sub td.c{color:var(--mint)}
+tr.hard td{background:#140d0d}
+tr.ok td{background:#0c1d14}
+.pos{color:var(--green)} .neg{color:var(--rose)} .amb{color:var(--amber)}
+.mono{font-family:var(--mono);font-size:10.2px;color:var(--cyan)}
+.id{font-family:var(--mono);font-size:10px;color:var(--gold);white-space:nowrap}
+.vc{font-family:var(--mono);font-size:8.6px;letter-spacing:.08em;white-space:nowrap;text-transform:uppercase}
+.vc.v1{color:var(--cyan)} .vc.v2{color:var(--amber)} .vc.v3{color:var(--rose)}
+
+.note{border-left:2px solid var(--green-dim);background:#07140d;padding:11px 15px;margin-top:15px;font-size:10.5px;color:var(--muted);line-height:1.65}
+.note b{color:var(--mint);font-weight:600}
+.note code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+.note.warn{border-left-color:var(--amber)} .note.warn b{color:var(--amber)}
+.note.gold{border-left-color:var(--gold)} .note.gold b{color:var(--gold)}
+.note.rose{border-left-color:var(--rose)} .note.rose b{color:var(--rose)}
+.note.big{border-left-width:3px;font-size:11px;padding:14px 18px}
+
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}
+.two-eq{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+
+.eq{font-family:var(--mono);font-size:11px;color:var(--cyan);background:var(--panel3);border:1px solid var(--line);border-radius:3px;padding:11px 13px;margin:11px 0;overflow-x:auto;line-height:1.85;white-space:pre}
+.eq i{color:var(--mint);font-style:normal}
+.eq span.cm{color:var(--faint)}
+.eq b{color:var(--gold);font-weight:400}
+.eq u{color:var(--rose);text-decoration:none}
+
+.sources{font-size:9px;color:var(--faint);line-height:1.75;border-top:1px solid var(--line);padding-top:16px;margin-top:40px}
+.sources b{color:var(--muted);font-weight:600}
+.authorblock{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;
+  border:1px solid var(--line);border-left:2px solid var(--gold);background:var(--panel);
+  border-radius:3px;padding:18px 22px;margin-top:26px}
+.authorblock .a-k{font-size:7.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.authorblock .a-n{font-family:Georgia,serif;font-size:19px;color:var(--mint);margin-bottom:5px}
+.authorblock .a-d{font-size:11px;color:var(--muted);line-height:1.6}
+.authorblock .a-e{display:inline-block;margin-top:7px;font-size:11px;color:var(--green)}
+.authorblock .a-r{text-align:right}
+@media (max-width:1000px){.authorblock .a-r{text-align:left}}
+.foot{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:20px;padding-top:14px;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.foot .r{color:var(--gold)}
+
+@media (max-width:1100px){
+  .strip,.m4,.m3,.m2,.two,.two-eq,.nav{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr!important}
+  h1.word{font-size:34px}
+  .sheet{padding:0 18px 50px}
+  table{font-size:10px}
+}
+@media print{body{background:#fff} section{break-inside:avoid}}
+</style>
+<body>
+<div class="sheet">
+
+<div class="topbar">
+  <span><span class="dot">&#9679;</span> &nbsp;Detailed Project Report &middot; Volume III &middot; Dossier 04</span>
+  <span class="r">BGH-DPR-03-04 &middot; Rev 1.0 &middot; Confidential</span>
+</div>
+
+<div class="backnav">
+  <a class="home" href="index.html">&larr; Master Index</a>
+  <a href="03-03-tgt-laccase-mediator.html">&larr; 03-03 TGT-03 Laccase&ndash;Mediator</a>
+  <a href="03-02-tgt-azoreductase.html">03-02 &sect;10 The Amine Inventory</a>
+  <a href="01-03-reference-matrices.html">01-03 &sect;6.3 Abiotic Controls</a>
+  <a href="01-02-point-source-inventory.html">01-02 &sect;6 Volume</a>
+  <span class="pend">03-05 TGT-05 Chromate &rarr;</span>
+</div>
+
+<div class="crumb">BHAGIRATH <i>/</i> &#2349;&#2327;&#2368;&#2352;&#2341; <i>/</i> Volume III &mdash; Target Dossiers &middot; The Enzyme Development Core</div>
+<div class="chapno">DOSSIER 03-04 &middot; TGT-04</div>
+<h1 class="word">DyP Peroxidases<br>&amp; Peroxygenases</h1>
+<div class="doctitle">The stage that makes the azo programme saleable &mdash; bundling two different chemistries under one code, paying a stoichiometric oxidant whose efficiency nobody specified, and carrying one route by which the second stage of the train can undo the first</div>
+
+<p class="lede">
+<b>This target exists because <code>TGT-02</code> alone makes the effluent worse.</b>
+<a href="03-02-tgt-azoreductase.html"><code>Vol III-02</code></a> found that azo reduction produces aromatic
+amines, that the programme's own <code>SPEC-134</code> therefore forecloses selling decolourisation alone, and that
+the two targets are one product at a <b>17% combined ceiling</b>. <b>So this dossier is the other half of that
+product</b>, and it opens with the amine inventory <code>Vol III-02</code> &sect;10.1 owed it.
+<br><br>
+Its Section E gating question reads: <b>&ldquo;Is peroxide supply affordable and inactivation
+controllable?&rdquo;</b> Following this document's drafting rule &mdash; <em>read a gating question as a prior
+finding, then check who has already acted on it</em> &mdash; <b>the two halves turn out to be one question with
+one answer</b>. &sect;4 puts purchased peroxide at <b>&#8377;4&ndash;14/kL against a &#8377;4&ndash;9 allowance</b>
+and in&nbsp;situ cathodic generation at <b>&#8377;0.6&ndash;1.0/kL</b> from Faraday's constant; &sect;5 shows that
+inactivation is driven by the <i>ratio</i> of peroxide to substrate rather than by peroxide alone, so a generator
+matched to consumption answers both halves at once.
+<span class="hi">And &sect;6 finds the thing this dossier was written to find: on the peroxidase route, oxidative
+coupling of the amines <code>TGT-02</code> releases can re-form coloured azo and azoxy products &mdash; a path by
+which the polishing stage reverses the decolourisation stage, inside the joint train the register already
+committed to.</span>
+</p>
+
+<div class="strip">
+  <div><div class="k">Tier</div><div class="v g">PT-1</div></div>
+  <div><div class="k">Ceiling</div><div class="v gold">8% &middot; 17% joint</div></div>
+  <div><div class="k">Phase</div><div class="v cy">3 &middot; latest in portfolio</div></div>
+  <div><div class="k">Peroxide</div><div class="v ro">&#8377;4&ndash;14 vs &#8377;0.6&ndash;1.0/kL</div></div>
+  <div><div class="k">Hidden Failure</div><div class="v ro">Coupling reversal</div></div>
+  <div><div class="k">Raised</div><div class="v ro">6 findings &middot; 1 new spec</div></div>
+</div>
+
+<div class="nav">
+  <a href="#s1"><span>1</span>Opening Conditions</a>
+  <a href="#s2"><span>2</span>The Gating Question</a>
+  <a href="#s3"><span>3</span>Two Chemistries, One Code</a>
+  <a href="#s4"><span>4</span>Peroxide Economics</a>
+  <a href="#s5"><span>5</span>Inactivation</a>
+  <a href="#s6"><span>6</span>The Coupling Reversal</a>
+  <a href="#s7"><span>7</span>Candidates &amp; Evidence</a>
+  <a href="#s8"><span>8</span>Claims &amp; Economics</a>
+  <a href="#s9"><span>9</span>Findings</a>
+  <a href="#s10"><span>10</span>Handover</a>
+</div>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <div class="shead"><span class="num">1</span><h2>Opening Conditions</h2><span class="tag">D1 to D4</span></div>
+
+  <h3 class="sub">1.1 &mdash; D1 &middot; Gates, and a correction to the joint gate</h3>
+  <table>
+    <tr><th style="width:13%">Gate</th><th class="c" style="width:17%">Status</th><th style="width:19%">Route</th><th>Evidence and dependency</th></tr>
+    <tr class="ok"><td class="lab"><b>Buyer</b></td><td class="c pos"><b>Passed &mdash; B1</b></td><td class="lab">Colour, plus the <code>CR-01</code> burden <code>TGT-02</code> cannot discharge</td><td><b><code>Vol III-00</code> &sect;5.1 passed this gate and noted the shared train. <code>Vol III-02</code> &sect;9 found the gate <i>joint</i> and raised the linked-target declaration.</b> This dossier adds the part neither could see from its own side: <span class="hi"><b>the dependency is one-way.</b></span> <b><code>TGT-02</code> cannot be sold without an oxidative stage; <code>TGT-04</code> can be sold without <code>TGT-02</code></b>, because recalcitrant aromatics arrive in M4, M5 and M1-S without any azo reduction upstream. <b>So this is the senior half of the joint product, and a symmetric joint kill-gate mis-states the risk</b> &mdash; &sect;9.5</td></tr>
+    <tr><td class="lab">Access</td><td class="c amb"><b>Open &mdash; unassessed</b></td><td class="lab">&mdash;</td><td><code>RV-12</code>, <code>RV-14</code>. No commercial position asserted here</td></tr>
+    <tr><td class="lab">Route</td><td class="c pos"><b>Open &mdash; RT-1</b></td><td class="lab">Mine, motif-validate, express</td><td>Haem-peroxidase and peroxygenase families carry recognisable catalytic-residue signatures, so <a href="02-04-functional-annotation.html"><code>Vol II-04</code></a> &sect;3's filter works. <b>Weaker than <code>TGT-03</code>'s copper complement: the DyP and UPO superfamilies contain members with no peroxidase activity at all</b>, so <code>FA-3</code> is the realistic assignment tier before expression</td></tr>
+    <tr class="hard"><td class="lab"><b>Risk flag</b></td><td class="c neg"><b>Two, per the &sect;9.5 mechanism</b></td><td class="lab">&mdash;</td><td><b>The coupling reversal of &sect;6, which is a risk to the <i>joint product</i> and not to this target alone; and the peroxide bill of &sect;4, which the register flagged as &ldquo;unresolved&rdquo; without quantifying it.</b> Carried under the risk-flag row <code>Vol III-03</code> &sect;9.5 added to this table</td></tr>
+    <tr class="total"><td><b>Tier</b></td><td class="c pos"><b>PT-1</b></td><td colspan="2"><b>Ceiling 8%, derived, and 17% with <code>TGT-02</code>.</b> <span class="hi">Which makes the two targets jointly the largest allocation in the portfolio &mdash; larger than <code>TGT-03</code>'s 11% &mdash; and the one whose two halves have never been assessed together</span></td></tr>
+  </table>
+
+  <h3 class="sub">1.2 &mdash; D2 &middot; Specification allocation</h3>
+  <table>
+    <tr><th style="width:13%">Spec</th><th style="width:21%">Requirement</th><th class="c" style="width:11%">Fit</th><th>Note</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-105c</b></td><td class="lab">Secreted titre &ge;1.0 g/L, from 1&ndash;20 mg/L</td><td class="c neg"><b>Object undeclared</b></td><td><b>The register states the right constraint &mdash; <i>&ldquo;haem incorporation is the limiting step, not transcription&rdquo;</i> &mdash; and then specifies a quantity that does not distinguish holo from apo.</b> A peroxidase at 1.0 g/L with 10% haem occupancy is 0.1 g/L of catalyst and 0.9 g/L of inert protein, <b>and the specification is met</b> &mdash; &sect;9.6</td></tr>
+    <tr><td class="id">SPEC-114c</td><td class="lab"><i>q</i> &ge;2.5 g&middot;g cat&#8315;&sup1;&middot;h&#8315;&sup1;, immobilised</td><td class="c pos">Correct</td><td>Matches the declared format. <b>But the best peroxide route of &sect;4.3 is a cathode, whose denominator is area</b> &mdash; the <code>SPEC-114d</code> gap found for <code>TGT-05</code> and still open, second instance</td></tr>
+    <tr class="hard"><td class="id"><b>SPEC-103</b><br><small>via <code>SPEC-107</code></small></td><td class="lab">Operational half-life; TTN &ge;10<sup>7</sup></td><td class="c neg"><b>Mechanically wrong here</b></td><td><b>This enzyme class dies by turnover, not by time.</b> Compound III formation is driven by the peroxide-to-substrate ratio, so <b>half-life is not a property of the catalyst but of the reactor it sits in</b> &mdash; and the Rev 1.1 amendment that marked <code>SPEC-107</code> derived instructs the programme to treat the resulting inconsistency as an error. &sect;5, &sect;9.4</td></tr>
+    <tr><td class="id">SPEC-106b/e</td><td class="lab">M2 and M4/M5 envelopes</td><td class="c amb">Correct, and incomplete</td><td>Receives <code>Vol III-03</code> &sect;9.3's family amendment on the declared object. <b>And M2's 0.8% NaCl is this target's electrochemistry problem rather than its protein problem</b> &mdash; &sect;4.4</td></tr>
+    <tr class="hard"><td class="id"><b>SPEC-135</b></td><td class="lab">&ge;90% of mass accounted, non-target HRMS</td><td class="c neg"><b>Differentially hard</b></td><td><b>Radical coupling produces oligomers and polymers, which are the hardest class of product for non-target screening to see &mdash; high mass, poor ionisation, heterogeneous.</b> So the <i>same</i> hard specification is substantially harder on the peroxidase route than on the peroxygenase route, for mechanistic reasons. &sect;3.3, &sect;6</td></tr>
+    <tr><td class="id">SPEC-140 &middot; MR-04</td><td class="lab">Abiotic attribution control set</td><td class="c neg"><b>Cannot be run as written</b></td><td><b>The control set assumes the abiotic route is a property of the matrix. Here it is a property of the dosed reagent</b> &mdash; peroxide with trace iron is Fenton chemistry, which degrades aromatics with no enzyme present. <span class="hi">The vehicle-only control <i>is</i> the artefact</span> &mdash; &sect;9.3</td></tr>
+    <tr class="total"><td class="id">SPEC-180</td><td class="lab">Declared redox potential vs substrate set</td><td class="c pos"><b>Inherited and binding</b></td><td><b>Written one dossier ago for <code>TGT-03</code> and the instrument that makes this target's existence legible</b> &mdash; &sect;3.2</td></tr>
+  </table>
+
+  <h3 class="sub">1.3 &mdash; D3 &middot; Kill-gates, per line</h3>
+  <table>
+    <tr><th style="width:11%">Line</th><th style="width:25%">Kill question</th><th class="c" style="width:11%">By</th><th>Pre-committed consequence</th></tr>
+    <tr class="hard"><td class="id"><b>Joint</b><br><small>with TGT-02</small></td><td class="lab"><b>Does oxidative polishing of the M2 amine inventory give a net colour and <code>SPEC-134</code> improvement over the reduced stream, with no azo or azoxy re-formation above the <code>SPEC-135</code> threshold?</b></td><td class="c" style="color:var(--rose)"><b>Bench, Phase 1 &mdash; not Phase 3</b></td><td><b>Failure kills the joint product, which is 17% of the portfolio</b>, and demotes <code>TGT-02</code> to a stage with no buyer. <span class="hi">This question currently sits in a Phase 3 dossier and gates a Phase 1 commitment</span> &mdash; &sect;9.2</td></tr>
+    <tr><td class="id">A</td><td class="lab">Does the catalyst reach <code>SPEC-139</code> on a declared peroxide supply route at a declared utilisation efficiency?</td><td class="c">Phase 2 bench</td><td>Failure on purchased peroxide closes nothing; <b>failure on in&nbsp;situ generation closes the target</b>, because &sect;4 finds no third affordable route</td></tr>
+    <tr class="total"><td class="id">B</td><td class="lab">Is the peroxygenase route independently viable on M4/M5 substrates, without the azo train?</td><td class="c">Phase 2&ndash;3</td><td><b>This is the line that makes the target saleable alone</b>, per &sect;1.1. Failure reduces the target to the joint product and makes the one-way dependency symmetric after all</td></tr>
+  </table>
+
+  <div class="note warn">
+    <b>D4 &middot; Phase.</b> Section E assigns Phase 3 &mdash; the latest in the portfolio, behind
+    <code>TGT-01</code>'s Phase 1, <code>TGT-02</code>'s 1&ndash;2 and <code>TGT-03</code>'s 2&ndash;3.
+    <b>And the three findings this dossier carries are needed by all three of them.</b> The amine-coupling question
+    gates a <code>TGT-02</code> Phase 1 design decision; the redox comparison of &sect;3.2 withdraws a
+    <code>TGT-03</code> Phase 2 architecture; the boundary <code>Vol III-01</code> &sect;10.2 owed sits on a Phase 1
+    duty. <span class="hi">Phase assignment orders the work. Nothing in <code>Vol 0-02</code> asks whether it
+    orders the <i>information</i></span> &mdash; &sect;9.2.
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <div class="shead"><span class="num">2</span><h2>The Gating Question</h2><span class="tag">Two Halves, One Answer</span></div>
+
+  <p class="intro">
+    <b>&ldquo;Is peroxide supply affordable and inactivation controllable?&rdquo;</b> &mdash; read as two questions,
+    one commercial and one biochemical. <b>They are the same question asked from two ends.</b>
+  </p>
+
+  <table>
+    <tr><th style="width:21%">Half</th><th style="width:25%">What the register appears to ask</th><th>What it resolves to</th></tr>
+    <tr><td class="lab"><b>Affordable?</b></td><td class="lab">Is hydrogen peroxide cheap enough?</td><td><b>No, at purchase prices &mdash; &sect;4 puts it at &#8377;4/kL at perfect utilisation against a &#8377;4&ndash;9 allowance that must also cover aeration, catalyst replacement, sludge and labour.</b> <span class="hi">So the real question is not the price of peroxide but the fraction of it that reaches the enzyme</span>, and that fraction is unspecified</td></tr>
+    <tr><td class="lab"><b>Controllable?</b></td><td class="lab">Does the enzyme survive the peroxide?</td><td><b>It survives a <i>ratio</i>, not a concentration.</b> &sect;5: Compound III forms when peroxide exceeds reducing substrate, so <b>inactivation is worst where the reactor is working best</b> and the bed fails from the outlet backwards</td></tr>
+    <tr class="total"><td><b>Joined</b></td><td class="c" style="color:var(--gold)"><b>One answer</b></td><td><b>Both halves are solved by generating peroxide at the point of use at a rate matched to consumption.</b> That makes the oxidant cheap by paying for it in electrons rather than in delivered moles, <b>and it holds the peroxide-to-substrate ratio low everywhere by construction</b> &mdash; which is the condition the enzyme needs to survive. <span class="hi">The register asked the question in two halves and the two halves have one architectural answer</span></td></tr>
+  </table>
+
+  <div class="note gold">
+    <b>Which is the third time the drafting rule has paid, and the second time in the same shape.</b>
+    <code>Vol III-03</code> &sect;5 found that segregating the dyebath addressed all three of that target's open
+    problems at once. <b>Here one architectural decision addresses both halves of a two-part gating question.</b>
+    <span class="hi">A gating question stated as a conjunction is worth testing for whether it is a
+    conjunction</span> &mdash; because a register entry that names two difficulties separately invites two
+    workstreams, and the programme pays twice for an answer it needs once.
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <div class="shead"><span class="num">3</span><h2>Two Chemistries, One Code</h2><span class="tag">And Why This Target Exists At All</span></div>
+
+  <h3 class="sub">3.1 &mdash; The shared intermediate, and the fork after it</h3>
+  <div class="eq">
+<span class="cm">Activation &mdash; identical for both classes:</span>
+
+  Fe(III) haem  +  H&#8322;O&#8322;   &rarr;   <b>Compound I</b>  +  H&#8322;O
+                        <span class="cm">oxo-ferryl Fe(IV)=O with a porphyrin cation radical;
+                         two oxidising equivalents above the resting state</span>
+
+<span class="cm">Fork A &mdash; PEROXIDASE (DyP, versatile peroxidase): two one-electron steps</span>
+
+  Compound I   +  AH   &rarr;   Compound II  +  A&bull;
+  Compound II  +  AH   &rarr;   Fe(III)      +  A&bull;  +  H&#8322;O
+  <u>net:  H&#8322;O&#8322;  +  2 AH  &rarr;  2 A&bull;  +  2 H&#8322;O     both peroxide oxygens &rarr; water</u>
+
+<span class="cm">Fork B &mdash; PEROXYGENASE (UPO): one two-electron oxygen transfer</span>
+
+  Compound I   +  R-H  &rarr;   Fe(III)  +  R-OH
+  <u>net:  H&#8322;O&#8322;  +  R-H  &rarr;  R-OH  +  H&#8322;O      one oxygen &rarr; THE PRODUCT</u>
+  </div>
+
+  <table>
+    <tr><th style="width:21%">Property</th><th style="width:24%">Peroxidase route &middot; <b>04A</b></th><th style="width:24%">Peroxygenase route &middot; <b>04B</b></th><th>Consequence</th></tr>
+    <tr><td class="lab">Oxidising equivalents per H<sub>2</sub>O<sub>2</sub></td><td class="c">2, as one-electron steps</td><td class="c">2, as one O-transfer</td><td><b>Identical</b> &mdash; so &sect;4's economics apply equally and are not a reason to prefer either</td></tr>
+    <tr class="hard"><td class="lab"><b>Product</b></td><td class="c neg"><b>A radical</b>, which then couples, oligomerises or fragments</td><td class="c pos"><b>A defined hydroxylated or epoxidised product</b></td><td><span class="hi">The single most consequential difference in this dossier</span> &mdash; it drives &sect;6's reversal risk and <code>SPEC-135</code>'s differential burden</td></tr>
+    <tr class="ok"><td class="lab"><b>Attribution tracer</b></td><td class="c neg">None &mdash; the label goes to water</td><td class="c pos"><b>&sup1;&#8312;O-peroxide lands in the product</b></td><td><b>A direct <i>positive</i> demonstration that the enzyme did the chemistry</b>, which no other target in the portfolio has &mdash; &sect;7.3</td></tr>
+    <tr><td class="lab">Peroxide robustness</td><td class="c amb">Characteristically poor</td><td class="c pos">Markedly better</td><td>The two classes have different tolerance for the reagent they share, <b>under one <code>SPEC-103</code> half-life</b></td></tr>
+    <tr><td class="lab"><code>SPEC-135</code> tractability</td><td class="c neg"><b>Hard</b> &mdash; oligomers ionise poorly and are heterogeneous</td><td class="c pos">Tractable &mdash; defined small molecules</td><td><b>The same hard specification, substantially harder on one route for mechanistic reasons</b></td></tr>
+    <tr class="total"><td><b>Nearest neighbour</b></td><td class="c"><code>TGT-03</code> by potential</td><td class="c"><b><code>TGT-09</code> by chemistry</b></td><td><b>The two halves of this target point at two different other targets</b> &mdash; &sect;3.2 and &sect;3.3</td></tr>
+  </table>
+
+  <h3 class="sub">3.2 &mdash; Applying <code>SPEC-180</code>: the potential ladder, and a withdrawal</h3>
+  <p>
+    <code>Vol III-03</code> &sect;9.2 raised <code>SPEC-180</code> because a laccase oxidises only substrates below
+    its type-1 copper potential, and a kinetic specification cannot express that bar. <b>Applied across both
+    targets, the ladder is unambiguous: a peroxidase Compound I is a substantially stronger oxidant than any
+    laccase type-1 centre</b> &mdash; which is the actual reason this target exists alongside
+    <code>TGT-03</code>.
+  </p>
+  <div class="eq">
+<span class="cm">Oxidative reach, weakest to strongest &mdash; the architecture ladder:</span>
+
+  1.  laccase alone                 lowest reach, no consumable
+  2.  laccase + natural mediator    extended reach, cheap consumable, adds COD
+  3.  laccase + synthetic mediator  extended reach, <b>expensive consumable</b>
+  4.  <b>peroxidase Compound I</b>         <b>highest reach, no mediator, stoichiometric oxidant</b>
+  </div>
+
+  <div class="note rose big">
+    <b>Which withdraws an architecture one dossier old.</b>
+    <br><br>
+    <code>Vol III-03</code> &sect;3.1 recommended <b>A1</b> (raise the enzyme's own potential) as primary,
+    <b>A3</b> (cheap natural mediator) as the deployment hedge, and <b>A2</b> (synthetic mediator) as the fallback,
+    noting that A2 <i>&ldquo;asks a small molecule to do something small molecules are bad at&rdquo;</i>. <b>Rung 4
+    dominates rung 3 outright.</b> If a substrate needs a stronger oxidant than a laccase, a peroxidase reaches it
+    <i>directly</i>, and pays a stoichiometric oxidant at <b>&#8377;0.6&ndash;4/kL</b> (&sect;4) rather than a
+    stoichiometric mediator loss at <b>&#8377;28&ndash;280/kL</b> below TTN 10<sup>3</sup>.
+    <br><br>
+    <b>And it dominates on exactly the axis <code>Vol III-03</code> &sect;4 identified as chemically bounded.</b>
+    That chapter found mediator potential and mediator stability pull against each other, so high TTN at high
+    potential is not an engineering target but a chemical conflict. <span class="hi">A peroxidase resolves the
+    conflict by putting the high potential inside the protein, where a haem is protected by the fold that a free
+    radical in solution is not.</span>
+    <br><br>
+    <b>Recommendation: withdraw <code>TGT-03</code> architecture A2 and record <code>TGT-04A</code> as its
+    replacement.</b> A1 and A3 stand. <b>This is the first result in the programme that neither dossier could have
+    reached alone</b>, and therefore the first use of the cross-chapter interaction review
+    <a href="02-03-assembly-binning-mags.html"><code>Vol II-03</code></a> &sect;8.2 proposed &mdash;
+    &sect;9.5.
+  </div>
+
+  <h3 class="sub">3.3 &mdash; And the other neighbour: <code>TGT-09</code> is the same chemistry by a harder route</h3>
+  <div class="note warn">
+    <b>A peroxygenase performs P450 chemistry &mdash; C&ndash;H hydroxylation of non-activated substrates &mdash;
+    without a reductase partner and without NAD(P)H.</b> That is the entire reason the class is interesting, and
+    <b><code>TGT-09</code>'s own Section D scope says <i>&ldquo;peroxygenase conversion&rdquo;</i></b>: engineering
+    cytochrome P450s to work as peroxygenases.
+    <br><br>
+    <span class="hi">So the portfolio contains two targets aimed at one chemistry, from opposite directions, and
+    neither register entry points at the other.</span> <code>TGT-04B</code> starts with enzymes that already do it;
+    <code>TGT-09</code> starts with enzymes that need a redox partner, a cofactor and a conversion &mdash; and
+    <code>SPEC-105e</code>/<code>f</code> was raised because <code>SPEC-105d</code>'s denominator does not even
+    contain a membrane-associated, redox-partner-dependent P450.
+    <br><br>
+    <b>Two consequences.</b> First, <b>the ceilings are not additive</b>: if both targets address the same duty, one
+    is a route to the other's market and <code>Vol III-00</code>'s twelve ceilings double-count. Second,
+    <b><code>TGT-09</code>'s existence now requires a justification it does not carry</b> &mdash; what does a
+    converted P450 reach that a native peroxygenase cannot? <b>There is a real answer available</b> (P450 substrate
+    breadth and regioselectivity exceed the UPO families', and cofactor-dependent chemistry reaches reductive and
+    desaturative transformations a peroxygenase cannot) <b>and the register does not state it</b>. &sect;9.5.
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <div class="shead"><span class="num">4</span><h2>Peroxide Economics</h2><span class="tag">The Half Of The Gating Question That Has A Number</span></div>
+
+  <h3 class="sub">4.1 &mdash; The oxidant demand of the joint train</h3>
+  <div class="eq">
+<span class="cm">Basis: the joint TGT-02 &rarr; TGT-04 train on M2 composite. Mill 1,000 m&sup3;/d,
+dye 200 mg/L, nominal molar mass 800, ~2 azo bonds per molecule, 2 amine
+fragments per bond, ~4 oxidising equivalents per amine for destruction.</span>
+
+  dye                   =  200 kg/d   =  0.25 kmol/d
+  azo bonds             =  0.50 kmol/d
+  <b>aromatic amines       =  1.00 kmol/d</b>   <span class="cm">&asymp; 150 mg/L in the composite</span>
+  oxidising equivalents =  4.00 kmol/d
+  <b>H&#8322;O&#8322; at 2 equiv each   =  2.00 kmol/d  =  68 kg/d</b>
+
+<span class="cm">Note the denominator lesson of Vol III-03 section 4.1 applies in reverse here:</span>
+<u>peroxide demand scales with MASS of substrate, so it is INVARIANT to whether
+the stream is segregated. Segregation changes the &#8377;/kL figure tenfold and
+changes the oxidant bill not at all. The mass is the real quantity.</u>
+  </div>
+
+  <h3 class="sub">4.2 &mdash; Four supply routes, and the arithmetic separates them decisively</h3>
+  <table>
+    <tr><th style="width:21%">Route</th><th class="n" style="width:15%">Cost<br><small>&#8377;/kL of discharge</small></th><th class="c" style="width:11%">Verdict</th><th>Basis and liability</th></tr>
+    <tr class="hard"><td class="lab"><b>Purchased H<sub>2</sub>O<sub>2</sub></b></td><td class="n neg"><b>&#8377;4.1</b> at &eta;=1<br><b>&#8377;13.6</b> at &eta;=0.3</td><td class="c neg"><b>Fails</b></td><td>68 kg/d at &#8377;60/kg H<sub>2</sub>O<sub>2</sub> basis. <b>At perfect utilisation it consumes the entire <code>SPEC-139</code> allowance, which must also cover aeration, catalyst replacement, sludge handling and labour by that specification's own definition.</b> &eta; is attacked by matrix catalase, Fenton loss and the suicide pathway of &sect;5 &mdash; <b>so &eta; must exceed ~0.8 to leave any room, in a matrix containing both catalase and iron</b></td></tr>
+    <tr class="ok"><td class="lab"><b>Cathodic 2e&#8315; oxygen reduction</b><br><small>O<sub>2</sub> + 2H&#8314; + 2e&#8315; &rarr; H<sub>2</sub>O<sub>2</sub></small></td><td class="n pos"><b>&#8377;0.60</b> at FE=1<br><b>&#8377;1.00</b> at FE=0.6</td><td class="c pos"><b>Works</b></td><td><b>From Faraday's constant, not from a model</b> &mdash; &sect;4.3. <b>And it answers the inactivation half too</b>, by producing peroxide at a low steady-state concentration matched to consumption. Liabilities: cathode capital and area, the <code>SPEC-114d</code> denominator gap, and the chloride problem of &sect;4.4</td></tr>
+    <tr class="hard"><td class="lab">Glucose oxidase</td><td class="n neg"><b>&#8377;10.8</b></td><td class="c neg"><b>Dominated</b></td><td>2.0 kmol/d of glucose at 1:1 stoichiometry = 360 kg/d at &#8377;30/kg. <b>2.6&times; the cost of simply buying the peroxide &mdash; and it adds about 324 mg/L of gluconate COD into the discharge</b>, which is more than the COD limit by itself and hands the problem to <code>TGT-01</code>. <span class="hi">&ldquo;In&nbsp;situ generation&rdquo; sounds uniformly good and one of its routes is worse than purchasing</span></td></tr>
+    <tr class="total"><td>Waste-alcohol oxidase</td><td class="n amb">Potentially ~0</td><td class="c amb">Unspecifiable</td><td>An aryl-alcohol or methanol oxidase on a mill's existing alcohol-bearing stream. <b>Free where such a stream exists and absent where it does not</b>, so it cannot be specified and can only be a site-specific credit</td></tr>
+  </table>
+
+  <h3 class="sub">4.3 &mdash; Why the electrochemical comparison is robust</h3>
+  <div class="eq">
+<span class="cm">The same 2.00 kmol/d of H&#8322;O&#8322;, generated rather than bought:</span>
+
+  electrons         =  4.00 kmol/d
+                    =  4,000 mol &times; 96,485 C/mol  =  3.86 &times; 10&#8312; C/d
+                    =  107,200 A&middot;h/d
+  at 0.7 V cell     =  <b>75 kWh/d</b>
+  at &#8377;8/kWh        =  &#8377;600/d  over 1,000 m&sup3;/d  =  <b>&#8377;0.60/kL</b>
+
+<span class="cm">against purchased peroxide at &#8377;4,080/d  =  &#8377;4.08/kL</span>
+
+  <b>ratio  =  6.8&times;  at unity efficiencies,  4&ndash;20&times;  across the plausible range</b>
+
+<u>This reduces to the price of an electron against the price of a delivered mole
+of peroxide. Both are market prices, so the ratio does not depend on any
+assumption in section 4.1 &mdash; change the electron count and both sides move
+together. That is why the conclusion is stated as an architecture and not as
+a cost estimate.</u>
+  </div>
+
+  <h3 class="sub">4.4 &mdash; The chloride liability, and the same matrix property failing differently</h3>
+  <div class="note rose big">
+    <b>M2 carries 0.8% NaCl and M2-C carries up to 6%. An undivided electrochemical cell in a chloride brine makes
+    hypochlorite at the anode, and hypochlorite in an aromatic-rich effluent makes chlorinated aromatics.</b>
+    <br><br>
+    <b>Which would be a self-inflicted repeat of <code>TGT-02</code>'s exact failure mode</b> &mdash; a treatment
+    stage that improves one parameter and makes the effluent more toxic. Chlorinated phenols and anilines are
+    generally more toxic and more persistent than their parents, so this lands directly on <code>SPEC-134</code> and
+    <code>SPEC-135</code>. <b>The cell must therefore be membrane-divided with the cathode on the treatment side,
+    or the anode must run on a separate non-saline electrolyte</b> &mdash; capital, fouling and a maintenance duty,
+    and the honest cost of the &#8377;0.60/kL figure.
+    <br><br>
+    <span class="hi">And note what salinity is doing here. For <code>TGT-03</code> it attacks the protein, and
+    <code>SPEC-106</code>'s envelope is the right instrument. For <code>TGT-04</code> it attacks the process
+    chemistry around a protein that may tolerate it perfectly.</span> <b>A catalyst with flawless salt tolerance
+    still fails this way, so <code>SPEC-106</code> cannot express the constraint that binds</b> &mdash; which is
+    <code>SPEC-180</code>'s defect class, confirmed in a second family one dossier after it was named.
+  </div>
+
+  <h3 class="sub">4.5 &mdash; The quantity that should be specified</h3>
+  <div class="note rose big">
+    <b><code>SPEC-139</code> specifies the cost. Nothing specifies the efficiency that sets it.</b>
+    <br><br>
+    Every row of &sect;4.2 moves by a factor of three to ten on <b>&eta;, the fraction of dosed or generated
+    oxidant that reaches the enzyme rather than the matrix's catalase, the matrix's iron or the enzyme's own
+    suicide pathway</b>. <b>&eta; is measurable, diagnostic and improvable. &#8377;/kL is terminal</b> &mdash; a
+    cost specification can be met or missed without the programme learning why.
+    <br><br>
+    <span class="hi">And this is the same hole <code>Vol III-03</code> &sect;9.1 found for the mediator, in a
+    different consumable.</span> That chapter extended <code>SPEC-178</code> to require a declared mediator turnover
+    number. <b>The register needs the general member: a declared utilisation efficiency or turnover for every
+    stoichiometric co-substrate the portfolio relies on</b> &mdash; mediator turnover on <code>TGT-03</code>,
+    peroxide utilisation here, and <b>NAD(P)H regeneration total turnover on <code>TGT-02</code>,
+    <code>TGT-05</code> and <code>TGT-09</code>, where <code>TGT-09</code>'s own scope says &ldquo;cofactor
+    economics&rdquo; and no specification carries it</b>. <b>Three families, one absence</b> &mdash;
+    <code>SPEC-181</code>, &sect;9.1.
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <div class="shead"><span class="num">5</span><h2>Inactivation</h2><span class="tag">An Enzyme That Dies By Turnover, Under A Specification Written In Time</span></div>
+
+  <h3 class="sub">5.1 &mdash; The suicide pathway</h3>
+  <div class="eq">
+<span class="cm">With reducing substrate present &mdash; the productive cycle:</span>
+
+  Compound I  &rarr;  Compound II  &rarr;  Fe(III)        <span class="cm">two substrate oxidations</span>
+
+<span class="cm">With peroxide in excess of reducing substrate &mdash; the dead end:</span>
+
+  Compound II  +  H&#8322;O&#8322;   &rarr;   <b>Compound III</b>   <span class="cm">ferric-superoxide; catalytically dead</span>
+  Compound III           &rarr;   decay, <b>haem bleaching, irreversible loss</b>
+
+<u>&rarr; the inactivation rate is set by the RATIO [H&#8322;O&#8322;] : [reducing substrate],
+   not by the peroxide concentration alone.</u>
+  </div>
+
+  <div class="note rose big">
+    <b>Which has a reactor consequence the specification set cannot express.</b>
+    <br><br>
+    In a plug-flow bed the substrate is consumed along the length while dosed peroxide is not consumed as fast,
+    <b>so the ratio rises monotonically from inlet to outlet</b>. The catalyst at the discharge end sees the worst
+    ratio in the vessel. <span class="hi"><b>The bed therefore fails from the outlet backwards &mdash; and the zone
+    that fails first is the zone that was working best, because working well is what strips the substrate that
+    protects the catalyst.</b></span>
+    <br><br>
+    <b>The failure is graceful rather than catastrophic</b>, which is worse for a compliance process: as the outlet
+    zone dies the active length shrinks toward the inlet, conversion falls, breakthrough rises, and <b>the plant
+    drifts out of specification instead of stopping</b>.
+    <br><br>
+    <b>And a dead outlet zone passes unconsumed peroxide into the discharge</b>, which is &sect;5.3.
+  </div>
+
+  <h3 class="sub">5.2 &mdash; The collision with <code>SPEC-103</code>, <code>SPEC-107</code> and amendment F.6-G</h3>
+  <table>
+    <tr><th style="width:21%">What the register says</th><th>Why it does not hold for this class</th></tr>
+    <tr><td class="lab"><code>SPEC-103</code> &mdash; operational half-life</td><td><b>Half-life here is not a property of the catalyst. It is a property of the operating point</b> &mdash; a half-life measured in buffer at a fixed peroxide dose describes neither the inlet nor the outlet of the bed it will sit in, and <b>two honest measurements of the same enzyme can differ by an order of magnitude</b> with no error in either</td></tr>
+    <tr><td class="lab"><code>SPEC-107</code> &mdash; TTN &ge;10<sup>7</sup></td><td><b>For a suicide-inactivating enzyme the turnover number is the <i>primary</i> quantity and the half-life is the derived one.</b> The enzyme has a characteristic number of cycles before Compound III claims it; <b>how long that takes depends on how fast it is run</b></td></tr>
+    <tr class="hard"><td class="lab"><b>Amendment F.6-G</b> &mdash; Rev 1.1</td><td><b>It inverted the dependency for this class, and then instructed the programme to treat the symptom as a mistake.</b> F.6-G marked <code>SPEC-107</code> derived, stating TTN is the integral of <code>SPEC-101</code> over <code>SPEC-103</code> and that <i>&ldquo;a TTN inconsistent with the measured <span class="mono">k</span><sub>cat</sub> and half-life indicates an error in one of the three&rdquo;</i>. <span class="hi"><b>For a peroxidase that inconsistency is not an error. It is the physics, and the instruction tells the programme to go looking for a mistake that is not there.</b></span></td></tr>
+    <tr class="total"><td><b>The class of defect</b></td><td><b>A Rev 1.1 repair that is correct for the class it was written against and wrong for a class it did not contemplate.</b> F.6-G is a good amendment &mdash; the arithmetic relation it enforces is real for a thermally-inactivating hydrolase or a laccase. <b>This is the first instance in the programme of a defect <i>introduced</i> by a correct repair</b>, and it is the same epistemic shape as every other finding in Section F.7: invisible to review, visible only from a chapter that depends on it. &sect;9.4</td></tr>
+  </table>
+
+  <h3 class="sub">5.3 &mdash; Residual peroxide corrupts the compliance measurement in the flattering direction</h3>
+  <div class="note rose big">
+    <b>Hydrogen peroxide is bactericidal, and the BOD test is a microbial assay.</b> Residual peroxide carried into
+    a BOD bottle suppresses the seed, <b>so a peroxide-dosing process reports an artificially <i>low</i> BOD</b>
+    &mdash; on the single parameter the discharge standard is written in, and in the direction that makes the
+    process look better than it is.
+    <br><br>
+    <span class="hi">Which is the same shape as the artefact Rev 1.1 amendment F.6-F was written to catch.</span>
+    That amendment created <code>SPEC-140</code> because sulphide reduces Cr(VI) with no enzyme present &mdash; an
+    artefact that <i>&ldquo;would have produced an apparently excellent result before any enzyme was
+    engineered&rdquo;</i>. <b>Residual peroxide produces an apparently excellent BOD before the enzyme has done
+    anything, and it also interferes with the <code>SPEC-134</code> ecotoxicity assays, which are likewise
+    biological.</b>
+    <br><br>
+    <b>Requirement: a declared residual-peroxide quench and a measured residual, before every BOD, COD and
+    ecotoxicity determination on any stream this target has touched.</b> This sits with <code>DR-2</code>'s declared
+    BOD convention &mdash; <b>and it is a second limb of the same finding as the Fenton problem, because both
+    artefacts come from the dosed reagent rather than from the matrix</b>. &sect;9.3.
+  </div>
+
+  <h3 class="sub">5.4 &mdash; The design answer, and what it costs <code>SPEC-114</code></h3>
+  <table>
+    <tr><th style="width:21%">Option</th><th class="c" style="width:13%">Ratio control</th><th>Assessment</th></tr>
+    <tr class="hard"><td class="lab">Inlet dosing, plug flow</td><td class="c neg"><b>None</b></td><td><b>Maximises the rate <code>SPEC-114</code> asks for and maximises the ratio the enzyme dies of.</b> The configuration the specification set implies if read without this section</td></tr>
+    <tr><td class="lab">Back-mixed vessel</td><td class="c pos">Good</td><td>Low substrate everywhere, low peroxide everywhere, <b>and a low rate &mdash; which fights <code>SPEC-114</code> directly</b></td></tr>
+    <tr class="ok"><td class="lab"><b>Staged bed, distributed injection or point-of-use generation</b></td><td class="c pos"><b>Good</b></td><td><b>Peroxide introduced along the length matched to local substrate, so the ratio is held low at every station while the substrate profile stays steep enough to carry the rate.</b> <span class="hi">And a cathode distributed through the bed <i>is</i> this configuration &mdash; so &sect;4's cost answer and &sect;5's survival answer are one piece of hardware</span></td></tr>
+    <tr class="total"><td><b>Consequence</b></td><td class="c">&mdash;</td><td><b>Another instance of a rate specification having a consequence it cannot express.</b> <code>SPEC-114</code> is format-agnostic by design, correctly, <b>and for this enzyme class the configuration it implicitly rewards is the one that destroys the catalyst</b></td></tr>
+  </table>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <div class="shead"><span class="num">6</span><h2>The Coupling Reversal</h2><span class="tag">The Path By Which Stage Two Undoes Stage One</span></div>
+
+  <p class="intro">
+    <b>This is what the dossier was written to find, and it is a risk to the joint product rather than to this
+    target.</b> It follows from one fact in &sect;3.1: <b>the peroxidase route makes radicals, and aromatic amine
+    radicals couple.</b>
+  </p>
+
+  <div class="eq">
+<span class="cm">The joint train as the register commits to it:</span>
+
+  TGT-02:   Ar-N=N-Ar'  +  4[H]   &rarr;   Ar-NH&#8322;  +  Ar'-NH&#8322;     <b>colour destroyed</b>
+
+<span class="cm">TGT-04A acting on that product, one electron at a time:</span>
+
+  TGT-04A:  Ar-NH&#8322;  &rarr;  Ar-NH&bull;       <span class="cm">aminyl radical</span>
+            2 Ar-NH&bull;  &rarr;  <b>Ar-N=N-Ar</b>      <b>azo &mdash; COLOUR RE-FORMED</b>
+                       &rarr;  Ar-N(O)=N-Ar    <b>azoxy &mdash; not present in the dye</b>
+                       &rarr;  oligomers, polyaniline-type products
+
+<u>&rarr; the oxidative polishing stage has a route by which it reverses the
+   decolourisation stage, inside the train the portfolio already committed to.</u>
+  </div>
+
+  <h3 class="sub">6.1 &mdash; Which regime, and why the rate specification pushes toward the bad one</h3>
+  <table>
+    <tr><th style="width:21%">Regime</th><th class="c" style="width:13%">Outcome</th><th>Condition</th></tr>
+    <tr class="ok"><td class="lab">Driven to high conversion</td><td class="c pos"><b>Mineralisation</b></td><td>Repeated oxidation opens the ring; the coupling products are themselves substrates and are consumed. <b>The intended outcome, and it requires going all the way</b></td></tr>
+    <tr class="hard"><td class="lab"><b>Partial conversion</b></td><td class="c neg"><b>Coupling dominates</b></td><td><b>Enough radical flux to couple, not enough to fragment.</b> <span class="hi">And <code>SPEC-114</code>'s throughput pressure is pressure toward lower conversion per pass &mdash; which is this regime</span></td></tr>
+    <tr><td class="lab">Peroxygenase route &middot; <b>04B</b></td><td class="c pos">Largely exempt</td><td><b>Oxygen insertion gives a defined aminophenol rather than a free aminyl radical</b>, so the coupling channel is not open in the same way. <b>A fourth reason the two routes are not one target</b></td></tr>
+    <tr class="total"><td><b>Rule</b></td><td class="c" style="color:var(--gold)"><b>Do not go halfway</b></td><td><b>The design must be driven to high conversion or not deployed on this duty at all.</b> A partially-treating oxidative polisher on an amine-rich stream is the configuration that produces the failure</td></tr>
+  </table>
+
+  <h3 class="sub">6.2 &mdash; What has to be measured, and how <code>Vol III-02</code>'s convention would miss it</h3>
+  <ul class="spec">
+    <li><b>Colour as a spectrum or by a tristimulus method, never as percentage decolourisation at the parent
+    dye's &lambda;<sub>max</sub>.</b> <span class="hi">A re-formed azo product absorbs at a different wavelength
+    than the dye it came from, so a &lambda;<sub>max</sub>-based decolourisation figure can read as a complete
+    success while a shifted chromophore accumulates.</span> <b>This is a measurement-convention requirement on the
+    joint kill-gate and it is the difference between seeing the failure and certifying it</b></li>
+    <li><b>Azoxy compounds are the positive diagnostic.</b> They are characteristic of oxidative amine coupling and
+    are <b>not present in the parent dye</b>, so their appearance attributes the reversal pathway unambiguously.
+    <code>SPEC-135</code>'s non-target HRMS screening finds them &mdash; <b>one of the clearest cases in the
+    programme of a verification specification earning its cost</b></li>
+    <li><b><code>SPEC-134</code> and colour can diverge, in either direction.</b> Polymeric coupling products may
+    precipitate and be less bioavailable, so <b>the stream can pass ecotoxicity while colour returns</b> &mdash; or
+    the reverse. <b>So the joint kill-gate needs both parameters and <code>Vol III-02</code>'s framing of
+    <code>SPEC-134</code> as the binding constraint is incomplete for the train as a whole</b></li>
+    <li><b>And the measurement must be made on the reduced stream as the comparator</b>, not on the raw dyebath.
+    The question is whether oxidative polishing improves on the output of <code>TGT-02</code>, which is a different
+    question from whether the train improves on the influent</li>
+  </ul>
+
+  <h3 class="sub">6.3 &mdash; And the verification standard sets the oxidant bill</h3>
+  <div class="note warn">
+    <b>&sect;4.1 assumed about four oxidising equivalents per amine, which is destruction of the chromophore and
+    partial oxidation.</b> <b>Full mineralisation of an aniline-type fragment needs of order
+    twenty-eight</b>, roughly sevenfold more.
+    <br><br>
+    <b>And &sect;6.1 has just concluded that the design must be driven to high conversion.</b> So:
+    <b>&#8377;0.60/kL in&nbsp;situ becomes about &#8377;4.2/kL</b>, which is still inside the
+    <code>SPEC-139</code> allowance &mdash; while <b>purchased peroxide becomes about &#8377;29/kL, which is three
+    to seven times the entire allowance</b>.
+    <br><br>
+    <span class="hi">Which closes the argument: <code>SPEC-135</code>'s stringency and &sect;6's coupling risk
+    together make in&nbsp;situ generation mandatory rather than merely preferable. The verification standard the
+    programme imposed on itself is what decides the plant's architecture</span> &mdash; the same mechanism
+    <code>Vol I-04</code> &sect;8 identified as a selling position, here acting as a design constraint.
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <div class="shead"><span class="num">7</span><h2>Candidates and Evidence</h2><span class="tag">D7 to D9 &middot; And The Portfolio's Only Positive Tracer</span></div>
+
+  <h3 class="sub">7.1 &mdash; Discovery</h3>
+  <ul class="spec">
+    <li><b>Route <code>RT-1</code>, and weaker than <code>TGT-03</code>'s.</b> The catalytic-residue signatures are
+    recognisable, <b>but the DyP and UPO superfamilies both contain members with no peroxidase activity at all</b>
+    &mdash; so <code>FA-3</code> is the honest assignment tier before expression, against <code>TGT-03</code>'s
+    <code>FA-2</code>, and <a href="02-04-functional-annotation.html"><code>Vol II-04</code></a>'s motif filter
+    removes less of the false set here</li>
+    <li><b>Two different provenances for the two routes.</b> <code>04A</code>'s substrates are in the
+    <code>STR-6</code> dyehouse outfalls, as <code>TGT-03</code>'s are. <b><code>04B</code>'s are in M4 and M5
+    &mdash; agrochemical and pharmaceutical &mdash; and its enzymes are enriched where lignin is turned over</b>,
+    so the plant-material-bearing sediments and the <code>STR-7</code> legacy horizons. <b>One target, two
+    sampling rationales</b></li>
+    <li><b>Compartment <code>CP-2</code>, hard-substrate biofilm</b>, shared with <code>TGT-03</code> and
+    <code>TGT-08</code> and the destination of the largest <code>G0-17</code> reserve share &mdash;
+    <b>three targets on one compartment, which is an argument for the reserve and a concentration of risk in one
+    sampling decision</b></li>
+    <li><b>And a host criterion rather than an enzyme criterion.</b> <code>SPEC-105c</code> is right that haem
+    incorporation limits; <b>the consequence is that the expression host must be screened for haem biosynthesis and
+    export capacity before any construct is built</b>, which belongs to <span class="pend-ref">Vol V-02</span> and
+    is not in any specification. <b>Selecting the enzyme and selecting the host are one decision for this
+    class</b></li>
+  </ul>
+
+  <h3 class="sub">7.2 &mdash; Evidence plan</h3>
+  <table>
+    <tr><th style="width:17%">Instrument</th><th class="c" style="width:15%">Applicable?</th><th>Note</th></tr>
+    <tr class="ok"><td class="lab"><b>&sup1;&#8312;O-labelled peroxide</b><br><small>route 04B only</small></td><td class="c pos"><b>The discriminator</b></td><td><b>A peroxygenase transfers the peroxide's own oxygen into the product, so the label appears in the product mass.</b> <span class="hi">This is the only <i>positive</i> attribution tracer in the portfolio &mdash; every other target attributes by subtracting a control, and this one can demonstrate the mechanism directly at the molecular level.</span> <b>It also discriminates the enzymatic route from the Fenton route</b>, which transfers oxygen from the same peroxide but by a radical path with a different product distribution and no regioselectivity. Useless on <code>04A</code>, where the label goes to water</td></tr>
+    <tr class="hard"><td class="lab">Abiotic control set<br><code>SPEC-140</code> &middot; <code>MR-04</code></td><td class="c neg"><b>Cannot be run as written</b></td><td><b>Peroxide plus trace iron is Fenton chemistry, which degrades aromatics with no enzyme present &mdash; so the vehicle-only control is itself the artefact.</b> The set needs <b>an iron-chelated arm, a radical-scavenger arm, and a killed-catalyst arm with the peroxide still present</b>; the ordinary omit-the-vehicle arm is meaningless because the vehicle is the reagent. <b>And Ganga sediment, tannery and textile effluent all carry iron</b> &mdash; &sect;9.3</td></tr>
+    <tr><td class="lab">Challenge transcriptomics</td><td class="c amb"><b>Moderate</b></td><td><b>Peroxide is itself an inducer of this enzyme class, which makes the challenge clean to design</b> &mdash; and it induces catalase and the entire oxidative-stress response, <b>so the response is strong and non-specific</b>. <code>UE-4</code> is the realistic ceiling, as for <code>TGT-03</code>, and <code>SPEC-156</code>'s promote-never-demote rule is what makes that acceptable</td></tr>
+    <tr class="ok"><td class="lab">Metaproteomics</td><td class="c pos">Favourable</td><td>Secreted, and the organisms are enriched in the target compartment &mdash; the same relatively good case <code>Vol II-05</code> &sect;6.2 identified for <code>TGT-03</code></td></tr>
+    <tr class="total"><td>SIP</td><td class="c neg">Not applicable</td><td><b>Co-metabolic, as for <code>TGT-03</code></b> &mdash; <code>Vol II-05</code> &sect;7.2. <b>Which makes the &sup1;&#8312;O route above more valuable, not less: it is the tracer that works where the carbon tracer cannot</b></td></tr>
+  </table>
+
+  <h3 class="sub">7.3 &mdash; Attribution, assembled</h3>
+  <div class="note gold">
+    <b>This target has the portfolio's worst attribution problem and its best attribution instrument, and they are
+    the same molecule.</b>
+    <br><br>
+    <b>The worst problem:</b> the reagent the target requires generates, with the iron every real matrix carries, a
+    non-enzymatic route to the exact effect being claimed &mdash; and <code>SPEC-140</code>'s control architecture
+    was built for artefacts that live in the matrix, where omitting the dose removes the artefact.
+    <b>The best instrument:</b> on route <code>04B</code> the same reagent carries a label that lands in the
+    product and nowhere else.
+    <br><br>
+    <span class="hi">So <code>04B</code> can be attributed to a standard no other target can reach, and
+    <code>04A</code> cannot be attributed at all without a control set that does not yet exist.</span> <b>A fifth
+    difference between the two routes, and the one that should decide which is developed first.</b>
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <div class="shead"><span class="num">8</span><h2>Claims and Economics</h2><span class="tag">D10 to D11 &middot; The Hardware Is The Position</span></div>
+
+  <table>
+    <tr><th style="width:21%">Claim type</th><th class="c" style="width:15%">Availability</th><th>Assessment</th></tr>
+    <tr class="ok"><td class="lab"><b>Process &mdash; staged bed with distributed in&nbsp;situ generation</b></td><td class="c pos"><b>Strongest in the portfolio so far</b></td><td><b>&sect;4 and &sect;5 converge on one piece of hardware that solves a cost problem and a catalyst-survival problem simultaneously</b>, and the reasoning is not obvious from either half alone. <b>Exactly the claim class <code>Vol I-02</code> &sect;6 argued should outrank composition</b>, and here it is also the only configuration that works</td></tr>
+    <tr class="ok"><td class="lab"><b>Apparatus &mdash; membrane-divided cathode for brine service</b></td><td class="c pos"><b>Real</b></td><td>&sect;4.4's chloride liability is a problem with a specific solution, <b>and solving peroxide generation inside a saline aromatic-bearing effluent without making chlorinated organics is a narrow and defensible position</b></td></tr>
+    <tr><td class="lab">Composition &mdash; peroxide-robust variants</td><td class="c amb">Moderate</td><td>The families are described; <b>engineered resistance to Compound III formation is a different and better object</b>, and &sect;5 makes it the primary engineering objective for <code>04A</code>. <b>UPOs start more robust, so the claim is worth less on <code>04B</code></b></td></tr>
+    <tr><td class="lab">Host &mdash; haem-loading constructs</td><td class="c amb">Moderate</td><td><b>Per &sect;7.1 the limiting step is in the host, not the enzyme</b>, so the position is an expression system rather than a protein &mdash; <span class="pend-ref">Vol V-02</span>, and claimable across every haem enzyme in the portfolio</td></tr>
+    <tr class="total"><td><b>Joint process &mdash; reduce then oxidise</b></td><td class="c amb"><b>Joint, and asymmetric</b></td><td>Drafted with <code>TGT-02</code> per <code>Vol III-02</code> &sect;9's linked-target finding. <b>And &sect;1.1's correction matters to the drafting: the oxidative stage is independently useful, so it should not be claimed only as the second half of a train</b></td></tr>
+  </table>
+
+  <h3 class="sub">8.1 &mdash; The cost case</h3>
+  <table>
+    <tr><th style="width:21%">Term</th><th class="c" style="width:19%">Magnitude</th><th>Basis</th></tr>
+    <tr class="ok"><td class="lab"><b>Oxidant &mdash; in&nbsp;situ</b></td><td class="c pos"><b>&#8377;0.6&ndash;4.2/kL</b></td><td>&sect;4.3 and &sect;6.3. <b>The upper figure assumes the mineralisation duty <code>SPEC-135</code> and &sect;6 together impose</b></td></tr>
+    <tr class="hard"><td class="lab">Oxidant &mdash; purchased</td><td class="c neg"><b>&#8377;4&ndash;29/kL</b></td><td><b>Fails at every point in the range once the allowance's other obligations are counted.</b> Carried only as the comparator that makes the architecture decision</td></tr>
+    <tr><td class="lab">Catalyst</td><td class="c amb">Minor &mdash; with a caveat</td><td>By the <code>Vol III-01</code> &sect;2.1 method the enzyme is a small share. <b>But <code>SPEC-105c</code>'s titre is a 50&ndash;1,000&times; ask and &sect;9.6's holo-fraction question is unresolved, so the manufacturing cost is the least certain in the portfolio</b></td></tr>
+    <tr class="hard"><td class="lab"><b>Cathode capital</b></td><td class="c neg"><b>Cannot be estimated</b></td><td><b>The denominator is area and <code>SPEC-114a/b/c</code> has no member for a bioelectrochemical or electrochemical format</b> &mdash; the <code>SPEC-114d</code> gap found for <code>TGT-05</code> at <code>Vol III-00</code> &sect;9 and still open. <span class="hi">Second instance, and now it blocks a capital estimate on a <code>PT-1</code> target rather than a format choice on another</span></td></tr>
+    <tr class="total"><td><b>Against</b></td><td class="c">&mdash;</td><td><b>The incumbent for recalcitrant aromatics is advanced oxidation &mdash; ozone, UV-peroxide, or Fenton itself.</b> <span class="hi">Which is an unusually honest comparison to have to make: the incumbent process <i>is</i> the artefact this target's attribution controls exist to exclude.</span> <b>The enzymatic case rests on selectivity and energy</b>, not on capability &mdash; Fenton degrades aromatics perfectly well and degrades everything else too, at a reagent and energy cost that scales with total COD rather than with the target compounds</td></tr>
+  </table>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+  <div class="shead"><span class="num">9</span><h2>Findings Raised By This Dossier</h2><span class="tag">Six &middot; Twelve Hard Additions &middot; And The First Defect A Repair Created</span></div>
+
+  <p class="intro">
+    Raised and not carried. <b>Three of the six are findings about other targets</b>, which is new &mdash; and
+    &sect;10.2 argues that is not a coincidence but the point the dossier series has reached.
+  </p>
+
+  <h3 class="sub">9.1 &mdash; Finding 1 &middot; Every stoichiometric co-substrate has an unspecified efficiency</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-181</b><br><small>NEW &middot; generalises <code>SPEC-178</code></small></td><td class="lab"><b>Every target relying on a stoichiometric co-substrate declares that co-substrate's utilisation efficiency or turnover number, its supply route, and the cost per kilolitre on both <code>DR-1</code> denominators.</b> Members: <b>mediator turnover</b> on <code>TGT-03</code>; <b>peroxide utilisation &eta;</b> here; <b>NAD(P)H regeneration total turnover</b> on <code>TGT-02</code>, <code>TGT-05</code> and <code>TGT-09</code></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;4.5. <b><code>SPEC-139</code> specifies the cost and nothing specifies the efficiency that sets it</b> &mdash; and &sect;4.2's figures move by a factor of three to ten on &eta; alone. <span class="hi">&eta; is measurable, diagnostic and improvable; &#8377;/kL is terminal &mdash; a cost specification can be met or missed without the programme learning why.</span> <b>Three families carry this absence, and <code>TGT-09</code>'s own Section D scope says &ldquo;cofactor economics&rdquo; with no specification behind the phrase.</b> <code>Vol III-03</code> &sect;9.1 found the first instance and wrote it as a mediator extension; <b>this is the general member it should have been</b></td></tr>
+  </table>
+
+  <h3 class="sub">9.2 &mdash; Finding 2 &middot; The polishing stage can reverse the decolourisation stage &mdash; and the question sits two phases too late</h3>
+  <table>
+    <tr><th style="width:12%">Item</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>Joint kill criterion</b><br><small>NEW, hard</small></td><td class="lab"><b>The joint <code>TGT-02</code>&rarr;<code>TGT-04</code> train is gated on a bench demonstration that oxidative polishing of the amine inventory gives net colour and <code>SPEC-134</code> improvement <i>against the reduced stream as comparator</i>, with no azo or azoxy re-formation above the <code>SPEC-135</code> threshold.</b> Colour measured as a spectrum or by a tristimulus method, <b>never as percentage decolourisation at the parent dye's &lambda;<sub>max</sub></b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;6. <b>Peroxidase one-electron oxidation of aromatic amines produces aminyl radicals, and aminyl radicals couple to azo and azoxy products.</b> <span class="hi">So the oxidative stage has a route by which it re-forms the chromophore the reductive stage destroyed &mdash; inside the train the portfolio has already committed 17% of its ceiling to.</span> <b>And a &lambda;<sub>max</sub>-based decolourisation figure would read as a complete success while a shifted chromophore accumulated</b>, which is why the measurement convention is part of the criterion. <b><code>SPEC-114</code>'s throughput pressure pushes toward partial conversion, which is the regime where coupling dominates</b></td></tr>
+    <tr class="hard"><td class="id"><b>Vol 0-02</b><br><small>amendment</small></td><td class="lab"><b>Phase assignment is tested for information order as well as work order.</b> Where a later-phase target's analysis gates an earlier-phase commitment, that analysis is pulled forward into the earlier phase's gate</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;1.3 and &sect;1 D4. <b>This target is Phase 3 and carries three findings that Phase 1 and Phase 2 targets need</b>: the coupling question gates a <code>TGT-02</code> design decision, the &sect;3.2 comparison withdraws a <code>TGT-03</code> architecture, and the <code>Vol III-01</code> &sect;10.2 boundary sits on a Phase 1 duty. <span class="hi">Phase assignment orders the work. Nothing asks whether it orders the information &mdash; so the programme would commit to the azo train in Phase 1 and discover in Phase 3 whether the train works.</span></td></tr>
+  </table>
+
+  <h3 class="sub">9.3 &mdash; Finding 3 &middot; <code>SPEC-140</code> was built for artefacts in the matrix; these come from the reagent</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-140</b><br><small>amendment</small></td><td class="lab"><b>Where the abiotic route is generated by a dosed reagent rather than present in the matrix, the control set substitutes an <i>iron-chelated arm</i>, a <i>radical-scavenger arm</i> and a <i>killed-catalyst arm with the reagent present</i> for the vehicle-only arm</b>, and the substitution is declared</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;7.2. <b>Peroxide with trace iron is Fenton chemistry, which degrades aromatics with no enzyme present &mdash; and every real matrix here carries iron.</b> <span class="hi">The five-condition set assumes omitting the dose removes the artefact. Here the dose <i>is</i> the reagent, so the vehicle-only control is the artefact itself and the subtraction returns nothing.</span> <b>And the incumbent process for this duty is Fenton</b>, so the artefact and the competitor are the same chemistry &mdash; &sect;8.1</td></tr>
+    <tr class="hard"><td class="id"><b>Residual quench</b><br><small>NEW, hard &middot; with <code>DR-2</code></small></td><td class="lab"><b>A declared residual-peroxide quench and a measured residual before every BOD, COD and ecotoxicity determination on any stream this target has touched</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;5.3. <b>Peroxide is bactericidal and the BOD test is a microbial assay, so residual peroxide suppresses the seed and the process reports an artificially <i>low</i> BOD</b> &mdash; on the parameter the standard is written in, in the flattering direction, and the <code>SPEC-134</code> assays are biological too. <span class="hi">The same shape as amendment F.6-F's sulphide artefact, which <i>&ldquo;would have produced an apparently excellent result before any enzyme was engineered&rdquo;</i></span> &mdash; and the first instance on a compliance parameter rather than a target parameter</td></tr>
+  </table>
+
+  <h3 class="sub">9.4 &mdash; Finding 4 &middot; A Rev 1.1 repair is wrong for a class it did not contemplate</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-103</b><br><small>amendment</small></td><td class="lab"><b>Operational half-life is reported against a declared turnover condition</b> &mdash; co-substrate ratio, substrate concentration and flux &mdash; <b>and for suicide-inactivating classes the total turnover number is reported as the primary measurement with half-life derived from it</b>, not the reverse</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;5.1&ndash;5.2. <b>Compound III formation is driven by the ratio of peroxide to reducing substrate, so this enzyme dies by turnover and not by time.</b> <span class="hi">Half-life is a property of the reactor, not of the catalyst: two honest measurements of the same enzyme differ by an order of magnitude with no error in either.</span> <b>And the bed fails from the outlet backwards, because the zone working best is the zone that has stripped the substrate protecting it</b></td></tr>
+    <tr class="hard"><td class="id"><b>F.6-G</b><br><small>correction</small></td><td class="lab"><b>The derived-TTN relation is scoped to classes whose inactivation is turnover-independent.</b> The instruction that an inconsistency <i>&ldquo;indicates an error in one of the three&rdquo;</i> is withdrawn for suicide-inactivating classes, where the inconsistency is the expected result</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;5.2. <b>F.6-G is a good amendment and the relation it enforces is real for a thermally-inactivating hydrolase or a laccase.</b> For a peroxidase it inverts the dependency and then tells the programme to go looking for a mistake that is not there. <span class="hi"><b>The first instance in this programme of a defect introduced by a correct repair</b> &mdash; a new class, and the same epistemic shape as every other Section F.7 finding: invisible to review, visible only from a chapter that depends on it.</span></td></tr>
+  </table>
+
+  <h3 class="sub">9.5 &mdash; Finding 5 &middot; One code, two chemistries &mdash; and a register that has rows but no edges</h3>
+  <table>
+    <tr><th style="width:12%">Item</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>TGT-04 split</b><br><small>Section E</small></td><td class="lab"><b><code>TGT-04</code> is declared as two targets &mdash; <code>04A</code> peroxidase and <code>04B</code> peroxygenase &mdash; with separate gating questions, phases, ceilings and kill-gates</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;3.1. <b>Five differences, any one of which would separate two targets:</b> the product is a radical versus a defined molecule; one route has a positive &sup1;&#8312;O tracer and the other has none; peroxide robustness differs characteristically; <code>SPEC-135</code> is mechanistically harder on one; <b>and &sect;6's coupling reversal is a route-<code>04A</code> risk that <code>04B</code> is largely exempt from</b>. <span class="hi">They share a code, a format, a phase, a ceiling and one gating question, and they point at two different other targets</span></td></tr>
+    <tr class="hard"><td class="id"><b>TGT-09 overlap</b></td><td class="lab"><b><code>TGT-04B</code> and <code>TGT-09</code> address one chemistry from opposite directions; their ceilings are declared non-additive, and <code>TGT-09</code> states what a converted P450 reaches that a native peroxygenase cannot</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;3.3. <b>A peroxygenase performs P450 chemistry without a reductase and without NAD(P)H &mdash; and <code>TGT-09</code>'s own scope says &ldquo;peroxygenase conversion&rdquo;.</b> So one target starts with enzymes that already do it and the other engineers its way there, <b>and neither register entry points at the other</b>. A real justification exists &mdash; P450 substrate breadth and regioselectivity, and cofactor-dependent chemistry a peroxygenase cannot reach &mdash; <b>and the register does not state it</b></td></tr>
+    <tr class="hard"><td class="id"><b>Adjacency declaration</b><br><small>Section E, NEW</small></td><td class="lab"><b>Section E carries a target-to-target relation register: shared duty, shared stream, series dependency, substitution, shared platform &mdash; each with the chapter that established it</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;10.2. <b>Four dossiers have now found six such relations</b> &mdash; the joint buyer gate, the shared polishing position, the redox boundary, the coupling reversal, the <code>TGT-09</code> duty overlap and the shared electrochemical platform of &sect;10.1. <span class="hi"><b>Section E is a list of rows and the portfolio is a graph. There is no column for an edge, so every relation has had to be discovered by writing one of its two endpoints</b></span> &mdash; which is exactly why three of this dossier's six findings are about other targets</td></tr>
+  </table>
+
+  <h3 class="sub">9.6 &mdash; Finding 6 &middot; Two more undeclared objects, in two more families</h3>
+  <table>
+    <tr><th style="width:12%">Item</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-105c</b><br><small>amendment</small></td><td class="lab"><b>The titre is specified as active-site-titrated holo-enzyme, not as total protein</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;1.2. <b>The register states the right constraint &mdash; haem incorporation limits, not transcription &mdash; and then specifies a quantity that cannot distinguish holo from apo.</b> A peroxidase at 1.0 g/L with 10% occupancy is 0.1 g/L of catalyst and 0.9 g/L of inert protein, <b>and the specification is met</b>. <span class="hi">And <code>SPEC-101</code> already requires active-site titration for kinetics &mdash; so two specifications govern the same preparation and only one of them knows about the problem.</span> <b>Third family for <code>Vol III-03</code> &sect;9.3's undeclared-object class, after <code>SPEC-106c</code> and <code>SPEC-105e</code></b></td></tr>
+    <tr class="total"><td class="id"><b>Joint gate</b><br><small>corrects <code>Vol III-02</code> &sect;9</small></td><td class="lab"><b>The joint buyer gate is declared asymmetric: <code>TGT-02</code> depends on <code>TGT-04</code> and not the reverse, so the joint kill-gate names which failure stops which target</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;1.1. <b><code>TGT-02</code> cannot be sold without an oxidative stage. <code>TGT-04</code> can be sold without <code>TGT-02</code></b>, because recalcitrant aromatics arrive in M4, M5 and M1-S with no azo reduction upstream. <b>A symmetric joint kill-gate overstates this target's exposure and understates the other's</b> &mdash; and neither dossier could see it from its own side</td></tr>
+  </table>
+
+  <h3 class="sub">9.7 &mdash; Summary</h3>
+  <table>
+    <tr><th style="width:17%">Addition</th><th style="width:11%">Class</th><th style="width:30%">Closes</th><th>Owed to</th></tr>
+    <tr class="hard"><td class="id">SPEC-181</td><td class="c" style="color:var(--rose)">1 hard</td><td>No co-substrate efficiency is specified anywhere, in three families</td><td>Section F; absorbs <code>SPEC-178</code>; binding on <code>03-05</code>, <code>03-09</code></td></tr>
+    <tr class="hard"><td class="id">Joint kill criterion &middot; Vol 0-02 amd.</td><td class="c" style="color:var(--rose)">2 hard</td><td>The train can reverse itself; and a Phase 3 analysis gates a Phase 1 commitment</td><td><code>Vol 0-02</code> &sect;6; <code>Vol III-02</code>; bench, Phase 1</td></tr>
+    <tr class="hard"><td class="id">SPEC-140 amd. &middot; residual quench</td><td class="c" style="color:var(--rose)">2 hard</td><td>The reagent generates the artefact, and a second artefact flatters the compliance parameter</td><td>Section F; <span class="pend-ref">Vol V-07</span>; <code>DR-2</code></td></tr>
+    <tr class="hard"><td class="id">SPEC-103 amd. &middot; F.6-G correction</td><td class="c" style="color:var(--rose)">2 hard</td><td>Turnover-coupled death under a time-based specification, and a repair that mis-instructs</td><td>Section F.6; <span class="pend-ref">Vol VI-03</span></td></tr>
+    <tr class="hard"><td class="id">TGT-04 split &middot; TGT-09 overlap &middot; adjacency register</td><td class="c" style="color:var(--rose)">3 hard</td><td>Two chemistries in one code; two targets on one duty; and a register with rows but no edges</td><td>Section E; <code>Vol III-00</code> &sect;6.1; binding on <code>03-09</code></td></tr>
+    <tr class="hard"><td class="id">SPEC-105c amd. &middot; joint-gate asymmetry</td><td class="c" style="color:var(--rose)">2 hard</td><td>Holo versus apo undeclared; symmetric joint gate mis-states both targets' exposure</td><td>Section F; <span class="pend-ref">Vol V-02</span>; <code>Vol III-02</code> &sect;9</td></tr>
+    <tr><td class="id"><b>SPEC-114d</b></td><td class="c" style="color:var(--gold)"><b>Confirmation</b></td><td><b>Second instance, not a new defect.</b> The bioelectrochemical denominator gap found for <code>TGT-05</code> now blocks a capital estimate on a <code>PT-1</code> target &mdash; &sect;8.1</td><td>Still open; <code>03-05</code> should close it</td></tr>
+    <tr class="total"><td><b>TGT-03 architecture A2</b></td><td class="c" style="color:var(--gold)"><b>Withdrawal</b></td><td><b>Not a defect &mdash; a cross-target result.</b> A peroxidase reaches directly what a synthetic mediator reaches at &#8377;28&ndash;280/kL, and dominates on the axis <code>Vol III-03</code> &sect;4 found chemically bounded. <b>First use of the cross-chapter interaction review <code>Vol II-03</code> &sect;8.2 proposed</b></td><td><code>Vol III-03</code> &sect;3.1; A1 and A3 stand</td></tr>
+  </table>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <div class="shead"><span class="num">10</span><h2>Handover</h2><span class="tag">Where The Dossier Series Has Arrived</span></div>
+
+  <h3 class="sub">10.1 &mdash; What <code>03-05</code> inherits</h3>
+  <ul class="spec">
+    <li><b><code>SPEC-181</code>, and it is <code>TGT-05</code>'s binding constraint too.</b> A whole-cell chromate
+    reducer runs on NAD(P)H, which is a stoichiometric co-substrate with a regeneration turnover nobody has
+    specified &mdash; <b>and the register's own format line for that target reads &ldquo;whole-cell <i>or
+    biocathode</i>&rdquo;, which is the choice between buying the electrons and generating them</b></li>
+    <li><b><code>SPEC-114d</code>, now confirmed from two targets, and <code>03-05</code> is where it must
+    close.</b> It was found for <code>TGT-05</code>'s biocathode at <code>Vol III-00</code> &sect;9 and it has just
+    blocked a capital estimate here</li>
+    <li><b>And the shared platform, which is a finding neither target's row can hold.</b>
+    <span class="hi">This target wants an electrochemical cell to <i>make an oxidant</i>;
+    <code>TGT-05</code> wants one to <i>supply electrons</i>. Opposite chemistry, one piece of
+    hardware, one area-based denominator, one fouling and brine problem, one apparatus claim.</span>
+    <b>So the electrochemical format is a platform and not a per-target choice</b>, and it should be owned by a
+    <span class="pend-ref">Volume VIII</span> chapter rather than reinvented in two dossiers &mdash; the first entry
+    in the adjacency register of &sect;9.5</li>
+    <li><b><code>SPEC-140</code>'s amended form.</b> <code>TGT-05</code>'s sulphide artefact is the matrix kind the
+    original was written for, <b>and if the deployed format doses a reductant or runs a cathode it acquires the
+    reagent kind as well</b> &mdash; so that target carries both classes and is the right place to state the
+    distinction cleanly</li>
+    <li><b>Plus the restated <code>SPEC-133</code></b>, which the Section D register already routes to it, <b>and
+    <code>MR-04</code>, which is marked universal for that target alone</b></li>
+  </ul>
+
+  <h3 class="sub">10.2 &mdash; Four dossiers: the pattern has changed shape</h3>
+  <div class="note gold big">
+    <b>Each of the first three found a different level of the same defect.</b>
+    <br><br>
+    <b><code>03-01</code> &mdash; scope.</b> The target was pointed at the one duty where a cheap mature incumbent
+    is excellent. <b><code>03-02</code> &mdash; governance.</b> The target works and cannot be sold alone, and the
+    programme's own standard forecloses it. <b><code>03-03</code> &mdash; measurement.</b> Nothing about the scope
+    needed changing and the specifications pointed at the wrong property.
+    <br><br>
+    <b><code>03-04</code> &mdash; topology.</b> Nothing about the scope needed changing, the specifications are
+    mostly right, <b>and the content of the dossier turned out to be in this target's <i>relations</i>: it is two
+    chemistries under one code, it shares a duty with <code>TGT-09</code>, it substitutes for an architecture of
+    <code>TGT-03</code>, it is the senior half of <code>TGT-02</code>'s product, and it can reverse that product's
+    first stage.</b>
+    <br><br>
+    <span class="hi"><b>Three of its six findings are about other targets. That is the signature of the level it
+    reached: Section E is a list of rows and the portfolio is a graph, and the register has no column for an
+    edge</b> &mdash; so every relation between two targets has had to be discovered by writing one of the two
+    endpoints and noticing the other.</span>
+    <br><br>
+    <b>The common signature holds for a fourth time.</b> Section E's own entry said <i>&ldquo;is peroxide supply
+    affordable and inactivation controllable?&rdquo;</i>, and <code>Vol III-00</code>'s ceiling note said
+    <i>&ldquo;with the peroxide-supply question unresolved&rdquo;</i>. <b>Both are exactly right. Neither has a
+    specification behind it</b>, and &sect;4 answers the question with arithmetic available from Faraday's constant
+    at any point in the last century.
+  </div>
+
+  <div class="note rose">
+    <b>Eighty-one defects have now been found in this register, every one by writing a chapter that depended on
+    it.</b> <b>This dossier's distinguishing contribution is &sect;9.4: the first defect <i>created</i> by a
+    repair.</b> Amendment F.6-G correctly tied total turnover to catalytic efficiency and half-life, correctly
+    forbade reporting it as an independent achievement, and correctly instructed that an inconsistency between the
+    three indicates an error &mdash; <b>for every enzyme class the amendment pass had in front of it</b>.
+    <span class="hi">For an enzyme that dies by turnover rather than by time, that instruction sends the programme
+    looking for a mistake that is not there. Which means the amendment process now needs the same test as the
+    register it repairs: every repair is checked against the classes it did not contemplate, and the coverage test
+    <code>Vol III-01</code> &sect;9.5 proposed should run on amendments as well as on specifications.</span>
+  </div>
+</section>
+
+<div class="sources">
+  <b>SOURCES &amp; BASIS FOR THIS DOSSIER</b> &mdash; <b>This is a target dossier, not a report of results. No
+  peroxidase has been expressed, no amine oxidised, no peroxide generated and no coupling product measured.</b> Its
+  inputs are this document's own chapters: the target definition, the three enzyme families and their EC
+  assignments, the immobilised cell-free format, Phase 3, the moderate science-risk and compliance-driver ratings
+  and the gating question are quoted as published in <a href="index.html">index.html</a> Section E at Rev 1.1; the
+  8% ceiling, the <code>B1</code>/open/<code>RT-1</code> gate status, the <code>PT-1</code> tier and the note that
+  the peroxide-supply question is unresolved are
+  <a href="03-00-target-portfolio.html"><span class="mono">Vol III-00</span></a> &sect;5.1 and &sect;6.1; <b>the
+  amine inventory, the joint buyer gate, the linked-target declaration and the 17% combined ceiling are
+  <a href="03-02-tgt-azoreductase.html"><span class="mono">Vol III-02</span></a> and are cited rather than
+  re-derived</b>; <code>SPEC-180</code> is <a href="03-03-tgt-laccase-mediator.html"><span class="mono">Vol
+  III-03</span></a> &sect;9.2 and is <b>a proposal owed into the next amendment window, not yet binding</b>.
+  <br><br>
+  <b>The mechanisms in Sections 3, 5 and 6 are the author's working knowledge of haem-enzyme chemistry, stated by
+  mechanism rather than by citation, and they carry the dossier's conclusions.</b> Compound I as the shared
+  two-equivalent intermediate; the fork between two sequential one-electron oxidations and a single
+  oxygen-transfer; the fate of the peroxide-derived oxygen in each case and therefore the availability of an
+  &sup1;&#8312;O tracer on one route only; Compound III formation from excess peroxide and its dependence on the
+  peroxide-to-substrate <i>ratio</i>; and the oxidative coupling of aromatic amines to azo, azoxy and oligomeric
+  products. <b>No enzyme, organism, supplier, cathode material, membrane, dye structure or redox-potential value is
+  named anywhere.</b> <b>The coupling reversal of Section 6 is stated as a mechanistically available pathway
+  requiring a specific measurement, not as a prediction</b> &mdash; whether coupling or fragmentation dominates
+  depends on the amine, the enzyme, the ratio and the residence time, and &sect;6.1 states the regime dependence
+  rather than asserting an outcome.
+  <br><br>
+  <b>The arithmetic in Sections 4 and 6.3 is exact given its inputs and reproducible by the reader; the inputs are
+  assumptions and the conclusion is an architecture rather than a cost.</b> The dye concentration and molar mass are
+  the <span class="mono">Vol I-03</span> M2 formulation values and the mill flow is the
+  <span class="mono">Vol I-02</span> &sect;6 basis; <b>two azo bonds per dye molecule, two amine fragments per bond,
+  four oxidising equivalents per amine for destruction and about twenty-eight for mineralisation are the author's
+  working estimates and are substrate-dependent</b>; the peroxide, glucose and electricity unit prices and the
+  0.7 V cell voltage are illustrative planning values. <span class="hi">The conclusion does not depend on
+  them</span>: &sect;4.3 reduces to the price of an electron against the price of a delivered mole of peroxide, both
+  market prices, so changing the electron count moves both sides together. <b>Faradaic efficiency, cathode area,
+  cell capital and membrane fouling are not estimated at all, and <code>SPEC-114d</code>'s absence is why</b>
+  &mdash; &sect;8.1 records that the capital term cannot be estimated rather than estimating it.
+  <br><br>
+  <b>BASIS OF ESTIMATES</b> &mdash; All concentrations, efficiencies, costs, rates, turnover figures and
+  architecture recommendations in this dossier are <b>forward-looking planning values prepared by the
+  promoter</b>. They are not measurements, commitments, quotations or approvals, and <b>no value may be used in a
+  design freeze, a procurement specification, a licence discussion or any external claim</b>. <b>The access gate
+  reads <i>open</i> rather than <i>passed</i></b> pending <span class="mono">RV-12</span> and
+  <span class="mono">RV-14</span>. <b>No result from this target may be described as treatment, degradation,
+  destruction or mineralisation</b> except on <span class="mono">SPEC-135</span> mass-balance and
+  <span class="mono">SPEC-134</span> ecotoxicity evidence under <span class="mono">CR-01</span>, <b>and no BOD, COD
+  or ecotoxicity figure from a peroxide-dosed stream may be reported at all until the residual quench of
+  &sect;5.3 is in place</b>. <span class="mono">SPEC-181</span>, the <span class="mono">SPEC-140</span>,
+  <span class="mono">SPEC-103</span>, <span class="mono">SPEC-105c</span> and <span class="mono">Vol 0-02</span>
+  amendments, the F.6-G correction, the joint kill criterion, the residual-quench requirement, the
+  <span class="mono">TGT-04</span> split, the <span class="mono">TGT-09</span> declaration, the adjacency register
+  and the joint-gate asymmetry are <b>proposals owed into the next amendment window and are not yet binding</b>;
+  they become binding only on adoption into <a href="index.html">index.html</a> Sections E and F,
+  <span class="mono">Vol 0-02</span> &sect;6 and <span class="mono">Vol III-00</span> &sect;5.1 through change
+  control. <b>Until the <span class="mono">TGT-04</span> split is adopted, every criterion in this dossier applies
+  to the undivided target</b>, which is the conservative reading and the one the kill-gates of &sect;1.3 are
+  written against. <b>The withdrawal of <span class="mono">TGT-03</span> architecture A2 is a recommendation to
+  change control and not a decision taken here.</b>
+</div>
+
+<div class="authorblock">
+  <div class="a-l">
+    <div class="a-k">Author</div>
+    <div class="a-n">Mainaksh NP Singh</div>
+    <div class="a-d">M.Tech &mdash; National University of Singapore</div>
+    <a class="a-e" href="mailto:mainaksh@u.nus.edu">mainaksh@u.nus.edu</a>
+  </div>
+  <div class="a-r">
+    <div class="a-k">Document</div>
+    <div class="a-d">BGH-DPR-03-04 &middot; Rev 1.0 &middot; 11 December 2026</div>
+    <div class="a-d">Volume III, Dossier 04 &mdash; TGT-04 &middot; DyP Peroxidases &amp; Peroxygenases</div>
+    <div class="a-d">Project BHAGIRATH &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Kannauj, Uttar Pradesh</div>
+    <div class="a-d">PT-1 &middot; 8% &middot; 17% Joint &middot; 6 Findings &middot; Two Chemistries, One Code</div>
+  </div>
+</div>
+
+<div class="foot">
+  <span>Project Bhagirath &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Volume III &middot; Dossier 04 &middot; TGT-04 DyP Peroxidases &amp; Peroxygenases</span>
+  <span class="r">Confidential &mdash; Not For Circulation</span>
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BHAGIRATH DPR 03-06 &#8212; TGT-06 Organophosphate Hydrolases</title>
+<style>
+:root{
+  --bg:#050d08; --panel:#0a1811; --panel2:#0d1f15; --panel3:#081510;
+  --line:#1b3a28; --line2:#24503590;
+  --green:#6ee7a0; --green-dim:#3f9c68; --mint:#a9e9c2;
+  --gold:#d8b96a; --amber:#e0a44f; --cyan:#6fd4d0; --violet:#a894e0; --rose:#e08a8a;
+  --text:#c2d4c8; --muted:#7c9687; --faint:#55705f;
+  --mono:"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Helvetica Neue",Arial,"Segoe UI",sans-serif;font-size:13px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.sheet{max-width:1240px;margin:0 auto;padding:0 34px 70px}
+h1,h2,h3,h4,h5{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+a{color:var(--green);text-decoration:none;border-bottom:1px solid var(--line)}
+a:hover{border-bottom-color:var(--green)}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding:13px 0;margin-bottom:14px;font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--green-dim)}
+.topbar .dot{color:var(--green)} .topbar .r{color:var(--faint);text-align:right}
+.backnav{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:28px;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase}
+.backnav a{border:1px solid var(--line);background:var(--panel);border-radius:2px;padding:6px 10px;color:var(--muted)}
+.backnav a:hover{color:var(--green);border-color:var(--green-dim)}
+.backnav .pend{border:1px solid var(--line);background:var(--panel3);border-radius:2px;padding:6px 10px;color:var(--faint);opacity:.72}
+.backnav .pend:after{content:" \00B7 pending";color:var(--faint);letter-spacing:.1em}
+.pend-ref{color:var(--faint);border-bottom:1px dotted var(--line2);font-family:var(--mono);font-size:.94em}
+.pend-ref:after{content:"\00A0\00B7\00A0pend";font-size:.78em;letter-spacing:.08em;color:var(--faint);opacity:.8}
+.backnav a.home{color:var(--gold);border-color:#3d3217}
+
+.crumb{font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.crumb i{color:var(--faint);font-style:normal;padding:0 10px}
+.chapno{font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:.14em;margin-bottom:10px}
+h1.word{font-size:52px;line-height:1.04;letter-spacing:-.02em;color:var(--green);margin-bottom:10px}
+.doctitle{font-family:Georgia,serif;font-size:21px;color:var(--mint);margin:0 0 18px;line-height:1.35}
+.lede{font-size:15px;line-height:1.72;max-width:930px;margin-bottom:26px}
+.lede b{color:var(--mint);font-weight:600}
+.lede em{color:var(--gold);font-style:normal;font-weight:600}
+.lede code{font-family:var(--mono);font-size:12px;color:var(--cyan)}
+
+.strip{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);background:var(--panel);border-radius:3px;overflow:hidden;margin-bottom:30px}
+.strip div{padding:14px 15px;border-right:1px solid var(--line)}
+.strip div:last-child{border-right:0}
+.strip .k{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+.strip .v{font-size:13px;color:var(--mint);font-weight:600}
+.strip .v.g{color:var(--green)} .strip .v.gold{color:var(--gold)} .strip .v.cy{color:var(--cyan)} .strip .v.ro{color:var(--rose)}
+
+.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:30px}
+.nav a{display:block;border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:9px 11px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.nav a:hover{color:var(--green);background:var(--panel2);border-color:var(--green-dim)}
+.nav a span{display:block;font-family:var(--mono);font-size:8px;color:var(--faint);margin-bottom:3px}
+
+section{margin-bottom:44px;scroll-margin-top:16px}
+.shead{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:18px}
+.num{font-family:var(--mono);font-size:9px;color:var(--green);border:1px solid var(--line);border-radius:2px;padding:4px 7px;letter-spacing:.08em;white-space:nowrap}
+.shead h2{font-size:26px;color:var(--mint);letter-spacing:-.01em;flex:1}
+.tag{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.intro{max-width:1020px;margin-bottom:18px}
+.intro b{color:var(--mint);font-weight:600}
+.intro code{font-family:var(--mono);font-size:11px;color:var(--cyan)}
+h3.sub{font-size:16px;color:var(--mint);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line2)}
+
+.cards{display:grid;gap:12px}
+.m4{grid-template-columns:repeat(4,1fr)} .m3{grid-template-columns:repeat(3,1fr)} .m2{grid-template-columns:repeat(2,1fr)}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:15px 16px}
+.chip{display:inline-block;font-size:7.5px;letter-spacing:.17em;text-transform:uppercase;border:1px solid var(--line);border-radius:2px;padding:3px 7px;margin-bottom:10px;color:var(--green);background:#0e2418}
+.chip.gold{color:var(--gold);border-color:#3d3217;background:#1c1609}
+.chip.cyan{color:var(--cyan);border-color:#17403e;background:#08201f}
+.chip.violet{color:var(--violet);border-color:#2e2545;background:#140f22}
+.chip.rose{color:var(--rose);border-color:#412424;background:#1e1010}
+.card h4{font-size:14.5px;color:var(--mint);margin-bottom:8px}
+.card p{font-size:11.2px;color:var(--muted);line-height:1.62}
+.card p+p{margin-top:8px}
+.card b{color:var(--text);font-weight:600}
+.card .hi{color:var(--green)}
+.card code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+
+.spec{list-style:none;margin-top:9px}
+.spec li{font-size:10.5px;color:var(--muted);line-height:1.55;padding:4px 0 4px 13px;border-top:1px solid var(--line2);position:relative}
+.spec li:first-child{border-top:0}
+.spec li:before{content:"\25B8";position:absolute;left:0;color:var(--green-dim);font-size:8px;top:5px}
+.spec li b{color:var(--text);font-weight:600}
+.spec li code{font-family:var(--mono);font-size:9.5px;color:var(--cyan)}
+
+table{width:100%;border-collapse:collapse;border:1px solid var(--line);background:var(--panel);border-radius:3px}
+th{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);text-align:left;padding:10px 12px;background:var(--panel2);border-bottom:1px solid var(--line);font-weight:400}
+td{padding:8px 12px;border-bottom:1px solid var(--line2);font-size:11.2px;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-family:var(--mono);font-size:10.6px;color:var(--mint)}
+th.n{text-align:right}
+td.c{text-align:center;font-family:var(--mono);font-size:10.4px;color:var(--cyan)}
+th.c{text-align:center}
+td.lab{color:var(--text)}
+td small{display:block;color:var(--faint);font-size:9.8px;margin-top:3px;line-height:1.45}
+tr.total td{background:var(--panel2);color:var(--gold);font-weight:600;border-top:1px solid var(--line)}
+tr.total td.n{color:var(--gold)}
+tr.sub td{background:var(--panel3);color:var(--mint);font-size:10.3px;letter-spacing:.06em;text-transform:uppercase}
+tr.sub td.n,tr.sub td.c{color:var(--mint)}
+tr.hard td{background:#140d0d}
+tr.ok td{background:#0c1d14}
+.pos{color:var(--green)} .neg{color:var(--rose)} .amb{color:var(--amber)}
+.mono{font-family:var(--mono);font-size:10.2px;color:var(--cyan)}
+.id{font-family:var(--mono);font-size:10px;color:var(--gold);white-space:nowrap}
+.vc{font-family:var(--mono);font-size:8.6px;letter-spacing:.08em;white-space:nowrap;text-transform:uppercase}
+.vc.v1{color:var(--cyan)} .vc.v2{color:var(--amber)} .vc.v3{color:var(--rose)}
+
+.note{border-left:2px solid var(--green-dim);background:#07140d;padding:11px 15px;margin-top:15px;font-size:10.5px;color:var(--muted);line-height:1.65}
+.note b{color:var(--mint);font-weight:600}
+.note code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+.note.warn{border-left-color:var(--amber)} .note.warn b{color:var(--amber)}
+.note.gold{border-left-color:var(--gold)} .note.gold b{color:var(--gold)}
+.note.rose{border-left-color:var(--rose)} .note.rose b{color:var(--rose)}
+.note.big{border-left-width:3px;font-size:11px;padding:14px 18px}
+
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}
+.two-eq{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+
+.eq{font-family:var(--mono);font-size:11px;color:var(--cyan);background:var(--panel3);border:1px solid var(--line);border-radius:3px;padding:11px 13px;margin:11px 0;overflow-x:auto;line-height:1.85;white-space:pre}
+.eq i{color:var(--mint);font-style:normal}
+.eq span.cm{color:var(--faint)}
+.eq b{color:var(--gold);font-weight:400}
+.eq u{color:var(--rose);text-decoration:none}
+
+.sources{font-size:9px;color:var(--faint);line-height:1.75;border-top:1px solid var(--line);padding-top:16px;margin-top:40px}
+.sources b{color:var(--muted);font-weight:600}
+.authorblock{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;
+  border:1px solid var(--line);border-left:2px solid var(--gold);background:var(--panel);
+  border-radius:3px;padding:18px 22px;margin-top:26px}
+.authorblock .a-k{font-size:7.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.authorblock .a-n{font-family:Georgia,serif;font-size:19px;color:var(--mint);margin-bottom:5px}
+.authorblock .a-d{font-size:11px;color:var(--muted);line-height:1.6}
+.authorblock .a-e{display:inline-block;margin-top:7px;font-size:11px;color:var(--green)}
+.authorblock .a-r{text-align:right}
+@media (max-width:1000px){.authorblock .a-r{text-align:left}}
+.foot{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:20px;padding-top:14px;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.foot .r{color:var(--gold)}
+
+@media (max-width:1100px){
+  .strip,.m4,.m3,.m2,.two,.two-eq,.nav{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr!important}
+  h1.word{font-size:34px}
+  .sheet{padding:0 18px 50px}
+  table{font-size:10px}
+}
+@media print{body{background:#fff} section{break-inside:avoid}}
+</style>
+<body>
+<div class="sheet">
+
+<div class="topbar">
+  <span><span class="dot">&#9679;</span> &nbsp;Detailed Project Report &middot; Volume III &middot; Dossier 06</span>
+  <span class="r">BGH-DPR-03-06 &middot; Rev 1.0 &middot; Confidential</span>
+</div>
+
+<div class="backnav">
+  <a class="home" href="index.html">&larr; Master Index</a>
+  <a href="03-05-tgt-chromate-reduction.html">&larr; 03-05 TGT-05 Chromate</a>
+  <a href="01-03-reference-matrices.html">01-03 &sect;5 M4 &amp; The Two Analytes</a>
+  <a href="01-04-discharge-standards.html">01-04 RV-07</a>
+  <a href="03-01-tgt-hydrolases-bod-cod.html">03-01 &sect;2 SPEC-114 As Capital</a>
+  <span class="pend">03-07 TGT-07 Triazines &rarr;</span>
+</div>
+
+<div class="crumb">BHAGIRATH <i>/</i> &#2349;&#2327;&#2368;&#2352;&#2341; <i>/</i> Volume III &mdash; Target Dossiers &middot; The Enzyme Development Core</div>
+<div class="chapno">DOSSIER 03-06 &middot; TGT-06</div>
+<h1 class="word">Organophosphate<br>Hydrolases</h1>
+<div class="doctitle">The earliest revenue line, the most predictably engineerable scaffold, and the one target where the register's hard catalytic criterion is already exceeded a thousandfold &mdash; on a compound that was put in the matrix for the convenience of the assay</div>
+
+<p class="lede">
+<b>This is the target the portfolio expects to pay first.</b>
+<a href="03-00-target-portfolio.html"><code>Vol III-00</code></a> gave it an 11% ceiling &mdash; equal to
+<code>TGT-03</code>'s, the highest single-target allocation in the register &mdash; and weighted it up for
+<i>&ldquo;time-to-revenue, which no axis in the brief captures&rdquo;</i>, calling it the
+<b>&ldquo;earliest revenue line and commercially independent of river deployment&rdquo;</b> and the
+<b>&ldquo;most predictably engineerable scaffold&rdquo;</b>. Section E rates its science risk
+<b>Low&ndash;Mod</b>, the lowest in the portfolio, at Phase 1&ndash;2.
+<br><br>
+<b>All of that is right, and &sect;4 finds that the reason it is right has been measured on the wrong
+compound.</b>
+<a href="01-03-reference-matrices.html"><code>Vol I-03</code></a> formulates M4 with <b>5 mg/L of methyl
+paraoxon</b>, included because it is <i>&ldquo;the classical phosphotriesterase substrate with a clean
+chromogenic readout&rdquo;</i>, and <b>3 mg/L of chlorpyrifos-methyl</b>, described as the
+<i>&ldquo;realistic field analyte with a thiophosphate rather than phosphate leaving group &mdash; <b>a genuinely
+different engineering problem</b>&rdquo;</i>. <span class="hi">So the register already knows the two analytes are
+different problems, and <code>SPEC-101</code> is one figure with no analyte declared, while 62% of the declared
+organophosphate load is the compound chosen for its readout.</span>
+<br><br>
+And &sect;5 finds something arithmetic. <b><code>SPEC-114</code> is a hard criterion at &ge;450
+mg&middot;L&#8315;&sup1;&middot;h&#8315;&sup1;, and the whole M4 inlet is 8 mg/L.</b> You cannot remove more
+substrate per litre-hour than the litre contains &mdash; <b>so the criterion reduces to a hydraulic statement about
+a sixty-four-second residence time, and the binding constraint on this target is mass transfer, which no
+specification in the register mentions</b>.
+</p>
+
+<div class="strip">
+  <div><div class="k">Tier</div><div class="v g">PT-1</div></div>
+  <div><div class="k">Ceiling</div><div class="v gold">11% &middot; equal highest</div></div>
+  <div><div class="k">Sci. Risk</div><div class="v cy">Low&ndash;Mod &middot; lowest</div></div>
+  <div><div class="k">SPEC-114</div><div class="v ro">Short by 56&times;</div></div>
+  <div><div class="k">Analytes</div><div class="v ro">62% is the assay</div></div>
+  <div><div class="k">Raised</div><div class="v ro">7 findings &middot; 2 new specs</div></div>
+</div>
+
+<div class="nav">
+  <a href="#s1"><span>1</span>Opening Conditions</a>
+  <a href="#s2"><span>2</span>The Gating Question</a>
+  <a href="#s3"><span>3</span>Three Folds, One Code</a>
+  <a href="#s4"><span>4</span>The Two Analytes</a>
+  <a href="#s5"><span>5</span>Where The Specs Break</a>
+  <a href="#s6"><span>6</span>The Metal Centre</a>
+  <a href="#s7"><span>7</span>The Business</a>
+  <a href="#s8"><span>8</span>Candidates &amp; Claims</a>
+  <a href="#s9"><span>9</span>Findings</a>
+  <a href="#s10"><span>10</span>Handover</a>
+</div>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <div class="shead"><span class="num">1</span><h2>Opening Conditions</h2><span class="tag">D1 to D4</span></div>
+
+  <h3 class="sub">1.1 &mdash; D1 &middot; Gates, and three register statements that do not agree</h3>
+  <table>
+    <tr><th style="width:13%">Gate</th><th class="c" style="width:17%">Status</th><th style="width:19%">Route</th><th>Evidence and dependency</th></tr>
+    <tr class="hard"><td class="lab"><b>Buyer</b></td><td class="c neg"><b>Passed &mdash; B1</b><br><small>on an unverified fact</small></td><td class="lab">Regulatory obligation on pesticide residues</td><td><b>Three statements in the register, and the gate agrees with one of them.</b> <code>Vol III-00</code> &sect;5.1 passed <code>B1</code>. <b>Section E records the compliance driver as <i>&ldquo;Moderate, pending <code>RV-07</code>&rdquo;</i></b>. And <b><code>Vol I-04</code> states that <code>RV-07</code> <i>&ldquo;determines whether <code>TGT-06/07</code> has a compliance driver <b>or only a capability</b>&rdquo;</i></b> &mdash; a High-priority regulatory unknown. <span class="hi">So a compliance-obligation gate was passed on a fact the register itself says decides whether the obligation exists, while the same chapter calls the target commercially independent of deployment.</span> &sect;7, &sect;9.6</td></tr>
+    <tr><td class="lab">Access</td><td class="c amb"><b>Open &mdash; unassessed</b></td><td class="lab">&mdash;</td><td><code>RV-12</code>, <code>RV-14</code>. <b>And a third obligation this target carries alone</b> &mdash; &sect;7.3</td></tr>
+    <tr class="ok"><td class="lab">Route</td><td class="c pos"><b>Open &mdash; RT-1</b></td><td class="lab">Mine, motif-validate, express</td><td><b>The cleanest route gate in the portfolio.</b> The scaffolds are described, crystallised and extensively engineered in the open literature, the assay has a chromogenic readout, and <code>Vol III-00</code> &sect;4 notes <code>TGT-07</code> shares the assay infrastructure. <b>&ldquo;Most predictably engineerable&rdquo; is correct and &sect;3 adds that it is three scaffolds, not one</b></td></tr>
+    <tr class="total"><td><b>Tier</b></td><td class="c pos"><b>PT-1</b></td><td colspan="2"><b>Ceiling 11%, equal to <code>TGT-03</code>'s and the highest single-target allocation</b>, weighted up for time-to-revenue. <span class="hi">The portfolio's two largest single allocations are now both resting on a quantity the specification set measures against the wrong object &mdash; potential there, analyte here</span></td></tr>
+  </table>
+
+  <h3 class="sub">1.2 &mdash; D2 &middot; Specification allocation</h3>
+  <table>
+    <tr><th style="width:13%">Spec</th><th style="width:23%">Requirement</th><th class="c" style="width:11%">Fit</th><th>Note</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-101</b></td><td class="lab"><i>k</i><sub>cat</sub>/<i>K</i><sub>M</sub> &ge;10<sup>5</sup> M&#8315;&sup1;s&#8315;&sup1;, from a stated baseline of 10&sup3;&ndash;10&#8308;</td><td class="c neg"><b>No analyte declared</b></td><td><b>The wild-type scaffold on methyl paraoxon operates near the diffusion limit &mdash; orders of magnitude above the target, with no engineering at all.</b> On the thiophosphate it is orders <i>below</i>. <span class="hi">One figure, two analytes that <code>Vol I-03</code> calls different engineering problems, and a portfolio baseline that is three to four orders below this family's wild type</span> &mdash; &sect;4, &sect;9.1</td></tr>
+    <tr class="hard"><td class="id"><b>SPEC-114</b></td><td class="lab"><i>r</i><sub>V</sub> &ge;450 mg&middot;L&#8315;&sup1;&middot;h&#8315;&sup1; at design inlet &mdash; <b>Hard</b></td><td class="c neg"><b>Short by 56&times;</b></td><td><b>M4's total organophosphate load is 8 mg/L.</b> A litre cannot yield more than it contains, <b>so the criterion is arithmetically unreachable on this matrix whatever the catalyst does</b> &mdash; unless it is read as a statement about passes per hour, which makes it hydraulic. <b>Confirms <code>Vol III-01</code> &sect;2 from the opposite extreme</b> &mdash; &sect;5.1, &sect;9.2</td></tr>
+    <tr class="hard"><td class="id"><b>SPEC-114c</b></td><td class="lab"><i>q</i> &ge;2.5 g&middot;g cat&#8315;&sup1;&middot;h&#8315;&sup1;, immobilised</td><td class="c neg"><b>Passes both, uninformatively</b></td><td><b>On the assay substrate the specification is exceeded by roughly three orders of magnitude. On the realistic analyte it sits within a factor of about 1.2 of the threshold.</b> <span class="hi">A criterion that records a 2,000-fold margin and a 20% margin identically is not discriminating on this target</span> &mdash; &sect;4.2</td></tr>
+    <tr class="hard"><td class="id"><b>SPEC-105a or 105d</b></td><td class="lab">&ge;8 g/L secreted, or &ge;25% of total soluble protein</td><td class="c neg"><b>Neither is right</b></td><td><b><code>Vol III-00</code> &sect;7.3 already found the allocation undecided</b> &mdash; <i>&ldquo;depends on an expression-route decision nobody is required to record &hellip; the targets differ by a factor of order thirty&rdquo;</i>. <b>This dossier adds that the answer is neither: these are binuclear metal enzymes and one requires a carbamylated lysine, so assembly and not transcription limits</b> &mdash; which is precisely why <code>SPEC-105c</code> was created for haem. <code>SPEC-105g</code>, &sect;9.3</td></tr>
+    <tr class="hard"><td class="id"><b>SPEC-106e</b></td><td class="lab">pH 6.5&ndash;8, &le;0.1% NaCl, <b>humic present</b>; &ge;60% activity retention</td><td class="c neg"><b>Right difficulty, wrong mechanism</b></td><td><b>The register names humic interference as M4's characteristic difficulty and it is exactly right.</b> <span class="hi">Humic substances are polydentate metal chelators, and this is the one enzyme class in the portfolio whose catalysis depends on labile divalent metals</span> &mdash; so the mechanism is metal loss, which is progressive, potentially reversible and invisible to an activity figure. &sect;6, &sect;9.5</td></tr>
+    <tr><td class="id">SPEC-109</td><td class="lab">Metal-centre retention verified analytically &mdash; <b>scoped to M3 / PS-A</b></td><td class="c neg"><b>Mis-scoped</b></td><td><b>The right instrument exists in the register and is pointed at the wrong matrix.</b> It was created for sulphide displacing metals in the tannery stream, <b>and the target whose metal centre is most exposed is this one, in M4</b> &mdash; &sect;9.5</td></tr>
+    <tr class="ok"><td class="id">MR-06</td><td class="lab">Kinetics against measured free concentration; mandatory in M4</td><td class="c pos"><b>Exactly right</b></td><td><b>M4's characteristic properties are hydrophobicity and humics, both of which sequester the analyte</b>, and <code>Vol I-03</code> &sect;9 already requires monthly free-fraction determination. <b>The gating question's phrase <i>&ldquo;at measured free concentration&rdquo;</i> is this marker, correctly invoked</b></td></tr>
+    <tr class="total"><td class="id">SPEC-181</td><td class="lab">Declared co-substrate utilisation</td><td class="c amb"><b>Binds, unexpectedly</b></td><td><b>Hydrolysis consumes water and nothing else, so the obvious reading is that <code>SPEC-181</code> does not apply</b> &mdash; which is the scope boundary <code>Vol III-05</code> &sect;10.1 asked this dossier to state. <span class="hi">It applies anyway: a metalloenzyme in a chelating matrix has a consumable, and it is the metal</span> &mdash; &sect;6.3</td></tr>
+  </table>
+
+  <h3 class="sub">1.3 &mdash; D3 &middot; Kill-gates, per line</h3>
+  <table>
+    <tr><th style="width:11%">Line</th><th style="width:27%">Kill question</th><th class="c" style="width:11%">By</th><th>Pre-committed consequence</th></tr>
+    <tr class="hard"><td class="id"><b>A</b><br><small>thiophosphate</small></td><td class="lab"><b>Does an engineered variant reach <code>SPEC-101</code> on the <i>thiophosphate</i> analyte at measured free concentration in M4, reported per analyte?</b></td><td class="c" style="color:var(--rose)"><b>Phase 2 bench</b></td><td><b>This is the target's real kill-gate and it has never been stated as one.</b> <span class="hi">Failure leaves a catalyst that is magnificent on a compound the field does not contain, and the 11% ceiling does not survive it</span> &mdash; &sect;4</td></tr>
+    <tr><td class="id">B</td><td class="lab">Does the metal centre survive M4's humic fraction, verified by metal speciation and not by activity alone?</td><td class="c">Phase 2 bench</td><td><b>Failure re-scopes to the calcium-dependent scaffold of &sect;3 or to a humic-excluding immobilisation format</b>, both of which are real answers &mdash; so this closes a line, not the target</td></tr>
+    <tr class="total"><td class="id">C</td><td class="lab">Does <code>RV-07</code> name specific pesticide residues at limits this chemistry addresses?</td><td class="c" style="color:var(--rose)"><b>Before any B1 claim</b></td><td><b>Failure does not kill the target &mdash; it converts the buyer gate from <code>B1</code> to a product sale, which &sect;7 argues it should have been in the first place.</b> But <b>no <code>B1</code> position may be asserted externally until this is read</b></td></tr>
+  </table>
+
+  <div class="note warn">
+    <b>D4 &middot; Phase 1&ndash;2, science risk Low&ndash;Mod, and both ratings are defensible for the reason
+    &sect;4 complicates.</b> The scaffolds are known, the assay is clean, the route gate is open and the catalyst is
+    already excellent on the classical substrate. <span class="hi">Every one of those statements is true of the
+    oxon. The thiophosphate is a Phase 2&ndash;3 specificity-engineering problem, and the register's single phase
+    and single risk rating cover both.</span>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <div class="shead"><span class="num">2</span><h2>The Gating Question</h2><span class="tag">The Right Question About The Half With No Buyer</span></div>
+
+  <p class="intro">
+    <b><i>&ldquo;Does the variant hold activity on field runoff at measured free concentration?&rdquo;</i></b>
+    &mdash; two clauses, and they belong to two different businesses.
+  </p>
+
+  <table>
+    <tr><th style="width:25%">Clause</th><th style="width:21%">Status</th><th>Assessment</th></tr>
+    <tr class="ok"><td class="lab"><b>&ldquo;at measured free concentration&rdquo;</b></td><td class="c pos"><b>Already answered</b></td><td><b>This is <code>MR-06</code>, correctly invoked.</b> <code>Vol I-03</code> makes free-fraction determination mandatory in M4 and M5, monthly, by validated separation, with total also recorded. <b>The question names an existing marker and the marker is sound</b> &mdash; and it matters here more than anywhere, because M4's two characteristic properties both sequester the analyte and <b>an activity figure against total concentration would understate the catalyst while a figure against free concentration is the one that predicts the plant</b></td></tr>
+    <tr class="hard"><td class="lab"><b>&ldquo;field runoff&rdquo;</b></td><td class="c neg"><b>The half with no buyer</b></td><td><b><code>Vol I-03</code> defines M4 as <i>&ldquo;Agrochemical runoff <b>/</b> formulation effluent&rdquo;</i> from <i>&ldquo;PS-E, <b>diffuse</b>&rdquo;</i>, which bundles two streams under one composition.</b> <span class="hi">A diffuse source has no owner, no point of compliance and no gate to install a reactor at &mdash; which is the entire logic of <code>Vol I-02</code>'s point-source inventory and its sub-10-MLD ceiling.</span> <b>The formulation plant is a point source with a regulator and a budget; the runoff is neither.</b> So the gating question asks the technically right question about the commercially impossible half &mdash; &sect;9.7</td></tr>
+    <tr class="total"><td colspan="3"><b>The drafting rule gives a sixth distinct outcome.</b> On <code>03-01</code> to <code>03-03</code> the gating question resolved <i>further</i> than expected; on <code>03-04</code> its two halves collapsed into one; on <code>03-05</code> it resolved <i>wider</i>. <span class="hi">Here it resolves into two clauses belonging to two different businesses, one of which the register's own point-source logic rules out</span></td></tr>
+  </table>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <div class="shead"><span class="num">3</span><h2>Three Folds, One Code</h2><span class="tag">And A Scope Line That Is Wrong About One Of Its Own Enzymes</span></div>
+
+  <table>
+    <tr><th style="width:9%">&nbsp;</th><th style="width:19%">Class</th><th class="c" style="width:15%">Fold</th><th class="c" style="width:13%">Metal</th><th>Consequence</th></tr>
+    <tr class="ok"><td class="id">F1</td><td class="lab"><b>Aryldialkylphosphatase</b><br><small>EC 3.1.8.1</small></td><td class="c">(&beta;/&alpha;)<sub>8</sub> barrel, amidohydrolase superfamily</td><td class="c"><b>Binuclear divalent</b>, bridged by hydroxide <i>and</i> a <b>carbamylated lysine</b></td><td><b>The classical scaffold, and the one the register's scope line describes.</b> The bridging carbamate is formed from CO<sub>2</sub>, <b>so assembly needs bicarbonate as well as metal</b> &mdash; which is why &sect;9.3's titre finding exists</td></tr>
+    <tr class="hard"><td class="id">F2</td><td class="lab"><b>Diisopropyl-fluorophosphatase</b><br><small>EC 3.1.8.2</small></td><td class="c neg"><b>Six-bladed &beta;-propeller</b></td><td class="c neg"><b>Calcium</b></td><td><span class="hi"><b>An unrelated fold with an unrelated metal, and Section D's scope line for this target reads &ldquo;phosphotriesterase scaffolds, <b>binuclear metal centre</b>&rdquo;.</b></span> <b>One of the register's own three named enzymes does not have the structural feature its scope line asserts</b> &mdash; and &sect;6 finds that this is the scaffold the matrix favours</td></tr>
+    <tr><td class="id">F3</td><td class="lab"><b>Methyl-parathion hydrolase</b></td><td class="c">Metallo-&beta;-lactamase fold</td><td class="c">Binuclear Zn</td><td><b>A third unrelated fold, and the one named for the analyte that actually matters.</b> Its presence in the cell shows the register already knew the methyl thiophosphate problem needed a different starting point &mdash; &sect;4</td></tr>
+    <tr class="total"><td colspan="5"><b>So &ldquo;promiscuity engineering&rdquo; as a single programme line is three programmes.</b> <span class="hi">Catalytic promiscuity is redirected within a superfamily, where a shared fold and a shared mechanism make an adjacent activity reachable. It does not transfer between a TIM barrel, a &beta;-propeller and a &beta;-lactamase fold.</span> <b>Three scaffolds, three metal requirements, three assembly problems, three engineering campaigns &mdash; under one code, one phase, one science-risk rating and one ceiling</b> &mdash; &sect;9.4</td></tr>
+  </table>
+
+  <div class="note gold">
+    <b>Which makes this the third instance of a pattern that is now the series' most reliable finding.</b>
+    <code>Vol III-04</code> &sect;9.5 found <code>TGT-04</code> to be two <i>chemistries</i> under one code.
+    <code>Vol III-05</code> &sect;9.6 found <code>TGT-05</code> to be three <i>mechanism classes</i> &mdash; an
+    enzyme, a chemical process and a sorbent. <b>This is three <i>protein folds</i>.</b>
+    <span class="hi">Three consecutive dossiers, three different axes of bundling, and the same structural cause:
+    Section E has one row per target and a target is not the unit the science is organised by.</span>
+    <b>The mechanism-class column <code>Vol III-05</code> &sect;9.6 proposed needs a scaffold column beside it.</b>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <div class="shead"><span class="num">4</span><h2>The Two Analytes</h2><span class="tag">Sixty-Two Per Cent Of The Load Is The Assay</span></div>
+
+  <h3 class="sub">4.1 &mdash; What <code>Vol I-03</code> put in M4, and why</h3>
+  <table>
+    <tr><th style="width:23%">Component</th><th class="n" style="width:11%">Load</th><th class="c" style="width:9%">Share</th><th>The register's own stated reason</th></tr>
+    <tr class="hard"><td class="lab"><b>Methyl paraoxon</b></td><td class="n neg"><b>5 mg/L</b></td><td class="c neg"><b>62%</b></td><td><i>&ldquo;Assay substrate for OPH activity &hellip; used because it is the classical phosphotriesterase substrate with a <b>clean chromogenic readout</b>&rdquo;</i>. <b>Included for the convenience of the measurement, and correctly labelled as such</b></td></tr>
+    <tr class="ok"><td class="lab"><b>Chlorpyrifos-methyl</b><br><small>or equivalent thiophosphate</small></td><td class="n pos"><b>3 mg/L</b></td><td class="c pos"><b>38%</b></td><td><i>&ldquo;<b>Realistic field analyte</b> with a thiophosphate rather than phosphate leaving group &mdash; <b>a genuinely different engineering problem</b>&rdquo;</i></td></tr>
+    <tr class="total"><td><b>Total organophosphate</b></td><td class="n"><b>8 mg/L &plusmn;1</b></td><td class="c">&mdash;</td><td><b>A declared verification criterion in <code>Vol I-03</code> &sect;9, and the only figure a composite removal result would be reported against</b></td></tr>
+  </table>
+
+  <div class="note warn">
+    <b>One small correction to the register's wording, because the mechanism matters for the engineering.</b> The
+    thiophosphate substitution is at the <i>phosphoryl</i> position (P=S in place of P=O), not at the leaving
+    group. <b>Both differences are in fact present between these two compounds</b> &mdash; the P=S, and a poorer
+    leaving group than <i>p</i>-nitrophenol &mdash; <b>and they are separate engineering problems that happen to
+    arrive together</b>. The P=S makes the phosphorus markedly less electrophilic and so less susceptible to the
+    metal-bridging hydroxide; the leaving group sets how readily the tetrahedral intermediate collapses.
+    <span class="hi">A variant engineered for one does not necessarily gain on the other, which is why
+    &sect;9.1 asks for the analyte to be declared rather than merely for a harder substrate to be used.</span>
+  </div>
+
+  <h3 class="sub">4.2 &mdash; What that does to the arithmetic</h3>
+  <div class="eq">
+<span class="cm">Catalyst loading for 99% conversion in a 10-minute contact, second-order regime,
+at an illustrative kcat/KM of 10&#8311; for the oxon and 10&#8308; for the thiophosphate:</span>
+
+  [E]  =  ln(100) / ( (kcat/KM) &middot; t )
+
+  methyl paraoxon      &rarr;  <b>27.6 &micro;g/L</b>  of enzyme
+  chlorpyrifos-methyl  &rarr;  <b>27.6 mg/L</b>  of enzyme      <b>a factor of 1,000</b>
+
+<span class="cm">Or, holding the loading fixed at the figure that clears the assay substrate:</span>
+
+  methyl paraoxon      99% in  <b>10 minutes</b>
+  chlorpyrifos-methyl  99% in  <b>166 hours</b>  &mdash;  <u>about seven days</u>
+
+<span class="cm">And checked against SPEC-114c's &ge;2.5 g &middot; g cat&#8315;&sup1; &middot; h&#8315;&sup1;:</span>
+
+  methyl paraoxon      &asymp; 4,990 g&middot;g&#8315;&sup1;&middot;h&#8315;&sup1;   <b>&mdash; exceeds it ~2,000&times;</b>
+  chlorpyrifos-methyl  &asymp;     3 g&middot;g&#8315;&sup1;&middot;h&#8315;&sup1;   <b>&mdash; exceeds it ~1.2&times;</b>
+
+<u>&rarr; SPEC-114c records PASSED in both cases. A criterion that cannot distinguish
+   a two-thousand-fold margin from a twenty-per-cent margin is not discriminating
+   on this target, and the margin is the quantity the reactor is designed from.</u>
+  </div>
+
+  <div class="note rose big">
+    <b>So a composite result on M4 flatters, and it flatters by construction.</b>
+    <br><br>
+    <b>At the catalyst loading that clears methyl paraoxon in ten minutes, a &ldquo;total organophosphate
+    removal&rdquo; figure against <code>Vol I-03</code>'s declared 8 mg/L reads about 62% &mdash; with the compound
+    that is actually applied in the field essentially untouched.</b> <span class="hi">Sixty-two per cent removal of
+    the regulated analyte class, at four to seven paise per kilolitre of catalyst, is a result that would survive
+    any review that did not resolve it by analyte.</span>
+    <br><br>
+    <b>This is the fourth flattering artefact in four consecutive chapters, and it is a new kind.</b> Rev 1.1 found
+    sulphide reducing Cr(VI) in the <i>reactor</i> &mdash; a matrix artefact. <code>Vol III-04</code> &sect;9.3
+    found residual peroxide suppressing the BOD seed &mdash; a <i>reagent</i> artefact.
+    <code>Vol III-05</code> &sect;9.1 found the same sulphide reaction continuing in the <i>sample bottle</i> &mdash;
+    a measurement artefact. <b>This one is a <i>composition</i> artefact: it lives in the reference matrix's own
+    analyte mix and appears only when a specification aggregates what the matrix chapter carefully
+    separated.</b>
+    <br><br>
+    <b>And every one of the four reads in the flattering direction, which is not a coincidence.</b>
+    <span class="hi">An artefact that makes a result look worse gets investigated the same week. An artefact that
+    makes it look better gets reported.</span> <b>So the register needs a standing rule rather than four
+    case-by-case repairs: a composite or aggregate performance figure is reported resolved into its
+    components, always.</b> &sect;9.1.
+  </div>
+
+  <h3 class="sub">4.3 &mdash; And the clean readout is degraded by the matrix it is read in</h3>
+  <div class="note rose">
+    <b><code>Vol I-03</code> &sect;7 states humic acid at up to 15 mg/L DOC as <i>&ldquo;the characteristic
+    difficulty of this matrix&rdquo;</i>, which <i>&ldquo;sorbs hydrophobic analytes, reducing bioavailable
+    concentration, and <b>interferes optically with chromogenic assays</b>&rdquo;</i>.</b>
+    <br><br>
+    <span class="hi">The one advantage methyl paraoxon brings &mdash; the clean chromogenic readout that justified
+    putting it in the matrix &mdash; is interfered with by the component the same chapter calls the matrix's
+    characteristic difficulty.</span> <b>Both statements are in <code>Vol I-03</code>, two tables apart, and each
+    is correct.</b>
+    <br><br>
+    <b>The consequence is practical and small: the chromogenic readout belongs in the M-series reference matrix for
+    engineering campaigns, and activity in M4 needs a mass-spectrometric or radiometric endpoint rather than an
+    optical one.</b> Which is a <span class="pend-ref">Vol V-07</span> assay-development requirement, and
+    <b><code>MR-06</code>'s free-concentration determination already implies the separation step such an endpoint
+    would need</b>.
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <div class="shead"><span class="num">5</span><h2>Where The Specs Break</h2><span class="tag">A Hard Criterion Short By Fifty-Six Times, For Reasons Of Arithmetic</span></div>
+
+  <h3 class="sub">5.1 &mdash; <code>SPEC-114</code> cannot be met on this matrix at any catalyst performance</h3>
+  <div class="eq">
+<span class="cm">SPEC-114 is marked Hard: r_V &ge; 450 mg &middot; L&#8315;&sup1; &middot; h&#8315;&sup1; at design inlet concentration.
+M4's total organophosphate load is 8 mg/L.</span>
+
+  maximum removal per litre per pass  =  <b>8 mg</b>      <span class="cm">a litre cannot yield more than it holds</span>
+  passes per hour required            =  450 / 8  =  <b>56.25</b>
+  implied hydraulic residence time    =  3600 / 56.25  =  <b>64 seconds</b>
+
+<u>&rarr; SPEC-114 is unachievable on this matrix by a factor of 56 as a statement about
+   the catalyst, and entirely achievable as a statement about the pump. On a dilute
+   stream it is not a catalytic criterion at all.</u>
+  </div>
+
+  <div class="note gold">
+    <b>Which confirms <code>Vol III-01</code> &sect;2 from the opposite extreme, and that is the useful part.</b>
+    That chapter found <code>SPEC-114</code> to be <i>&ldquo;a capital specification in kinetic units&rdquo;</i>
+    because on a concentrated bulk-organic stream the catalyst was 2&ndash;40% of the allowance and the contest was
+    capital and energy. <span class="hi">Here the stream is dilute, the catalyst is a rounding error, and the
+    criterion collapses into a residence-time target. Same specification, opposite ends of the concentration range,
+    same conclusion: it is a reactor specification wearing kinetic clothing.</span>
+    <b>Two independent confirmations from two targets is enough to stop treating it as a catalyst criterion
+    anywhere.</b>
+  </div>
+
+  <h3 class="sub">5.2 &mdash; And at a sixty-four-second contact the enzyme is not the bottleneck</h3>
+  <div class="note rose big">
+    <b>The wild-type scaffold on the oxon operates near the diffusion limit. That is not a figure of speech &mdash;
+    it means the chemical step is faster than the substrate can arrive.</b>
+    <br><br>
+    <b>In an immobilised bed at a one-minute contact, the observed rate is governed by external film transfer and
+    internal pore diffusion</b>: the carrier's particle size, pore structure and loading, the superficial velocity,
+    and the effectiveness factor those produce. <span class="hi">The enzyme is faster than the reactor can feed it,
+    so <i>k</i><sub>cat</sub>/<i>K</i><sub>M</sub> stops appearing in the answer.</span>
+    <br><br>
+    <b>No specification in this register mentions mass transfer.</b> <code>SPEC-114</code> and its members
+    <code>114a</code>&ndash;<code>114d</code> specify rate per unit of biomass, dry weight, catalyst mass or
+    electrode area. <b>There is no member whose denominator is the carrier geometry, and no criterion anywhere
+    requires an effectiveness factor, a Thiele modulus or an observed-versus-intrinsic rate comparison</b> &mdash;
+    although the term appears in <a href="00-03-glossary-nomenclature.html"><code>Vol 0-03</code></a>'s
+    nomenclature.
+    <br><br>
+    <b>Which is a specific and reversed kind of absence.</b> <span class="hi">On every other target the catalyst is
+    the bottleneck, and the register's specifications are written for a world where it is. On this one the catalyst
+    outruns the delivery, and the register has no vocabulary for that case.</span> <b><code>SPEC-114f</code>,
+    &sect;9.2.</b>
+    <br><br>
+    <b>And it explains the register's own rating honestly.</b> <i>&ldquo;Most predictably engineerable
+    scaffold&rdquo;</i> is right, and the reason is that on the assay substrate <b>there is nothing left to
+    engineer</b>. The engineering is all on the thiophosphate, and it is specificity engineering, not rate
+    engineering.
+  </div>
+
+  <h3 class="sub">5.3 &mdash; A measurement ceiling nobody declared</h3>
+  <div class="note warn">
+    <b>A second-order rate constant cannot be measured above the diffusion limit in a bulk assay, because above it
+    the measurement reports the mixing and not the chemistry.</b>
+    <span class="hi">So <code>SPEC-101</code> on this target returns &ldquo;met&rdquo; and cannot say by how
+    much</span> &mdash; and &sect;4.2 shows the margin is exactly what separates a ten-minute reactor from a
+    seven-day one. <b>Two specifications, <code>SPEC-101</code> and <code>SPEC-114c</code>, both pass, and neither
+    carries the number the design needs.</b> That is the same defect as &sect;9.1's missing analyte, arriving from
+    the measurement side rather than the composition side.
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <div class="shead"><span class="num">6</span><h2>The Metal Centre</h2><span class="tag">The Right Instrument Exists And Points At The Wrong Matrix</span></div>
+
+  <h3 class="sub">6.1 &mdash; Humics do a third thing the register does not name</h3>
+  <table>
+    <tr><th style="width:21%">Mechanism</th><th class="c" style="width:15%">In the register?</th><th>Assessment</th></tr>
+    <tr class="ok"><td class="lab">Sorbs hydrophobic analytes</td><td class="c pos"><b>Yes</b></td><td><code>Vol I-03</code> &sect;7, and <code>MR-06</code> is the binding rule that follows from it. <b>Handled completely</b></td></tr>
+    <tr class="ok"><td class="lab">Interferes optically with chromogenic assays</td><td class="c pos"><b>Yes</b></td><td><code>Vol I-03</code> &sect;7, and &sect;4.3 above draws the consequence. <b>Stated, not yet acted on</b></td></tr>
+    <tr class="hard"><td class="lab"><b>Chelates divalent metals</b></td><td class="c neg"><b>No</b></td><td><b>Humic substances are polydentate ligands, dense in carboxyl and phenolic donors, and they bind divalent transition metals strongly at circumneutral pH.</b> <span class="hi">This is the one enzyme class in the portfolio whose catalysis depends on two labile divalent metals held by a protein ligand set, and the register's characteristic-difficulty note for its matrix stops one mechanism short of saying so.</span></td></tr>
+    <tr class="total"><td colspan="3"><b>And the consequence is that <code>SPEC-106e</code> names the right difficulty and measures the wrong thing.</b> It requires &ge;60% activity retention across the envelope. <b>Activity loss by metal stripping is progressive, potentially reversible by re-supplementation, and indistinguishable from denaturation in an activity figure</b> &mdash; so a catalyst that is losing its metal and a catalyst that is unfolding produce the same number and need opposite remedies</td></tr>
+  </table>
+
+  <h3 class="sub">6.2 &mdash; And the instrument for it was written one volume earlier, for a different matrix</h3>
+  <div class="note rose big">
+    <b><code>SPEC-109</code> requires <i>&ldquo;metal-centre retention verified analytically after exposure&rdquo;</i>
+    &mdash; exactly the measurement &sect;6.1 needs. It is scoped to <i>&ldquo;catalysts for M3 / PS-A
+    service&rdquo;</i>.</b>
+    <br><br>
+    It was created at Rev 1.1 because sulphide at 120 mg/L in the tannery stream <i>&ldquo;inhibits metalloenzymes
+    by displacing metal centres&rdquo;</i>, and amendment F.6-C records that no sulphide criterion had existed
+    anywhere. <b>The reasoning is correct and it was applied to one matrix.</b>
+    <span class="hi">The target whose catalysis is most dependent on a labile metal centre is this one, and its
+    matrix is M4, so the criterion does not reach it.</span>
+    <br><br>
+    <b>Which is a new kind of finding for this series and a mild one: not an absence, and not a defect in the
+    criterion &mdash; a mis-scoping.</b> <b>The register contains the right instrument, correctly specified, aimed
+    at the wrong place.</b> <span class="hi">And it is the same failure mode as the four flattering artefacts in a
+    different register: the repair was made where the problem was noticed rather than everywhere the reasoning
+    applies &mdash; which is the conclusion <code>Vol III-05</code> &sect;10.2 reached about Rev 1.1 as a
+    whole.</span> &sect;9.5.
+  </div>
+
+  <h3 class="sub">6.3 &mdash; So the metal is a consumable, and the matrix sets the bill</h3>
+  <div class="eq">
+<span class="cm">Metal demand, bracketed. The enzyme needs two divalent ions per monomer:</span>
+
+  at the oxon loading of 27.6 &micro;g/L  &rarr;  ~1.5 nM metal  =  <b>~0.0001 mg/L</b>
+
+<span class="cm">The humic fraction at 15 mg/L DOC, at a divalent-metal binding capacity of
+order 1 to 3 mmol per gram of organic carbon:</span>
+
+  binding capacity  =  15 to 45 &micro;mol/L   &rarr;  <b>~1.0 to 2.9 mg/L</b> as Zn
+  at ~&#8377;200/kg of zinc                    &rarr;  <b>&#8377;0.2 to 0.6 /kL</b>
+
+<u>&rarr; the matrix demands ten to thirty thousand times more metal than the enzyme
+   does, and saturating it would cost 2 to 15 per cent of the whole SPEC-139
+   allowance &mdash; on a trace metal, for the cheapest catalyst in the portfolio.</u>
+  </div>
+
+  <div class="note gold big">
+    <b>The true dose is not the saturation figure, and that is the point.</b> What the enzyme needs is a free metal
+    activity high enough to keep its centre occupied, which is a <b>competition equilibrium between the protein's
+    metal affinity and the humic fraction's</b> &mdash; not a titration. <span class="hi">So the real answer lies
+    somewhere in a bracket spanning four orders of magnitude, and the quantity that locates it is the enzyme's
+    metal affinity in the presence of the matrix, which is precisely the measurement
+    <code>SPEC-109</code> specifies and does not reach.</span>
+    <br><br>
+    <b>Which gives three architectures, and the matrix selects among them:</b>
+    <b>dose the metal</b> (cheap, and <code>SPEC-181</code> therefore binds on a target with no co-substrate in its
+    chemistry); <b>engineer a tighter centre</b> (making <i>metal affinity</i> an engineering objective);
+    or <b>exclude the humics from the catalyst microenvironment</b> &mdash; which is
+    <code>Vol I-03</code> &sect;5.3's materials hedge, owed to <span class="pend-ref">Vol VIII-03</span>, <b>now
+    needed by a second target for a second reason</b>.
+    <br><br>
+    <b>And the middle option is the third instance of something the register keeps lacking.</b>
+    <code>SPEC-180</code> was written for <code>TGT-03</code> because redox potential gates the chemistry and no
+    specification named it. <code>SPEC-182</code> was written for <code>TGT-05</code> because electron coupling
+    gates the hazard and no specification named it. <span class="hi"><b>Metal affinity gates this target and no
+    specification names it either &mdash; three instances in four dossiers, which is enough to say the register
+    needs the general rule rather than a third special case.</b></span> &sect;9.5.
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <div class="shead"><span class="num">7</span><h2>The Business</h2><span class="tag">Earliest Revenue, And It Is Not An Effluent Service</span></div>
+
+  <h3 class="sub">7.1 &mdash; Three register statements, and the gate matches one</h3>
+  <table>
+    <tr><th style="width:27%">Statement</th><th style="width:17%">Source</th><th>What it implies</th></tr>
+    <tr><td class="lab"><code>B1</code> &mdash; regulatory obligation</td><td class="c"><code>Vol III-00</code> &sect;5.1</td><td><b>Passed, unqualified</b></td></tr>
+    <tr><td class="lab">Compliance driver <i>&ldquo;Moderate, pending <code>RV-07</code>&rdquo;</i></td><td class="c">Section E</td><td><b>The driver is conditional and the gate is not</b></td></tr>
+    <tr class="hard"><td class="lab"><i>&ldquo;Determines whether <code>TGT-06/07</code> has a compliance driver <b>or only a capability</b>&rdquo;</i></td><td class="c"><code>Vol I-04</code>, <code>RV-07</code>, High priority</td><td><span class="hi"><b>The register states in terms that this unknown decides whether the <code>B1</code> gate has anything behind it, and the gate was passed before it was read.</b></span> <code>Vol I-04</code> also records that the general effluent schedule sets no individual residue limits and that sector standards <i>&ldquo;must be read: which residues, at what limits&rdquo;</i></td></tr>
+    <tr class="total"><td class="lab"><i>&ldquo;Earliest revenue line and <b>commercially independent of river deployment</b>&rdquo;</i></td><td class="c"><code>Vol III-00</code> &sect;&sect;5.1, 6.1</td><td><b>And this is the statement that resolves the other three.</b> <span class="hi">A line that is commercially independent of deployment is not earning from a compliance obligation on a discharge. It is selling something</span></td></tr>
+  </table>
+
+  <h3 class="sub">7.2 &mdash; Which makes <code>SPEC-139</code>'s denominator inapplicable, not merely undeclared</h3>
+  <div class="note rose big">
+    <b>Every cost figure in this document is in rupees per kilolitre of effluent, because every other target is an
+    effluent service.</b> <b>A catalyst sold to a formulation plant as a product &mdash; a cartridge, a bed charge,
+    a treatment unit &mdash; is priced per unit of catalyst or per treatment, and the allowable cost bears no
+    relation to <code>SPEC-139</code>'s &#8377;4&ndash;9/kL.</b>
+    <br><br>
+    <span class="hi">So this is the third form of the <code>DR-1</code> problem. <code>SPEC-114</code> at Rev 1.1
+    had an <i>undeclared</i> denominator. <code>SPEC-139</code> at <code>Vol III-03</code> &sect;4.1 had an
+    <i>ambiguous</i> one, differing tenfold between a segregated stream and a works. <b>Here the denominator does
+    not apply at all</b>, and a target can be commercially excellent while failing it.</span>
+    <br><br>
+    <b>And &sect;4.2 shows how far the two readings diverge.</b> As an effluent service the thiophosphate line costs
+    &#8377;39&ndash;72/kL of catalyst loading &mdash; four to eighteen times the allowance, and it fails. <b>As a
+    product, 27.6 mg of enzyme per litre of bed, reused across a <code>SPEC-107</code> lifetime, is an entirely
+    ordinary industrial consumable</b> &mdash; the same catalyst, the same chemistry, and a verdict that reverses
+    with the denominator. &sect;9.6.
+  </div>
+
+  <h3 class="sub">7.3 &mdash; And one obligation this target carries that no gate contemplates</h3>
+  <div class="note rose">
+    <b>The register already handles the hazardous <i>material</i> with care.</b> <code>Vol I-03</code> &sect;7
+    marks the M4 assay substrate as requiring <i>&ldquo;restricted-access stock, documented issue and return,
+    antidote protocol and trained-user register&rdquo;</i>, routed to <span class="pend-ref">Vol IX-02</span>, and
+    records a safety substitution in the matrix design.
+    <br><br>
+    <b>What no gate anywhere in the programme carries is a dual-use review on the <i>catalyst</i>.</b>
+    <span class="hi">One of the three enzyme classes named in this target's own Section E entry belongs to a family
+    with recognised protective and decontamination applications outside environmental treatment, which brings
+    export-control, publication and institutional-review obligations that differ from those governing an effluent
+    catalyst.</span>
+    <br><br>
+    <b>This is recorded here as a compliance requirement and nothing more: a review gate is owed, before any
+    variant, sequence or construct on this target is deposited, published or transferred.</b> It belongs with
+    <code>Vol II-07</code>'s access-and-benefit-sharing machinery and <code>Vol 0-02</code>'s gate structure, both
+    of which already handle obligations of this shape, <b>and the programme should not discover it at the point of
+    a deposition or a publication</b>. &sect;9.6.
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <div class="shead"><span class="num">8</span><h2>Candidates and Claims</h2><span class="tag">D7 to D11 &middot; The Cleanest Attribution Case In The Portfolio</span></div>
+
+  <h3 class="sub">8.1 &mdash; Discovery, and a mining objective that is not discovery</h3>
+  <ul class="spec">
+    <li><b>The activity does not need finding. The <i>specificity</i> does.</b> These scaffolds have been described,
+    crystallised and engineered in the open literature for decades, so <b>the metagenome's value here is allele
+    diversity within known families rather than the recovery of a new family</b> &mdash;
+    <a href="02-03-assembly-binning-mags.html"><code>Vol II-03</code></a> &sect;4's allele spectrum and its
+    long-read haplotype argument. <span class="hi">That is now three <code>PT-1</code> targets on which the
+    spectrum rather than the consensus is the asset &mdash; potential for <code>TGT-03</code>, electron coupling
+    for <code>TGT-05</code>, substrate specificity here</span> &mdash; which makes <code>SPEC-148</code>
+    load-bearing across most of the portfolio's value</li>
+    <li><b>And the provenance has a property no other target's has: it is datable.</b> Organophosphate pesticides
+    are a human invention of the last seventy years, <b>so a high-performing organophosphate hydrolase in the
+    environment is a recently selected enzyme</b>. <span class="hi">The <code>STR-7</code> legacy horizons beneath
+    formulation sites are therefore a chronosequence of exposure, not merely an old stratum</span> &mdash; and the
+    <code>STR-6</code> outfall channels carry the current selection pressure. <b>The stratification
+    <code>Vol II-01</code> already built supports this directly</b></li>
+    <li><b>Three scaffolds means three mining campaigns</b>, per &sect;3 &mdash; and the motif filters differ
+    completely, since a TIM barrel, a &beta;-propeller and a &beta;-lactamase fold share no recognisable
+    signature</li>
+  </ul>
+
+  <h3 class="sub">8.2 &mdash; Evidence</h3>
+  <table>
+    <tr><th style="width:17%">Instrument</th><th class="c" style="width:15%">Applicable?</th><th>Note</th></tr>
+    <tr class="ok"><td class="lab"><b>Abiotic control set</b><br><code>SPEC-140</code></td><td class="c pos"><b>Will be nearly empty</b></td><td><b>Organophosphate esters hydrolyse spontaneously, base-catalysed, with half-lives of days to weeks across this envelope's pH range &mdash; against a contact time of a minute to ten minutes.</b> <span class="hi">Six dossiers, and this is the first target whose abiotic control arm is expected to return near zero: the background exists, is first-order in the substrate, is well characterised and is three to four orders slower than the reactor.</span> <b>The exact opposite of <code>TGT-05</code>, and worth recording as a positive</b>. The set is still required &mdash; metal- and humic-catalysed hydrolysis and photolysis are faster than the uncatalysed path and the matrix carries both</td></tr>
+    <tr class="hard"><td class="lab"><b>Functional screen</b></td><td class="c neg"><b>Works on the wrong compound</b></td><td><b>The chromogenic readout that makes <code>RT-1</code> the cleanest route gate in the portfolio depends on a <i>p</i>-nitrophenol leaving group, which the thiophosphate analyte does not have</b> &mdash; and &sect;4.3 shows the optical endpoint is interfered with in M4 regardless. <span class="hi">So discovery, specification and screening are all optimised for the oxon: the chapter's central problem recurring for a third time, in a third place</span></td></tr>
+    <tr class="ok"><td class="lab"><b>Growth coupling on phosphorus limitation</b></td><td class="c pos"><b>The answer, and it needs testing</b></td><td><b>Under phosphorus limitation an organism that can liberate phosphorus from an organophosphate gains a direct growth advantage, and the selection does not care whether the leaving group is chromogenic.</b> <span class="hi">It therefore works on the thiophosphate, which no optical readout does.</span> <b>With one mechanistic caveat that must be designed around:</b> hydrolysis yields a dialkyl phosphate diester rather than inorganic phosphate, so the host must carry downstream phosphatase activity to reach <i>P</i><sub>i</sub> &mdash; which most bacteria express under P limitation &mdash; <b>and the thiophosphate route is longer still, requiring desulphuration</b>. <b>Second target after <code>TGT-05</code> where the programme's central method points the right way</b></td></tr>
+    <tr><td class="lab">Challenge transcriptomics</td><td class="c amb">Moderate</td><td>The substrates are discrete and dosable. <b>Organophosphate catabolic genes are frequently mobile-element-borne</b>, which makes <code>Vol II-03</code>'s mobile-element linkage argument relevant and the long-read subset useful for a fourth reason</td></tr>
+    <tr class="total"><td>Metaproteomics</td><td class="c amb"><b>Reasonable</b></td><td>These enzymes are commonly periplasmic or exported rather than cytoplasmic, <b>so the dynamic-range case sits between <code>TGT-03</code>'s favourable secreted enzymes and <code>TGT-05</code>'s unfavourable cytoplasmic ones</b></td></tr>
+  </table>
+
+  <h3 class="sub">8.3 &mdash; Claims</h3>
+  <table>
+    <tr><th style="width:21%">Claim type</th><th class="c" style="width:15%">Availability</th><th>Assessment</th></tr>
+    <tr class="hard"><td class="lab">Composition &mdash; the wild-type scaffolds</td><td class="c neg"><b>None</b></td><td><b>Described, crystallised and extensively engineered in the open literature for decades.</b> <span class="hi">The first target in the portfolio with no wild-type composition position at all &mdash; which is the price of being the most predictably engineerable scaffold, and the register's ceiling note does not mention it</span></td></tr>
+    <tr class="ok"><td class="lab"><b>Composition &mdash; thiophosphate-specific variant</b></td><td class="c pos"><b>Strong and narrow</b></td><td><b>&sect;4 makes thiophosphate specificity the engineering objective, so the best claim and the best science point at the same property.</b> <b>Third consecutive dossier where that holds</b> &mdash; potential on <code>TGT-03</code>, electron coupling on <code>TGT-05</code>, specificity here &mdash; <b>and in each case the property had no specification until the dossier was written</b></td></tr>
+    <tr class="ok"><td class="lab"><b>Apparatus &mdash; carrier geometry for a diffusion-limited enzyme</b></td><td class="c pos"><b>Unusual and real</b></td><td><b>&sect;5.2's constraint inverts the normal immobilisation problem.</b> Ordinarily a carrier is designed to hold as much enzyme as possible; <b>here it must be designed to deliver substrate to an enzyme that is already faster than the flow</b> &mdash; a particle-size, porosity and velocity optimisation, and a defensible position because almost nothing else in biocatalysis is in that regime</td></tr>
+    <tr><td class="lab">Composition &mdash; metal-affinity-engineered centre</td><td class="c amb">Moderate, cross-applicable</td><td>&sect;6.3's alternative to dosing metal. <b>Claimable across every metalloenzyme in the portfolio, not only this target</b></td></tr>
+    <tr class="total"><td><b>Product &mdash; the bed charge itself</b></td><td class="c pos"><b>The commercial form</b></td><td><b>&sect;7.2: this target sells a catalyst, not a treatment service</b>, so the commercial object is a cartridge or bed charge with a stated life and a stated duty &mdash; <b>and the claim set should be drafted for a product sold to a plant, not for a process operated on a river</b></td></tr>
+  </table>
+
+  <h3 class="sub">8.4 &mdash; Cost, and a surprise in it</h3>
+  <table>
+    <tr><th style="width:21%">Term</th><th class="c" style="width:19%">Magnitude</th><th>Basis</th></tr>
+    <tr class="ok"><td class="lab">Catalyst, amortised</td><td class="c pos"><b>Negligible</b></td><td><b>At <code>SPEC-107</code>'s 10<sup>7</sup> turnovers the thiophosphate loading of &sect;4.2 carries roughly 8&times;10<sup>5</sup> bed volumes of throughput</b> &mdash; of order a decade and a half at a ten-minute contact. <b>Replacement is not a cost term on this target</b></td></tr>
+    <tr class="hard"><td class="lab"><b>Trace metal</b></td><td class="c neg"><b>&#8377;0.2&ndash;0.6/kL</b></td><td><span class="hi"><b>The only quantified operating cost on this target, and it is larger than the catalyst.</b> The cheapest catalyst in the portfolio, and its dominant consumable is a metal salt the chemistry does not consume &mdash; the matrix does</span> &mdash; &sect;6.3</td></tr>
+    <tr class="hard"><td class="lab">Catalyst <i>loading</i>, thiophosphate line</td><td class="c neg"><b>1,000&times; the oxon</b></td><td><b>27.6 mg/L against 27.6 &micro;g/L. Not an operating cost but an inventory and a bed size</b>, and the quantity &sect;4.2 shows separates a ten-minute reactor from a seven-day one</td></tr>
+    <tr><td class="lab">Mass transfer and bed design</td><td class="c neg"><b>Cannot be estimated</b></td><td><b><code>SPEC-114f</code> does not exist, so there is no declared denominator for the format that actually governs</b> &mdash; the same class of block <code>Vol III-04</code> &sect;8.1 and <code>Vol III-05</code> &sect;8.3 reported for the electrochemical format</td></tr>
+    <tr class="total"><td><b>Against</b></td><td class="c">&mdash;</td><td><b>The incumbent for organophosphates in a formulation effluent is alkaline hydrolysis &mdash; lime or caustic dosing and a holding tank &mdash; which is cheap, works on both analytes and is widely practised.</b> <span class="hi">So the enzymatic case rests on treating a dilute stream at near-neutral pH without a chemical dose and without a high-pH discharge to re-neutralise</span>, which is a real but narrow advantage, <b>and it should be stated rather than assumed &mdash; the lesson <code>Vol III-01</code> paid for</b></td></tr>
+  </table>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+  <div class="shead"><span class="num">9</span><h2>Findings Raised By This Dossier</h2><span class="tag">Seven &middot; Fifteen Hard Additions &middot; On The Lowest-Risk Target In The Portfolio</span></div>
+
+  <p class="intro">
+    Raised and not carried. <b>Section E rates this target's science risk Low&ndash;Mod, the lowest of the twelve,
+    and the rating is defensible.</b> <span class="hi">Scientific risk and specification risk turn out to be
+    different quantities, and this dossier is where the difference shows.</span>
+  </p>
+
+  <h3 class="sub">9.1 &mdash; Finding 1 &middot; No specification declares which analyte it is about</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-101 &middot; 114c</b><br><small>amendment</small></td><td class="lab"><b>Both criteria declare the analyte they are measured against, and report the achieved <i>margin</i> rather than a pass</b>, where a target's declared analyte set spans more than one reactivity class</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;4. <b><code>Vol I-03</code> formulates M4 with 5 mg/L of methyl paraoxon <i>&ldquo;because it is the classical phosphotriesterase substrate with a clean chromogenic readout&rdquo;</i> and 3 mg/L of chlorpyrifos-methyl as the <i>&ldquo;realistic field analyte &hellip; a genuinely different engineering problem&rdquo;</i>.</b> <span class="hi">The matrix chapter says in terms that these are two problems; <code>SPEC-101</code> is one figure with no analyte named, and <code>SPEC-114c</code> records PASSED at a 2,000-fold margin and at a 20% margin identically.</span> <b>At the loading that clears the assay substrate in ten minutes the field analyte takes about seven days, and the margin is what separates those</b></td></tr>
+    <tr class="hard"><td class="id"><b>Aggregate resolution</b><br><small>NEW, document-wide</small></td><td class="lab"><b>Any composite or aggregate performance figure is reported resolved into its components, always</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;4.2. <b>A &ldquo;total organophosphate removal&rdquo; figure against <code>Vol I-03</code>'s declared 8 mg/L reads about 62% at the oxon-clearing loading, with the field compound untouched</b> &mdash; a result that survives any review which does not resolve it. <span class="hi"><b>Fourth flattering artefact in four consecutive chapters</b> &mdash; matrix-borne at Rev 1.1, reagent-borne at <code>Vol III-04</code>, measurement-borne at <code>Vol III-05</code>, and a <i>composition</i> artefact here, living in the reference matrix's own analyte mix. <b>All four read in the flattering direction, which is not chance: an artefact that makes a result look worse is investigated the same week; one that makes it look better is reported.</b></span> <b>Four case-by-case repairs is the wrong response to a fourth instance</b></td></tr>
+    <tr class="total"><td class="id"><b>Prior-art state</b><br><small>Section F, NEW</small></td><td class="lab"><b>A specification carries a state for <i>already satisfied by prior art</i>, naming the target and the evidence</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;1.2. <b><code>SPEC-101</code> states a portfolio baseline of 10<sup>3</sup>&ndash;10<sup>4</sup> M&#8315;&sup1;s&#8315;&sup1; and a target of &ge;10<sup>5</sup>. The wild-type scaffold on the oxon operates near the diffusion limit &mdash; orders above the target, with no engineering at all.</b> <span class="hi">A register with a baseline column and a target column and no way to say &ldquo;this is done&rdquo; will direct effort at it &mdash; and &sect;5.2 shows rate engineering on this substrate has nothing to work on, because the enzyme is already faster than the reactor can feed it</span></td></tr>
+  </table>
+
+  <h3 class="sub">9.2 &mdash; Finding 2 &middot; A hard criterion unreachable by arithmetic, and the one that should replace it</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-114</b><br><small>scope amendment</small></td><td class="lab"><b><code>SPEC-114</code> is declared inapplicable as a catalyst criterion where the design inlet cannot supply it, and is restated for such targets as a hydraulic residence-time criterion</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;5.1. <b>The criterion is &ge;450 mg&middot;L&#8315;&sup1;&middot;h&#8315;&sup1; and M4's total organophosphate load is 8 mg/L.</b> <span class="hi">A litre cannot yield more than it holds, so the criterion is short by a factor of 56 whatever the catalyst does &mdash; and read as passes per hour it is a 64-second residence time, which is a statement about the pump.</span> <b>Confirms <code>Vol III-01</code> &sect;2's finding that <code>SPEC-114</code> is <i>&ldquo;a capital specification in kinetic units&rdquo;</i> from the opposite end of the concentration range</b>, which is two independent confirmations from two targets</td></tr>
+    <tr class="hard"><td class="id"><b>SPEC-114f</b><br><small>NEW</small></td><td class="lab"><b>A rate member for mass-transfer-limited formats: observed rate per unit of carrier, with particle size, porosity, superficial velocity and the observed-to-intrinsic rate ratio declared</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;5.2. <b>At a one-minute contact with a near-diffusion-limited enzyme the observed rate is governed by film and pore transport, not by <i>k</i><sub>cat</sub>/<i>K</i><sub>M</sub>.</b> <code>SPEC-114a</code>&ndash;<code>114d</code> use biomass, dry weight, catalyst mass and electrode area; <b>none has the carrier geometry as its denominator, and no criterion anywhere requires an effectiveness factor</b> &mdash; although the Thiele modulus is in <code>Vol 0-03</code>'s nomenclature. <span class="hi">A reversed absence: every other target's specifications assume the catalyst is the bottleneck, and on this one it outruns the delivery</span></td></tr>
+  </table>
+
+  <h3 class="sub">9.3 &mdash; Finding 3 &middot; Neither titre member fits, and the reason is the metal</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-105g</b><br><small>NEW</small></td><td class="lab"><b>A titre member for non-haem metal-centre enzymes, with the metric stated as <i>active, metal-loaded enzyme by active-site titration</i> rather than as total protein</b>, and the assembly requirement declared &mdash; metal stoichiometry, and any post-translational modification the centre needs</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;1.2, &sect;3. <b><code>Vol III-00</code> &sect;7.3 already found the allocation undecided between <code>105a</code> and <code>105d</code>, <i>&ldquo;a factor of order thirty&rdquo;</i>, depending on an expression-route decision nobody records. <span class="hi">This dossier adds that the answer is neither.</span></b> These are binuclear metal enzymes; the classical scaffold additionally requires a <b>carbamylated lysine formed from CO<sub>2</sub></b> to bridge the two ions, <b>so assembly and not transcription limits &mdash; which is exactly why <code>SPEC-105c</code> was created for haem, and there is no member for a non-haem metal centre</b>. <b>Third family for <code>Vol III-04</code> &sect;9.6's holo-versus-apo defect, after <code>SPEC-106c</code>'s object and <code>SPEC-105c</code>'s occupancy</b></td></tr>
+  </table>
+
+  <h3 class="sub">9.4 &mdash; Finding 4 &middot; Three unrelated folds, and a scope line that is wrong about one of them</h3>
+  <table>
+    <tr><th style="width:12%">Item</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>Scaffold declaration</b><br><small>Section E</small></td><td class="lab"><b>Each route declares its protein scaffold, and the adjacency register carries a scaffold column beside the mechanism-class column</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;3. <b>The three named classes are a (&beta;/&alpha;)<sub>8</sub> amidohydrolase barrel, a six-bladed &beta;-propeller and a metallo-&beta;-lactamase fold.</b> <span class="hi">Catalytic promiscuity is redirected within a superfamily, where a shared fold and mechanism make an adjacent activity reachable. It does not transfer between three unrelated folds &mdash; so &ldquo;promiscuity engineering&rdquo; as one programme line is three campaigns with three motif filters and three assembly problems.</span> <b>Third consecutive dossier to find one code covering several units of the science &mdash; two chemistries, three mechanism classes, now three folds &mdash; which is one structural cause: a target is not the unit the science is organised by</b></td></tr>
+    <tr class="hard"><td class="id"><b>Section D scope line</b><br><small>correction</small></td><td class="lab"><b>The scope line's assertion of a binuclear metal centre is corrected: it holds for two of the three named classes and not for the third, whose centre is calcium in an unrelated fold</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;3. <b>Section D reads <i>&ldquo;phosphotriesterase scaffolds, binuclear metal centre, promiscuity engineering&rdquo;</i>, and EC 3.1.8.2 as named in Section E does not have that centre.</b> <span class="hi">Not a cosmetic correction: &sect;6 finds that the calcium scaffold is the one M4's chelating humic fraction favours, so the enzyme the scope line mis-describes is the one the matrix selects</span></td></tr>
+  </table>
+
+  <h3 class="sub">9.5 &mdash; Finding 5 &middot; The right instrument, the wrong matrix, and a third missing gating property</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-109</b><br><small>re-scope</small></td><td class="lab"><b><code>SPEC-109</code>'s metal-centre retention check is re-scoped from M3 / PS-A service to <i>every metal-centre catalyst in a chelating or metal-displacing matrix</i>, M4 included</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;6.2. <b>The criterion requires metal-centre retention verified analytically after exposure &mdash; exactly the measurement this target needs &mdash; and it was written for sulphide in the tannery stream.</b> <span class="hi">Humic substances are polydentate ligands that bind divalent transition metals strongly at circumneutral pH; <code>Vol I-03</code> names humics as M4's characteristic difficulty and gives two mechanisms, sorption and optical interference, stopping one mechanism short of chelation.</span> <b>A mis-scoping rather than an absence &mdash; and the same failure mode <code>Vol III-05</code> &sect;10.2 identified in Rev 1.1: the repair was made where the problem was noticed rather than everywhere its reasoning applies.</b> And <code>SPEC-106e</code>'s activity criterion cannot distinguish metal stripping from unfolding, which need opposite remedies</td></tr>
+    <tr class="hard"><td class="id"><b>SPEC-181</b><br><small>member</small></td><td class="lab"><b>The trace metal is declared as this target's co-substrate, with its dose set against the matrix's chelating capacity rather than the enzyme's stoichiometry</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;6.3. <b>Hydrolysis consumes water and nothing else, so the obvious reading is that <code>SPEC-181</code> does not apply &mdash; the scope boundary <code>Vol III-05</code> &sect;10.1 asked this dossier to state. It applies anyway.</b> <span class="hi">The enzyme needs about 0.0001 mg/L of metal; the humic fraction at 15 mg/L DOC can hold one to three milligrams per litre &mdash; ten to thirty thousand times more &mdash; at &#8377;0.2&ndash;0.6/kL, which is 2 to 15% of the whole allowance and <b>larger than the catalyst cost</b>.</span> <b>The true dose sits inside that bracket and is set by a competition equilibrium, which is what the re-scoped <code>SPEC-109</code> would measure</b></td></tr>
+    <tr class="total"><td class="id"><b>SPEC-180</b><br><small>generalised</small></td><td class="lab"><b><code>SPEC-180</code> is restated generally: <i>every target declares the catalyst property that gates its chemistry, and specifies against it</i></b> &mdash; with redox potential, electron-transfer coupling and metal affinity as its three present instances</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;6.3. <b><code>SPEC-180</code> was written for <code>TGT-03</code> because potential gates the chemistry and no specification named it. <code>SPEC-182</code> was written for <code>TGT-05</code> because electron coupling gates the hazard and no specification named it. <span class="hi">Metal affinity gates this target and no specification names it either.</span></b> <b>Three instances in four dossiers is enough to write the general rule rather than a third special case</b> &mdash; the same move <code>Vol III-04</code> made when <code>SPEC-181</code> absorbed the <code>SPEC-178</code> extension</td></tr>
+  </table>
+
+  <h3 class="sub">9.6 &mdash; Finding 6 &middot; The buyer gate, the denominator, and an obligation with no gate</h3>
+  <table>
+    <tr><th style="width:12%">Item</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>Gate sequencing</b><br><small><code>Vol III-00</code> &sect;5.1</small></td><td class="lab"><b>No <code>B1</code> gate is recorded as passed where the regulatory unknown that establishes the obligation is unread, and no <code>B1</code> position is asserted externally before it is</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;7.1. <b><code>Vol I-04</code> states that <code>RV-07</code> <i>&ldquo;determines whether <code>TGT-06/07</code> has a compliance driver <b>or only a capability</b>&rdquo;</i>, at High priority, and records that the general effluent schedule sets no individual residue limits.</b> Section E carries the driver as <i>&ldquo;Moderate, pending <code>RV-07</code>&rdquo;</i>. <span class="hi">The gate was passed unqualified on a fact the register says decides whether there is anything behind it &mdash; which is <code>Vol III-03</code> &sect;9.5's risk-flag defect in its binary form rather than its bounded one</span></td></tr>
+    <tr class="hard"><td class="id"><b>SPEC-139</b><br><small>applicability</small></td><td class="lab"><b><code>SPEC-139</code> declares the targets it applies to, and a target selling a catalyst rather than a treatment service declares its own commercial basis instead</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;7.2. <b><code>Vol III-00</code> calls this line <i>&ldquo;commercially independent of river deployment&rdquo;</i>, and a line independent of deployment is not earning from an obligation on a discharge &mdash; it is selling something.</b> <span class="hi">Third form of the <code>DR-1</code> problem: undeclared at Rev 1.1, ambiguous at <code>Vol III-03</code> &sect;4.1, and here <i>inapplicable</i>.</span> <b>The same catalyst fails at &#8377;39&ndash;72/kL as a service and is an ordinary industrial consumable as a bed charge &mdash; a verdict that reverses with the denominator alone</b></td></tr>
+    <tr class="total"><td class="id"><b>Dual-use review gate</b><br><small>NEW</small></td><td class="lab"><b>A dual-use and export-control review gate, cleared before any variant, sequence or construct on this target is deposited, published or transferred</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;7.3. <b>The register already handles the hazardous <i>material</i> carefully</b> &mdash; <code>Vol I-03</code> &sect;7 requires restricted-access stock, documented issue and return, an antidote protocol and a trained-user register, routed to <span class="pend-ref">Vol IX-02</span>, and records a safety substitution in the matrix design. <b>No gate anywhere covers the <i>catalyst</i>.</b> <span class="hi">One of the three enzyme classes named in this target's own Section E entry belongs to a family with recognised protective and decontamination applications outside environmental treatment, which carries export-control, publication and institutional-review obligations an effluent catalyst does not.</span> <b>Recorded as a compliance requirement and nothing more; it belongs with <code>Vol II-07</code>'s benefit-sharing machinery and <code>Vol 0-02</code>'s gates, which already handle obligations of this shape</b></td></tr>
+  </table>
+
+  <h3 class="sub">9.7 &mdash; Finding 7 &middot; One matrix, two streams, and the gating question asks the half with no buyer</h3>
+  <table>
+    <tr><th style="width:12%">Item</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>M4 stream split</b><br><small><code>Vol I-03</code>, <code>Vol I-02</code></small></td><td class="lab"><b>M4's two streams are declared separately &mdash; diffuse agricultural runoff and point-source formulation effluent &mdash; with the point source carrying the buyer and the composition stated for each</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;2. <b><code>Vol I-03</code> defines M4 as <i>&ldquo;agrochemical runoff / formulation effluent&rdquo;</i> from <i>&ldquo;PS-E, diffuse&rdquo;</i>, bundling two streams under one composition.</b> <span class="hi">A diffuse source has no owner, no point of compliance and no gate to install a reactor at &mdash; the entire logic of <code>Vol I-02</code>'s point-source inventory and its sub-10-MLD ceiling.</span> <b>The formulation plant has a regulator and a budget; the runoff has neither</b></td></tr>
+    <tr class="hard"><td class="id"><b>Gating question</b><br><small>Section E, restatement</small></td><td class="lab"><b>The gating question is restated against the point-source stream, retaining its free-concentration clause</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;2. <b><i>&ldquo;At measured free concentration&rdquo;</i> is <code>MR-06</code>, correctly invoked, and it matters here more than anywhere &mdash; both of M4's characteristic properties sequester the analyte.</b> <span class="hi"><i>&ldquo;Field runoff&rdquo;</i> is the commercially impossible half. The question is technically right about the wrong stream</span></td></tr>
+    <tr class="total"><td><b>Owed work</b></td><td class="c" style="color:var(--gold)"><b>Not a defect</b></td><td><b>A thiophosphate-compatible screen.</b> The chromogenic readout that makes <code>RT-1</code> the cleanest route gate in the portfolio needs a <i>p</i>-nitrophenol leaving group the field analyte does not have, <b>and &sect;4.3 shows the optical endpoint is interfered with in M4 regardless</b>. <span class="hi"><b>Growth coupling on phosphorus limitation is the answer</b> &mdash; an organism that liberates phosphorus from an organophosphate gains a direct advantage, and the selection does not care about the chromophore, so it works on the thiophosphate where no optical readout does.</span> <b>With the caveat that hydrolysis yields a diester rather than inorganic phosphate, so the host must carry downstream phosphatase activity</b></td><td></td></tr>
+  </table>
+
+  <h3 class="sub">9.8 &mdash; Summary</h3>
+  <table>
+    <tr><th style="width:17%">Addition</th><th style="width:11%">Class</th><th style="width:30%">Closes</th><th>Owed to</th></tr>
+    <tr class="hard"><td class="id">SPEC-101/114c analyte &middot; aggregate resolution &middot; prior-art state</td><td class="c" style="color:var(--rose)">3 hard</td><td>No specification names its analyte; a composite figure reads 62% with the field compound untouched; and a register with no state for &ldquo;done&rdquo; directs effort at it</td><td>Section F; <code>Vol I-03</code> &sect;9; document-wide</td></tr>
+    <tr class="hard"><td class="id">SPEC-114 scope &middot; SPEC-114f</td><td class="c" style="color:var(--rose)">2 hard</td><td>A hard criterion short by 56&times; for arithmetic reasons; and no rate member for a mass-transfer-limited format</td><td>Section F; <span class="pend-ref">Vol VIII-03</span></td></tr>
+    <tr class="hard"><td class="id">SPEC-105g</td><td class="c" style="color:var(--rose)">1 hard</td><td>Neither titre member fits a non-haem metal-centre enzyme whose assembly needs metal and a carbamate</td><td>Section F; <span class="pend-ref">Vol V-02</span>; closes <code>Vol III-00</code> &sect;7.3</td></tr>
+    <tr class="hard"><td class="id">Scaffold declaration &middot; scope-line correction</td><td class="c" style="color:var(--rose)">2 hard</td><td>Three unrelated folds under one code, and a scope line asserting a centre one of them lacks</td><td>Sections D and E; <code>Vol III-05</code> &sect;9.6's adjacency register</td></tr>
+    <tr class="hard"><td class="id">SPEC-109 re-scope &middot; SPEC-181 member &middot; SPEC-180 generalised</td><td class="c" style="color:var(--rose)">3 hard</td><td>The right instrument aimed at the wrong matrix; a consumable the chemistry does not consume; and a third gating property with no specification</td><td>Section F; <span class="pend-ref">Vol VI-03</span>, <span class="pend-ref">Vol VIII-03</span></td></tr>
+    <tr class="hard"><td class="id">Gate sequencing &middot; SPEC-139 applicability &middot; dual-use gate</td><td class="c" style="color:var(--rose)">3 hard</td><td>A B1 gate passed before the fact that establishes it was read; a denominator that does not apply; and an obligation no gate carries</td><td><code>Vol III-00</code> &sect;5.1; <code>Vol 0-02</code>; <span class="pend-ref">Vol IX-02</span></td></tr>
+    <tr class="total"><td class="id">M4 stream split &middot; gating question</td><td class="c" style="color:var(--rose)">2 hard</td><td>One matrix covering a diffuse stream and a point source, and a gating question aimed at the half with no buyer</td><td><code>Vol I-02</code>, <code>Vol I-03</code>; Section E</td></tr>
+  </table>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <div class="shead"><span class="num">10</span><h2>Handover</h2><span class="tag">Scientific Risk And Specification Risk Are Different Quantities</span></div>
+
+  <h3 class="sub">10.1 &mdash; What <code>03-07</code> inherits</h3>
+  <ul class="spec">
+    <li><b>Most of this chapter, because <code>Vol III-00</code> &sect;4 states that <code>TGT-07</code>
+    <i>&ldquo;shares assay infrastructure with <code>TGT-06</code>&rdquo;</i> and discounted its ceiling to 7% on
+    that basis &mdash; <i>&ldquo;the assay base is already paid for&rdquo;</i>.</b>
+    <span class="hi">&sect;8.2 finds that the assay base works on the wrong compound, so the discount was taken
+    against infrastructure that needs rebuilding.</span> <b>That is a ceiling question for <code>03-07</code>, not
+    a technical one, and it is the first case in the series of a finding on one target changing another's
+    allocation arithmetic</b></li>
+    <li><b><code>RV-07</code>, jointly.</b> It governs both targets and <code>Vol I-04</code> names them together,
+    <b>so the gate-sequencing finding of &sect;9.6 applies to <code>TGT-07</code>'s <code>B1</code> gate
+    identically</b> and should be resolved once for both</li>
+    <li><b><code>SPEC-182</code> binds there and not here.</b> Organophosphate hydrolysis is not a redox
+    transformation, so <code>SPEC-182</code> does not apply to this target &mdash; <b>and
+    <code>TGT-07</code>'s haloalkane dehalogenases and its triazine pathway do involve reductive and
+    hydrolytic steps where intermediate hazard is a live question</b>. <span class="hi">Declaring where a new
+    specification does <i>not</i> apply is part of writing it, and no member of the register currently does
+    that</span></li>
+    <li><b>And the harder structural problem, which <code>Vol III-00</code> already named: operon contiguity.</b>
+    <code>TGT-07</code>'s <i>&ldquo;complete-pathway requirement&rdquo;</i> means the deliverable is a pathway and
+    not an enzyme &mdash; <b>so <code>SPEC-101</code>, <code>SPEC-105</code> and the whole
+    <code>SPEC-114</code> family, all written for single catalysts, will need a pathway-level form</b>. &sect;9.4's
+    scaffold declaration and <code>Vol III-05</code> &sect;9.6's mechanism-class column are both one-enzyme
+    concepts; <b>a pathway is a fourth kind of unit</b></li>
+    <li><b>Plus <code>MR-06</code> and <code>SPEC-106e</code></b>, since <code>TGT-07</code> shares M4, <b>and
+    therefore the humic chelation finding of &sect;6 wherever its enzymes carry metal centres &mdash; which
+    haloalkane dehalogenases do not, and the triazine hydrolases do</b></li>
+  </ul>
+
+  <h3 class="sub">10.2 &mdash; Six dossiers, and the distinction this one draws</h3>
+  <div class="note gold big">
+    <b>Section E rates this target's science risk Low&ndash;Mod, the lowest of the twelve, and that rating is
+    correct.</b> The scaffolds are known, the route gate is clean, the catalyst is already excellent, the abiotic
+    control arm will be nearly empty, and the engineering has a literature behind it.
+    <br><br>
+    <b>And it produced fifteen hard additions, against <code>TGT-05</code>'s thirteen on the hardest matrix in the
+    set.</b>
+    <br><br>
+    <span class="hi"><b>So scientific risk and specification risk are different quantities, and the register
+    measures only the first.</b></span> <b>A target whose science is easy attracts fewer specifications written
+    carefully for it, because nothing about it looked dangerous.</b> <code>TGT-05</code> got two restated
+    criteria, one created, one drafted, a three-matrix control triple and a universal attribution marking.
+    <b><code>TGT-06</code> got a titre allocation nobody decided, a rate criterion that is arithmetically
+    impossible on its matrix, a catalytic criterion with no analyte, a tolerance criterion naming the right
+    difficulty by the wrong mechanism, a metal-centre instrument pointed at another matrix, and a cost denominator
+    that does not apply to its business.</b>
+    <br><br>
+    <b>Which is a prediction, and it should be tested rather than admired:</b> <span class="hi">the remaining
+    low-risk targets should yield more findings than the high-risk ones, not fewer</span> &mdash;
+    <code>TGT-07</code> at 7% is the next test of it, and
+    <code>TGT-08</code>, which <code>Vol I-04</code> &sect;8 found has no compliance driver at all, is the
+    counter-test.
+    <br><br>
+    <b>And the common signature holds a sixth time.</b> <code>Vol I-03</code> wrote down that the two analytes are
+    <i>&ldquo;a genuinely different engineering problem&rdquo;</i> and that humics are the matrix's
+    <i>&ldquo;characteristic difficulty&rdquo;</i>. <code>Vol III-00</code> wrote down that the titre allocation
+    <i>&ldquo;depends on an expression-route decision nobody is required to record&rdquo;</i> and that the line is
+    <i>&ldquo;commercially independent of river deployment&rdquo;</i>. <code>Vol I-04</code> wrote down that
+    <code>RV-07</code> decides whether there is <i>&ldquo;a compliance driver or only a capability&rdquo;</i>.
+    <b>Five correct observations, in three chapters, and not one of them reached a specification.</b>
+  </div>
+
+  <div class="note warn">
+    <b>DISCLOSURE &mdash; corrected in place, 12 December 2026.</b> As first issued, &sect;10.2 described
+    <code>TGT-07</code>'s science risk as <i>Low&ndash;Mod</i>. <b>Section E rates it <b>Moderate</b></b>; the
+    rating had been inferred from <code>Vol III-00</code>'s gate table, which carries no risk column, rather than
+    read from Section E, which does. <b>The phrase has been removed and the prediction left standing.</b>
+    <a href="03-07-tgt-triazine-dehalogenase.html"><code>Vol III-07</code></a> &sect;10.3 records the correction
+    and notes that <code>TGT-07</code> is a weaker test of the prediction than this chapter claimed.
+  </div>
+
+  <div class="note rose">
+    <b>One hundred and nine defects have now been found in this register.</b> <b>This dossier's distinguishing
+    contribution is &sect;9.1's third limb: the register has no state for a specification that is already
+    satisfied.</b> <span class="hi">Every criterion in Section F has a baseline and a target, which encodes an
+    assumption that the programme's job is always to close a gap. On this target the gap on the classical substrate
+    was closed before the programme existed, by evolution and by forty years of published engineering &mdash; and a
+    register that cannot say so will spend effort proving it.</span> <b>The fix is one column.</b> The
+    harder lesson is &sect;10.2's: <b>the specification set was written where the science looked hard, and the
+    specification risk was highest where it looked easy.</b>
+  </div>
+</section>
+
+<div class="sources">
+  <b>SOURCES &amp; BASIS FOR THIS DOSSIER</b> &mdash; <b>This is a target dossier, not a report of results. No
+  hydrolase has been expressed, no organophosphate hydrolysed, no metal affinity measured and no bed designed.</b>
+  Its inputs are this document's own chapters. The target definition, the three enzyme classes and their EC
+  assignments, the immobilised cell-free format, Phase 1&ndash;2, the Low&ndash;Mod science risk, the compliance
+  driver as <i>&ldquo;Moderate, pending <code>RV-07</code>&rdquo;</i> and the gating question are quoted as
+  published in <a href="index.html">index.html</a> Section E at Rev 1.1, and the
+  <i>&ldquo;binuclear metal centre&rdquo;</i> scope line is Section D. The 11% ceiling, the <code>B1</code> gate,
+  the <code>RT-1</code> route, the <code>PT-1</code> tier, the time-to-revenue weighting, the
+  <i>&ldquo;commercially independent of river deployment&rdquo;</i> and
+  <i>&ldquo;most predictably engineerable scaffold&rdquo;</i> notes, the <code>TGT-07</code> shared-assay discount
+  and <b>the undecided <code>105a</code>-or-<code>105d</code> allocation with its <i>&ldquo;factor of order
+  thirty&rdquo;</i></b> are <a href="03-00-target-portfolio.html"><span class="mono">Vol III-00</span></a>
+  &sect;&sect;4, 5.1, 6.1 and 7.3. <b>The M4 values are quoted exactly and carry this chapter's central
+  argument</b>: methyl paraoxon at 5 mg/L with its stated reason, chlorpyrifos-methyl at 3 mg/L with its stated
+  reason, total organophosphate at 8 &plusmn;1 mg/L as a verification criterion, humic acid to 15 mg/L DOC as the
+  matrix's characteristic difficulty with both of its stated mechanisms, the nonionic emulsifier, the monthly
+  free-fraction determination and the restricted-access handling requirements &mdash; all
+  <a href="01-03-reference-matrices.html"><span class="mono">Vol I-03</span></a> &sect;&sect;5, 7 and 9.
+  <code>RV-07</code>'s priority and its <i>&ldquo;compliance driver or only a capability&rdquo;</i> wording, and the
+  absence of individual residue limits from the general schedule, are
+  <a href="01-04-discharge-standards.html"><span class="mono">Vol I-04</span></a> &sect;&sect;5 and 6 at
+  verification tier <span class="mono">V2</span>.
+  <br><br>
+  <b>The structural biology and mechanism in Sections 3, 4 and 6 are the author's working knowledge, stated by
+  mechanism rather than by citation, and they carry the dossier's conclusions.</b> The three folds and their metal
+  requirements; the carbamylated lysine bridging the binuclear centre and its CO<sub>2</sub> origin; the effect of
+  replacing the phosphoryl oxygen with sulphur on the electrophilicity of phosphorus; the role of the leaving
+  group's acidity; the limits of catalytic promiscuity to within a superfamily; and the polydentate metal-binding
+  character of humic substances. <b>No enzyme variant, organism, host, carrier material, supplier or specific
+  rate constant from the literature is named anywhere.</b> <b>The claim that these scaffolds carry no wild-type
+  composition position is a statement about the state of the published art and should be confirmed by counsel
+  before it is relied on commercially.</b>
+  <br><br>
+  <b>The arithmetic in Sections 4, 5 and 6 is exact given its inputs and reproducible by the reader; the
+  conclusions are stated as ratios and architectures rather than as values.</b> &sect;5.1's factor of 56 uses only
+  <code>SPEC-114</code>'s published value and <code>Vol I-03</code>'s published M4 load and <b>contains no
+  assumptions at all</b>. &sect;4.2 assumes <b>illustrative catalytic efficiencies of 10<sup>7</sup> for the oxon
+  and 10<sup>4</sup> M&#8315;&sup1;s&#8315;&sup1; for the thiophosphate, a 36 kDa subunit, a ten-minute contact
+  and 99% conversion</b>; <span class="hi">the load-bearing claim is the three-order separation between the two
+  analytes, which the register's own matrix note independently asserts in words, and not either absolute
+  value</span>. &sect;6.3's metal bracket assumes a divalent-metal binding capacity of order 1&ndash;3 mmol per
+  gram of organic carbon and a zinc price of order &#8377;200/kg; <b>the load-bearing claim is that the matrix's
+  demand exceeds the enzyme's by four orders of magnitude, and &sect;6.3 states explicitly that the operating dose
+  lies inside that bracket and is set by a competition equilibrium nobody has measured</b>. <b>Carrier geometry,
+  effectiveness factor, bed capital and the product's selling price are not estimated at all</b>, and &sect;8.4
+  records that the bed cannot be estimated until <code>SPEC-114f</code> exists rather than estimating it.
+  <br><br>
+  <b>BASIS OF ESTIMATES</b> &mdash; All loadings, rates, efficiencies, costs, residence times and gate re-readings
+  in this dossier are <b>forward-looking planning values prepared by the promoter</b>. They are not measurements,
+  commitments, quotations or approvals, and <b>no value may be used in a design freeze, a procurement
+  specification, a licence discussion or any external claim</b>. <b>The access gate reads <i>open</i> rather than
+  <i>passed</i></b> pending <span class="mono">RV-12</span> and <span class="mono">RV-14</span>. <b>No
+  <span class="mono">B1</span> compliance position may be asserted for this target before
+  <span class="mono">RV-07</span> is read</b>, per &sect;9.6, <b>and no variant, sequence or construct on this
+  target may be deposited, published or transferred before the dual-use and export-control review of &sect;7.3 is
+  cleared</b> &mdash; which is a requirement this dossier raises and does not discharge. <b>No performance figure
+  on this target may be reported as a composite across its analytes</b>, per &sect;9.1.
+  <span class="mono">SPEC-114f</span> and <span class="mono">SPEC-105g</span>, the
+  <span class="mono">SPEC-101</span>, <span class="mono">SPEC-114</span>, <span class="mono">SPEC-114c</span>,
+  <span class="mono">SPEC-109</span>, <span class="mono">SPEC-139</span> and <span class="mono">SPEC-180</span>
+  amendments, the aggregate-resolution and prior-art-state rules, the scaffold declaration, the Section D
+  scope-line correction, the M4 stream split, the restated gating question, the gate-sequencing rule and the
+  dual-use gate are <b>proposals owed into the next amendment window and are not yet binding</b>; they become
+  binding only on adoption into <a href="index.html">index.html</a> Sections D, E and F,
+  <span class="mono">Vol 0-02</span>, <span class="mono">Vol I-02</span>, <span class="mono">Vol I-03</span> and
+  <span class="mono">Vol III-00</span> &sect;5.1 through change control. <b>Until the
+  <span class="mono">SPEC-114</span> scope amendment is adopted, that criterion formally applies to this target and
+  is formally unachievable on its matrix, which is the contradiction &sect;9.2 exists to record.</b>
+</div>
+
+<div class="authorblock">
+  <div class="a-l">
+    <div class="a-k">Author</div>
+    <div class="a-n">Mainaksh NP Singh</div>
+    <div class="a-d">M.Tech &mdash; National University of Singapore</div>
+    <a class="a-e" href="mailto:mainaksh@u.nus.edu">mainaksh@u.nus.edu</a>
+  </div>
+  <div class="a-r">
+    <div class="a-k">Document</div>
+    <div class="a-d">BGH-DPR-03-06 &middot; Rev 1.0 &middot; 12 December 2026</div>
+    <div class="a-d">Volume III, Dossier 06 &mdash; TGT-06 &middot; Organophosphate Hydrolases</div>
+    <div class="a-d">Project BHAGIRATH &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Kannauj, Uttar Pradesh</div>
+    <div class="a-d">PT-1 &middot; 11% &middot; Lowest Science Risk &middot; 7 Findings &middot; Fifteen Hard</div>
+  </div>
+</div>
+
+<div class="foot">
+  <span>Project Bhagirath &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Volume III &middot; Dossier 06 &middot; TGT-06 Organophosphate Hydrolases</span>
+  <span class="r">Confidential &mdash; Not For Circulation</span>
+</div>
+
+</div>
+</body>
+</html>

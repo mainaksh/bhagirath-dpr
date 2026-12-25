@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BHAGIRATH DPR 01-03 — Reference Effluent Matrix Definitions · Rev 1.1</title>
+<style>
+:root{
+  --bg:#050d08; --panel:#0a1811; --panel2:#0d1f15; --panel3:#081510;
+  --line:#1b3a28; --line2:#24503590;
+  --green:#6ee7a0; --green-dim:#3f9c68; --mint:#a9e9c2;
+  --gold:#d8b96a; --amber:#e0a44f; --cyan:#6fd4d0; --violet:#a894e0; --rose:#e08a8a;
+  --text:#c2d4c8; --muted:#7c9687; --faint:#55705f;
+  --mono:"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Helvetica Neue",Arial,"Segoe UI",sans-serif;font-size:13px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.sheet{max-width:1240px;margin:0 auto;padding:0 34px 70px}
+h1,h2,h3,h4,h5{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+a{color:var(--green);text-decoration:none;border-bottom:1px solid var(--line)}
+a:hover{border-bottom-color:var(--green)}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding:13px 0;margin-bottom:14px;font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--green-dim)}
+.topbar .dot{color:var(--green)} .topbar .r{color:var(--faint);text-align:right}
+.backnav{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:28px;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase}
+.backnav a{border:1px solid var(--line);background:var(--panel);border-radius:2px;padding:6px 10px;color:var(--muted)}
+.backnav a:hover{color:var(--green);border-color:var(--green-dim)}
+.backnav a.home{color:var(--gold);border-color:#3d3217}
+
+.crumb{font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.crumb i{color:var(--faint);font-style:normal;padding:0 10px}
+.chapno{font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:.14em;margin-bottom:10px}
+h1.word{font-size:50px;line-height:1.05;letter-spacing:-.02em;color:var(--green);margin-bottom:10px}
+.doctitle{font-family:Georgia,serif;font-size:21px;color:var(--mint);margin:0 0 18px;line-height:1.35}
+.lede{font-size:15px;line-height:1.72;max-width:930px;margin-bottom:26px}
+.lede b{color:var(--mint);font-weight:600}
+.lede em{color:var(--gold);font-style:normal;font-weight:600}
+.lede code{font-family:var(--mono);font-size:12px;color:var(--cyan)}
+
+.strip{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);background:var(--panel);border-radius:3px;overflow:hidden;margin-bottom:24px}
+.strip div{padding:14px 15px;border-right:1px solid var(--line)}
+.strip div:last-child{border-right:0}
+.strip .k{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+.strip .v{font-size:13px;color:var(--mint);font-weight:600}
+.strip .v.g{color:var(--green)} .strip .v.gold{color:var(--gold)} .strip .v.cy{color:var(--cyan)} .strip .v.ro{color:var(--rose)}
+
+.nav{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:30px}
+.nav a{display:block;border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:9px 11px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.nav a:hover{color:var(--green);background:var(--panel2);border-color:var(--green-dim)}
+.nav a span{display:block;font-family:var(--mono);font-size:8px;color:var(--faint);margin-bottom:3px}
+.nav a.new{border-left:2px solid var(--gold);color:var(--gold)}
+
+section{margin-bottom:44px;scroll-margin-top:16px}
+.shead{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:18px}
+.num{font-family:var(--mono);font-size:9px;color:var(--green);border:1px solid var(--line);border-radius:2px;padding:4px 7px;letter-spacing:.08em;white-space:nowrap}
+.shead h2{font-size:26px;color:var(--mint);letter-spacing:-.01em;flex:1}
+.tag{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.intro{max-width:1020px;margin-bottom:18px}
+.intro b{color:var(--mint);font-weight:600}
+.intro code{font-family:var(--mono);font-size:11px;color:var(--cyan)}
+h3.sub{font-size:16px;color:var(--mint);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line2)}
+h4.sub2{font-size:12.5px;color:var(--gold);margin:16px 0 8px;letter-spacing:.02em;font-family:var(--mono);text-transform:uppercase}
+
+.cards{display:grid;gap:12px}
+.m4{grid-template-columns:repeat(4,1fr)} .m3{grid-template-columns:repeat(3,1fr)} .m2{grid-template-columns:repeat(2,1fr)}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:15px 16px}
+.chip{display:inline-block;font-size:7.5px;letter-spacing:.17em;text-transform:uppercase;border:1px solid var(--line);border-radius:2px;padding:3px 7px;margin-bottom:10px;color:var(--green);background:#0e2418}
+.chip.gold{color:var(--gold);border-color:#3d3217;background:#1c1609}
+.chip.cyan{color:var(--cyan);border-color:#17403e;background:#08201f}
+.chip.violet{color:var(--violet);border-color:#2e2545;background:#140f22}
+.chip.rose{color:var(--rose);border-color:#412424;background:#1e1010}
+.card h4{font-size:14.5px;color:var(--mint);margin-bottom:8px}
+.card p{font-size:11.2px;color:var(--muted);line-height:1.62}
+.card p+p{margin-top:8px}
+.card b{color:var(--text);font-weight:600}
+.card .hi{color:var(--green)}
+.card code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+
+.spec{list-style:none;margin-top:9px}
+.spec li{font-size:10.5px;color:var(--muted);line-height:1.55;padding:4px 0 4px 13px;border-top:1px solid var(--line2);position:relative}
+.spec li:first-child{border-top:0}
+.spec li:before{content:"\25B8";position:absolute;left:0;color:var(--green-dim);font-size:8px;top:5px}
+.spec li b{color:var(--text);font-weight:600}
+.spec li code{font-family:var(--mono);font-size:9.5px;color:var(--cyan)}
+
+table{width:100%;border-collapse:collapse;border:1px solid var(--line);background:var(--panel);border-radius:3px}
+th{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);text-align:left;padding:10px 12px;background:var(--panel2);border-bottom:1px solid var(--line);font-weight:400}
+td{padding:8px 12px;border-bottom:1px solid var(--line2);font-size:11.2px;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-family:var(--mono);font-size:10.6px;color:var(--mint)}
+th.n{text-align:right}
+td.c{text-align:center;font-family:var(--mono);font-size:10.4px;color:var(--cyan)}
+th.c{text-align:center}
+td.lab{color:var(--text)}
+td small{display:block;color:var(--faint);font-size:9.8px;margin-top:3px;line-height:1.45}
+tr.total td{background:var(--panel2);color:var(--gold);font-weight:600;border-top:1px solid var(--line)}
+tr.total td.n{color:var(--gold)}
+tr.sub td{background:var(--panel3);color:var(--mint);font-size:10.3px;letter-spacing:.06em;text-transform:uppercase}
+tr.sub td.n,tr.sub td.c{color:var(--mint)}
+tr.hard td{background:#140d0d}
+tr.newr td{background:#1a1208}
+tr.ok td{background:#0c1d14}
+.pos{color:var(--green)} .neg{color:var(--rose)} .amb{color:var(--amber)}
+.mono{font-family:var(--mono);font-size:10.2px;color:var(--cyan)}
+.id{font-family:var(--mono);font-size:10px;color:var(--gold);white-space:nowrap}
+.mx{font-family:var(--mono);font-size:10.4px;color:var(--mint);white-space:nowrap}
+.rg{font-family:var(--mono);font-size:9.6px;color:var(--cyan)}
+.haz{font-family:var(--mono);font-size:8.6px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.haz.h{color:var(--rose)} .haz.m{color:var(--amber)} .haz.l{color:var(--green-dim)}
+.amd{font-family:var(--mono);font-size:8.6px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.amd.new{color:var(--gold)} .amd.rev{color:var(--cyan)} .amd.un{color:var(--faint)} .amd.tbd{color:var(--rose)}
+
+.note{border-left:2px solid var(--green-dim);background:#07140d;padding:11px 15px;margin-top:15px;font-size:10.5px;color:var(--muted);line-height:1.65}
+.note b{color:var(--mint);font-weight:600}
+.note code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+.note.warn{border-left-color:var(--amber)} .note.warn b{color:var(--amber)}
+.note.gold{border-left-color:var(--gold)} .note.gold b{color:var(--gold)}
+.note.rose{border-left-color:var(--rose)} .note.rose b{color:var(--rose)}
+.note.big{border-left-width:3px;font-size:11px;padding:14px 18px}
+
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}
+.two-eq{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+
+.eq{font-family:var(--mono);font-size:11px;color:var(--cyan);background:var(--panel3);border:1px solid var(--line);border-radius:3px;padding:11px 13px;margin:11px 0;overflow-x:auto;line-height:1.85;white-space:pre}
+.eq i{color:var(--mint);font-style:normal}
+.eq span.cm{color:var(--faint)}
+.eq b{color:var(--gold);font-weight:400}
+.eq u{color:var(--rose);text-decoration:none}
+
+.mxhead{display:flex;align-items:baseline;gap:14px;border:1px solid var(--line);border-left:2px solid var(--gold);background:var(--panel2);border-radius:3px;padding:12px 16px;margin:22px 0 12px}
+.mxhead .mcode{font-family:var(--mono);font-size:16px;color:var(--gold);letter-spacing:.06em}
+.mxhead h3{font-size:18px;color:var(--mint);flex:1;margin:0;border:0;padding:0}
+.mxhead .mtag{font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.mxhead.hard{border-left-color:var(--rose)} .mxhead.hard .mcode{color:var(--rose)}
+
+.sources{font-size:9px;color:var(--faint);line-height:1.75;border-top:1px solid var(--line);padding-top:16px;margin-top:40px}
+.sources b{color:var(--muted);font-weight:600}
+.authorblock{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;
+  border:1px solid var(--line);border-left:2px solid var(--gold);background:var(--panel);
+  border-radius:3px;padding:18px 22px;margin-top:26px}
+.authorblock .a-k{font-size:7.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.authorblock .a-n{font-family:Georgia,serif;font-size:19px;color:var(--mint);margin-bottom:5px}
+.authorblock .a-d{font-size:11px;color:var(--muted);line-height:1.6}
+.authorblock .a-e{display:inline-block;margin-top:7px;font-size:11px;color:var(--green)}
+.authorblock .a-r{text-align:right}
+@media (max-width:1000px){.authorblock .a-r{text-align:left}}
+.foot{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:20px;padding-top:14px;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.foot .r{color:var(--gold)}
+
+@media (max-width:1100px){
+  .strip,.m4,.m3,.m2,.two,.two-eq,.nav{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr!important}
+  h1.word{font-size:32px}
+  .sheet{padding:0 18px 50px}
+  table{font-size:10px}
+  .mxhead{flex-wrap:wrap}
+}
+@media print{body{background:#fff} section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<div class="topbar">
+  <span><span class="dot">&#9679;</span> &nbsp;Detailed Project Report &middot; Volume I &middot; Chapter 03</span>
+  <span class="r">BGH-DPR-01-03 &middot; Rev 1.1 &middot; Confidential</span>
+</div>
+
+<div class="backnav">
+  <a class="home" href="index.html">&larr; Master Index &middot; Rev 1.1</a>
+  <a href="01-02-point-source-inventory.html">&larr; 01-02 Point Sources</a>
+  <a href="01-04-discharge-standards.html">01-04 Discharge Standards &rarr;</a>
+  <a href="00-03-glossary-nomenclature.html">00-03 Glossary &middot; Rev 1.1</a>
+  <a href="05-07-assay-validation.html">05-07 Assay Validation</a>
+  <a href="06-03-stability-envelope.html">06-03 Stability Envelope</a>
+</div>
+
+<div class="crumb">BHAGIRATH <i>/</i> &#2349;&#2327;&#2368;&#2352;&#2341; <i>/</i> Volume I &mdash; Problem Definition, Baseline &amp; Regulatory Envelope</div>
+<div class="chapno">CHAPTER 01-03 &middot; REV 1.1</div>
+<h1 class="word">Reference Effluent<br>Matrix Definitions</h1>
+<div class="doctitle">The nine media in which every measurement in this programme is made &mdash; composition, preparation, certification, and the rule that no activity figure exists without one of their identifiers</div>
+
+<p class="lede">
+This is the chapter the rest of the programme measures against. <b>An enzyme improvement is only real if it is real
+in a difficult, reproducible, independently certified medium</b> &mdash; not in buffer, and not in a drum of effluent
+that cannot be made again. The M-series matrices are synthetic representations of the source classes defined in
+<code>Vol I-02</code>: reproducible to a certified composition, deliberately hostile in the ways real effluent is
+hostile, preparable from commercial reagents, and <b>frozen once certified</b>.
+<em>Rev 1.1 closes the two specification gaps this chapter raised &mdash; both are now corrected in the register
+&mdash; gives M2-C the full formulation that <code>SPEC-106c</code> now depends on, and adds the dual BOD convention
+required by rule DR-2.</em>
+</p>
+
+<div class="strip">
+  <div><div class="k">Matrices</div><div class="v">5 base &middot; 4 variants</div></div>
+  <div><div class="k">Status</div><div class="v gold">Formulation targets</div></div>
+  <div><div class="k">Certification</div><div class="v cy">External &middot; 9 of 9</div></div>
+  <div><div class="k">Gate Criterion</div><div class="v">G1-12 &middot; Rev 1.1</div></div>
+  <div><div class="k">Version Rule</div><div class="v ro">Frozen once certified</div></div>
+  <div><div class="k">Spec Gaps</div><div class="v g">2 found &middot; both closed</div></div>
+</div>
+
+<div class="note gold big" style="margin-bottom:30px">
+  <b>Rev 1.1 status of the two findings this chapter raised.</b> Both are <b>closed</b>, in the pre-Phase-0 amendment
+  window permitted by <code>Vol 0-02</code> &sect;10:
+  <br><br>
+  <b>&sect;10.1 &mdash; salt tolerance set below the streams that matter.</b> <code>SPEC-106</code> is superseded by
+  <b><code>SPEC-106a&ndash;e</code></b>, per-matrix envelopes. <code>SPEC-106c</code> now requires &ge;60% activity
+  retention at <b>6% NaCl and pH 10&ndash;11.5</b> &mdash; the M2-C condition. <code>TGT-03</code>'s resource ceiling
+  was raised from 9% to 11% to fund the halotolerance engineering this implies.
+  <br><br>
+  <b>&sect;10.2 &mdash; no sulphide criterion anywhere in the register.</b> <b><code>SPEC-109</code></b> now exists as
+  a hard specification: &ge;60% activity at 150 mg/L S&sup2;&#8315;, <b>with metal-centre retention verified
+  analytically</b>, and <code>G2-14</code> makes it a hard gate criterion.
+  <br><br>
+  <b>And a third consequence this chapter did not anticipate.</b> The abiotic-reduction control set of &sect;6.3 is
+  now a specification in its own right &mdash; <b><code>SPEC-140</code></b>, with <code>G2-15</code> as its hard gate
+  criterion. <span class="hi">What was a methodological recommendation inside one chapter is now a programme-wide
+  requirement that an auditor must certify.</span>
+</div>
+
+<div class="nav">
+  <a href="#s1"><span>1</span>The Matrix Hierarchy</a>
+  <a href="#s2"><span>2</span>Design Principles</a>
+  <a href="#s3"><span>3</span>The Set</a>
+  <a href="#s4"><span>4</span>M1 Municipal</a>
+  <a href="#s5" class="new"><span>5</span>M2 &amp; M2-C Textile</a>
+  <a href="#s6"><span>6</span>M3 Tannery</a>
+  <a href="#s7"><span>7</span>M4 Agrochemical</a>
+  <a href="#s8"><span>8</span>M5 Pharmaceutical</a>
+  <a href="#s9"><span>9</span>Preparation &amp; QC</a>
+  <a href="#s10" class="new"><span>10</span>Rules &amp; Map</a>
+  <a href="#s11" class="new"><span>11</span>Amendment Record</a>
+</div>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <div class="shead"><span class="num">1</span><h2>The Matrix Hierarchy</h2><span class="tag">Three Tiers &middot; What Each May Support</span></div>
+
+  <p class="intro">
+    <code>Vol 0-03</code> &sect;2.3 established three matrix identifier classes. This section states what each may be
+    used to claim. <b>The hierarchy is strict and it is enforced in the notebook schema</b>: a result cannot be
+    promoted from one tier to another by assertion, and <code>G0-14</code> at Rev 1.1 makes demonstrating that
+    enforcement a gate criterion.
+  </p>
+
+  <table>
+    <tr><th class="c" style="width:9%">Tier</th><th style="width:18%">Code</th><th style="width:22%">What it is</th><th class="c" style="width:12%">May support</th><th>Rule</th></tr>
+    <tr><td class="c"><span class="haz l">1</span></td><td class="mx">BUF-&lt;code&gt;</td><td class="lab">Defined buffer, single or few components, no interferences</td><td class="c neg">Nothing claimable</td><td><b>Mechanistic and comparative work only.</b> Mandatory for pre-steady-state kinetics, structural work and mechanism studies, where interferences would obscure the measurement. <b>A BUF result may never be cited as performance</b> &mdash; <code>MR-02</code></td></tr>
+    <tr class="ok"><td class="c"><span class="haz m">2</span></td><td class="mx">M1, M1-W, M2, M2-C,<br>M3, M3-H, M3-H0, M4, M5</td><td class="lab">Reference synthetic matrix, certified composition, reproducible, frozen</td><td class="c amb">Specifications</td><td><b>The minimum acceptable medium for any <code>SPEC-1xx</code> figure.</b> Required for all screening, all engineering campaigns, all comparative variant work. Reproducible, so a result from Year 2 is comparable with one from Year 5</td></tr>
+    <tr class="ok"><td class="c"><span class="haz h">3</span></td><td class="mx">AUTH-&lt;site&gt;-&lt;date&gt;</td><td class="lab">Real effluent, unmodified except declared preservation, identified by collection event</td><td class="c pos">Gate criteria</td><td><b>Required for every hard gate criterion and every external claim</b> &mdash; <code>MR-03</code>. Not reproducible: two drums from the same drain a month apart are different matrices, which is exactly why the M-series exists alongside it</td></tr>
+  </table>
+
+  <div class="two" style="margin-top:14px">
+    <div class="card">
+      <span class="chip gold">Why Both Tiers 2 and 3</span>
+      <h4>They solve opposite problems</h4>
+      <p><b>Authentic effluent is the truth and cannot be a standard.</b> It is the only medium in which a claim about field performance is meaningful, which is why <code>G1-01</code> and every hard criterion demand it. But it varies between collections, degrades on storage, cannot be shipped to a collaborator, cannot be made again in Year 5 to re-test a Year 2 variant, and cannot be certified by an external laboratory as a known composition.</p>
+      <p><b>A reference matrix is a standard and is not the truth.</b> It is reproducible indefinitely, certifiable, shippable, safe to specify, and it makes variants separated by years directly comparable. But it contains only the interferences we thought to put in it &mdash; and the inhibitor that kills the programme will, by definition, be one we did not anticipate.</p>
+      <p><span class="hi">So: engineer in M-series because progress requires a stable yardstick; gate in AUTH because only reality decides. A programme using only one of the two is either unmeasurable or unfalsifiable.</span></p>
+      <p><b>Rev 1.1 addition.</b> The gap between them is now itself instrumented: <code>G1-14</code> requires a systematic <b>inhibitor inventory against fractionated matrix components</b>, which turns the M-to-AUTH difference from a surprise into a measured quantity &mdash; <code>DG-09</code>.</p>
+    </div>
+    <div>
+      <div class="note rose">
+        <b>The failure mode this hierarchy exists to prevent</b> is the most common in applied enzymology and it is
+        rarely deliberate. A campaign runs in buffer because the assay is clean there. A tenfold improvement is
+        measured and reported. The number enters a slide, then a patent application, then an investor memorandum.
+        <b>Nobody ever claimed it was a field result</b> &mdash; the matrix simply stopped being mentioned, because
+        the people in the room all knew.
+        <br><br>
+        Then a new scientist, a licensee or a diligence team reads the number and reasonably assumes it means what it
+        appears to mean. <span class="hi">The matrix identifier is a required field precisely so that the context
+        cannot be lost by attrition rather than by intent.</span>
+      </div>
+      <div class="note warn">
+        <b>Cross-tier comparison is permitted and must be labelled</b> &mdash; <code>MR-05</code>. Comparing a BUF
+        result with an M3 result is scientifically informative: the ratio <i>is</i> the matrix effect, and quantifying
+        it is how the inhibitor inventory gets built. What is prohibited is presenting the two in one column without
+        stating that the comparison crosses tiers. <b>The matrix effect is a finding, not an inconvenience</b> &mdash;
+        and for <code>TGT-05</code> it will be one of the more valuable findings in the dossier.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <div class="shead"><span class="num">2</span><h2>Design Principles</h2><span class="tag">Eight Requirements &middot; One Prohibition</span></div>
+
+  <div class="cards m2">
+    <div class="card">
+      <span class="chip cyan">A matrix must be</span>
+      <h4>Eight requirements</h4>
+      <ul class="spec">
+        <li><b>1 &middot; Reproducible.</b> Preparable to certified composition by a trained technician from written procedure, with batch-to-batch variation inside stated tolerance</li>
+        <li><b>2 &middot; Difficult in the right ways.</b> It must carry the interferences that actually defeat enzymes in that stream &mdash; salinity, surfactant, sulphide, competing metals, extreme pH, particulates &mdash; at realistic strength</li>
+        <li><b>3 &middot; Preparable from commercial reagents.</b> No component requiring custom synthesis or a single supplier, because a matrix that cannot be made in Year 5 is not a reference</li>
+        <li><b>4 &middot; Safe to handle routinely.</b> Hazardous components minimised, substituted where a surrogate preserves the chemistry, and controlled where substitution would falsify the matrix</li>
+        <li><b>5 &middot; Of defined shelf life</b>, with components that must be added fresh identified explicitly</li>
+        <li><b>6 &middot; Externally certified.</b> Composition verified by an accredited laboratory with no other relationship to the institute &mdash; <code>G1-12</code>, now <b>nine matrices</b></li>
+        <li><b>7 &middot; Versioned and frozen.</b> A certified matrix is immutable. Any change creates a new version, and every historical result remains tagged to the version it was measured in</li>
+        <li><b>8 &middot; Traceable to authentic data.</b> Each formulation target is reconciled against measured AUTH composition from the corresponding source class, and revised if the reconciliation fails. <b>Rev 1.1: now an explicit precondition of certification under <code>G1-12</code></b></li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="chip rose">A matrix must not be</span>
+      <h4>One prohibition, and it is the whole point</h4>
+      <p><b>A reference matrix may not be easier than the stream it represents.</b> Every pressure in the design process pushes the other way: a cleaner matrix gives better numbers, a simpler one is cheaper to make, omitting sulphide removes a hazard, dropping salinity avoids an inconvenient result, and leaving out particulates makes the assay reproducible.</p>
+      <p>Each of those decisions is individually defensible and collectively produces <b>a medium that flatters the catalyst and predicts nothing</b>. The accumulated effect is the matrix wall &mdash; falsifier <code>F1</code> in <code>Vol 0-02</code> &sect;9 &mdash; arriving in Phase 2 instead of Phase 1.</p>
+      <p><b>The operating rule:</b> where a simplification is made for safety or practicality, it is recorded in the matrix definition as a <b>declared departure</b> with its expected direction of bias. <span class="hi">A departure that makes the matrix easier must say so, so that a result obtained in it is read with the correction in mind.</span> <code>MR-08</code> requires the departures to be reproduced in any report citing a result from that matrix.</p>
+    </div>
+  </div>
+
+  <div class="note gold">
+    <b>Why the M-series is derived from source classes rather than from the river.</b> The matrices represent
+    <code>PS-A</code> to <code>PS-F</code> discharges, not main-stem water, because that is where the catalysts will
+    operate. A matrix built to main-stem concentrations would be roughly an order of magnitude too dilute in organics
+    and two to three orders too dilute in the specific contaminants that matter &mdash; <b>and an enzyme engineered
+    against dilute substrate is engineered for the wrong <i>K</i><sub>M</sub> regime entirely.</b>
+    <span class="hi">This is the practical consequence of <code>Vol I-01</code> refusing to supply design
+    concentrations.</span>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <div class="shead"><span class="num">3</span><h2>The Set</h2><span class="tag">Five Base Matrices &middot; Four Variants</span></div>
+
+  <table>
+    <tr><th style="width:8%">Code</th><th style="width:16%">Represents</th><th style="width:11%">Source class</th><th class="c" style="width:9%">Dominant difficulty</th><th style="width:13%">Primary targets</th><th style="width:11%">Verifies</th><th>Purpose in the programme</th></tr>
+    <tr><td class="mx">M1</td><td class="lab">Municipal sewage, medium strength</td><td class="mono">PS-B, PS-C</td><td class="c">Mixed organic load</td><td class="mono">TGT-01, 10</td><td class="id">SPEC-106a</td><td>The baseline matrix. Highest-volume stream; the credibility anchor and the first field result</td></tr>
+    <tr><td class="mx">M1-W</td><td class="lab">&mdash; monsoon-diluted variant</td><td class="mono">PS-B</td><td class="c">Dilution + solids</td><td class="mono">TGT-01</td><td class="id">SPEC-113</td><td>Tests activity retention at low substrate concentration with high particulate load &mdash; the <i>K</i><sub>s</sub> regime</td></tr>
+    <tr class="ok"><td class="mx">M2</td><td class="lab">Textile composite mill effluent</td><td class="mono">PS-E, PS-A</td><td class="c amb">Salinity + alkali</td><td class="mono">TGT-02, 03, 04</td><td class="id">SPEC-106b, 131</td><td>Colour removal and detoxification. <b>The only differentiated capability with a real compliance driver</b></td></tr>
+    <tr class="hard"><td class="mx">M2-C</td><td class="lab"><b>&mdash; concentrated reactive dyebath</b></td><td class="mono">PS-E segregated</td><td class="c neg">Extreme salinity + alkali</td><td class="mono">TGT-03</td><td class="id">SPEC-106c</td><td><b>Promoted at Rev 1.1 with a full formulation at &sect;5.3.</b> Segregated dyebath treatment is where the commercial value is and where the condition is brutal. <b>The hardest single condition in the programme</b></td></tr>
+    <tr class="ok"><td class="mx">M3</td><td class="lab">Tannery composite effluent</td><td class="mono">PS-A Jajmau</td><td class="c neg">Sulphide + salinity + Cr</td><td class="mono">TGT-05, 01</td><td class="id">SPEC-106d, 109</td><td>The first commercial target. <b>The hardest matrix in the set overall</b></td></tr>
+    <tr class="ok"><td class="mx">M3-H</td><td class="lab">&mdash; Cr(VI)-spiked, sulphide-bearing</td><td class="mono">PS-A</td><td class="c neg">Abiotic interference</td><td class="mono">TGT-05</td><td class="id">SPEC-133a/b</td><td>The assay matrix for chromate reduction as it is actually encountered</td></tr>
+    <tr class="hard"><td class="mx">M3-H0</td><td class="lab"><b>&mdash; Cr(VI)-spiked, sulphide-free</b></td><td class="mono">PS-A</td><td class="c">Control</td><td class="mono">TGT-05</td><td class="id">SPEC-140</td><td><b>Mandatory discriminating control, now backed by its own hard specification.</b> Without it, chemical Cr(VI) reduction by sulphide is indistinguishable from biocatalysis &mdash; &sect;6.3</td></tr>
+    <tr><td class="mx">M4</td><td class="lab">Agrochemical runoff / formulation effluent</td><td class="mono">PS-E, diffuse</td><td class="c">Hydrophobicity + humics</td><td class="mono">TGT-06, 07</td><td class="id">SPEC-106e, MR-06</td><td>Earliest revenue line, commercially independent of river deployment</td></tr>
+    <tr class="total"><td class="mx">M5</td><td>Pharmaceutical &amp; micropollutant</td><td class="mono">PS-E, PS-D</td><td class="c">Trace concentration</td><td class="mono">TGT-08</td><td class="id">SPEC-106e</td><td>Highest strategic value. <b>Cannot support <code>SPEC-136</code> &mdash; see &sect;8.3</b></td></tr>
+  </table>
+
+  <div class="note warn">
+    <b>Status of every composition in this chapter.</b> All figures are <b>formulation targets</b>, class D under
+    <code>Vol I-01</code> &sect;1, derived from the indicative source-class envelopes of <code>Vol I-02</code> &sect;3
+    and from published effluent characterisations. They are <b>not yet reconciled against authentic composition</b>,
+    because the programme has sampled nothing. Principle 8 requires that reconciliation during Phase 0 as a
+    precondition of certification, and a target that fails it is revised before certification.
+    <span class="hi">A matrix certified against an unreconciled target would be a reproducible fiction &mdash;
+    precise, stable, and representing nothing.</span>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <div class="shead"><span class="num">4</span><h2>M1 &mdash; Municipal Sewage</h2><span class="tag">The Baseline Matrix</span></div>
+
+  <div class="mxhead"><span class="mcode">M1</span><h3>Municipal sewage, medium strength</h3><span class="mtag">v1.0 draft &middot; TGT-01, TGT-10 &middot; verifies SPEC-106a</span></div>
+
+  <div class="two">
+    <div>
+      <h4 class="sub2">Formulation, per litre of final matrix</h4>
+      <table>
+        <tr><th style="width:34%">Component</th><th style="width:16%">Formula</th><th class="n" style="width:14%">Target</th><th class="c" style="width:9%">Haz.</th><th>Role</th></tr>
+        <tr class="sub"><td colspan="5">Organic fraction &mdash; based on the established synthetic-sewage formulation, scaled</td></tr>
+        <tr><td class="lab">Peptone, bacteriological</td><td class="rg">&mdash;</td><td class="n">224 mg</td><td class="c"><span class="haz l">Low</span></td><td>Principal proteinaceous substrate; protease duty</td></tr>
+        <tr><td class="lab">Meat extract</td><td class="rg">&mdash;</td><td class="n">154 mg</td><td class="c"><span class="haz l">Low</span></td><td>Mixed organic, amino acids, lipid fraction</td></tr>
+        <tr><td class="lab">Urea</td><td class="rg">CH&#8324;N&#8322;O</td><td class="n">42 mg</td><td class="c"><span class="haz l">Low</span></td><td>Hydrolysable nitrogen; urease duty, ammonium release</td></tr>
+        <tr><td class="lab">Soluble starch</td><td class="rg">&mdash;</td><td class="n">60 mg</td><td class="c"><span class="haz l">Low</span></td><td>Amylase duty; carbohydrate fraction absent from the base formulation</td></tr>
+        <tr><td class="lab">Sunflower or groundnut oil, emulsified</td><td class="rg">&mdash;</td><td class="n">40 mg</td><td class="c"><span class="haz l">Low</span></td><td><b>Lipase duty.</b> Added because the classical formulation under-represents the lipid fraction of real sewage</td></tr>
+        <tr class="sub"><td colspan="5">Inorganic fraction and buffering</td></tr>
+        <tr><td class="lab">Dipotassium hydrogen phosphate</td><td class="rg">K&#8322;HPO&#8324;</td><td class="n">39 mg</td><td class="c"><span class="haz l">Low</span></td><td>Phosphorus; partial buffering</td></tr>
+        <tr><td class="lab">Sodium chloride</td><td class="rg">NaCl</td><td class="n">180 mg</td><td class="c"><span class="haz l">Low</span></td><td>Baseline chloride, realistic for domestic sewage</td></tr>
+        <tr><td class="lab">Calcium chloride dihydrate</td><td class="rg">CaCl&#8322;&middot;2H&#8322;O</td><td class="n">22 mg</td><td class="c"><span class="haz l">Low</span></td><td>Hardness; divalent cation availability</td></tr>
+        <tr><td class="lab">Magnesium sulphate heptahydrate</td><td class="rg">MgSO&#8324;&middot;7H&#8322;O</td><td class="n">14 mg</td><td class="c"><span class="haz l">Low</span></td><td>Hardness, sulphate, Mg cofactor availability</td></tr>
+        <tr><td class="lab">Ammonium chloride</td><td class="rg">NH&#8324;Cl</td><td class="n">60 mg</td><td class="c"><span class="haz l">Low</span></td><td>Free ammonium to reach realistic NH&#8324;-N without over-loading hydrolysable N</td></tr>
+        <tr><td class="lab">Sodium bicarbonate</td><td class="rg">NaHCO&#8323;</td><td class="n">300 mg</td><td class="c"><span class="haz l">Low</span></td><td>Alkalinity, realistic buffering capacity</td></tr>
+        <tr class="total"><td>Kaolin or bentonite, fine</td><td class="rg">&mdash;</td><td class="n">180 mg</td><td class="c"><span class="haz l">Low</span></td><td><b>Inert particulate fraction.</b> Omitting solids is the most common way a synthetic matrix flatters a catalyst</td></tr>
+      </table>
+    </div>
+    <div>
+      <h4 class="sub2">Certified property envelope</h4>
+      <table>
+        <tr><th style="width:40%">Property</th><th class="n" style="width:26%">Target</th><th class="n">Tolerance</th></tr>
+        <tr><td class="lab">COD</td><td class="n">400 mg/L</td><td class="n">&plusmn;50</td></tr>
+        <tr class="newr"><td class="lab"><b>BOD&#8325;&sup2;&#8304;</b><small>5 d at 20 &deg;C &mdash; international convention</small></td><td class="n">200 mg/L</td><td class="n">&plusmn;30</td></tr>
+        <tr class="newr"><td class="lab"><b>BOD&#8323;&sup2;&#8311;</b><small>3 d at 27 &deg;C &mdash; statutory convention, pending RV-03</small></td><td class="n"><span class="amd tbd">TBD at cert.</span></td><td class="n">measured</td></tr>
+        <tr><td class="lab">COD : BOD&#8325;&sup2;&#8304; ratio</td><td class="n">~2.0</td><td class="n">&mdash;</td></tr>
+        <tr><td class="lab">Total suspended solids</td><td class="n">200 mg/L</td><td class="n">&plusmn;30</td></tr>
+        <tr><td class="lab">Total Kjeldahl nitrogen</td><td class="n">45 mg/L</td><td class="n">&plusmn;7</td></tr>
+        <tr><td class="lab">Ammoniacal nitrogen</td><td class="n">25 mg/L</td><td class="n">&plusmn;5</td></tr>
+        <tr><td class="lab">Total phosphorus</td><td class="n">7 mg/L</td><td class="n">&plusmn;1.5</td></tr>
+        <tr><td class="lab">Chloride</td><td class="n">155 mg/L</td><td class="n">&plusmn;20</td></tr>
+        <tr><td class="lab">Sodium chloride equivalent</td><td class="n">0.026% w/v</td><td class="n">&mdash;</td></tr>
+        <tr><td class="lab">Alkalinity as CaCO&#8323;</td><td class="n">230 mg/L</td><td class="n">&plusmn;30</td></tr>
+        <tr><td class="lab">pH</td><td class="n">7.2&ndash;7.6</td><td class="n">&mdash;</td></tr>
+        <tr class="total"><td>Assay temperature, default</td><td class="n">25 &deg;C</td><td class="n">envelope 12&ndash;32</td></tr>
+      </table>
+
+      <div class="note">
+        <b>Declared departures from reality.</b> <b>(1)</b> No live microbial community &mdash; M1 is sterile, so it
+        cannot represent competition, predation or community succession. <b>(2)</b> No faecal organisms, deliberately:
+        the programme does not target disinfection and the biosafety cost would be unjustified.
+        <b>(3)</b> Particulate fraction is inert mineral rather than the organic-rich floc of real sewage, so sorptive
+        capacity is under-represented. <b>(4)</b> No odour or sulphide generation, since M1 is used fresh.
+        <b>All four departures make M1 easier than real sewage</b>, and results in it are read accordingly.
+      </div>
+
+      <div class="note warn">
+        <b>Why M1 is the baseline despite being the least commercially distinctive.</b> It is the matrix in which
+        <code>TGT-01</code> is developed, and <code>TGT-01</code> is the credibility anchor: established chemistry
+        where the programme must win on <b>rate, stability and cost</b> rather than on novelty. It is therefore also
+        the matrix where a failure is most diagnostic. <span class="hi">If a programme cannot beat conventional
+        treatment economics on medium-strength synthetic sewage, nothing further in the portfolio is credible.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="note gold">
+    <b>M1-W, the monsoon variant, exists for one specification.</b> It is M1 diluted to COD 120 mg/L with the
+    particulate fraction <b>raised</b> to 450 mg/L, representing a combined drain under stormwater ingress &mdash;
+    higher flow, lower substrate, more solids. This is the regime in which <code>SPEC-113</code>
+    (<i>K</i><sub>s</sub> &le; 5 mg/L) actually bites: a catalyst with poor substrate affinity performs adequately at
+    400 mg/L COD and fails in the dilute tail that constitutes a large share of annual operating hours.
+    <span class="hi">Most published bioremediation work never tests the dilute case, because dilute substrate gives
+    unimpressive rates.</span>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <div class="shead"><span class="num">5</span><h2>M2 and M2-C &mdash; Textile</h2><span class="tag">Rev 1.1 &middot; Where Salinity Decides Everything</span></div>
+
+  <div class="mxhead"><span class="mcode">M2</span><h3>Textile composite mill effluent</h3><span class="mtag">v1.0 draft &middot; TGT-02, 03, 04 &middot; verifies SPEC-106b, 131</span></div>
+
+  <div class="two">
+    <div>
+      <h4 class="sub2">Formulation, per litre</h4>
+      <table>
+        <tr><th style="width:32%">Component</th><th style="width:18%">Formula / class</th><th class="n" style="width:14%">Target</th><th class="c" style="width:9%">Haz.</th><th>Role</th></tr>
+        <tr class="sub"><td colspan="5">Chromophore &mdash; three classes, because one dye is not a matrix</td></tr>
+        <tr><td class="lab">Reactive azo dye, hydrolysed<small>e.g. Reactive Black 5 class, pre-hydrolysed</small></td><td class="rg">azo, bis-azo</td><td class="n">90 mg</td><td class="c"><span class="haz m">Med</span></td><td><b>Primary azoreductase substrate.</b> Pre-hydrolysed because that is the form discharged after fixation</td></tr>
+        <tr><td class="lab">Reactive anthraquinone dye</td><td class="rg">anthraquinone</td><td class="n">30 mg</td><td class="c"><span class="haz m">Med</span></td><td>Non-azo chromophore; laccase duty. Tests that the catalyst is not azo-specific</td></tr>
+        <tr><td class="lab">Direct or acid dye, mono-azo</td><td class="rg">azo</td><td class="n">30 mg</td><td class="c"><span class="haz m">Med</span></td><td>Second azo class; different substitution pattern and tunnel-access challenge</td></tr>
+        <tr class="sub"><td colspan="5">Dyeing auxiliaries &mdash; the components that actually defeat enzymes</td></tr>
+        <tr class="hard"><td class="lab"><b>Sodium chloride</b></td><td class="rg">NaCl</td><td class="n">8.0 g</td><td class="c"><span class="haz l">Low</span></td><td><b>The dominant difficulty.</b> Reactive dyeing uses high electrolyte for exhaustion; composite mill effluent carries the diluted residue</td></tr>
+        <tr><td class="lab">Sodium sulphate, anhydrous</td><td class="rg">Na&#8322;SO&#8324;</td><td class="n">1.8 g</td><td class="c"><span class="haz l">Low</span></td><td>Second major electrolyte; sulphate load</td></tr>
+        <tr><td class="lab">Sodium carbonate</td><td class="rg">Na&#8322;CO&#8323;</td><td class="n">1.2 g</td><td class="c"><span class="haz l">Low</span></td><td>Fixation alkali; drives the high discharge pH</td></tr>
+        <tr><td class="lab">Nonionic surfactant<small>alkyl polyglycol ether class</small></td><td class="rg">nonionic</td><td class="n">120 mg</td><td class="c"><span class="haz m">Med</span></td><td><b>Wetting and levelling agent.</b> A potent protein denaturant at this concentration and routinely omitted from synthetic dye matrices</td></tr>
+        <tr><td class="lab">Sodium dodecyl sulphate</td><td class="rg">anionic</td><td class="n">30 mg</td><td class="c"><span class="haz m">Med</span></td><td>Anionic surfactant fraction; different denaturation mechanism from nonionic</td></tr>
+        <tr><td class="lab">Starch or polyvinyl alcohol, desizing residue</td><td class="rg">polymer</td><td class="n">250 mg</td><td class="c"><span class="haz l">Low</span></td><td>Major COD contributor in composite mill effluent; viscosity and fouling</td></tr>
+        <tr><td class="lab">Acetic acid</td><td class="rg">CH&#8323;COOH</td><td class="n">120 mg</td><td class="c"><span class="haz m">Med</span></td><td>Neutralisation residue; readily degradable carbon that competes for catabolic flux</td></tr>
+        <tr><td class="lab">Disodium EDTA</td><td class="rg">chelator</td><td class="n">25 mg</td><td class="c"><span class="haz l">Low</span></td><td><b>Sequestering agent.</b> Strips loosely bound metal cofactors &mdash; directly relevant to copper retention in laccases</td></tr>
+        <tr class="total"><td>Kaolin, fine</td><td class="rg">&mdash;</td><td class="n">120 mg</td><td class="c"><span class="haz l">Low</span></td><td>Particulate and fibre-surrogate fraction</td></tr>
+      </table>
+    </div>
+    <div>
+      <h4 class="sub2">Certified property envelope</h4>
+      <table>
+        <tr><th style="width:40%">Property</th><th class="n" style="width:26%">Target</th><th class="n">Tolerance</th></tr>
+        <tr><td class="lab">COD</td><td class="n">900 mg/L</td><td class="n">&plusmn;100</td></tr>
+        <tr class="newr"><td class="lab"><b>BOD&#8325;&sup2;&#8304;</b></td><td class="n">250 mg/L</td><td class="n">&plusmn;40</td></tr>
+        <tr class="newr"><td class="lab"><b>BOD&#8323;&sup2;&#8311;</b></td><td class="n"><span class="amd tbd">TBD at cert.</span></td><td class="n">measured</td></tr>
+        <tr><td class="lab">COD : BOD&#8325;&sup2;&#8304; ratio</td><td class="n">~3.6</td><td class="n">&mdash;</td></tr>
+        <tr><td class="lab">Colour, Pt&ndash;Co</td><td class="n">1,200</td><td class="n">&plusmn;150</td></tr>
+        <tr><td class="lab">Full spectrum 380&ndash;750 nm</td><td class="n">recorded</td><td class="n">mandatory</td></tr>
+        <tr><td class="lab">Chloride</td><td class="n">~4,850 mg/L</td><td class="n">&plusmn;400</td></tr>
+        <tr><td class="lab">Sodium chloride equivalent</td><td class="n">0.8% w/v</td><td class="n">&mdash;</td></tr>
+        <tr><td class="lab">Total dissolved solids</td><td class="n">~11,500 mg/L</td><td class="n">&plusmn;1,000</td></tr>
+        <tr><td class="lab">Sulphate</td><td class="n">~1,250 mg/L</td><td class="n">&plusmn;150</td></tr>
+        <tr><td class="lab">Total surfactant</td><td class="n">150 mg/L</td><td class="n">&plusmn;25</td></tr>
+        <tr><td class="lab">pH</td><td class="n">9.8&ndash;10.4</td><td class="n">&mdash;</td></tr>
+        <tr class="total"><td>Assay temperature, default</td><td class="n">30 &deg;C</td><td class="n">envelope 12&ndash;40</td></tr>
+      </table>
+
+      <div class="note">
+        <b>Declared departures.</b> No residual hydrogen peroxide from bleaching, and no sodium dithionite from vat
+        dyeing &mdash; both are strong redox-active species that would consume or inactivate oxidative catalysts, and
+        both are excluded because they are stream-specific rather than general. <b>Their omission makes M2 easier</b>,
+        and any mill with a bleaching line requires an AUTH assessment before a performance commitment. Temperature
+        is specified at 30 &deg;C although real discharge is often 40&ndash;60 &deg;C, which in that respect makes M2
+        <i>harder</i> than reality for a thermostable catalyst.
+      </div>
+      <div class="note warn">
+        <b>Note the pH.</b> M2's own range of 9.8&ndash;10.4 was <b>outside</b> the Rev 1.0 tolerance envelope of
+        pH 5&ndash;9. <code>SPEC-106b</code> now specifies pH 8&ndash;10.5 for this matrix, which is one of the two
+        corrections &sect;10.1 produced.
+      </div>
+    </div>
+  </div>
+
+  <h3 class="sub">5.3 &mdash; M2-C, the concentrated dyebath: full formulation, new at Rev 1.1</h3>
+
+  <div class="mxhead hard"><span class="mcode">M2-C</span><h3>Concentrated reactive dyebath, segregated</h3><span class="mtag">v1.0 draft &middot; TGT-03 &middot; verifies SPEC-106c &middot; hardest condition in the programme</span></div>
+
+  <div class="two">
+    <div>
+      <h4 class="sub2">Formulation, per litre</h4>
+      <table>
+        <tr><th style="width:32%">Component</th><th style="width:18%">Formula / class</th><th class="n" style="width:14%">Target</th><th class="c" style="width:9%">Haz.</th><th>Role</th></tr>
+        <tr class="sub"><td colspan="5">Chromophore &mdash; five-fold the composite load</td></tr>
+        <tr><td class="lab">Reactive azo dye, hydrolysed</td><td class="rg">azo, bis-azo</td><td class="n">450 mg</td><td class="c"><span class="haz m">Med</span></td><td>Exhausted dyebath carries the unfixed fraction undiluted by rinse water</td></tr>
+        <tr><td class="lab">Reactive anthraquinone dye</td><td class="rg">anthraquinone</td><td class="n">150 mg</td><td class="c"><span class="haz m">Med</span></td><td>Non-azo chromophore at proportionate load</td></tr>
+        <tr class="sub"><td colspan="5">Electrolyte and alkali &mdash; the reason this matrix exists</td></tr>
+        <tr class="hard"><td class="lab"><b>Sodium chloride</b></td><td class="rg">NaCl</td><td class="n" style="color:var(--rose)"><b>60.0 g</b></td><td class="c"><span class="haz l">Low</span></td><td><b>6.0% w/v &mdash; three times the Rev 1.0 specification limit, and the single hardest condition in the programme.</b> Reactive dyeing uses this electrolyte load for dye exhaustion onto the fibre</td></tr>
+        <tr><td class="lab">Sodium sulphate, anhydrous</td><td class="rg">Na&#8322;SO&#8324;</td><td class="n">4.0 g</td><td class="c"><span class="haz l">Low</span></td><td>Second electrolyte at dyebath strength</td></tr>
+        <tr class="hard"><td class="lab"><b>Sodium carbonate</b></td><td class="rg">Na&#8322;CO&#8323;</td><td class="n">10.0 g</td><td class="c"><span class="haz m">Med</span></td><td><b>Fixation alkali at full strength.</b> Drives pH to 11&ndash;11.5, well outside the range any natural enzyme optimum occupies</td></tr>
+        <tr><td class="lab">Sodium hydroxide, to specification</td><td class="rg">NaOH</td><td class="n">to pH</td><td class="c"><span class="haz h">High</span></td><td>Final pH adjustment. <b>Corrosive; eye and skin hazard</b></td></tr>
+        <tr class="sub"><td colspan="5">Auxiliaries</td></tr>
+        <tr><td class="lab">Nonionic surfactant</td><td class="rg">nonionic</td><td class="n">300 mg</td><td class="c"><span class="haz m">Med</span></td><td>Levelling agent at dyebath concentration &mdash; a far more aggressive denaturant load than M2</td></tr>
+        <tr><td class="lab">Sodium dodecyl sulphate</td><td class="rg">anionic</td><td class="n">100 mg</td><td class="c"><span class="haz m">Med</span></td><td>Anionic fraction</td></tr>
+        <tr><td class="lab">Disodium EDTA</td><td class="rg">chelator</td><td class="n">80 mg</td><td class="c"><span class="haz l">Low</span></td><td>Sequestrant at dyebath strength. <b>At this concentration, copper stripping from a laccase T1 site is a live risk, not a theoretical one</b></td></tr>
+        <tr class="newr"><td class="lab">Starch / PVA</td><td class="rg">polymer</td><td class="n neg">omitted</td><td class="c"><span class="haz l">&mdash;</span></td><td><b>Deliberately absent, and this is a real technical distinction.</b> Desizing is a separate stream; a segregated dyebath carries no sizing residue. <b>M2-C is therefore cleaner in biodegradable polymer and far more extreme in electrolyte</b></td></tr>
+        <tr class="total"><td>Kaolin, fine</td><td class="rg">&mdash;</td><td class="n">30 mg</td><td class="c"><span class="haz l">Low</span></td><td>Minimal fibre debris &mdash; a segregated bath is not a composite stream</td></tr>
+      </table>
+    </div>
+    <div>
+      <h4 class="sub2">Certified property envelope</h4>
+      <table>
+        <tr><th style="width:40%">Property</th><th class="n" style="width:26%">Target</th><th class="n">Tolerance</th></tr>
+        <tr><td class="lab">COD</td><td class="n">2,400 mg/L</td><td class="n">&plusmn;250</td></tr>
+        <tr class="newr"><td class="lab"><b>BOD&#8325;&sup2;&#8304;</b></td><td class="n">200 mg/L</td><td class="n">&plusmn;40</td></tr>
+        <tr class="newr"><td class="lab"><b>BOD&#8323;&sup2;&#8311;</b></td><td class="n"><span class="amd tbd">TBD at cert.</span></td><td class="n">measured</td></tr>
+        <tr class="hard"><td class="lab"><b>COD : BOD&#8325;&sup2;&#8304; ratio</b></td><td class="n neg">~12</td><td class="n">&mdash;</td></tr>
+        <tr><td class="lab">Colour, Pt&ndash;Co</td><td class="n">6,000</td><td class="n">&plusmn;600</td></tr>
+        <tr><td class="lab">Full spectrum 380&ndash;750 nm</td><td class="n">recorded</td><td class="n">mandatory</td></tr>
+        <tr class="hard"><td class="lab"><b>Chloride</b></td><td class="n">~36,400 mg/L</td><td class="n">&plusmn;2,500</td></tr>
+        <tr class="hard"><td class="lab"><b>Sodium chloride equivalent</b></td><td class="n" style="color:var(--rose)"><b>6.0% w/v</b></td><td class="n">&mdash;</td></tr>
+        <tr><td class="lab">Total dissolved solids</td><td class="n">~75,000 mg/L</td><td class="n">&plusmn;5,000</td></tr>
+        <tr><td class="lab">Sulphate</td><td class="n">~2,700 mg/L</td><td class="n">&plusmn;300</td></tr>
+        <tr><td class="lab">Total surfactant</td><td class="n">400 mg/L</td><td class="n">&plusmn;60</td></tr>
+        <tr class="hard"><td class="lab"><b>pH</b></td><td class="n" style="color:var(--rose)"><b>11.0&ndash;11.5</b></td><td class="n">&mdash;</td></tr>
+        <tr class="total"><td>Assay temperature, default</td><td class="n">40 &deg;C</td><td class="n">envelope 30&ndash;60</td></tr>
+      </table>
+
+      <div class="note rose">
+        <b>The COD:BOD ratio of ~12 is the technically important number here</b>, and it is five times M1's.
+        A segregated dyebath contains <b>almost no readily biodegradable carbon</b> &mdash; no sizing residue, no
+        starch, little acetate &mdash; so its COD is almost entirely dye, surfactant and recalcitrant auxiliary.
+        <br><br>
+        <b>Two consequences.</b> <b>(1)</b> Conventional biological treatment is nearly useless on this stream, which
+        is precisely why an engineered oxidative catalyst has a real role rather than a marginal one.
+        <b>(2)</b> There is no co-substrate to drive reductive chemistry, so <b>the azo-reduction route of
+        <code>TGT-02</code> is not available here</b> without dosing an electron donor &mdash; which adds BOD to a
+        stream whose problem is colour. <span class="hi">M2-C is an oxidative-only target, and that is why it maps to
+        <code>TGT-03</code> alone.</span>
+      </div>
+
+      <div class="note warn">
+        <b>Why segregation is worth the brutal conditions.</b> Treating concentrated colour in a small volume is far
+        cheaper per unit of colour removed than treating the same colour diluted through the whole mill discharge.
+        The dyebath is perhaps 5&ndash;10% of mill effluent volume and carries a large share of its colour.
+        <b>Segregated treatment is where the commercial value in the dye line sits</b> &mdash; which is why
+        <code>SPEC-106c</code> exists and why <code>TGT-03</code>'s ceiling was raised to fund the halotolerance
+        engineering it requires.
+      </div>
+    </div>
+  </div>
+
+  <div class="note rose big">
+    <b>An honest risk statement about <code>SPEC-106c</code>, recorded here rather than discovered in Phase 2.</b>
+    6% NaCl at pH 11.0&ndash;11.5 with 400 mg/L surfactant and 80 mg/L chelator, at 40 &deg;C, is <b>close to the
+    limit of what any protein tolerates</b>. Halophilic and alkaliphilic enzymes exist and halotolerance is an
+    engineerable property &mdash; consensus design, surface charge redesign, and sourcing from haloalkaliphilic
+    organisms are all real routes, and <code>Vol IV-05</code> owns them. But the combination of <b>high ionic
+    strength, high pH, surfactant and a chelator attacking the copper centre simultaneously</b> is a harder ask than
+    any single one of them.
+    <br><br>
+    <b>If <code>SPEC-106c</code> proves unachievable, the consequence is specific and bounded:</b> the segregated
+    dyebath opportunity closes, and <code>TGT-03</code> retreats to the diluted M2 composite at 0.8% NaCl and
+    pH 10.4 &mdash; still a real market with a real compliance driver, but materially smaller per unit of colour
+    treated. <span class="hi">That is a target-level kill criterion for the segregated line, not for
+    <code>TGT-03</code> as a whole, and it is recorded as such in <code>Vol 0-02</code> &sect;6.</span>
+    <br><br>
+    <b>The alternative worth testing in parallel</b> is an immobilisation format that <i>excludes</i> the electrolyte
+    from the catalyst microenvironment rather than a protein that tolerates it &mdash; a charged membrane or a
+    selectively permeable encapsulation. <b>Solving a tolerance problem with materials rather than with protein
+    engineering is a legitimate answer</b>, and <code>Vol VIII-03</code> should carry it as a hedge.
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <div class="shead"><span class="num">6</span><h2>M3 &mdash; Tannery</h2><span class="tag">The Hardest Matrix, And A Measurement Trap</span></div>
+
+  <div class="mxhead"><span class="mcode">M3</span><h3>Tannery composite effluent</h3><span class="mtag">v1.0 draft &middot; TGT-05, TGT-01 &middot; verifies SPEC-106d, SPEC-109</span></div>
+
+  <div class="two">
+    <div>
+      <h4 class="sub2">Formulation, per litre</h4>
+      <table>
+        <tr><th style="width:32%">Component</th><th style="width:18%">Formula / class</th><th class="n" style="width:14%">Target</th><th class="c" style="width:9%">Haz.</th><th>Role</th></tr>
+        <tr class="sub"><td colspan="5">Chromium fraction</td></tr>
+        <tr><td class="lab">Basic chromium sulphate<small>as used in chrome tanning</small></td><td class="rg">Cr(III)</td><td class="n">to 85 mg/L Cr</td><td class="c"><span class="haz m">Med</span></td><td>Residual tanning chrome, as the trivalent species actually discharged. <b>Cr(III), not Cr(VI)</b> &mdash; this is the baseline state</td></tr>
+        <tr class="sub"><td colspan="5">Beamhouse and process load &mdash; the real difficulty</td></tr>
+        <tr class="hard"><td class="lab"><b>Sodium sulphide nonahydrate</b></td><td class="rg">Na&#8322;S&middot;9H&#8322;O</td><td class="n">to 120 mg/L S&sup2;&#8315;</td><td class="c"><span class="haz h">High</span></td><td><b>Unhairing residue, and the single most consequential component in the set.</b> Now verified against <code>SPEC-109</code>. Potent inhibitor of metalloenzymes, and chemically redox-active &mdash; &sect;6.3. <b>H&#8322;S hazard: alkaline pH mandatory, fume hood, gas detection</b></td></tr>
+        <tr class="hard"><td class="lab"><b>Sodium chloride</b></td><td class="rg">NaCl</td><td class="n">19.8 g</td><td class="c"><span class="haz l">Low</span></td><td>Hide-preservation salt. <b>1.98% w/v</b> &mdash; at the Rev 1.0 limit with no margin, which is the other half of the &sect;10.1 finding</td></tr>
+        <tr><td class="lab">Collagen hydrolysate or gelatin</td><td class="rg">protein</td><td class="n">900 mg</td><td class="c"><span class="haz l">Low</span></td><td>Hide substance; the dominant COD fraction and the protease duty</td></tr>
+        <tr><td class="lab">Ammonium sulphate</td><td class="rg">(NH&#8324;)&#8322;SO&#8324;</td><td class="n">450 mg</td><td class="c"><span class="haz l">Low</span></td><td>Deliming agent residue; high ammoniacal nitrogen</td></tr>
+        <tr><td class="lab">Calcium hydroxide, to specification</td><td class="rg">Ca(OH)&#8322;</td><td class="n">to pH</td><td class="c"><span class="haz m">Med</span></td><td>Liming residue; hardness and alkalinity</td></tr>
+        <tr><td class="lab">Sodium formate / short-chain organic acid</td><td class="rg">&mdash;</td><td class="n">250 mg</td><td class="c"><span class="haz l">Low</span></td><td>Masking and basification agents; readily degradable competing carbon</td></tr>
+        <tr><td class="lab">Synthetic tanning agent surrogate<small>naphthalene-sulphonate condensate class</small></td><td class="rg">syntan</td><td class="n">350 mg</td><td class="c"><span class="haz m">Med</span></td><td><b>Recalcitrant aromatic sulphonate fraction.</b> A major contributor to the non-biodegradable COD that defeats conventional treatment</td></tr>
+        <tr><td class="lab">Sulphonated oil, fatliquor surrogate</td><td class="rg">anionic</td><td class="n">180 mg</td><td class="c"><span class="haz l">Low</span></td><td>Oil and grease fraction; interfacial fouling</td></tr>
+        <tr><td class="lab">Nonionic surfactant</td><td class="rg">nonionic</td><td class="n">80 mg</td><td class="c"><span class="haz m">Med</span></td><td>Degreasing residue</td></tr>
+        <tr class="total"><td>Kaolin and fine lime solids</td><td class="rg">&mdash;</td><td class="n">600 mg</td><td class="c"><span class="haz l">Low</span></td><td>High particulate load characteristic of the composite stream</td></tr>
+      </table>
+    </div>
+    <div>
+      <h4 class="sub2">Certified property envelope</h4>
+      <table>
+        <tr><th style="width:40%">Property</th><th class="n" style="width:26%">Target</th><th class="n">Tolerance</th></tr>
+        <tr><td class="lab">COD</td><td class="n">3,500 mg/L</td><td class="n">&plusmn;400</td></tr>
+        <tr class="newr"><td class="lab"><b>BOD&#8325;&sup2;&#8304;</b></td><td class="n">1,100 mg/L</td><td class="n">&plusmn;150</td></tr>
+        <tr class="newr"><td class="lab"><b>BOD&#8323;&sup2;&#8311;</b></td><td class="n"><span class="amd tbd">TBD at cert.</span></td><td class="n">measured</td></tr>
+        <tr><td class="lab">COD : BOD&#8325;&sup2;&#8304; ratio</td><td class="n">~3.2</td><td class="n">&mdash;</td></tr>
+        <tr><td class="lab">Total chromium</td><td class="n">85 mg/L</td><td class="n">&plusmn;10</td></tr>
+        <tr><td class="lab">Cr(VI) in base M3</td><td class="n">&lt;0.05 mg/L</td><td class="n">verified</td></tr>
+        <tr class="hard"><td class="lab"><b>Sulphide as S&sup2;&#8315;</b></td><td class="n">120 mg/L</td><td class="n">&plusmn;20</td></tr>
+        <tr><td class="lab">Chloride</td><td class="n">~12,000 mg/L</td><td class="n">&plusmn;900</td></tr>
+        <tr><td class="lab">Sodium chloride equivalent</td><td class="n">1.98% w/v</td><td class="n">&mdash;</td></tr>
+        <tr><td class="lab">Total dissolved solids</td><td class="n">~22,000 mg/L</td><td class="n">&plusmn;2,000</td></tr>
+        <tr><td class="lab">Total Kjeldahl nitrogen</td><td class="n">250 mg/L</td><td class="n">&plusmn;35</td></tr>
+        <tr><td class="lab">Oil and grease</td><td class="n">150 mg/L</td><td class="n">&plusmn;30</td></tr>
+        <tr><td class="lab">Total suspended solids</td><td class="n">600 mg/L</td><td class="n">&plusmn;80</td></tr>
+        <tr class="total"><td>pH &middot; temperature</td><td class="n">8.0&ndash;8.6</td><td class="n">30 &deg;C default</td></tr>
+      </table>
+
+      <div class="note warn">
+        <b>Safety, stated at specification level because it governs how the matrix may be used.</b> Sulphide at
+        120 mg/L in a matrix that must remain alkaline is a <b>hydrogen sulphide hazard on acidification</b>. M3
+        preparation and all M3 assays requiring pH adjustment below 8 are conducted in a fume hood with personal and
+        area H&#8322;S detection; acidification of M3 outside containment is prohibited. <b>Sulphide is added fresh
+        from a stock standardised on the day of use</b>, because sulphide oxidises in storage &mdash; a matrix made
+        yesterday is not M3.
+      </div>
+      <div class="note rose">
+        <b>Rev 1.1 note.</b> M3's sulphide content is now verified against a specification of its own.
+        <b><code>SPEC-109</code> requires &ge;60% activity retention at 150 mg/L S&sup2;&#8315;</b> &mdash; above the
+        matrix concentration, deliberately, to carry margin &mdash; <b>with metal-centre retention verified
+        analytically</b>, because a laccase that retains apparent activity while losing copper has not passed.
+        <code>G2-14</code> makes this a hard gate for every lead intended for M3 or PS-A service.
+      </div>
+    </div>
+  </div>
+
+  <h3 class="sub">6.3 &mdash; The abiotic-reduction trap, and why M3-H0 exists</h3>
+  <div class="two-eq">
+    <div>
+      <div class="eq">
+<span class="cm">Sulphide reduces Cr(VI) chemically, with no
+enzyme present. Simplified stoichiometry:</span>
+
+2 CrO&#8324;&sup2;&#8315; + 3 HS&#8315; + 7 H&#8314; &rarr; 2 Cr(OH)&#8323; + 3 S&#8304; + 2 H&#8322;O
+
+<span class="cm">Consequences for a TGT-05 assay in M3-H:</span>
+
+<b>observed Cr(VI) loss</b> = biocatalytic
+                   + abiotic (sulphide)
+                   + sorptive loss to solids
+                   + precipitation as Cr(OH)&#8323;
+
+<u>&rarr; Cr(VI) disappearance alone proves nothing.</u>
+
+<span class="cm">Required control set, every assay, no exceptions
+&mdash; now mandated by SPEC-140, gated by G2-15:</span>
+
+ <b>1.</b> M3-H  + active catalyst      full system
+ <b>2.</b> M3-H  + heat-killed catalyst  abiotic + sorption
+ <b>3.</b> M3-H  no catalyst             abiotic alone
+ <b>4.</b> M3-H0 + active catalyst       <b>biocatalysis, clean</b>
+ <b>5.</b> M3-H0 + heat-killed catalyst  sorption alone
+
+<b>biocatalytic rate = (1) &minus; (2)</b>, cross-checked
+against <b>(4) &minus; (5)</b>. Disagreement between the
+two estimates is a finding, not an error to average.
+      </div>
+      <div class="note">
+        <b>M3-H and M3-H0 compositions.</b> M3-H is base M3 spiked with potassium dichromate to
+        <b>25 mg/L Cr(VI)</b> &mdash; within the declared inlet envelope of <code>SPEC-133a</code>, which is
+        &le;30 mg/L. <b>Potassium dichromate is a confirmed carcinogen</b>: restricted-access stock, documented issue
+        and return, and the controls of <code>Vol IX-02</code>. M3-H0 is identical in every respect
+        <b>except that sodium sulphide is omitted entirely</b>, with ionic strength restored by equivalent sodium
+        sulphate so that the only variable between the two is the sulphide.
+      </div>
+    </div>
+    <div>
+      <div class="note rose">
+        <b>This is the single most likely route to a false claim in the entire programme, and it is entirely
+        avoidable.</b> A tannery stream contains sulphide. Sulphide reduces Cr(VI) without any biology. A team
+        measuring Cr(VI) disappearance in a realistic tannery matrix will observe excellent &ldquo;reduction&rdquo;
+        from the first experiment, before any enzyme has been engineered at all.
+        <br><br>
+        The result is reproducible, the matrix is authentic, the analysis is correct, and <b>the conclusion is
+        wrong</b>. Worse, it is wrong in a way that improves with matrix realism, so the usual instinct &mdash; make
+        the test more representative &mdash; makes the artefact larger.
+        <br><br>
+        <b>Rev 1.1: this is no longer a chapter recommendation.</b> <code>SPEC-140</code> makes the control set a hard
+        specification and <code>G2-15</code> makes it a hard gate criterion that the independent auditor must certify.
+        <span class="hi">A <code>TGT-05</code> result reported without the full control set is void, and
+        <code>SPEC-133b</code>'s mass-balance requirement catches the sorption and precipitation that a solution-phase
+        measurement reads as reduction.</span>
+      </div>
+      <div class="note gold">
+        <b>And the commercially useful corollary.</b> If sulphide already reduces Cr(VI) chemically, a licensee may
+        reasonably ask what the enzyme adds. The honest answers are specific and they belong in the
+        <code>TGT-05</code> dossier: <b>rate at low residual Cr(VI)</b> where sulphide kinetics become slow &mdash;
+        and note <code>SPEC-133a</code> now requires &lt;0.05 mg/L, deep into that regime; <b>operation without
+        dosing sulphide</b> and therefore without adding sulphide to the discharge, where the statutory limit is far
+        below the matrix concentration; <b>control over the product phase</b> so that Cr(III) is recoverable rather
+        than dispersed; and <b>avoidance of the elemental sulphur and odour burden</b> the chemical route creates.
+        <span class="hi">Those are real advantages and they are narrower than &ldquo;our enzyme reduces
+        chromium&rdquo; &mdash; which <code>Vol 0-03</code> &sect;6 now prohibits as a bare claim.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <div class="shead"><span class="num">7</span><h2>M4 &mdash; Agrochemical</h2><span class="tag">Hydrophobicity, Humics, And A Safety Substitution</span></div>
+
+  <div class="mxhead"><span class="mcode">M4</span><h3>Agrochemical runoff and formulation effluent</h3><span class="mtag">v1.0 draft &middot; TGT-06, TGT-07 &middot; verifies SPEC-106e, MR-06</span></div>
+
+  <div class="two">
+    <div>
+      <h4 class="sub2">Formulation, per litre</h4>
+      <table>
+        <tr><th style="width:32%">Component</th><th style="width:18%">Class</th><th class="n" style="width:14%">Target</th><th class="c" style="width:9%">Haz.</th><th>Role</th></tr>
+        <tr class="sub"><td colspan="5">Target analytes</td></tr>
+        <tr><td class="lab">Atrazine</td><td class="rg">triazine</td><td class="n">20 mg</td><td class="c"><span class="haz m">Med</span></td><td><code>TGT-07</code> primary substrate; AtzA chlorohydrolase duty</td></tr>
+        <tr class="hard"><td class="lab"><b>Methyl paraoxon</b><small>assay substrate for OPH activity</small></td><td class="rg">organophosphate</td><td class="n">5 mg</td><td class="c"><span class="haz h">High</span></td><td><b>Acetylcholinesterase inhibitor. Restricted-access stock, documented issue and return, antidote protocol and trained-user register required</b> &mdash; <code>Vol IX-02</code>. Used because it is the classical phosphotriesterase substrate with a clean chromogenic readout</td></tr>
+        <tr><td class="lab">Chlorpyrifos-methyl or equivalent thiophosphate</td><td class="rg">organophosphate</td><td class="n">3 mg</td><td class="c"><span class="haz h">High</span></td><td>Realistic field analyte with a thiophosphate rather than phosphate leaving group &mdash; a genuinely different engineering problem</td></tr>
+        <tr><td class="lab">1,2-dichloroethane or equivalent haloalkane</td><td class="rg">haloalkane</td><td class="n">10 mg</td><td class="c"><span class="haz h">High</span></td><td>Dehalogenase duty; halide-release assay substrate. Volatile &mdash; sealed vessels mandatory</td></tr>
+        <tr class="sub"><td colspan="5">Matrix fraction</td></tr>
+        <tr><td class="lab">Humic acid, technical</td><td class="rg">natural organic</td><td class="n">to 15 mg/L DOC</td><td class="c"><span class="haz l">Low</span></td><td><b>The characteristic difficulty of this matrix.</b> Sorbs hydrophobic analytes, reducing bioavailable concentration, and interferes optically with chromogenic assays</td></tr>
+        <tr><td class="lab">Nonionic emulsifier, formulation-grade</td><td class="rg">nonionic</td><td class="n">60 mg</td><td class="c"><span class="haz m">Med</span></td><td>Pesticide formulations are emulsifiable concentrates; the emulsifier reaches the effluent and affects partitioning as well as protein stability</td></tr>
+        <tr><td class="lab">Xylene or cyclohexanone, carrier residue</td><td class="rg">solvent</td><td class="n">40 mg</td><td class="c"><span class="haz h">High</span></td><td>Formulation solvent residue. <b>Potent protein denaturant and a realistic component routinely omitted from synthetic matrices</b></td></tr>
+        <tr><td class="lab">Calcium and magnesium salts, to hardness</td><td class="rg">inorganic</td><td class="n">200 mg/L as CaCO&#8323;</td><td class="c"><span class="haz l">Low</span></td><td>Field-water hardness; divalent cation competition at metal centres</td></tr>
+        <tr><td class="lab">Sodium bicarbonate</td><td class="rg">inorganic</td><td class="n">150 mg</td><td class="c"><span class="haz l">Low</span></td><td>Alkalinity</td></tr>
+        <tr class="total"><td>Silt-grade kaolin</td><td class="rg">&mdash;</td><td class="n">300 mg</td><td class="c"><span class="haz l">Low</span></td><td>Runoff solids; a major sorptive sink for hydrophobic analytes</td></tr>
+      </table>
+    </div>
+    <div>
+      <h4 class="sub2">Certified property envelope</h4>
+      <table>
+        <tr><th style="width:44%">Property</th><th class="n" style="width:28%">Target</th><th class="n">Tolerance</th></tr>
+        <tr><td class="lab">COD</td><td class="n">120 mg/L</td><td class="n">&plusmn;20</td></tr>
+        <tr class="newr"><td class="lab"><b>BOD&#8325;&sup2;&#8304;</b></td><td class="n">25 mg/L</td><td class="n">&plusmn;6</td></tr>
+        <tr class="newr"><td class="lab"><b>BOD&#8323;&sup2;&#8311;</b></td><td class="n"><span class="amd tbd">TBD at cert.</span></td><td class="n">measured</td></tr>
+        <tr><td class="lab">Dissolved organic carbon</td><td class="n">15 mg/L</td><td class="n">&plusmn;3</td></tr>
+        <tr><td class="lab">Atrazine</td><td class="n">20 mg/L</td><td class="n">&plusmn;2</td></tr>
+        <tr><td class="lab">Total organophosphate</td><td class="n">8 mg/L</td><td class="n">&plusmn;1</td></tr>
+        <tr><td class="lab">Haloalkane</td><td class="n">10 mg/L</td><td class="n">&plusmn;1.5</td></tr>
+        <tr><td class="lab">Hardness as CaCO&#8323;</td><td class="n">200 mg/L</td><td class="n">&plusmn;25</td></tr>
+        <tr><td class="lab">Total suspended solids</td><td class="n">300 mg/L</td><td class="n">&plusmn;40</td></tr>
+        <tr><td class="lab">pH</td><td class="n">7.3&ndash;7.7</td><td class="n">&mdash;</td></tr>
+        <tr class="hard"><td class="lab"><b>Free vs sorbed analyte fraction</b></td><td class="n">measured</td><td class="n">mandatory</td></tr>
+        <tr class="total"><td>Assay temperature, default</td><td class="n">25 &deg;C</td><td class="n">envelope 12&ndash;32</td></tr>
+      </table>
+
+      <div class="note rose">
+        <b>The mandatory free-fraction measurement is the methodological point of this matrix</b>, and
+        <code>MR-06</code> now makes it a binding rule. With humic acid and silt present, a substantial share of a
+        hydrophobic analyte is <b>sorbed and not available to the enzyme</b>. A rate computed against <i>total</i>
+        analyte concentration therefore understates <i>k</i><sub>cat</sub>/<i>K</i><sub>M</sub> &mdash; possibly by a
+        large factor &mdash; and worse, the understatement varies with solids loading, so results are not comparable
+        between batches unless the free fraction is known.
+        <br><br>
+        <b>M4 assays therefore report kinetics against the measured freely dissolved concentration</b>, with the total
+        also recorded. <span class="hi">This is a case where the realistic matrix makes the catalyst look worse than
+        it is, and the correct response is better measurement rather than a cleaner matrix.</span>
+      </div>
+
+      <div class="note warn">
+        <b>Declared departures and the safety substitution.</b> Methyl paraoxon is retained despite its hazard because
+        the chromogenic readout is what makes high-throughput organophosphate screening practical, and a non-toxic
+        surrogate would change the leaving-group chemistry that the engineering targets. <b>The hazard is therefore
+        controlled rather than substituted, and that decision is recorded here rather than buried in an SOP.</b>
+        Legacy organochlorines are excluded: genuinely present in catchment sediments, but not programme targets and
+        not worth the handling burden.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <div class="shead"><span class="num">8</span><h2>M5 &mdash; Pharmaceutical</h2><span class="tag">Trace Concentrations, And An Honest Limit</span></div>
+
+  <div class="mxhead"><span class="mcode">M5</span><h3>Pharmaceutical and micropollutant matrix</h3><span class="mtag">v1.0 draft &middot; TGT-08 &middot; verifies SPEC-106e &middot; cannot verify SPEC-136</span></div>
+
+  <div class="two">
+    <div>
+      <h4 class="sub2">Formulation, per litre</h4>
+      <table>
+        <tr><th style="width:30%">Component</th><th style="width:20%">Class</th><th class="n" style="width:14%">Target</th><th class="c" style="width:9%">Haz.</th><th>Role</th></tr>
+        <tr class="sub"><td colspan="5">Antibiotics &mdash; the strategic analytes</td></tr>
+        <tr><td class="lab">Ciprofloxacin</td><td class="rg">fluoroquinolone</td><td class="n">500 &micro;g</td><td class="c"><span class="haz m">Med</span></td><td>Widely detected, resistance-relevant, and a <b>metal chelator</b> &mdash; which interacts with metalloenzyme catalysts in its own right</td></tr>
+        <tr><td class="lab">Sulfamethoxazole</td><td class="rg">sulfonamide</td><td class="n">300 &micro;g</td><td class="c"><span class="haz m">Med</span></td><td>Persistent, poorly removed by conventional treatment; a core target for oxidative degradation</td></tr>
+        <tr><td class="lab">Trimethoprim</td><td class="rg">diaminopyrimidine</td><td class="n">200 &micro;g</td><td class="c"><span class="haz m">Med</span></td><td>Co-administered with the above; tests selectivity across co-occurring actives</td></tr>
+        <tr class="sub"><td colspan="5">Non-antibiotic actives</td></tr>
+        <tr><td class="lab">Carbamazepine</td><td class="rg">anticonvulsant</td><td class="n">200 &micro;g</td><td class="c"><span class="haz m">Med</span></td><td><b>The benchmark recalcitrant pharmaceutical</b> &mdash; essentially unremoved by conventional biological treatment, and therefore the clearest demonstration available of what biocatalysis adds</td></tr>
+        <tr><td class="lab">Diclofenac</td><td class="rg">NSAID</td><td class="n">200 &micro;g</td><td class="c"><span class="haz m">Med</span></td><td>Environmentally significant, oxidatively tractable; laccase&ndash;mediator duty</td></tr>
+        <tr><td class="lab">Paracetamol</td><td class="rg">analgesic</td><td class="n">1.0 mg</td><td class="c"><span class="haz l">Low</span></td><td>High-concentration, readily degradable control analyte &mdash; distinguishes easy from hard within one assay</td></tr>
+        <tr class="sub"><td colspan="5">Matrix fraction</td></tr>
+        <tr><td class="lab">Humic acid, technical</td><td class="rg">natural organic</td><td class="n">to 10 mg/L DOC</td><td class="c"><span class="haz l">Low</span></td><td>Competes for oxidative equivalents and quenches mediators &mdash; <b>the dominant cost driver in micropollutant oxidation</b></td></tr>
+        <tr><td class="lab">Peptone, trace</td><td class="rg">&mdash;</td><td class="n">30 mg</td><td class="c"><span class="haz l">Low</span></td><td>Background biodegradable organic representing treated-sewage residue</td></tr>
+        <tr><td class="lab">Chloride, sulphate, bicarbonate salts</td><td class="rg">inorganic</td><td class="n">to envelope</td><td class="c"><span class="haz l">Low</span></td><td>Realistic ionic background of a treated effluent</td></tr>
+        <tr class="total"><td>Kaolin, fine</td><td class="rg">&mdash;</td><td class="n">50 mg</td><td class="c"><span class="haz l">Low</span></td><td>Low solids, consistent with a PS-D polishing duty</td></tr>
+      </table>
+    </div>
+    <div>
+      <h4 class="sub2">Certified property envelope</h4>
+      <table>
+        <tr><th style="width:44%">Property</th><th class="n" style="width:28%">Target</th><th class="n">Tolerance</th></tr>
+        <tr><td class="lab">COD</td><td class="n">120 mg/L</td><td class="n">&plusmn;20</td></tr>
+        <tr class="newr"><td class="lab"><b>BOD&#8325;&sup2;&#8304;</b></td><td class="n">30 mg/L</td><td class="n">&plusmn;7</td></tr>
+        <tr class="newr"><td class="lab"><b>BOD&#8323;&sup2;&#8311;</b></td><td class="n"><span class="amd tbd">TBD at cert.</span></td><td class="n">measured</td></tr>
+        <tr><td class="lab">Dissolved organic carbon</td><td class="n">10 mg/L</td><td class="n">&plusmn;2</td></tr>
+        <tr><td class="lab">Total pharmaceutical load</td><td class="n">~2.4 mg/L</td><td class="n">&plusmn;0.3</td></tr>
+        <tr><td class="lab">Chloride</td><td class="n">250 mg/L</td><td class="n">&plusmn;30</td></tr>
+        <tr><td class="lab">Alkalinity as CaCO&#8323;</td><td class="n">180 mg/L</td><td class="n">&plusmn;25</td></tr>
+        <tr><td class="lab">Total suspended solids</td><td class="n">50 mg/L</td><td class="n">&plusmn;10</td></tr>
+        <tr><td class="lab">pH</td><td class="n">7.2&ndash;7.6</td><td class="n">&mdash;</td></tr>
+        <tr><td class="lab">Quantitation method</td><td class="n">triple-quad LC-MS/MS</td><td class="n">per analyte</td></tr>
+        <tr class="total"><td>Transformation-product screening</td><td class="n">HRMS non-target</td><td class="n">mandatory</td></tr>
+      </table>
+
+      <div class="note rose">
+        <b>&sect;8.3 &mdash; The limit that must be stated plainly: M5 cannot support <code>SPEC-136</code>.</b>
+        The central claim of <code>TGT-08</code> is that the reactor produces a <b>net reduction in antibiotic
+        resistance gene abundance</b> across its boundary. That claim is about a <b>microbial community carrying
+        mobile genetic elements</b>, and a sterile synthetic matrix contains neither.
+        <br><br>
+        <b>M5 is therefore valid for degradation kinetics of the parent compounds and for transformation-product
+        identification, and invalid for anything about resistance.</b> No amount of formulation work fixes this; the
+        resistance claim requires authentic effluent with its community intact, which is why <code>SPEC-136</code>
+        is verified on <b>paired inlet/outlet AUTH samples by digital PCR</b> and never in M5.
+        <span class="hi">Recording this limit in the matrix definition is what prevents an M5 result from being
+        cited, two years from now, in support of a claim it structurally cannot address.</span>
+      </div>
+
+      <div class="note warn">
+        <b>Declared departures.</b> No metabolite or conjugate forms &mdash; real effluent carries glucuronides and
+        other human metabolites that can revert to the parent compound during treatment, which M5 cannot represent and
+        which makes it easier. Concentrations are at the upper end of environmental occurrence so that quantitation
+        is robust; <b>this makes M5 harder in load terms and easier in analytical terms than a real PS-D outfall</b>,
+        and the <code>SPEC-134</code> and <code>SPEC-135</code> verifications are consequently AUTH-only.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+  <div class="shead"><span class="num">9</span><h2>Preparation, QC and Certification</h2><span class="tag">SOP Framework &middot; G1-12 Rev 1.1</span></div>
+
+  <div class="two">
+    <div>
+      <h3 class="sub">9.1 &mdash; Preparation discipline</h3>
+      <table>
+        <tr><th style="width:26%">Element</th><th>Requirement</th></tr>
+        <tr><td class="lab">Water</td><td>Type I reagent-grade for all matrices. <b>A matrix made in tap water is not the matrix</b>, because local hardness, chloride and residual chlorine all vary</td></tr>
+        <tr><td class="lab">Stock solutions</td><td>Concentrated stocks for stable components, individually certified, labelled with preparation and expiry date and the preparer's identity</td></tr>
+        <tr class="hard"><td class="lab"><b>Fresh-addition components</b></td><td><b>Sulphide (M3), Cr(VI) spike (M3-H), volatiles (M4) and all redox-active species are added immediately before use</b> from stocks standardised on the day. A matrix requiring fresh addition has a shelf life measured in hours</td></tr>
+        <tr><td class="lab">Order of addition</td><td>Specified and mandatory. Adding chromium before alkali, or sulphide before pH adjustment, gives a different and non-reproducible matrix</td></tr>
+        <tr><td class="lab">pH adjustment</td><td>With the specified acid or base only, to the stated range, recorded. Substituting the acid changes the anion balance. <b>M2-C requires NaOH, not carbonate alone, to reach pH 11+</b></td></tr>
+        <tr><td class="lab">Particulate fraction</td><td>Added last, with a specified dispersion procedure and a stated settling time before sampling. <b>Suspended-solids reproducibility is the hardest QC parameter in the set</b></td></tr>
+        <tr><td class="lab">Batch size and identity</td><td>Each batch carries a lot number in the form <code>M3/L0147</code>, linked to the matrix version; <b>every result records the lot</b> &mdash; <code>MR-07</code></td></tr>
+        <tr class="total"><td>Shelf life</td><td>Per matrix, stated. M1, M2, M5: days refrigerated. M2-C: days. M4: hours for volatiles. <b>M3 and M3-H: hours, sulphide- and Cr(VI)-limited</b></td></tr>
+      </table>
+
+      <h3 class="sub">9.2 &mdash; Release QC per batch</h3>
+      <table>
+        <tr><th style="width:34%">Test</th><th class="c" style="width:16%">Every batch</th><th>Acceptance</th></tr>
+        <tr><td class="lab">pH, conductivity, temperature</td><td class="c pos">Yes</td><td>Within stated range</td></tr>
+        <tr><td class="lab">COD</td><td class="c pos">Yes</td><td>Within tolerance</td></tr>
+        <tr class="newr"><td class="lab"><b>BOD&#8325;&sup2;&#8304; and BOD&#8323;&sup2;&#8311;</b></td><td class="c amd">Monthly</td><td><b>New at Rev 1.1, rule DR-2.</b> Both conventions determined; the ratio recorded per matrix and per version. <b>Not a conversion factor &mdash; a measured property</b></td></tr>
+        <tr><td class="lab">Key target analyte(s)</td><td class="c pos">Yes</td><td>Within tolerance, by the matrix's stated method</td></tr>
+        <tr><td class="lab">Sulphide (M3, M3-H only)</td><td class="c pos">Yes</td><td>Within tolerance, <b>on the day of use</b></td></tr>
+        <tr class="newr"><td class="lab">Sulphide absence (M3-H0)</td><td class="c pos">Yes</td><td><b>&lt;1 mg/L S&sup2;&#8315;, verified</b> &mdash; the entire purpose of the variant depends on it</td></tr>
+        <tr><td class="lab">Cr(VI) absence (M3 base)</td><td class="c pos">Yes</td><td>&lt;0.05 mg/L &mdash; confirms the base matrix is trivalent</td></tr>
+        <tr><td class="lab">Cr(VI) spike (M3-H, M3-H0)</td><td class="c pos">Yes</td><td>25 &plusmn;2 mg/L, speciated by HPLC-ICP-MS</td></tr>
+        <tr><td class="lab">Colour spectrum (M2, M2-C)</td><td class="c pos">Yes</td><td>Spectrum matches reference within stated band</td></tr>
+        <tr><td class="lab">Free-fraction determination (M4, M5)</td><td class="c amd">Monthly</td><td>Validated separation; informs <code>MR-06</code> reporting</td></tr>
+        <tr><td class="lab">Full envelope panel</td><td class="c amd">Monthly</td><td>All certified properties</td></tr>
+        <tr class="total"><td>Reference-material cross-check</td><td class="c amd">Quarterly</td><td>Against the externally certified reference lot</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3 class="sub">9.3 &mdash; External certification and <code>G1-12</code> at Rev 1.1</h3>
+      <div class="note gold" style="margin-top:0">
+        <b><code>G1-12</code> as amended requires <b>nine</b> matrices &ldquo;defined, produced, reconciled and
+        inter-laboratory verified&rdquo;</b> &mdash; not five. The operational content:
+        <br><br>
+        <b>(1)</b> A written, version-controlled preparation procedure per matrix, executable by a technician who did
+        not write it &mdash; verified by having exactly that happen.
+        <b>(2)</b> Three independent batches per matrix, prepared on different days by <b>different operators</b>,
+        analysed by the external laboratory against the full certified envelope.
+        <b>(3)</b> Batch-to-batch variation within tolerance on every certified property.
+        <b>(4)</b> A retained reference lot per matrix, stored under defined conditions, cross-checked quarterly.
+        <b>(5)</b> <b>Reconciliation of each formulation target against measured AUTH composition for its source
+        class</b> &mdash; Principle 8 &mdash; with any target revised <b>before</b> certification rather than after.
+        <b>Rev 1.1 makes this an explicit precondition rather than an aspiration.</b>
+        <br><br>
+        <span class="hi">Different operators on different days is the part that actually tests reproducibility. One
+        person making three batches in a week tests consistency, which is not the same thing and is not what a
+        reference material requires.</span>
+      </div>
+
+      <h3 class="sub">9.4 &mdash; Versioning</h3>
+      <div class="note rose">
+        <b>A certified matrix is frozen.</b> No component, concentration, order of addition or preparation step may
+        be changed in a certified version. Any change creates a new version &mdash; <code>M3 v2.0</code> &mdash;
+        which requires full re-certification, and <b>every historical result remains tagged to the version in which
+        it was measured</b>. <b>Rev 1.1: matrix composition and version change is now a board matter with auditor
+        opinion</b>, under <code>Vol 0-02</code> &sect;10.
+        <br><br>
+        <b>Why this is strict to the point of inconvenience.</b> The M-series exists so that a variant measured in
+        Year 2 is comparable with one measured in Year 5. A matrix that drifts &mdash; even by well-intentioned
+        improvement &mdash; destroys that comparability silently and retrospectively, and there is no way to recover
+        it. <span class="hi">Cross-version comparison is permitted, must be labelled (<code>MR-05</code>), and
+        requires a documented bridging study measuring a common reference variant in both versions.</span>
+      </div>
+
+      <div class="note warn">
+        <b>The BOD&#8323;&sup2;&#8311; determination needs its own method.</b> Three days at 27 &deg;C is not a
+        standard incubation in most laboratories, which are equipped for five days at 20 &deg;C. <b>An SOP is owed
+        under <code>Vol IX-01</code></b>, covering incubator qualification at 27 &deg;C, seed selection, dilution
+        series for the high-strength matrices, and the reporting of both values with their ratio.
+        <span class="hi">Until <code>RV-03</code> confirms the statutory convention, the BOD&#8323;&sup2;&#8311;
+        rows in &sect;4 to &sect;8 are marked TBD rather than populated &mdash; a number invented here would be
+        exactly the error rule DR-2 exists to prevent.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <div class="shead"><span class="num">10</span><h2>Rules of Use and the Matrix&ndash;Specification Map</h2><span class="tag">Rev 1.1 &middot; Findings Closed</span></div>
+
+  <h3 class="sub">10.1 and 10.2 &mdash; Status of the two findings: closed</h3>
+  <div class="two">
+    <div>
+      <div class="note gold" style="margin-top:0">
+        <b>Finding 1 &mdash; salt tolerance set below the streams that matter. CLOSED.</b>
+        <br><br>
+        <b>What was found:</b> <code>SPEC-106</code> specified &le;2% NaCl and pH 5&ndash;9 portfolio-wide. M3 sits at
+        <b>1.98% NaCl with no margin</b>; M2-C is at <b>6.0%</b>; and M2's own pH range of 9.8&ndash;10.4 was outside
+        the envelope. <b>A fully compliant catalyst could have been unable to operate in two of the five base
+        matrices.</b>
+        <br><br>
+        <b>What was done:</b> superseded by <b><code>SPEC-106a&ndash;e</code></b>, per-matrix envelopes, each
+        requiring &ge;60% retention in the matrix the catalyst is intended for. <code>SPEC-106c</code> carries the
+        M2-C condition at 6% NaCl and pH 10&ndash;11.5. <code>G2-01</code> now requires the <i>applicable</i> member
+        rather than a universal value. <b><code>TGT-03</code>'s resource ceiling was raised from 9% to 11%</b> to fund
+        the halotolerance engineering, with the 2% taken from <code>TGT-08</code>.
+      </div>
+      <div class="note gold">
+        <b>Finding 2 &mdash; no sulphide criterion anywhere in the register. CLOSED.</b>
+        <br><br>
+        <b>What was found:</b> <code>SPEC-106</code> named pH, chloride and surfactant and <b>not sulphide</b>, though
+        sulphide at 120 mg/L in M3 is plausibly the most destructive component in the matrix set for metalloenzymes
+        &mdash; it displaces metal centres, consumes oxidative equivalents, creates the &sect;6.3 artefact, and is
+        unavoidable at the first commercial target.
+        <br><br>
+        <b>What was done:</b> <b><code>SPEC-109</code></b> created as a hard specification &mdash; &ge;60% activity at
+        150 mg/L S&sup2;&#8315;, above the matrix concentration for margin, <b>with metal-centre retention verified
+        analytically</b>. <code>G2-14</code> created as a hard gate criterion for every lead intended for M3 or PS-A
+        service.
+      </div>
+    </div>
+    <div>
+      <div class="note rose" style="margin-top:0">
+        <b>And the third consequence, which this chapter did not anticipate.</b> The abiotic control set of
+        &sect;6.3 was written as a methodological requirement inside this chapter. At Rev 1.1 it is
+        <b><code>SPEC-140</code></b>, a hard programme-wide specification, with <b><code>G2-15</code></b> as its gate
+        criterion.
+        <br><br>
+        <b>Why that matters more than the other two.</b> The first two findings were about a catalyst being unable to
+        do its job. This one is about a <b>result being believed when it is wrong</b> &mdash; and the artefact grows
+        with matrix realism, so the usual quality instinct makes it worse rather than better.
+        <span class="hi">A specification that prevents a false claim is worth more than one that raises a
+        bar.</span>
+      </div>
+      <div class="note warn">
+        <b>What the three findings have in common, recorded for the remaining volumes.</b> All three were found by
+        <b>writing a medium definition against a specification register</b> &mdash; not by reviewing the register, and
+        not by doing any science. Two were single portfolio-wide numbers where the chemistry is matrix-dependent; one
+        was a missing criterion for a component that is unavoidable at the first commercial target.
+        <br><br>
+        <b>The operating lesson for Volumes II to X:</b> before a target dossier is written, its matrix must be
+        defined, and the specifications it will be measured against must be checked <i>against that matrix</i>.
+        <span class="hi">Defining the medium before the engineering campaign is not sequencing preference &mdash; it
+        is the cheapest defect-detection method the programme has.</span>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="sub">10.3 &mdash; Rules of use, binding</h3>
+  <table>
+    <tr><th style="width:7%">Rule</th><th style="width:30%">Statement</th><th>Rationale and enforcement</th></tr>
+    <tr class="hard"><td class="id">MR-01</td><td class="lab"><b>Every activity record carries a matrix identifier and lot</b></td><td>Enforced as required enumerated fields in the notebook. A record without them cannot be saved &mdash; demonstrable under <code>G0-14</code></td></tr>
+    <tr class="hard"><td class="id">MR-02</td><td class="lab"><b>No <code>SPEC-1xx</code> figure from a BUF matrix</b></td><td>Buffer results are mechanistic. The tier hierarchy of &sect;1 is enforced at report generation, not at the author's discretion</td></tr>
+    <tr class="hard"><td class="id">MR-03</td><td class="lab"><b>No hard gate criterion from an M-series matrix</b></td><td>Hard criteria require AUTH. M-series is the engineering yardstick; AUTH is the verdict</td></tr>
+    <tr class="hard"><td class="id">MR-04</td><td class="lab"><b>Full control set where abiotic chemistry could produce the effect</b></td><td>&sect;6.3. <b>Now also <code>SPEC-140</code> and <code>G2-15</code>.</b> Universal for <code>TGT-05</code></td></tr>
+    <tr><td class="id">MR-05</td><td class="lab">Cross-tier and cross-version comparisons must be labelled</td><td>The matrix effect is a finding worth reporting; an unlabelled comparison is a misrepresentation. Cross-version requires a bridging study</td></tr>
+    <tr><td class="id">MR-06</td><td class="lab">Kinetics in sorptive matrices report against measured free concentration</td><td>&sect;7. M4 and M5 mandatory; total also recorded. Feeds <code>SPEC-101</code></td></tr>
+    <tr><td class="id">MR-07</td><td class="lab">Lot number recorded with every result</td><td>Permits a batch to be traced and affected results identified rather than guessed at if a QC failure is found later</td></tr>
+    <tr class="newr"><td class="id">MR-08</td><td class="lab">Declared departures reproduced in any report citing a matrix result</td><td>A result is read with its matrix's known easiness in view. <b>Rev 1.1: the departures are part of the matrix definition, not a footnote to it</b></td></tr>
+    <tr class="total"><td class="id">MR-09</td><td><b>BOD reported in both conventions where either is cited</b></td><td><b>New at Rev 1.1, rule DR-2.</b> BOD&#8325;&sup2;&#8304; and BOD&#8323;&sup2;&#8311; with their ratio, measured per matrix and per version. <b>Never a conversion factor</b> &mdash; the ratio depends on the matrix's own degradation kinetics and differs between M1 at COD:BOD ~2 and M2-C at ~12</td></tr>
+  </table>
+
+  <h3 class="sub">10.4 &mdash; Matrix&ndash;specification map, new at Rev 1.1</h3>
+  <table>
+    <tr><th style="width:12%">Matrix</th><th style="width:22%">Verifies these specifications</th><th style="width:16%">Cannot verify</th><th>Note</th></tr>
+    <tr><td class="mx">BUF</td><td class="neg">none</td><td class="neg">all</td><td>Mechanistic work only. Pre-steady-state kinetics, structural studies, mechanism &mdash; where interferences would obscure the measurement</td></tr>
+    <tr><td class="mx">M1</td><td class="id">SPEC-101, 102, 106a, 114a</td><td class="neg">134, 135, 136</td><td>Baseline. Ecotoxicity and transformation-product work is AUTH-only</td></tr>
+    <tr><td class="mx">M1-W</td><td class="id">SPEC-113</td><td class="neg">&mdash;</td><td>The dilute-tail regime that most published work never tests</td></tr>
+    <tr><td class="mx">M2</td><td class="id">SPEC-101, 103, 104, 106b, 131, 132</td><td class="neg">134, 135</td><td>Composite mill effluent. Colour as a full spectrum, not an index</td></tr>
+    <tr class="hard"><td class="mx">M2-C</td><td class="id">SPEC-106c</td><td class="neg">TGT-02 chemistry</td><td><b>No co-substrate for reductive chemistry</b> &mdash; oxidative-only, which is why it maps to <code>TGT-03</code> alone. &sect;5.3</td></tr>
+    <tr><td class="mx">M3</td><td class="id">SPEC-106d, 109</td><td class="neg">133a, 133b</td><td>Base M3 is trivalent; chromate reduction requires the spiked variants</td></tr>
+    <tr><td class="mx">M3-H</td><td class="id">SPEC-133a, 133b (with controls)</td><td class="neg">attribution alone</td><td><b>Cannot discriminate biocatalytic from abiotic without M3-H0</b></td></tr>
+    <tr class="hard"><td class="mx">M3-H0</td><td class="id">SPEC-140</td><td class="neg">realistic performance</td><td><b>A control, not a performance matrix.</b> Sulphide-free, so it does not represent the real stream &mdash; its only job is attribution</td></tr>
+    <tr><td class="mx">M4</td><td class="id">SPEC-101, 106e; MR-06</td><td class="neg">134, 135</td><td>Free-fraction determination mandatory</td></tr>
+    <tr><td class="mx">M5</td><td class="id">SPEC-101, 106e</td><td class="neg"><b>136</b>, 134, 135</td><td><b>Structurally cannot support the resistance-gene claim</b> &mdash; no community, no mobile elements. &sect;8.3</td></tr>
+    <tr class="total"><td class="mx">AUTH</td><td class="id">all, including every hard gate</td><td class="neg">reproducibility</td><td><b>The verdict, and not a standard.</b> Cannot be remade, shipped or certified &mdash; which is why the M-series exists</td></tr>
+  </table>
+
+  <div class="note gold">
+    <b>What this map prevents.</b> The commonest way a specification goes unverified is not refusal &mdash; it is
+    <b>verification in a medium that cannot support it</b>, which produces a number, a tick, and no evidence. Three
+    rows above carry an explicit <i>cannot verify</i>: M5 and <code>SPEC-136</code>, M3-H alone and attribution, and
+    M2-C and reductive chemistry. <span class="hi">Each is a claim that could be made in good faith from a result
+    that structurally cannot support it, and the map is where that is caught.</span>
+  </div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="s11">
+  <div class="shead"><span class="num">11</span><h2>Amendment Record</h2><span class="tag">Rev 1.0 &rarr; Rev 1.1</span></div>
+
+  <table>
+    <tr><th style="width:5%">&nbsp;</th><th style="width:18%">Change</th><th style="width:26%">Reason</th><th>Effect</th></tr>
+    <tr class="hard"><td class="id">A</td><td class="lab"><b>Dual BOD convention, nine envelopes</b></td><td>Rule DR-2 at <code>Vol 0-03</code> &sect;3.1: the Indian statutory convention (3 d, 27 &deg;C) and the international one (5 d, 20 &deg;C) are different measurements and the numbers are not equal</td><td>Every property envelope now carries <b>BOD&#8325;&sup2;&#8304;</b> as the measurable target and <b>BOD&#8323;&sup2;&#8311;</b> marked <b>TBD at certification</b>. <b>No value invented here</b> &mdash; populating it from recollection would be exactly the error DR-2 prevents. Monthly dual determination added to release QC; new <code>MR-09</code>; a 27 &deg;C incubation SOP owed under <code>Vol IX-01</code></td></tr>
+    <tr class="hard"><td class="id">B</td><td class="lab"><b>&sect;5.3 M2-C full formulation</b></td><td>Rev 1.0 gave M2-C only as four target values in a note. <code>SPEC-106c</code> and the <code>TGT-03</code> ceiling increase both now rest on it</td><td>Full formulation, envelope and declared departures. <b>Two technical findings surfaced in the process:</b> M2-C's COD:BOD ratio of ~12 means conventional biology is nearly useless on it, and <b>it carries no co-substrate for reductive chemistry, so it is an oxidative-only target</b>. Plus an honest risk statement that <code>SPEC-106c</code> may prove unachievable, with a materials-based hedge owed to <code>Vol VIII-03</code></td></tr>
+    <tr class="newr"><td class="id">C</td><td class="lab">&sect;10.1, &sect;10.2 findings closed</td><td>Both were raised as open findings at Rev 1.0 and have been actioned in the register</td><td><code>SPEC-106a&ndash;e</code> and <code>SPEC-109</code> now exist; <code>G2-01</code>, <code>G2-14</code> created or repaired; <code>TGT-03</code> ceiling 9% &rarr; 11%, <code>TGT-08</code> 10% &rarr; 9%</td></tr>
+    <tr class="newr"><td class="id">D</td><td class="lab">&sect;6.3 control set promoted to specification</td><td>A methodological requirement inside one chapter cannot be certified by an auditor</td><td>Now <code>SPEC-140</code> with <code>G2-15</code> as its hard gate. <b>The consequence this chapter did not anticipate, and the most valuable of the three</b></td></tr>
+    <tr class="newr"><td class="id">E</td><td class="lab">&sect;10.4 matrix&ndash;specification map added</td><td>No table stated which matrix verifies which specification, or &mdash; more importantly &mdash; which <b>cannot</b></td><td>Three explicit <i>cannot verify</i> rows: M5 and <code>SPEC-136</code>, M3-H alone and attribution, M2-C and reductive chemistry. <b>Catches the commonest way a specification goes unverified: verification in a medium that cannot support it</b></td></tr>
+    <tr class="newr"><td class="id">F</td><td class="lab">M3-H and M3-H0 compositions stated</td><td>Rev 1.0 named the variants without stating their spike concentration or how ionic strength is matched</td><td>25 mg/L Cr(VI) as potassium dichromate &mdash; within <code>SPEC-133a</code>'s declared inlet envelope of &le;30 mg/L; M3-H0 identical <b>except sulphide omitted with ionic strength restored by equivalent sulphate</b>, so the sulphide is the only variable. Sulphide-absence QC added</td></tr>
+    <tr class="newr"><td class="id">G</td><td class="lab">Specification cross-references updated</td><td>Rev 1.0 referenced <code>SPEC-106</code>, <code>SPEC-114</code> and <code>SPEC-133</code>, all superseded</td><td>Updated throughout to <code>SPEC-106a&ndash;e</code>, <code>SPEC-114</code> as volumetric rate, <code>SPEC-133a/b</code>; matrix-lot identifier scheme registered; <code>MR</code> rules cross-referenced to <a href="index.html">index.html</a> F.5</td></tr>
+    <tr class="total"><td>H</td><td><code>G1-12</code> restated in &sect;9.3</td><td>Nine matrices, not five, and Principle-8 reconciliation now an explicit precondition</td><td>Different operators on different days retained as the reproducibility test; matrix version change elevated to a board matter with auditor opinion</td></tr>
+  </table>
+
+  <div class="note gold">
+    <b>Volume I is now internally consistent, and the amendment pass is complete.</b> Every finding this chapter
+    raised has been actioned in the register; every specification it references resolves to a live definition; and the
+    one item it cannot close &mdash; the BOD&#8323;&sup2;&#8311; values &mdash; is marked TBD rather than guessed,
+    pending <code>RV-03</code>.
+    <br><br>
+    <span class="hi">That last point is the chapter's own discipline applied to itself: a reference matrix may not
+    carry an invented number, including in its own property envelope.</span>
+  </div>
+</section>
+
+<div class="sources">
+  <b>SOURCES &amp; BASIS FOR THIS CHAPTER</b> &mdash; <b>Every composition figure in this chapter is a formulation
+  target, class D under <span class="mono">Vol I-01</span> &sect;1, and none is a measurement.</b> The M1 organic and
+  inorganic fraction is based on the long-established synthetic-sewage formulation used in standardised
+  activated-sludge simulation and biodegradability testing, scaled to a medium-strength target and extended with
+  carbohydrate, lipid and inert particulate fractions that the classical formulation omits. M2, M2-C, M3, M4 and M5
+  compositions are constructed from the indicative source-class envelopes of <span class="mono">Vol I-02</span>
+  &sect;3, from published characterisations of textile, tannery, agrochemical and pharmaceutical effluents, and from
+  the process chemistry of the industries concerned &mdash; reactive dyeing electrolyte and alkali practice, chrome
+  tanning and beamhouse sulphide chemistry, emulsifiable-concentrate formulation, and pharmaceutical occurrence data
+  respectively. <b>The M2-C electrolyte and alkali loads reflect reactive-dyeing practice at dyebath strength rather
+  than composite discharge, and the deliberate omission of sizing residue reflects that desizing is a separate
+  stream</b>; both are stated as reasoned formulation decisions and are subject to the same Principle-8
+  reconciliation. Dye, syntan, surfactant and solvent components are specified by chemical class with an indicative
+  representative rather than by product name, because a reference matrix may not depend on a single supplier's
+  proprietary article; specific articles, grades and suppliers are fixed in the preparation SOP at certification. No
+  CAS registry numbers are given, deliberately: they are allocated per selected article in the SOP where they can be
+  verified against supplier documentation, rather than asserted here. The sulphide&ndash;chromate reaction in
+  &sect;6.3 is given in simplified stoichiometric form to establish that the abiotic pathway exists and is
+  significant; the operative requirement is the control set, not the stoichiometry, and actual rates in matrix are to
+  be measured. <b>Analytical property envelopes are design targets to be verified, not calculated values</b>, and
+  where a target proves unattainable from the stated formulation the formulation is revised rather than the target
+  asserted. <b>The BOD&#8323;&sup2;&#8311; rows are deliberately unpopulated:</b> the Indian statutory convention is
+  itself reconstructed and pending confirmation under <span class="mono">RV-03</span>, the ratio to
+  BOD&#8325;&sup2;&#8304; depends on each matrix's own degradation kinetics, and both are to be determined empirically
+  at certification. Hazard classifications are indicative for planning; the governing assessments, control measures,
+  exposure limits and handling authorisations are in <span class="mono">Vol IX-02</span>, including the
+  restricted-access controls for methyl paraoxon and potassium dichromate and the H&#8322;S controls for M3.
+  <br><br>
+  <b>BASIS OF ESTIMATES</b> &mdash; All compositions, concentrations, tolerances, property envelopes, shelf lives and
+  QC frequencies in this chapter are <b>forward-looking formulation targets and framework definitions prepared by the
+  promoter</b>. They are not measurements, certified values, quotations or commitments. <b>No matrix in this chapter
+  is yet certified, no batch has been prepared, and no formulation target has been reconciled against authentic
+  composition.</b> Under Principle 8 of &sect;2 that reconciliation is a Phase-0 obligation and an explicit
+  precondition of certification under <span class="mono">G1-12</span>; a target that fails it is revised before
+  certification. Where this chapter and a certified analysis differ, <b>the certificate governs and this chapter is
+  to be corrected at the next revision</b>.
+</div>
+
+<div class="authorblock">
+  <div class="a-l">
+    <div class="a-k">Author</div>
+    <div class="a-n">Mainaksh NP Singh</div>
+    <div class="a-d">M.Tech &mdash; National University of Singapore</div>
+    <a class="a-e" href="mailto:mainaksh@u.nus.edu">mainaksh@u.nus.edu</a>
+  </div>
+  <div class="a-r">
+    <div class="a-k">Document</div>
+    <div class="a-d">BGH-DPR-01-03 &middot; Rev 1.1 &middot; 09 December 2026</div>
+    <div class="a-d">Volume I, Chapter 03 &mdash; Reference Effluent Matrix Definitions</div>
+    <div class="a-d">Project BHAGIRATH &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Kannauj, Uttar Pradesh</div>
+    <div class="a-d">9 Matrices &middot; 9 Binding Rules &middot; 2 Findings Closed</div>
+  </div>
+</div>
+
+<div class="foot">
+  <span>Project Bhagirath &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Volume I &middot; Chapter 03 &middot; Reference Effluent Matrix Definitions &middot; Rev 1.1</span>
+  <span class="r">Confidential &mdash; Not For Circulation</span>
+</div>
+
+</div>
+</body>
+</html>

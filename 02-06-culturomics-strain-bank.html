@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BHAGIRATH DPR 02-06 &#8212; Culturomics &amp; the Strain Bank</title>
+<style>
+:root{
+  --bg:#050d08; --panel:#0a1811; --panel2:#0d1f15; --panel3:#081510;
+  --line:#1b3a28; --line2:#24503590;
+  --green:#6ee7a0; --green-dim:#3f9c68; --mint:#a9e9c2;
+  --gold:#d8b96a; --amber:#e0a44f; --cyan:#6fd4d0; --violet:#a894e0; --rose:#e08a8a;
+  --text:#c2d4c8; --muted:#7c9687; --faint:#55705f;
+  --mono:"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Helvetica Neue",Arial,"Segoe UI",sans-serif;font-size:13px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.sheet{max-width:1240px;margin:0 auto;padding:0 34px 70px}
+h1,h2,h3,h4,h5{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+a{color:var(--green);text-decoration:none;border-bottom:1px solid var(--line)}
+a:hover{border-bottom-color:var(--green)}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding:13px 0;margin-bottom:14px;font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--green-dim)}
+.topbar .dot{color:var(--green)} .topbar .r{color:var(--faint);text-align:right}
+.backnav{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:28px;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase}
+.backnav a{border:1px solid var(--line);background:var(--panel);border-radius:2px;padding:6px 10px;color:var(--muted)}
+.backnav a:hover{color:var(--green);border-color:var(--green-dim)}
+.backnav .pend{border:1px solid var(--line);background:var(--panel3);border-radius:2px;padding:6px 10px;color:var(--faint);opacity:.72}
+.backnav .pend:after{content:" \00B7 pending";color:var(--faint);letter-spacing:.1em}
+.pend-ref{color:var(--faint);border-bottom:1px dotted var(--line2);font-family:var(--mono);font-size:.94em}
+.pend-ref:after{content:"\00A0\00B7\00A0pend";font-size:.78em;letter-spacing:.08em;color:var(--faint);opacity:.8}
+.backnav a.home{color:var(--gold);border-color:#3d3217}
+
+.crumb{font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.crumb i{color:var(--faint);font-style:normal;padding:0 10px}
+.chapno{font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:.14em;margin-bottom:10px}
+h1.word{font-size:52px;line-height:1.04;letter-spacing:-.02em;color:var(--green);margin-bottom:10px}
+.doctitle{font-family:Georgia,serif;font-size:21px;color:var(--mint);margin:0 0 18px;line-height:1.35}
+.lede{font-size:15px;line-height:1.72;max-width:930px;margin-bottom:26px}
+.lede b{color:var(--mint);font-weight:600}
+.lede em{color:var(--gold);font-style:normal;font-weight:600}
+.lede code{font-family:var(--mono);font-size:12px;color:var(--cyan)}
+
+.strip{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);background:var(--panel);border-radius:3px;overflow:hidden;margin-bottom:30px}
+.strip div{padding:14px 15px;border-right:1px solid var(--line)}
+.strip div:last-child{border-right:0}
+.strip .k{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+.strip .v{font-size:13px;color:var(--mint);font-weight:600}
+.strip .v.g{color:var(--green)} .strip .v.gold{color:var(--gold)} .strip .v.cy{color:var(--cyan)} .strip .v.ro{color:var(--rose)}
+
+.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:30px}
+.nav a{display:block;border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:9px 11px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.nav a:hover{color:var(--green);background:var(--panel2);border-color:var(--green-dim)}
+.nav a span{display:block;font-family:var(--mono);font-size:8px;color:var(--faint);margin-bottom:3px}
+
+section{margin-bottom:44px;scroll-margin-top:16px}
+.shead{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:18px}
+.num{font-family:var(--mono);font-size:9px;color:var(--green);border:1px solid var(--line);border-radius:2px;padding:4px 7px;letter-spacing:.08em;white-space:nowrap}
+.shead h2{font-size:26px;color:var(--mint);letter-spacing:-.01em;flex:1}
+.tag{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.intro{max-width:1020px;margin-bottom:18px}
+.intro b{color:var(--mint);font-weight:600}
+.intro code{font-family:var(--mono);font-size:11px;color:var(--cyan)}
+h3.sub{font-size:16px;color:var(--mint);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line2)}
+
+.cards{display:grid;gap:12px}
+.m4{grid-template-columns:repeat(4,1fr)} .m3{grid-template-columns:repeat(3,1fr)} .m2{grid-template-columns:repeat(2,1fr)}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:15px 16px}
+.chip{display:inline-block;font-size:7.5px;letter-spacing:.17em;text-transform:uppercase;border:1px solid var(--line);border-radius:2px;padding:3px 7px;margin-bottom:10px;color:var(--green);background:#0e2418}
+.chip.gold{color:var(--gold);border-color:#3d3217;background:#1c1609}
+.chip.cyan{color:var(--cyan);border-color:#17403e;background:#08201f}
+.chip.violet{color:var(--violet);border-color:#2e2545;background:#140f22}
+.chip.rose{color:var(--rose);border-color:#412424;background:#1e1010}
+.card h4{font-size:14.5px;color:var(--mint);margin-bottom:8px}
+.card p{font-size:11.2px;color:var(--muted);line-height:1.62}
+.card p+p{margin-top:8px}
+.card b{color:var(--text);font-weight:600}
+.card .hi{color:var(--green)}
+.card code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+
+.spec{list-style:none;margin-top:9px}
+.spec li{font-size:10.5px;color:var(--muted);line-height:1.55;padding:4px 0 4px 13px;border-top:1px solid var(--line2);position:relative}
+.spec li:first-child{border-top:0}
+.spec li:before{content:"\25B8";position:absolute;left:0;color:var(--green-dim);font-size:8px;top:5px}
+.spec li b{color:var(--text);font-weight:600}
+.spec li code{font-family:var(--mono);font-size:9.5px;color:var(--cyan)}
+
+table{width:100%;border-collapse:collapse;border:1px solid var(--line);background:var(--panel);border-radius:3px}
+th{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);text-align:left;padding:10px 12px;background:var(--panel2);border-bottom:1px solid var(--line);font-weight:400}
+td{padding:8px 12px;border-bottom:1px solid var(--line2);font-size:11.2px;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-family:var(--mono);font-size:10.6px;color:var(--mint)}
+th.n{text-align:right}
+td.c{text-align:center;font-family:var(--mono);font-size:10.4px;color:var(--cyan)}
+th.c{text-align:center}
+td.lab{color:var(--text)}
+td small{display:block;color:var(--faint);font-size:9.8px;margin-top:3px;line-height:1.45}
+tr.total td{background:var(--panel2);color:var(--gold);font-weight:600;border-top:1px solid var(--line)}
+tr.total td.n{color:var(--gold)}
+tr.sub td{background:var(--panel3);color:var(--mint);font-size:10.3px;letter-spacing:.06em;text-transform:uppercase}
+tr.sub td.n,tr.sub td.c{color:var(--mint)}
+tr.hard td{background:#140d0d}
+tr.ok td{background:#0c1d14}
+.pos{color:var(--green)} .neg{color:var(--rose)} .amb{color:var(--amber)}
+.mono{font-family:var(--mono);font-size:10.2px;color:var(--cyan)}
+.id{font-family:var(--mono);font-size:10px;color:var(--gold);white-space:nowrap}
+.vc{font-family:var(--mono);font-size:8.6px;letter-spacing:.08em;white-space:nowrap;text-transform:uppercase}
+.vc.v1{color:var(--cyan)} .vc.v2{color:var(--amber)} .vc.v3{color:var(--rose)}
+
+.note{border-left:2px solid var(--green-dim);background:#07140d;padding:11px 15px;margin-top:15px;font-size:10.5px;color:var(--muted);line-height:1.65}
+.note b{color:var(--mint);font-weight:600}
+.note code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+.note.warn{border-left-color:var(--amber)} .note.warn b{color:var(--amber)}
+.note.gold{border-left-color:var(--gold)} .note.gold b{color:var(--gold)}
+.note.rose{border-left-color:var(--rose)} .note.rose b{color:var(--rose)}
+.note.big{border-left-width:3px;font-size:11px;padding:14px 18px}
+
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}
+.two-eq{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+
+.eq{font-family:var(--mono);font-size:11px;color:var(--cyan);background:var(--panel3);border:1px solid var(--line);border-radius:3px;padding:11px 13px;margin:11px 0;overflow-x:auto;line-height:1.85;white-space:pre}
+.eq i{color:var(--mint);font-style:normal}
+.eq span.cm{color:var(--faint)}
+.eq b{color:var(--gold);font-weight:400}
+.eq u{color:var(--rose);text-decoration:none}
+
+.sources{font-size:9px;color:var(--faint);line-height:1.75;border-top:1px solid var(--line);padding-top:16px;margin-top:40px}
+.sources b{color:var(--muted);font-weight:600}
+.authorblock{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;
+  border:1px solid var(--line);border-left:2px solid var(--gold);background:var(--panel);
+  border-radius:3px;padding:18px 22px;margin-top:26px}
+.authorblock .a-k{font-size:7.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.authorblock .a-n{font-family:Georgia,serif;font-size:19px;color:var(--mint);margin-bottom:5px}
+.authorblock .a-d{font-size:11px;color:var(--muted);line-height:1.6}
+.authorblock .a-e{display:inline-block;margin-top:7px;font-size:11px;color:var(--green)}
+.authorblock .a-r{text-align:right}
+@media (max-width:1000px){.authorblock .a-r{text-align:left}}
+.foot{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:20px;padding-top:14px;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.foot .r{color:var(--gold)}
+
+@media (max-width:1100px){
+  .strip,.m4,.m3,.m2,.two,.two-eq,.nav{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr!important}
+  h1.word{font-size:34px}
+  .sheet{padding:0 18px 50px}
+  table{font-size:10px}
+}
+@media print{body{background:#fff} section{break-inside:avoid}}
+</style>
+<body>
+<div class="sheet">
+
+<div class="topbar">
+  <span><span class="dot">&#9679;</span> &nbsp;Detailed Project Report &middot; Volume II &middot; Chapter 06</span>
+  <span class="r">BGH-DPR-02-06 &middot; Rev 1.0 &middot; Confidential</span>
+</div>
+
+<div class="backnav">
+  <a class="home" href="index.html">&larr; Master Index</a>
+  <a href="02-05-expression-evidence.html">&larr; 02-05 Expression Evidence</a>
+  <a href="01-05-incumbent-failure-analysis.html">01-05 &sect;4.2 FM-03</a>
+  <a href="02-03-assembly-binning-mags.html">02-03 &sect;3.3 Coverage</a>
+  <span class="pend">02-07 ABS &amp; Sovereignty &rarr;</span>
+  <span class="pend">09-02 Biosafety</span>
+</div>
+
+<div class="crumb">BHAGIRATH <i>/</i> &#2349;&#2327;&#2368;&#2352;&#2341; <i>/</i> Volume II &mdash; Bioprospecting, Metagenomics &amp; Strain Resources</div>
+<div class="chapno">CHAPTER 02-06</div>
+<h1 class="word">Culturomics<br>&amp; the Strain Bank</h1>
+<div class="doctitle">The chapter that keeps the programme's central promise &mdash; why cells fail to grow and what each failure cause costs to defeat, the enrichment regime that selects for the property actually specified, and the strain-status ladder below which nothing leaves the institute</div>
+
+<p class="lede">
+<a href="01-05-incumbent-failure-analysis.html"><code>Vol I-05</code></a> &sect;4.2 built the programme's sharpest
+differentiation on a promise: <b>that composition disclosure is the price of a verifiable claim</b>, and that unlike
+the incumbent industry this institute would name, sequence and deposit every organism it works with. <b>This is the
+chapter where that promise becomes an artefact or stays a sentence.</b> It is therefore written backwards from the
+distribution gate &mdash; what must be true before a strain may leave &mdash; rather than forwards from the
+cultivation bench.
+<em>And one finding here concerns the register's own slogan.</em> &ldquo;Select on growth, operate on flux&rdquo;
+is the programme's method, and chemostat theory says plainly that <b>batch enrichment selects for maximum growth
+rate while continuous enrichment at low dilution selects for substrate affinity</b> &mdash; two different
+organisms, from two different regimes. <b>The register specifies both properties, in <code>SPEC-112</code> and
+<code>SPEC-113</code>, and never says which regime produces which.</b>
+</p>
+
+<div class="strip">
+  <div><div class="k">Cultivation Regimes</div><div class="v g">5 &middot; CV-1&ndash;CV-5</div></div>
+  <div><div class="k">Strain Status</div><div class="v cy">4 &middot; SB-1&ndash;SB-4</div></div>
+  <div><div class="k">Closes</div><div class="v gold">FM-03</div></div>
+  <div><div class="k">Coverage Gain</div><div class="v">10<sup>4</sup>&times; per isolate</div></div>
+  <div><div class="k">Key Finding</div><div class="v ro">Enrichment mode unspecified</div></div>
+  <div><div class="k">Raised</div><div class="v ro">5 findings &middot; 5 specs</div></div>
+</div>
+
+<div class="nav">
+  <a href="#s1"><span>1</span>Keeping The Promise</a>
+  <a href="#s2"><span>2</span>Why Cells Don't Grow</a>
+  <a href="#s3"><span>3</span>Regimes CV-1&ndash;CV-5</a>
+  <a href="#s4"><span>4</span>Enrichment Theory</a>
+  <a href="#s5"><span>5</span>Cryo &amp; Seed Lots</a>
+  <a href="#s6"><span>6</span>Authentication</a>
+  <a href="#s7"><span>7</span>Status SB-1&ndash;SB-4</a>
+  <a href="#s8"><span>8</span>Deposits &amp; Disclosure</a>
+  <a href="#s9"><span>9</span>Findings</a>
+  <a href="#s10"><span>10</span>Handover</a>
+</div>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <div class="shead"><span class="num">1</span><h2>Keeping The Promise</h2><span class="tag">Why This Chapter Is Load-Bearing Rather Than Supporting</span></div>
+
+  <p class="intro">
+    Three earlier chapters have each made this one necessary for a different reason, and together they make it
+    the most structurally committed chapter in Volume II.
+  </p>
+
+  <table>
+    <tr><th style="width:17%">From</th><th style="width:30%">What it established</th><th>What it therefore requires here</th></tr>
+    <tr class="hard"><td class="id">01-05 &sect;4.2</td><td class="lab"><b>The incumbent's inoculum is unverifiable</b>, and the programme's answer is that every strain is whole-genome sequenced, deposited in an international depository, resistance-gene screened and supplied with a declared composition</td><td><b>The artefact that discharges the claim.</b> A differentiation argument that rests on a strain bank is only as good as the bank's distribution gate &mdash; which is why &sect;7 is written as a ladder with a floor rather than as a catalogue</td></tr>
+    <tr class="ok"><td class="id">02-03 &sect;3.3</td><td class="lab">Co-assembly rescues the <b>cosmopolitan</b> rare and does nothing for the <b>patchy</b> rare &mdash; organisms enriched by one discharge and absent two kilometres away</td><td><b>Cultivation as a coverage instrument.</b> An isolate converts a 0.01% community member into a pure culture at 100% abundance: a four-order coverage gain for the cost of growing it, available by no other route</td></tr>
+    <tr class="ok"><td class="id">02-05 &sect;6.2, &sect;10.1</td><td class="lab">Metaproteomics falls two to three orders short of a moderately expressed enzyme in a rare organism; and <code>FA-1</code> requires a purified protein</td><td><b>The only escape from the dynamic-range ceiling, and the only route to <code>FA-1</code>.</b> In a pure culture the enzyme is abundant, detectable and assayable. <b>Cultivation is the deliberate exception to the volume's &ldquo;interrogate everything at once&rdquo; economics</b>, and these are the reasons it is worth paying for</td></tr>
+    <tr><td class="id">02-05 &sect;10.1</td><td class="lab">SIP identifies the <b>earliest-labelled</b> organisms as primary degraders on six of twelve targets</td><td>A prioritised cultivation target list with the selective regime already identified &mdash; the organism is known to grow on the compound, so the enrichment design is half-written</td></tr>
+    <tr class="total"><td class="id">02-04 &sect;4</td><td><code>RT-3</code> and <code>RT-4</code> leads arrive with no reliable sequence rationale</td><td><b>Those leads need cultivation and assay more urgently than any annotation-derived candidate</b>, because nothing else will tell the programme whether they are real</td></tr>
+  </table>
+
+  <div class="note gold big">
+    <b>And the asymmetry that makes the promise affordable, which is worth restating because it is the commercial
+    heart of the matter.</b>
+    <br><br>
+    The incumbent industry cannot disclose its consortium, because <b>a naturally occurring consortium is not
+    patentable as such and secrecy is the only protection available to it</b>. Disclosure would be a direct
+    transfer of the asset to competitors. That is a rational position, as
+    <a href="01-05-incumbent-failure-analysis.html"><code>Vol I-05</code></a> &sect;7 concluded.
+    <br><br>
+    This programme's value sits in <b>engineered sequence, apparatus and process</b> &mdash; and
+    <a href="01-02-point-source-inventory.html"><code>Vol I-02</code></a> &sect;6 argued on reactor-volume grounds
+    that apparatus and process claims may outrank composition claims anyway. <b>So disclosure costs this programme
+    very little and buys it the one asset the incumbent cannot have: a claim a regulator can check.</b>
+    <span class="hi">The strain bank is not a scientific courtesy. It is the physical form of the programme's
+    competitive position, and every requirement in &sect;7 exists to keep it checkable by a third party who does
+    not trust us.</span>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <div class="shead"><span class="num">2</span><h2>Why Cells Don't Grow</h2><span class="tag">Seven Identifiable Causes, Seven Countermeasures</span></div>
+
+  <p class="intro">
+    Only a small fraction of cells in an environmental sample form colonies on standard media &mdash; the
+    long-standing discrepancy between microscopic counts and plate counts. <b>It is not a mystery and it is not a
+    lottery.</b> The failures have identifiable causes, each with a specific and differently-priced countermeasure,
+    and the cultivation programme is best understood as a decision about which of them to buy.
+  </p>
+
+  <table>
+    <tr><th style="width:7%">&nbsp;</th><th style="width:19%">Cause</th><th style="width:28%">Mechanism</th><th>Countermeasure and its cost</th></tr>
+    <tr class="hard"><td class="id">CF-1</td><td class="lab"><b>Nutrient excess</b></td><td>Oligotrophs are <b>killed by rich media</b> &mdash; substrate-accelerated death, in which a cell adapted to scarcity cannot regulate uptake when carbon is abundant and dies of its own metabolism</td><td><b>Heavily diluted media, and formulations based on filtered water from the source site itself.</b> Essentially free &mdash; cheaper than standard media. <b>The single highest-return change available</b></td></tr>
+    <tr class="hard"><td class="id">CF-2</td><td class="lab"><b>Missing partner-derived signals</b></td><td>Growth requires siderophores, quorum signals, vitamins or metabolites supplied in situ by neighbouring organisms and absent from any defined medium</td><td><b>Diffusion-chamber incubation in the source environment</b> &mdash; <code>CV-2</code>. The environment supplies what the medium cannot. Costs a return visit to the site and a season of patience</td></tr>
+    <tr><td class="id">CF-3</td><td class="lab">Obligate syntrophy</td><td>The organism cannot grow alone at all &mdash; its partner removes an inhibitory product or supplies a required one</td><td>Co-culture, or <b>accept a defined two-member consortium as the deliverable</b>. Acceptable here: <code>SPEC-120</code> already contemplates declared consortia with a drift tolerance</td></tr>
+    <tr><td class="id">CF-4</td><td class="lab">Oxidative stress on plating</td><td>Cells from an anoxic or microaerophilic horizon meet atmospheric oxygen and peroxide generated in the medium itself</td><td>Catalase or pyruvate in the medium, reduced oxygen tension, anoxic handling. Cheap. <b>Decisive for <code>CP-5</code> subsurface sediment</b>, which is where the reductive targets live</td></tr>
+    <tr><td class="id">CF-5</td><td class="lab">Outcompetition by fast growers</td><td>A slow-growing specialist is buried by a copiotroph that was a minor community member</td><td><b>Single-cell isolation</b> &mdash; <code>CV-3</code> droplets, or dilution to extinction. Each cell gets a private vessel and no competitor</td></tr>
+    <tr><td class="id">CF-6</td><td class="lab">Dormancy</td><td>Viable but non-growing; requires a resuscitation signal to re-enter division</td><td>Resuscitation-promoting factors, prolonged incubation. <b>Long incubation is the cheapest intervention in this table and the one most often omitted</b>, because it competes with nothing but patience</td></tr>
+    <tr class="total"><td class="id">CF-7</td><td><b>Wrong electron acceptor or donor</b></td><td>An anaerobe offered oxygen, or a sulphate reducer offered none; a chemolithotroph offered only organic carbon</td><td><b>Parallel anoxic regimes</b> with sulphate, nitrate and ferric acceptors. <b>Unavoidable for this programme</b>, because <code>TGT-02</code> azo reduction and <code>TGT-05</code> chromate reduction are both anaerobic chemistries</td></tr>
+  </table>
+
+  <div class="note">
+    <b>Read the cost column and the strategy writes itself.</b> <code>CF-1</code>, <code>CF-4</code> and
+    <code>CF-6</code> are nearly free &mdash; dilute the medium, add a reductant, wait longer &mdash; and together
+    they account for a large share of apparent unculturability. <b>They are bought first and bought for
+    everything.</b> <code>CF-2</code> and <code>CF-5</code> require the two technologies the register names, and
+    are targeted. <code>CF-3</code> changes the deliverable rather than the method, and <code>CF-7</code> is simply
+    a requirement of the chemistry this programme works on.
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <div class="shead"><span class="num">3</span><h2>Cultivation Regimes</h2><span class="tag">CV-1 to CV-5 &middot; What Each Is Actually For</span></div>
+
+  <table>
+    <tr><th style="width:9%">&nbsp;</th><th style="width:19%">Regime</th><th style="width:21%">Defeats</th><th>Capability and limit</th></tr>
+    <tr><td class="id">CV-1</td><td class="lab"><b>Oligotrophic plating</b> &mdash; dilute media on site water, extended incubation, reduced oxidative stress</td><td class="c"><code>CF-1</code>, <code>CF-4</code>, <code>CF-6</code></td><td><b>The baseline, and it is not the poor relation.</b> Cheap, parallel, and recovers the organisms that three free interventions were all that stood between. Run on every compartment of every stratum</td></tr>
+    <tr class="ok"><td class="id">CV-2</td><td class="lab"><b>Diffusion chamber, incubated in situ</b></td><td class="c"><code>CF-2</code>, <code>CF-3</code></td><td>Cells diluted to roughly one per chamber, sealed behind semipermeable membranes, returned to the source sediment. <b>The native chemistry does the work no medium can.</b> Limit: slow, low throughput, <b>requires a return visit</b> &mdash; so it is scheduled against the <code>Vol II-01</code> seasonal campaign rather than independently of it</td></tr>
+    <tr class="ok"><td class="id">CV-3</td><td class="lab"><b>Microfluidic droplet cultivation</b></td><td class="c"><code>CF-5</code></td><td>Single cells in picolitre droplets, hundreds of thousands to millions in parallel, each a private microenvironment. <b>And sortable on a phenotype</b> &mdash; which is the capability &sect;3.1 argues is the most important thing in this chapter</td></tr>
+    <tr><td class="id">CV-4</td><td class="lab">Anoxic and alternative-acceptor regimes</td><td class="c"><code>CF-7</code>, <code>CF-4</code></td><td>Parallel sulphate, nitrate and ferric series under strict anoxia. <b>Non-optional</b>, since <code>TGT-02</code> and <code>TGT-05</code> are anaerobic chemistries and <code>CP-5</code> is their compartment</td></tr>
+    <tr class="total"><td class="id">CV-5</td><td><b>Selective enrichment</b> &mdash; batch and continuous</td><td class="c">&mdash;</td><td>Not an unculturability countermeasure but a <b>directed selection</b>. Powerful, distorting, and the subject of &sect;4, which finds that the choice between its two modes has been left unstated</td></tr>
+  </table>
+
+  <h3 class="sub">3.1 &mdash; Droplet sorting is the selection platform pointed at nature</h3>
+
+  <div class="note gold big">
+    <b>A droplet can be sorted on a functional readout: a fluorogenic substrate turned over, a pH shift from acid
+    release, growth on the pollutant as sole carbon source, or a colour change as a dye is decolourised.</b> Sort a
+    million droplets and keep the ones where the chemistry happened.
+    <br><br>
+    <span class="hi">That is growth-coupled selection &mdash; this programme's core method &mdash; applied to the
+    natural community instead of to an engineered library.</span> <code>SPEC-111</code> requires
+    &ge;10<sup>6</sup> variants assessed per selection round and <code>SPEC-116</code> a 72-hour sweep. The
+    platform built to those specifications <b>works on droplets of river sediment as readily as on a designed
+    library</b>, and the river's pool has the property no designed library has: it was pre-screened by decades of
+    selection in the matrix.
+    <br><br>
+    <b>Three consequences.</b>
+    <b>(1)</b> It is the discovery instrument for <code>RT-3</code> and <code>RT-4</code> targets &mdash; where
+    <a href="02-04-functional-annotation.html"><code>Vol II-04</code></a> &sect;4 showed sequence mining cannot
+    predict the activity, a functional sort does not need to.
+    <b>(2)</b> It defeats <code>CF-5</code> and <code>CF-1</code> simultaneously, since a droplet is both a private
+    vessel and a very small one.
+    <b>(3)</b> <b>It inverts the pipeline exactly as <code>RT-4</code> requires</b> &mdash; sort first, sequence the
+    winners, annotate retrospectively. The sequence is the output rather than the input.
+    <br><br>
+    <b>And the honest limit:</b> a sortable readout must exist. For dye decolourisation and hydrolase activity on a
+    fluorogenic substrate it does; for chromate reduction, micropollutant oxidation and defluorination the readout
+    has to be invented, and that work is owed to <span class="pend-ref">Vol V-07</span> assay development. <b>The
+    availability of a droplet-compatible readout is therefore a target-triage criterion in its own right</b>, and
+    one <code>Vol II-04</code> &sect;4's routing table did not contain.
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <div class="shead"><span class="num">4</span><h2>Enrichment Theory</h2><span class="tag">The Regime Decides Which Organism You Get</span></div>
+
+  <p class="intro">
+    Enrichment is a selection experiment, and chemostat theory predicts its winner exactly. The prediction is worth
+    following through because it shows that <b>the default enrichment &mdash; batch culture with serial transfer,
+    the cheapest and most natural thing to do &mdash; selects against one of the two properties the register
+    specifies.</b>
+  </p>
+
+  <div class="eq">
+<span class="cm">Monod growth, and the steady-state condition in a continuous culture:</span>
+
+  &mu;(<i>S</i>)  =  &mu;<sub>max</sub> &middot; <i>S</i> / ( <i>K</i><sub>s</sub> + <i>S</i> )        and at steady state   &mu; = <i>D</i>
+
+<span class="cm">so the residual substrate an organism draws the vessel down to is:</span>
+
+  <b><i>S</i>*  =  <i>K</i><sub>s</sub> &middot; <i>D</i> / ( &mu;<sub>max</sub> &minus; <i>D</i> )</b>
+
+<span class="cm">Among competitors, the winner is the one with the LOWEST S* at the operating D &mdash;
+it starves the others. Two limits:</span>
+
+  <i>D</i> &rarr; 0         <i>S</i>* &rarr; <i>K</i><sub>s</sub>&middot;<i>D</i>/&mu;<sub>max</sub>   <span class="cm">&rarr; AFFINITY wins (low K_s)</span>
+  <i>D</i> &rarr; &mu;<sub>max</sub>     <i>S</i>* &rarr; &infin; for the slower organism     <span class="cm">&rarr; RATE wins (high mu_max)</span>
+  </div>
+
+  <h3 class="sub">4.1 &mdash; Worked, with two plausible competitors</h3>
+  <table>
+    <tr><th style="width:21%">Dilution rate <i>D</i></th><th class="n" style="width:19%"><i>S</i>* for A<br><small>copiotroph &mdash; &mu;<sub>max</sub> 0.5 h&#8315;&sup1;, <i>K</i><sub>s</sub> 50 mg/L</small></th><th class="n" style="width:19%"><i>S</i>* for B<br><small>oligotroph &mdash; &mu;<sub>max</sub> 0.15 h&#8315;&sup1;, <i>K</i><sub>s</sub> 2 mg/L</small></th><th class="c" style="width:11%">Winner</th><th>Regime</th></tr>
+    <tr class="ok"><td class="lab">0.05 h&#8315;&sup1;</td><td class="n">5.6 mg/L</td><td class="n pos">1.0 mg/L</td><td class="c pos"><b>B</b></td><td>Slow chemostat. <b>Selects the high-affinity specialist &mdash; the <code>SPEC-113</code> organism</b></td></tr>
+    <tr><td class="lab">0.135 h&#8315;&sup1;</td><td class="n">18.5 mg/L</td><td class="n">18.0 mg/L</td><td class="c amb">tie</td><td><b>The crossover.</b> Above it the trade reverses</td></tr>
+    <tr><td class="lab">0.14 h&#8315;&sup1;</td><td class="n pos">19.4 mg/L</td><td class="n">28.0 mg/L</td><td class="c"><b>A</b></td><td>B is now close to its own maximum and cannot keep up</td></tr>
+    <tr class="hard"><td class="lab">0.35 h&#8315;&sup1; &mdash; <b>the <code>SPEC-112</code> rate</b></td><td class="n">75 mg/L</td><td class="n neg">washes out</td><td class="c neg"><b>A only</b></td><td><b>B cannot grow at this dilution rate at all, at any substrate concentration.</b> See the box below</td></tr>
+    <tr class="total"><td><b>Batch, serial transfer</b></td><td class="n">&mdash;</td><td class="n">&mdash;</td><td class="c"><b>A</b></td><td>Substrate is abundant after every transfer, so affinity is irrelevant and the fastest grower takes over. <b>The default regime, and it selects purely on rate</b></td></tr>
+  </table>
+
+  <div class="note rose big">
+    <b>The finding, in one sentence: enriching at the <code>SPEC-112</code> growth rate guarantees that no
+    <code>SPEC-113</code> organism will be recovered.</b>
+    <br><br>
+    <code>SPEC-112</code> sets &mu;<sub>max</sub> &ge; 0.35 h&#8315;&sup1; for a selection strain on the pollutant.
+    <code>SPEC-113</code> sets <i>K</i><sub>s</sub> &le; 5 mg/L, so that activity is retained in the dilute tail.
+    <b>Both are in the register, both are correct objectives, and there is a general trade-off between them</b>
+    &mdash; high-affinity uptake systems are metabolically expensive, and specialists adapted to scarcity
+    characteristically give up maximum rate to get affinity.
+    <br><br>
+    A single enrichment regime cannot select for both, and the table shows why: the dilution rate that selects
+    rate is <b>above the maximum growth rate of the organisms that have affinity</b>. They are not merely
+    out-competed at that setting. They are removed from the vessel.
+    <br><br>
+    <b>So the enrichment programme needs two lines, deliberately:</b> a <b>batch or high-dilution line</b> for
+    <code>SPEC-112</code> candidates, and a <b>slow chemostat or retentostat line</b> for <code>SPEC-113</code>
+    candidates &mdash; after which the programme either finds an organism carrying both properties, which is
+    uncommon, or <b>engineers the combination, which is exactly what the selection platform exists to do</b>.
+    <span class="hi">The register specifies both properties and names no regime, so the default &mdash; batch
+    &mdash; would have been run, and the affinity half of the specification would have been quietly
+    unsatisfiable.</span>
+  </div>
+
+  <h3 class="sub">4.2 &mdash; And enrich at the concentration you will operate at</h3>
+  <ul class="spec">
+    <li><b>Conventional enrichment uses convenient substrate concentrations</b>, often hundreds of milligrams to
+    grams per litre, because the culture grows visibly and fast</li>
+    <li><b>The matrices do not look like that.</b> <a href="01-03-reference-matrices.html"><code>Vol I-03</code></a>
+    sets bulk organics in the hundreds of mg/L and micropollutants orders of magnitude lower, and the reactor
+    operates at the declared inlet envelope under <code>DR-3</code></li>
+    <li><b>An organism enriched at a gram per litre is optimised for a condition that never occurs</b>, and by
+    &sect;4.1's arithmetic it is likely to be a copiotroph with poor affinity &mdash; which is the opposite of what
+    the dilute tail requires</li>
+    <li><b>The register's own slogan already says this.</b> <i>Select on growth, operate on flux</i> means the
+    selection must be imposed under the conditions the catalyst will operate under. <b>An enrichment at
+    non-operating concentration violates the programme's stated method while appearing to implement it</b> &mdash;
+    which is the characteristic shape of every defect this document has found</li>
+  </ul>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <div class="shead"><span class="num">5</span><h2>Cryopreservation and Seed Lots</h2><span class="tag">A Bank That Cannot Be Revived Is A Catalogue</span></div>
+
+  <h3 class="sub">5.1 &mdash; The three failures of a strain collection</h3>
+  <table>
+    <tr><th style="width:21%">Failure</th><th style="width:30%">How it happens</th><th>Control</th></tr>
+    <tr class="hard"><td class="lab"><b>Non-revivable accession</b></td><td>Many environmental isolates do not survive freezing with a standard cryoprotectant; anaerobes die on oxygen exposure during handling; some strains need specific protectants or controlled cooling rates</td><td><b>Post-freeze viability verification on every accession</b>, by reviving a vial and confirming growth, plus periodic re-verification thereafter. <b>Not optional and not sampled</b> &mdash; an unverified vial is an assumption, and a bank of assumptions is a catalogue</td></tr>
+    <tr class="hard"><td class="lab"><b>Passage drift</b></td><td>Serial growth without selection loses costly functions. <b>This is the plasmid-loss argument of <a href="01-05-incumbent-failure-analysis.html"><code>Vol I-05</code></a> &sect;4.5 operating inside the institute's own freezer room</b> &mdash; a catabolic operon on a mobile element is shed by the cells that grow fastest without it</td><td><b>Master and working seed lots.</b> The master is frozen at the lowest achievable passage from isolation and is <b>never distributed from</b>; a working lot is raised from it once and supplies everything. The authenticating genome is sequenced from the master. <b>Passage number recorded on every vial</b>, as <code>Vol 0-03</code> already requires</td></tr>
+    <tr class="hard"><td class="lab"><b>Site loss</b></td><td>A single-site collection is a single point of failure. <b>The campus is on the Ganga floodplain at Kannauj</b></td><td><b><code>SPEC-143</code> already secures the power</b> &mdash; &ge;70% captive generation and 100% uninterrupted supply to the cold chain. <b>It does not address flood, fire or loss of the site.</b> An off-site duplicate of every master lot, and the depository deposit of &sect;8 as a third, independently held copy</td></tr>
+  </table>
+
+  <div class="note warn">
+    <b>The floodplain point is not rhetorical.</b> The siting argument of
+    <a href="01-01-pollution-load.html"><code>Vol I-01</code></a> &sect;7 placed the campus at Kannauj for access to
+    a complete load gradient within a two-hour drive &mdash; a good reason, and it puts the programme's only
+    irreplaceable biological asset on a river plain. <b>Sequence data can be replicated anywhere at negligible
+    cost; a living strain cannot be re-derived if the isolate is lost</b>, because the sampling event that produced
+    it is gone and <code>G1-08</code> prices a repeat at a year. <span class="hi">The strain bank is the one asset
+    in this programme for which geographic duplication is cheap insurance against an uninsurable
+    loss.</span>
+  </div>
+
+  <h3 class="sub">5.2 &mdash; Handling requirements that follow from the material</h3>
+  <ul class="spec">
+    <li><b>Anoxic accessions are cryopreserved anoxically throughout</b> &mdash; protectant added under an inert
+    atmosphere, vials sealed anoxically. A strain from <code>CP-5</code> that meets oxygen during cryoprotectant
+    addition is lost at that step and the loss is attributed to freezing</li>
+    <li><b>Vapour-phase liquid-nitrogen storage for master lots</b>, mechanical freezing acceptable for working
+    lots &mdash; the master is the irreplaceable copy and gets the more stable condition</li>
+    <li><b>Controlled cooling rate, and a declared protectant per accession</b>; a strain that fails revival is
+    re-attempted with an alternative protectant before being recorded as non-cryopreservable, which is itself a
+    recorded property of the strain</li>
+    <li><b>Re-authentication after any passage event</b> (&sect;6.2), because the point of recording passage number
+    is to know when the genome must be checked again</li>
+  </ul>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <div class="shead"><span class="num">6</span><h2>Genomic Authentication</h2><span class="tag">And The Reciprocal Check Nobody Required</span></div>
+
+  <p class="intro">
+    <a href="00-03-glossary-nomenclature.html"><code>Vol 0-03</code></a> already states the rule: <b>an isolate
+    without an authenticating genome is a provisional accession.</b> That is right and it stops one step short of
+    the most useful thing the genome can do.
+  </p>
+
+  <h3 class="sub">6.1 &mdash; The isolate and the catalogue each validate the other</h3>
+  <table>
+    <tr><th style="width:26%">Comparison outcome</th><th style="width:30%">What it establishes about the isolate</th><th>What it establishes about the metagenome</th></tr>
+    <tr class="ok"><td class="lab"><b>Isolate genome matches a catalogue genome</b></td><td>Placed in community context &mdash; its abundance across strata, its season, its compartment, and <b>its allele spectrum from <code>SPEC-148</code></b> are all immediately available for an organism now held in pure culture</td><td><b>The genome is confirmed as a real organism rather than a binning artefact.</b> Direct validation of the <code>MQ</code> tier assignment &mdash; and the strongest available answer to the <a href="02-03-assembly-binning-mags.html"><code>Vol II-03</code></a> &sect;5.1 worry that a two-strain chimera can report as 98% complete</td></tr>
+    <tr class="hard"><td class="lab"><b>Isolate matches no catalogue genome</b></td><td>A genuinely new organism, and one the sequencing campaign could not see</td><td><b>An empirical measurement of the assembly floor.</b> <code>Vol II-03</code> &sect;2 <i>derived</i> 0.4% single-sample and 0.02% co-assembled from coverage arithmetic. <b>Every unmatched isolate is a datum on where the floor actually fell</b>, which is a test of that derivation that no amount of sequencing provides</td></tr>
+    <tr><td class="lab">Catalogue genome matches no isolate</td><td>&mdash;</td><td>Records what cultivation could not reach, and over time <b>maps which lineages resist every regime in &sect;3</b> &mdash; which is the input to deciding whether a new countermeasure is worth building</td></tr>
+    <tr class="total"><td colspan="3"><b>The disagreement is informative in both directions, and nothing in the register requires the comparison to be made.</b> It costs one alignment per isolate against a catalogue the programme already owns. Raised as <code>SPEC-164</code></td></tr>
+  </table>
+
+  <h3 class="sub">6.2 &mdash; Re-authentication, because collections drift</h3>
+  <ul class="spec">
+    <li><b>Mislabelling and cross-contamination in strain collections is endemic</b>, in every collection, including
+    well-run ones. It arises from vial handling, from a single mis-struck plate, and from accumulated transfers over
+    years</li>
+    <li><b>So authentication is periodic, not once.</b> Re-authenticated on a declared cycle, and <b>mandatorily
+    after any passage event and before any distribution</b> &mdash; the two moments at which an error would
+    propagate outward</li>
+    <li><b>A strain distributed under the wrong identity is the specific failure that would destroy the
+    programme's differentiation argument</b>, because the entire <code>FM-03</code> position rests on the claim
+    that this institute's organisms are what it says they are. <span class="hi">Verifiability is not a property of
+    having sequenced something once.</span></li>
+  </ul>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <div class="shead"><span class="num">7</span><h2>Strain Status</h2><span class="tag">SB-1 to SB-4 &middot; A Ladder With A Floor</span></div>
+
+  <table>
+    <tr><th style="width:9%">Status</th><th style="width:30%">Requirements met</th><th style="width:17%">Permitted use</th><th>Note</th></tr>
+    <tr><td class="id"><b>SB-1</b><br><small>provisional</small></td><td class="lab">Isolated, growing, accessioned <code>BGH-ST-nnnn</code>. <b>No authenticating genome</b></td><td class="c">Internal work only</td><td><a href="00-03-glossary-nomenclature.html"><code>Vol 0-03</code></a>'s existing term. <b>May not be named in any report, dossier or publication</b> &mdash; a provisional accession is a tube, not a result</td></tr>
+    <tr><td class="id"><b>SB-2</b><br><small>authenticated</small></td><td class="lab">Whole-genome sequenced from the master lot, identity established to the rank placement supports, <b>catalogue comparison performed</b> per &sect;6.1</td><td class="c amb">Internal; citable in internal dossiers</td><td>The tier at which a strain becomes evidence. <b>Taxonomy reported to the rank the data supports</b>, per <a href="02-04-functional-annotation.html"><code>Vol II-04</code></a> &sect;8.1's no-invented-names discipline</td></tr>
+    <tr><td class="id"><b>SB-3</b><br><small>banked</small></td><td class="lab">Master and working seed lots established; <b>post-freeze viability verified</b>; off-site duplicate of the master held; protectant and passage number recorded</td><td class="c amb">Internal; programme-wide use</td><td>The tier at which the strain is an <i>asset</i> rather than a culture. <b>Below this it can be lost by a freezer failure and nobody would know until it was needed</b></td></tr>
+    <tr class="hard"><td class="id"><b>SB-4</b><br><small>distributable</small></td><td class="lab">All of the above, plus <b>resistance-gene screening</b>, <b>risk-group assessment</b>, depository deposit where a filing requires one, a material transfer agreement in place, and re-authentication within the declared cycle</td><td class="c pos"><b>May leave the institute</b></td><td><b>The floor. Nothing is supplied to any external party below <code>SB-4</code></b>, including to a licensee, a collaborator, a regulator's laboratory or a depository under a non-patent deposit</td></tr>
+    <tr class="total"><td colspan="4"><b>And one entry condition, which sits before <code>SB-1</code>:</b> no isolate enters the working collection at all until a <b>preliminary risk-group assessment</b> has been made. These are isolates from sewage-receiving water, and the collection will contain opportunistic pathogens whether or not anyone looked. Owed to <span class="pend-ref">Vol IX-02</span></td></tr>
+  </table>
+
+  <div class="note rose big">
+    <b>Why the distribution gate is written this hard.</b>
+    <br><br>
+    <a href="01-05-incumbent-failure-analysis.html"><code>Vol I-05</code></a> &sect;4.2 criticised the incumbent
+    inoculum on three grounds, and the third was this: <b>an undisclosed live consortium discharged into a public
+    watercourse is an uncharacterised environmental release, with nothing establishing the absence of opportunistic
+    pathogens and nothing establishing its antibiotic-resistance gene content</b> &mdash; which matters acutely
+    because municipal drains carry sub-inhibitory antibiotic residues and are documented environments for
+    horizontal transfer.
+    <br><br>
+    <b><code>SPEC-136</code> addresses this for the programme's reactors</b> &mdash; net resistance-gene reduction
+    with no enrichment across the reactor. <b>It says nothing about the strain bank</b>, which is a collection of
+    environmental isolates from exactly those drains, assembled deliberately.
+    <br><br>
+    <span class="hi">So a strain supplied to a licensee without resistance-gene screening and a risk-group
+    assessment would reproduce, precisely, the hazard this programme's central differentiation argument
+    criticises.</span> It would also be indefensible, because the criticism is on the record in this document.
+    <b>The gate is not a compliance formality. It is the condition under which <code>Vol I-05</code> &sect;4.2
+    remains an argument the programme is entitled to make.</b>
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <div class="shead"><span class="num">8</span><h2>Deposits and Disclosure</h2><span class="tag">Two Deposits With Opposite Properties</span></div>
+
+  <div class="note gold big" style="margin-top:0">
+    <b>A strain deposit and a sequence deposit have opposite disclosure consequences, and
+    <a href="02-03-assembly-binning-mags.html"><code>Vol II-03</code></a> &sect;9 reasoned about only one of
+    them.</b>
+    <br><br>
+    <b>A sequence deposited in a public nucleotide archive is a publication.</b> It is available to anyone
+    immediately and it destroys novelty for a composition claim on that sequence, permanently and
+    irreversibly. That is the entire basis of <code>SPEC-150</code>'s tiered deposition, the explicit embargo list
+    and the mechanical pre-deposition screen.
+    <br><br>
+    <b>A strain deposited in a recognised international depositary authority for patent purposes is not a
+    publication.</b> It is held under the depository's terms and released only as those terms provide; the deposit
+    exists to satisfy the enablement requirement for a claim involving a microorganism, and it is ordinarily
+    <b>required to be made before or at filing</b>. Depositing a strain therefore <i>supports</i> a patent position
+    rather than destroying it.
+    <br><br>
+    <span class="hi">Conflating the two produces an error in either direction.</span> Treating a strain deposit as
+    disclosure would needlessly delay the filings that <code>SPEC-146</code>'s 95 families depend on, and some of
+    those filings cannot proceed without the deposit. Treating a sequence deposition as safe because the strain
+    deposit was <b>would destroy novelty on the sequence</b>. <b>So every deposit carries a declared class</b>, and
+    <code>SPEC-150</code>'s reasoning is extended rather than merely cited &mdash; raised as
+    <code>SPEC-165</code>.
+  </div>
+
+  <h3 class="sub">8.1 &mdash; The four deposit and transfer events, and what each triggers</h3>
+  <table>
+    <tr><th style="width:21%">Event</th><th class="c" style="width:15%">Disclosure?</th><th style="width:26%">Triggered by</th><th>Obligations attaching</th></tr>
+    <tr class="ok"><td class="lab"><b>Patent depository deposit</b></td><td class="c pos">No</td><td>A filing claiming or relying on the organism</td><td>Must precede or accompany filing. <b>Deposit before the embargo deadline of <code>SPEC-150</code>, not after it</b></td></tr>
+    <tr class="hard"><td class="lab"><b>Public sequence archive deposition</b></td><td class="c neg"><b>Yes &mdash; irreversible</b></td><td>Publication, or the <code>SPEC-150</code> file-or-release deadline</td><td>Passes the mechanical pre-deposition screen against the live embargo list. <b>The one event in this chapter that cannot be undone</b></td></tr>
+    <tr><td class="lab">Non-patent culture-collection deposit</td><td class="c amb">Depends on terms</td><td>Publication requirements; scientific good practice</td><td><b>Strain must be <code>SB-4</code>.</b> Catalogue entry may itself be public, so the deposit class and its terms are declared before it is made</td></tr>
+    <tr class="total"><td><b>Transfer to any external party</b></td><td class="c">n/a</td><td>Licence, collaboration, regulatory review</td><td><b><code>SB-4</code>, plus a material transfer agreement on every single outgoing strain.</b> The material was collected under the biodiversity-law approvals of <span class="pend-ref">Vol II-07</span>, so benefit-sharing obligations travel with it and <b>an undocumented transfer is a breach of the instrument that made the collection lawful</b></td></tr>
+  </table>
+
+  <h3 class="sub">8.2 &mdash; And the obligation that is easiest to breach by accident</h3>
+  <p class="intro">
+    A strain handed to a visiting collaborator, carried to a conference, or sent to a contract laboratory for an
+    assay is a transfer. <b>It carries the same benefit-sharing obligations as a commercial licence and it is the
+    form of transfer least likely to be documented</b>, because it does not feel like a transaction. The control is
+    administrative rather than technical: a single transfer register, every outgoing vial recorded against an
+    agreement, and the <code>SB-4</code> check as the mechanical precondition for a vial leaving the freezer room
+    at all. <b>Owed in full to <span class="pend-ref">Vol II-07</span></b>, which is marked non-optional in the
+    register for exactly this class of reason.
+  </p>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+  <div class="shead"><span class="num">9</span><h2>Findings Raised By This Chapter</h2><span class="tag">Five Defects &middot; One Against The Method Itself</span></div>
+
+  <p class="intro">
+    Raised and not carried. <b>&sect;9.1 is the first finding in this document to bear on the programme's own
+    stated method rather than on a specification</b> &mdash; not that &ldquo;select on growth, operate on
+    flux&rdquo; is wrong, but that the register never said how to implement it, and the obvious implementation
+    contradicts half of what the register specifies.
+  </p>
+
+  <h3 class="sub">9.1 &mdash; Finding 1 &middot; The enrichment regime is unspecified, and the default excludes <code>SPEC-113</code></h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-161</b><br><small>NEW</small></td><td class="lab"><b>Every enrichment declares its regime and the property it is selecting for.</b> Two parallel lines are maintained: a <b>batch or high-dilution line</b> for <code>SPEC-112</code> rate candidates, and a <b>slow-chemostat or retentostat line</b> for <code>SPEC-113</code> affinity candidates. <b>Enrichment substrate concentration shall be within the declared operating envelope</b> of <code>DR-3</code> and <a href="01-03-reference-matrices.html"><code>Vol I-03</code></a>, not at a concentration chosen for convenience</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;4. From <i>S</i>* = <i>K</i><sub>s</sub><i>D</i>/(&mu;<sub>max</sub> &minus; <i>D</i>): low dilution selects affinity, high dilution and batch select rate, and the two properties trade off against each other. <b>A chemostat at the <code>SPEC-112</code> rate of 0.35 h&#8315;&sup1; washes out every organism whose &mu;<sub>max</sub> is below it &mdash; which is the population that carries <code>SPEC-113</code> affinity.</b> The register specifies both properties and names no regime, so the cheapest default would have been run and the affinity half would have been quietly unsatisfiable. <b>And enrichment above the operating concentration violates the programme's own slogan while appearing to implement it</b></td></tr>
+  </table>
+
+  <h3 class="sub">9.2 &mdash; Finding 2 &middot; No seed-lot architecture, no viability verification, no duplication</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-162</b><br><small>NEW</small></td><td class="lab"><b>Master and working seed lots</b>, the master frozen at lowest achievable passage and never distributed from, with the <b>authenticating genome sequenced from the master</b>. <b>Post-freeze viability verified on every accession</b> and re-verified on a declared cycle. <b>Off-site duplicate of every master lot.</b> Anoxic accessions handled anoxically throughout; protectant and passage number recorded per vial; re-authentication after any passage event</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;5. <b>An unverified vial is an assumption, and a bank of assumptions is a catalogue.</b> Passage drift is the <code>Vol I-05</code> &sect;4.5 plasmid-loss argument operating inside the institute's own freezer room. And <b><code>SPEC-143</code> secures the cold chain's power and says nothing about flood, fire or loss of the site</b> &mdash; the campus sits on the Ganga floodplain, and a living strain, unlike sequence data, <b>cannot be re-derived</b> because the sampling event is gone and <code>G1-08</code> prices a repeat at a year</td></tr>
+  </table>
+
+  <h3 class="sub">9.3 &mdash; Finding 3 &middot; Nothing controls what leaves the strain bank</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-163</b><br><small>NEW</small></td><td class="lab"><b>Strain-status ladder <code>SB-1</code>&ndash;<code>SB-4</code>, and nothing is supplied to any external party below <code>SB-4</code></b> &mdash; which requires resistance-gene screening, risk-group assessment, depository deposit where a filing needs one, a <b>material transfer agreement on every outgoing vial</b>, and re-authentication within cycle. <b>Preliminary risk-group assessment before an isolate enters the working collection at all.</b> A single transfer register, with the <code>SB-4</code> check as the mechanical precondition for a vial leaving the freezer room</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;7, &sect;8. <b><code>SPEC-136</code> requires net resistance-gene reduction across the programme's <i>reactors</i> and says nothing about the <i>bank</i></b> &mdash; which is a deliberately assembled collection of isolates from drains carrying sub-inhibitory antibiotic residues. <b>A strain supplied unscreened would reproduce precisely the hazard <code>Vol I-05</code> &sect;4.2 criticises, and the criticism is on the record in this document.</b> Benefit-sharing obligations travel with the material, and the undocumented collegial transfer is the breach most likely to happen by accident</td></tr>
+  </table>
+
+  <h3 class="sub">9.4 &mdash; Finding 4 &middot; The isolate&ndash;catalogue comparison is not required</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-164</b><br><small>NEW</small></td><td class="lab"><b>Every authenticating genome is compared against the <code>Vol II-03</code> catalogue and the outcome recorded in all three directions</b> &mdash; matched, unmatched isolate, unmatched catalogue genome. <b>Unmatched isolates are reported as empirical data on the assembly floor</b>; unmatched catalogue genomes accumulate as the record of what cultivation has not reached</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;6.1. <b>The comparison costs one alignment against a catalogue the programme already owns and validates in both directions.</b> A matched isolate confirms a genome is a real organism rather than a binning artefact &mdash; the strongest available answer to <code>Vol II-03</code> &sect;5.1's chimera problem, which the completeness estimator cannot see. <b>An unmatched isolate is a measured datum on where the derived assembly floor actually fell</b>, and no amount of further sequencing provides that test</td></tr>
+  </table>
+
+  <h3 class="sub">9.5 &mdash; Finding 5 &middot; <code>SPEC-150</code> reasons about one kind of deposit</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-165</b><br><small>NEW &middot; extends <code>SPEC-150</code></small></td><td class="lab"><b>Every deposit carries a declared class and its disclosure consequence.</b> A patent-depository strain deposit is <b>not</b> a novelty-destroying disclosure and is ordinarily required before or at filing; a public sequence-archive deposition <b>is</b>, and is irreversible. Non-patent culture-collection deposits declare their terms before the deposit is made</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;8. <code>SPEC-150</code>'s tiered deposition and mechanical pre-deposition screen were reasoned entirely about sequence. <b>Conflating the two classes errs in both directions</b>: treating a strain deposit as disclosure delays filings that <code>SPEC-146</code> depends on &mdash; and some cannot proceed without the deposit &mdash; while treating a sequence deposition as safe because the strain deposit was <b>destroys novelty on the sequence</b></td></tr>
+  </table>
+
+  <h3 class="sub">9.6 &mdash; Summary of register additions owed</h3>
+  <table>
+    <tr><th style="width:17%">Addition</th><th style="width:11%">Class</th><th style="width:30%">Closes</th><th>Owed to</th></tr>
+    <tr class="hard"><td class="id">SPEC-161</td><td class="c" style="color:var(--rose)">1 hard</td><td>Enrichment regime unspecified; the default selects against <code>SPEC-113</code>; enrichment concentration off the operating envelope</td><td>Section F; <span class="pend-ref">Vol IV</span> strain engineering</td></tr>
+    <tr class="hard"><td class="id">SPEC-162</td><td class="c" style="color:var(--rose)">1 hard</td><td>No seed lots, no viability verification, no geographic duplication of an irreplaceable asset</td><td>Section F; <span class="pend-ref">Vol X-02</span> for the off-site facility</td></tr>
+    <tr class="hard"><td class="id">SPEC-163</td><td class="c" style="color:var(--rose)">1 hard</td><td>Nothing controlled distribution; <code>SPEC-136</code> covers reactors and not the bank</td><td>Section F; <span class="pend-ref">Vol IX-02</span> risk groups; <span class="pend-ref">Vol II-07</span> transfers</td></tr>
+    <tr class="hard"><td class="id">SPEC-164</td><td class="c" style="color:var(--rose)">1 hard</td><td>Isolate and catalogue never compared, losing a free two-way validation</td><td>Section F</td></tr>
+    <tr class="hard"><td class="id">SPEC-165</td><td class="c" style="color:var(--rose)">1 hard</td><td>Deposit classes conflated; <code>SPEC-150</code> reasoned only about sequence</td><td>Section F; extends <code>SPEC-150</code>; <span class="pend-ref">Vol X-05</span></td></tr>
+    <tr class="total"><td>CF &middot; CV &middot; SB</td><td class="c">3 schemes</td><td>Unculturability causes, cultivation regimes and strain status had no identifiers</td><td><a href="00-03-glossary-nomenclature.html"><code>Vol 0-03</code></a> naming schemes</td></tr>
+  </table>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <div class="shead"><span class="num">10</span><h2>Handover</h2><span class="tag">What 02-07 Receives, And What The Bank Is Worth</span></div>
+
+  <h3 class="sub">10.1 &mdash; What <code>02-07</code> receives</h3>
+  <ul class="spec">
+    <li><b>A living collection with a transfer gate</b> &mdash; and therefore the concrete subject matter that
+    benefit-sharing law actually attaches to. <b><span class="pend-ref">Vol II-07</span> is the chapter that makes
+    the <code>SB-4</code> transfer requirement enforceable</b> rather than aspirational, because it supplies the
+    instrument, the authority and the agreement template</li>
+    <li><b>Four deposit and transfer event classes</b> with their disclosure consequences declared, so that the
+    benefit-sharing architecture and the patent architecture can be designed against the same event list instead of
+    against two incompatible mental models</li>
+    <li><b>The digital-sequence-information question in its sharpest form.</b> This chapter's isolates are physical
+    material whose transfer is unambiguously covered. <b>Their genomes are data</b>, and
+    <code>SPEC-150</code>'s file-or-release deadline will publish them. <b>Whether that publication is itself a
+    utilisation carrying benefit-sharing obligations is the central unresolved question of
+    <code>Vol II-07</code></b>, and it is no longer abstract once the deposition schedule is running</li>
+    <li><b>Five open findings</b>, of which <code>SPEC-163</code> is the one that determines whether
+    <code>Vol I-05</code> &sect;4.2 remains an argument the programme is entitled to make</li>
+  </ul>
+
+  <h3 class="sub">10.2 &mdash; What the bank is actually worth</h3>
+  <div class="note gold big">
+    <b>Four distinct values, and only the first is the one usually claimed.</b>
+    <br><br>
+    <b>(1) Coverage.</b> An isolate converts a 0.01% community member into a pure culture at 100% abundance
+    &mdash; a four-order gain available by no other route, and the only access to the <b>patchy rare</b> that
+    <a href="02-03-assembly-binning-mags.html"><code>Vol II-03</code></a> &sect;2 showed co-assembly cannot reach.
+    <br><br>
+    <b>(2) <code>FA-1</code>.</b> The only route to a purified protein with a measured activity, and therefore the
+    only escape from <a href="02-05-expression-evidence.html"><code>Vol II-05</code></a> &sect;6.2's
+    dynamic-range ceiling. In a pure culture the enzyme is abundant, detectable and assayable.
+    <br><br>
+    <b>(3) Verifiability.</b> <span class="hi">A deposited, sequenced, screened, named strain is a claim a
+    sceptic can check without trusting us</span> &mdash; which is the entire basis of the differentiation argument
+    in <code>Vol I-05</code> &sect;4.2 and &sect;7.1, and the one thing a trade-secret consortium can never
+    offer.
+    <br><br>
+    <b>(4) The asset that outlives the technology.</b> A reactor design is superseded; an enzyme variant is
+    improved on; a patent expires in twenty years. <b>An authenticated, well-curated collection of organisms from a
+    river reach, sampled across four seasons before the remediation programmes of the next two decades change that
+    river, is irreplaceable and appreciates.</b> It cannot be re-collected, because the river it came from will not
+    exist in the same state again &mdash; which is the one sentence in this volume that is a reason to do the work
+    now rather than better.
+  </div>
+
+  <div class="note rose">
+    <b>Forty-one defects have now been found in this register.</b> This window's distinguishing feature is
+    &sect;9.1: <b>the first finding to bear on the programme's own method rather than on a specification</b>.
+    &ldquo;Select on growth, operate on flux&rdquo; is right, and the register never said how to implement it
+    &mdash; so the cheapest implementation would have been run, and chemostat theory says plainly that it selects
+    against half of what the register specifies. <span class="hi">A method stated as a slogan is not implemented
+    by being agreed with.</span> That is the same defect class as the three vocabulary failures of the first
+    amendment pass, raised one level up: a <i>principle</i> stated without the context that makes it executable.
+  </div>
+</section>
+
+<div class="sources">
+  <b>SOURCES &amp; BASIS FOR THIS CHAPTER</b> &mdash; <b>This chapter is a method and governance design. No
+  organism has been isolated, no strain banked and no deposit made.</b> The unculturability causes of Section 2, the
+  capabilities and limits of the regimes in Section 3, the cryopreservation failure modes of Section 5 and the
+  collection-drift arguments of &sect;6.2 are the author's working knowledge of environmental microbiology and
+  culture-collection practice, <b>stated by mechanism rather than by citation</b>, on this document's standing
+  convention. <b>No medium, protectant, device, depository or supplier is named anywhere</b>; the two technologies
+  the register names are described by what they do. <b>The chemostat derivation in Section 4 is standard Monod
+  competition theory and is exact given its inputs</b> &mdash; <i>S</i>* = <i>K</i><sub>s</sub><i>D</i>/(&mu;<sub>max</sub> &minus; <i>D</i>),
+  and the winner is the organism with the lowest <i>S</i>* at the operating dilution rate &mdash; and it is
+  reproducible by the reader. <b>The two competitor parameter sets in &sect;4.1 are illustrative values chosen to
+  be plausible, not measurements</b>; the crossover dilution rate of about 0.135 h&#8315;&sup1; follows from them
+  arithmetically and would move with different inputs. <b>The finding does not depend on those values</b>: it rests
+  on the structural result that low dilution selects affinity and batch selects rate, and on the fact that
+  <span class="mono">SPEC-112</span>'s specified rate exceeds the maximum growth rate of high-affinity specialists
+  as a class. The <span class="mono">SPEC-112</span> and <span class="mono">SPEC-113</span> values, the
+  <span class="mono">SPEC-136</span> resistance-gene requirement, the <span class="mono">SPEC-143</span> captive
+  energy provision, the <span class="mono">BGH-ST</span> accession rule and the provisional-accession definition
+  are quoted as published in <a href="index.html">index.html</a> Section F and
+  <a href="00-03-glossary-nomenclature.html"><span class="mono">Vol 0-03</span></a> at Rev 1.1. The
+  <span class="mono">FM-03</span> criticism this chapter is written to discharge is
+  <a href="01-05-incumbent-failure-analysis.html"><span class="mono">Vol I-05</span></a> &sect;4.2 as issued.
+  <b>Nothing in Section 8 is legal advice.</b> The patent-deposit requirement, the status of a depository deposit as
+  non-disclosing, the benefit-sharing obligations attaching to material transfer and the content of any transfer
+  agreement are <b>owed in full to <span class="pend-ref">Vol II-07</span> and
+  <span class="pend-ref">Vol X-05</span></b>, and the disclosure-class distinction in &sect;8 is a design position
+  requiring confirmation by counsel before any deposit or transfer occurs. Risk-group assignment, containment and
+  occupational exposure for a collection of environmental isolates are owed to
+  <span class="pend-ref">Vol IX-02</span> and are <b>not assessed here</b>.
+  <br><br>
+  <b>BASIS OF ESTIMATES</b> &mdash; All parameters, thresholds, cycles, tier definitions and regime descriptions in
+  this chapter are <b>forward-looking planning values prepared by the promoter</b>. They are not measurements,
+  validated protocols, commitments or quotations, and no value in this chapter may be used in a design freeze, a
+  filing decision, a deposit, a transfer or an external claim.
+  <span class="mono">SPEC-161</span>&ndash;<span class="mono">165</span> and the <span class="mono">CF</span>,
+  <span class="mono">CV</span> and <span class="mono">SB</span> schemes are <b>proposals owed into the next
+  amendment window and are not yet binding</b>; they become binding only on adoption into
+  <a href="index.html">index.html</a> Section F,
+  <a href="00-02-programme-logic-gates.html"><span class="mono">Vol 0-02</span></a> and
+  <span class="mono">Vol 0-03</span> through change control. <b>Re-authentication and viability-verification cycle
+  lengths are deliberately left undeclared</b> and are owed to the quality system, because a cycle stated here
+  without a basis would be exactly the kind of invented number this document's own findings keep identifying.
+</div>
+
+<div class="authorblock">
+  <div class="a-l">
+    <div class="a-k">Author</div>
+    <div class="a-n">Mainaksh NP Singh</div>
+    <div class="a-d">M.Tech &mdash; National University of Singapore</div>
+    <a class="a-e" href="mailto:mainaksh@u.nus.edu">mainaksh@u.nus.edu</a>
+  </div>
+  <div class="a-r">
+    <div class="a-k">Document</div>
+    <div class="a-d">BGH-DPR-02-06 &middot; Rev 1.0 &middot; 10 December 2026</div>
+    <div class="a-d">Volume II, Chapter 06 &mdash; Culturomics &amp; the Strain Bank</div>
+    <div class="a-d">Project BHAGIRATH &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Kannauj, Uttar Pradesh</div>
+    <div class="a-d">Method &amp; Governance Design &middot; Closes FM-03 &middot; 5 Findings &middot; 1 Against The Method</div>
+  </div>
+</div>
+
+<div class="foot">
+  <span>Project Bhagirath &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Volume II &middot; Chapter 06 &middot; Culturomics &amp; the Strain Bank</span>
+  <span class="r">Confidential &mdash; Not For Circulation</span>
+</div>
+
+</div>
+</body>
+</html>

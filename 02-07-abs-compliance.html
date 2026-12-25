@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BHAGIRATH DPR 02-07 &#8212; Access, Benefit-Sharing &amp; Sequence Sovereignty</title>
+<style>
+:root{
+  --bg:#050d08; --panel:#0a1811; --panel2:#0d1f15; --panel3:#081510;
+  --line:#1b3a28; --line2:#24503590;
+  --green:#6ee7a0; --green-dim:#3f9c68; --mint:#a9e9c2;
+  --gold:#d8b96a; --amber:#e0a44f; --cyan:#6fd4d0; --violet:#a894e0; --rose:#e08a8a;
+  --text:#c2d4c8; --muted:#7c9687; --faint:#55705f;
+  --mono:"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Helvetica Neue",Arial,"Segoe UI",sans-serif;font-size:13px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.sheet{max-width:1240px;margin:0 auto;padding:0 34px 70px}
+h1,h2,h3,h4,h5{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+a{color:var(--green);text-decoration:none;border-bottom:1px solid var(--line)}
+a:hover{border-bottom-color:var(--green)}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding:13px 0;margin-bottom:14px;font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--green-dim)}
+.topbar .dot{color:var(--green)} .topbar .r{color:var(--faint);text-align:right}
+.backnav{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:28px;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase}
+.backnav a{border:1px solid var(--line);background:var(--panel);border-radius:2px;padding:6px 10px;color:var(--muted)}
+.backnav a:hover{color:var(--green);border-color:var(--green-dim)}
+.backnav .pend{border:1px solid var(--line);background:var(--panel3);border-radius:2px;padding:6px 10px;color:var(--faint);opacity:.72}
+.backnav .pend:after{content:" \00B7 pending";color:var(--faint);letter-spacing:.1em}
+.pend-ref{color:var(--faint);border-bottom:1px dotted var(--line2);font-family:var(--mono);font-size:.94em}
+.pend-ref:after{content:"\00A0\00B7\00A0pend";font-size:.78em;letter-spacing:.08em;color:var(--faint);opacity:.8}
+.backnav a.home{color:var(--gold);border-color:#3d3217}
+
+.crumb{font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.crumb i{color:var(--faint);font-style:normal;padding:0 10px}
+.chapno{font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:.14em;margin-bottom:10px}
+h1.word{font-size:52px;line-height:1.04;letter-spacing:-.02em;color:var(--green);margin-bottom:10px}
+.doctitle{font-family:Georgia,serif;font-size:21px;color:var(--mint);margin:0 0 18px;line-height:1.35}
+.lede{font-size:15px;line-height:1.72;max-width:930px;margin-bottom:26px}
+.lede b{color:var(--mint);font-weight:600}
+.lede em{color:var(--gold);font-style:normal;font-weight:600}
+.lede code{font-family:var(--mono);font-size:12px;color:var(--cyan)}
+
+.strip{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);background:var(--panel);border-radius:3px;overflow:hidden;margin-bottom:30px}
+.strip div{padding:14px 15px;border-right:1px solid var(--line)}
+.strip div:last-child{border-right:0}
+.strip .k{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+.strip .v{font-size:13px;color:var(--mint);font-weight:600}
+.strip .v.g{color:var(--green)} .strip .v.gold{color:var(--gold)} .strip .v.cy{color:var(--cyan)} .strip .v.ro{color:var(--rose)}
+
+.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:30px}
+.nav a{display:block;border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:9px 11px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.nav a:hover{color:var(--green);background:var(--panel2);border-color:var(--green-dim)}
+.nav a span{display:block;font-family:var(--mono);font-size:8px;color:var(--faint);margin-bottom:3px}
+
+section{margin-bottom:44px;scroll-margin-top:16px}
+.shead{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:18px}
+.num{font-family:var(--mono);font-size:9px;color:var(--green);border:1px solid var(--line);border-radius:2px;padding:4px 7px;letter-spacing:.08em;white-space:nowrap}
+.shead h2{font-size:26px;color:var(--mint);letter-spacing:-.01em;flex:1}
+.tag{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.intro{max-width:1020px;margin-bottom:18px}
+.intro b{color:var(--mint);font-weight:600}
+.intro code{font-family:var(--mono);font-size:11px;color:var(--cyan)}
+h3.sub{font-size:16px;color:var(--mint);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line2)}
+
+.cards{display:grid;gap:12px}
+.m4{grid-template-columns:repeat(4,1fr)} .m3{grid-template-columns:repeat(3,1fr)} .m2{grid-template-columns:repeat(2,1fr)}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:15px 16px}
+.chip{display:inline-block;font-size:7.5px;letter-spacing:.17em;text-transform:uppercase;border:1px solid var(--line);border-radius:2px;padding:3px 7px;margin-bottom:10px;color:var(--green);background:#0e2418}
+.chip.gold{color:var(--gold);border-color:#3d3217;background:#1c1609}
+.chip.cyan{color:var(--cyan);border-color:#17403e;background:#08201f}
+.chip.violet{color:var(--violet);border-color:#2e2545;background:#140f22}
+.chip.rose{color:var(--rose);border-color:#412424;background:#1e1010}
+.card h4{font-size:14.5px;color:var(--mint);margin-bottom:8px}
+.card p{font-size:11.2px;color:var(--muted);line-height:1.62}
+.card p+p{margin-top:8px}
+.card b{color:var(--text);font-weight:600}
+.card .hi{color:var(--green)}
+.card code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+
+.spec{list-style:none;margin-top:9px}
+.spec li{font-size:10.5px;color:var(--muted);line-height:1.55;padding:4px 0 4px 13px;border-top:1px solid var(--line2);position:relative}
+.spec li:first-child{border-top:0}
+.spec li:before{content:"\25B8";position:absolute;left:0;color:var(--green-dim);font-size:8px;top:5px}
+.spec li b{color:var(--text);font-weight:600}
+.spec li code{font-family:var(--mono);font-size:9.5px;color:var(--cyan)}
+
+table{width:100%;border-collapse:collapse;border:1px solid var(--line);background:var(--panel);border-radius:3px}
+th{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);text-align:left;padding:10px 12px;background:var(--panel2);border-bottom:1px solid var(--line);font-weight:400}
+td{padding:8px 12px;border-bottom:1px solid var(--line2);font-size:11.2px;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-family:var(--mono);font-size:10.6px;color:var(--mint)}
+th.n{text-align:right}
+td.c{text-align:center;font-family:var(--mono);font-size:10.4px;color:var(--cyan)}
+th.c{text-align:center}
+td.lab{color:var(--text)}
+td small{display:block;color:var(--faint);font-size:9.8px;margin-top:3px;line-height:1.45}
+tr.total td{background:var(--panel2);color:var(--gold);font-weight:600;border-top:1px solid var(--line)}
+tr.total td.n{color:var(--gold)}
+tr.sub td{background:var(--panel3);color:var(--mint);font-size:10.3px;letter-spacing:.06em;text-transform:uppercase}
+tr.sub td.n,tr.sub td.c{color:var(--mint)}
+tr.hard td{background:#140d0d}
+tr.ok td{background:#0c1d14}
+.pos{color:var(--green)} .neg{color:var(--rose)} .amb{color:var(--amber)}
+.mono{font-family:var(--mono);font-size:10.2px;color:var(--cyan)}
+.id{font-family:var(--mono);font-size:10px;color:var(--gold);white-space:nowrap}
+.vc{font-family:var(--mono);font-size:8.6px;letter-spacing:.08em;white-space:nowrap;text-transform:uppercase}
+.vc.v1{color:var(--cyan)} .vc.v2{color:var(--amber)} .vc.v3{color:var(--rose)}
+
+.note{border-left:2px solid var(--green-dim);background:#07140d;padding:11px 15px;margin-top:15px;font-size:10.5px;color:var(--muted);line-height:1.65}
+.note b{color:var(--mint);font-weight:600}
+.note code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+.note.warn{border-left-color:var(--amber)} .note.warn b{color:var(--amber)}
+.note.gold{border-left-color:var(--gold)} .note.gold b{color:var(--gold)}
+.note.rose{border-left-color:var(--rose)} .note.rose b{color:var(--rose)}
+.note.big{border-left-width:3px;font-size:11px;padding:14px 18px}
+
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}
+.two-eq{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+
+.eq{font-family:var(--mono);font-size:11px;color:var(--cyan);background:var(--panel3);border:1px solid var(--line);border-radius:3px;padding:11px 13px;margin:11px 0;overflow-x:auto;line-height:1.85;white-space:pre}
+.eq i{color:var(--mint);font-style:normal}
+.eq span.cm{color:var(--faint)}
+.eq b{color:var(--gold);font-weight:400}
+.eq u{color:var(--rose);text-decoration:none}
+
+.sources{font-size:9px;color:var(--faint);line-height:1.75;border-top:1px solid var(--line);padding-top:16px;margin-top:40px}
+.sources b{color:var(--muted);font-weight:600}
+.authorblock{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;
+  border:1px solid var(--line);border-left:2px solid var(--gold);background:var(--panel);
+  border-radius:3px;padding:18px 22px;margin-top:26px}
+.authorblock .a-k{font-size:7.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.authorblock .a-n{font-family:Georgia,serif;font-size:19px;color:var(--mint);margin-bottom:5px}
+.authorblock .a-d{font-size:11px;color:var(--muted);line-height:1.6}
+.authorblock .a-e{display:inline-block;margin-top:7px;font-size:11px;color:var(--green)}
+.authorblock .a-r{text-align:right}
+@media (max-width:1000px){.authorblock .a-r{text-align:left}}
+.foot{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:20px;padding-top:14px;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.foot .r{color:var(--gold)}
+
+@media (max-width:1100px){
+  .strip,.m4,.m3,.m2,.two,.two-eq,.nav{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr!important}
+  h1.word{font-size:34px}
+  .sheet{padding:0 18px 50px}
+  table{font-size:10px}
+}
+@media print{body{background:#fff} section{break-inside:avoid}}
+</style>
+<body>
+<div class="sheet">
+
+<div class="topbar">
+  <span><span class="dot">&#9679;</span> &nbsp;Detailed Project Report &middot; Volume II &middot; Chapter 07</span>
+  <span class="r">BGH-DPR-02-07 &middot; Rev 1.0 &middot; Confidential</span>
+</div>
+
+<div class="backnav">
+  <a class="home" href="index.html">&larr; Master Index</a>
+  <a href="02-06-culturomics-strain-bank.html">&larr; 02-06 Strain Bank</a>
+  <a href="01-04-discharge-standards.html">01-04 &mdash; The Derived-Chapter Precedent</a>
+  <a href="02-01-sampling-design.html">02-01 &sect;8.3 Precondition</a>
+  <span class="pend">03-00 Target Portfolio &rarr;</span>
+  <span class="pend">10-05 IP Strategy</span>
+</div>
+
+<div class="crumb">BHAGIRATH <i>/</i> &#2349;&#2327;&#2368;&#2352;&#2341; <i>/</i> Volume II &mdash; Bioprospecting, Metagenomics &amp; Strain Resources</div>
+<div class="chapno">CHAPTER 02-07</div>
+<h1 class="word">Access, Benefit-Sharing<br>&amp; Sequence Sovereignty</h1>
+<div class="doctitle">The only chapter in this document whose defects cannot be corrected at an amendment window &mdash; the structure of the obligation, the research-to-commercial transition that occurs at the point of least leverage, and the design stance that makes an unresolved legal question survivable</div>
+
+<p class="lede">
+<b>Every other chapter in this document can be wrong and then fixed.</b> A mis-specified reactor is rebuilt, a bad
+assay is revalidated, a defective specification is amended through change control. <b>Nothing in this chapter works
+that way.</b> Material collected without authority cannot be retrospectively authorised; a sequence published
+cannot be unpublished; a transfer made without an agreement cannot be undone. The register marks this chapter
+<em>non-optional</em>, and that is not emphasis &mdash; it is the only accurate description of a chapter where
+<b>the failure mode is the permanent loss of commercial rights in everything the programme collects</b>.
+<br><br>
+<b>This chapter is derived, not sourced</b>, on the <a href="01-04-discharge-standards.html"><code>Vol I-04</code></a>
+precedent: no instrument has been read, instruments are named by function rather than by title, and no statement in
+it may be used in a filing. <em>What it contributes is not law.</em> It is the programme-design question that
+follows from the law being unsettled: <b>how to build so that an unresolved question about sequence data cannot
+destroy the collection</b> &mdash; and the answer, in &sect;5, is to design to the broadest plausible reading
+wherever the cost of doing so is bounded and the cost of being wrong is not.
+</p>
+
+<div class="strip">
+  <div><div class="k">Status</div><div class="v ro">Derived &middot; unverified</div></div>
+  <div><div class="k">Correctable Later</div><div class="v ro">No</div></div>
+  <div><div class="k">Obligation Layers</div><div class="v g">3 &middot; AB-1&ndash;AB-3</div></div>
+  <div><div class="k">Verification</div><div class="v cy">RV-12 onward</div></div>
+  <div><div class="k">Key Finding</div><div class="v ro">No gate requires approval</div></div>
+  <div><div class="k">Raised</div><div class="v ro">6 findings &middot; 9 RV items</div></div>
+</div>
+
+<div class="nav">
+  <a href="#s1"><span>1</span>Status Warning</a>
+  <a href="#s2"><span>2</span>Undetectable Failure</a>
+  <a href="#s3"><span>3</span>The Three Layers</a>
+  <a href="#s4"><span>4</span>The Transition</a>
+  <a href="#s5"><span>5</span>Sequence Sovereignty</a>
+  <a href="#s6"><span>6</span>Disclosure Of Source</a>
+  <a href="#s7"><span>7</span>Benefit Design</a>
+  <a href="#s8"><span>8</span>Flow-Down</a>
+  <a href="#s9"><span>9</span>Findings</a>
+  <a href="#s10"><span>10</span>Volume II Closes</a>
+</div>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <div class="shead"><span class="num">1</span><h2>Status Warning</h2><span class="tag">Read Before Relying On Anything Here</span></div>
+
+  <div class="note rose big" style="margin-top:0">
+    <b>No statute, rule, notification, international instrument, authority guideline or judicial decision was read
+    in preparing this chapter. Every legal proposition in it is reconstructed from the author's working knowledge
+    of the biodiversity-law framework and is unverified.</b>
+    <br><br>
+    <a href="01-04-discharge-standards.html"><code>Vol I-04</code></a> took the same position on discharge
+    standards and set the precedent this chapter follows: <b>instruments are identified by what they do rather
+    than by title, section or schedule number</b>, because an incorrect citation in a controlled document is more
+    damaging than a described function &mdash; it invites reliance it cannot support.
+    <br><br>
+    <b>But the consequence of error is far worse here than it was there, and the difference is worth stating
+    plainly.</b> A wrong discharge limit causes a design error: the reactor is sized to the wrong target and is
+    resized. <b>A wrong access position causes the permanent loss of commercial rights in the entire collection</b>
+    &mdash; every strain, every genome, every gene, every patent derived from material that was taken without
+    authority. There is no resizing.
+    <br><br>
+    <span class="hi">So this chapter is to be read as a statement of the questions the programme must get answered
+    by counsel before it acts, not as the answers.</span> The verification items in &sect;9.6 are the operative
+    output. <b>Nothing in this chapter is legal advice, and no proposition in it may be used in an approval
+    application, a patent filing, a licence, a transfer agreement or any external representation.</b>
+  </div>
+
+  <h3 class="sub">1.1 &mdash; What the chapter does contribute</h3>
+  <table>
+    <tr><th style="width:21%">Layer</th><th style="width:30%">Content</th><th>Standing</th></tr>
+    <tr class="hard"><td class="lab"><b>Legal propositions</b></td><td>The existence and general shape of access authorisation, benefit-sharing obligation, the research/commercial distinction, source-disclosure requirements in patent practice, and the unsettled status of sequence data</td><td class="c neg"><b>Recalled &middot; unverified.</b> Indicative only. Every item carries a verification class and an <code>RV</code> number</td></tr>
+    <tr class="ok"><td class="lab"><b>Programme-design analysis</b></td><td>The irreversibility argument of &sect;2; the transition-timing argument of &sect;4; the <b>design-to-the-broadest-reading stance of &sect;5</b>; the provenance-chain convergence of &sect;6; the deliverable-now argument for non-monetary benefits in &sect;7; the flow-down architecture of &sect;8</td><td class="c pos"><b>The author's own, and the chapter's substance.</b> These are engineering and governance arguments about how to act under legal uncertainty. <b>They do not depend on which way the uncertainty resolves</b>, which is precisely what makes them usable now</td></tr>
+    <tr class="total"><td><b>Findings</b></td><td>Five, raised against this programme's own register</td><td><b>Independent of the legal layer.</b> A gate that fails to require an approval is a defect whatever the approval turns out to be</td></tr>
+  </table>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <div class="shead"><span class="num">2</span><h2>The Failure That Cannot Be Detected</h2><span class="tag">A Fifth Category Of Irreversibility</span></div>
+
+  <p class="intro">
+    <a href="02-01-sampling-design.html"><code>Vol II-01</code></a> &sect;2 established the irreversibility
+    principle and named four irreversible decisions: which sites, which season, how preserved, what metadata.
+    <b>This chapter adds a fifth, and it is worse than the others in a specific way.</b>
+  </p>
+
+  <table>
+    <tr><th style="width:21%">Irreversible decision</th><th style="width:21%">Cost of getting it wrong</th><th style="width:19%">Detectable afterwards?</th><th>How</th></tr>
+    <tr><td class="lab">Which sites</td><td>A site absent from the seasonal series</td><td class="c pos">Yes</td><td>The register shows it</td></tr>
+    <tr><td class="lab">Which season</td><td>A year</td><td class="c pos">Yes</td><td>Obvious at the next gate</td></tr>
+    <tr><td class="lab">How preserved</td><td>A destroyed aliquot</td><td class="c pos">Yes</td><td><code>AC-1</code>&ndash;<code>AC-8</code> catch it at receipt</td></tr>
+    <tr><td class="lab">What metadata</td><td>An inadmissible sample</td><td class="c pos">Yes</td><td><code>SPEC-123</code>'s completeness check, at the site</td></tr>
+    <tr class="hard"><td class="lab"><b>Legal position at collection</b></td><td><b>Permanent loss of commercial rights in the material and everything derived from it</b></td><td class="c neg"><b>No</b></td><td><b>A sample collected without authority is physically identical to one collected with it.</b> It sequences the same, assembles the same, passes every acceptance criterion in Volume II, and yields a perfectly good enzyme. <b>The defect becomes visible only when someone with standing asks &mdash; which is characteristically at the moment of greatest value: a licensing negotiation, a patent challenge, or a due-diligence review</b></td></tr>
+  </table>
+
+  <div class="note rose big">
+    <b>This is why the chapter is written as a precondition rather than as a compliance appendix.</b>
+    <br><br>
+    Every other quality failure in this programme announces itself. A degraded aliquot fails
+    <code>AC-5</code>; a missing field fails <code>SPEC-123</code>; a chimeric bin shows strain heterogeneity. <b>The
+    programme's entire architecture is built to surface defects early, and this is the one defect that architecture
+    cannot see</b>, because the material carries no signal of its own provenance status.
+    <br><br>
+    <span class="hi">So the only available control is procedural and anticipatory: the authorisation must be in
+    force before the first sample is taken, and the fact of it must be certified by someone other than the person
+    who wants to start sampling.</span> There is no detection stage to fall back on and no remediation stage after
+    that. &sect;9.1 raises the gate.
+    <br><br>
+    <b>And the temptation is real and should be named.</b> <code>G1-08</code> makes the seasonal series
+    non-recoverable and prices a missed season at a year. An approval that is &ldquo;in process&rdquo; when a
+    sampling window opens therefore creates direct pressure to begin and regularise afterwards. <b>That trade looks
+    like a year against a formality. It is a year against the commercial value of the entire collection</b>, and it
+    is the single worst decision available to this programme in Phase 0.
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <div class="shead"><span class="num">3</span><h2>The Three Layers</h2><span class="tag">AB-1 to AB-3 &middot; Separable Obligations, Separately Satisfied</span></div>
+
+  <p class="intro">
+    Treating &ldquo;ABS compliance&rdquo; as one obligation is the first mistake available. It is at least three,
+    with different triggers, different counterparties, different timing and &mdash; critically &mdash; different
+    degrees of settledness.
+  </p>
+
+  <table>
+    <tr><th style="width:9%">&nbsp;</th><th style="width:19%">Layer</th><th style="width:23%">What it governs</th><th class="c" style="width:11%">Settled?</th><th>Programme consequence</th></tr>
+    <tr class="hard"><td class="id"><b>AB-1</b></td><td class="lab"><b>Access</b></td><td>Permission to collect biological material from the territory and to use it for a stated purpose</td><td class="c pos">Largely</td><td><b>A precondition with a date.</b> Obtained before collection, for a declared purpose and scope, from the authority with jurisdiction. &sect;2's undetectable failure lives here</td></tr>
+    <tr class="hard"><td class="id"><b>AB-2</b></td><td class="lab"><b>Benefit-sharing</b></td><td>An obligation to share benefits arising from utilisation, with beneficiaries determined by the instrument rather than chosen by the user</td><td class="c amb">Framework settled, quantum negotiated</td><td><b>A term in every licence and a line in the financial model.</b> &sect;7 and &sect;8. <b>Who the beneficiary is, is a legal determination and must not be guessed</b> &mdash; a programme that designs a benefit package for the wrong counterparty has designed nothing</td></tr>
+    <tr class="hard"><td class="id"><b>AB-3</b></td><td class="lab"><b>Sequence sovereignty</b> &mdash; the status of data derived from the material</td><td>Whether genomic and other sequence information derived from accessed material is itself within the scope of the obligation</td><td class="c neg"><b>Unsettled, internationally and domestically</b></td><td><b>The chapter's hardest problem and &sect;5's subject.</b> It cannot be resolved by this programme and it can be designed around</td></tr>
+    <tr class="total"><td colspan="5"><b>The three fail independently.</b> A programme can hold a valid access authorisation, share benefits properly, and still be exposed on data; or be impeccable on data and have collected without authority. <b>Satisfying one is not evidence about the others</b>, and the register's single &ldquo;ABS compliance&rdquo; line conceals that</td></tr>
+  </table>
+
+  <div class="note">
+    <b>And one cross-cutting feature.</b> All three layers attach to the <i>material</i> and travel with it &mdash;
+    to a derived strain, to a sequence, to a licensee, to a sublicensee. <b>They are not discharged by any single
+    act</b>, which is why &sect;8's flow-down architecture exists and why
+    <a href="02-06-culturomics-strain-bank.html"><code>Vol II-06</code></a> &sect;8.2 identified the
+    undocumented collegial transfer as the breach most likely to happen by accident.
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <div class="shead"><span class="num">4</span><h2>The Transition</h2><span class="tag">Research To Commercial, At The Point Of Least Leverage</span></div>
+
+  <p class="intro">
+    Access authorisation is characteristically granted for a <b>declared purpose</b>, and research utilisation and
+    commercial utilisation are treated differently &mdash; different routes, different scrutiny, different
+    obligations. This programme begins as research and is designed to become commercial. <b>The transition is
+    therefore a licensing event in the regulatory sense, and the programme's exposure peaks exactly when its
+    bargaining position is weakest.</b>
+  </p>
+
+  <table>
+    <tr><th style="width:21%">Moment</th><th style="width:21%">Programme state</th><th style="width:21%">Leverage</th><th>What it costs to arrange the commercial route here</th></tr>
+    <tr class="ok"><td class="lab"><b>At collection &mdash; Phase 0</b></td><td>No material collected, no patents filed, no licensee waiting</td><td class="c pos"><b>High</b></td><td><b>Time and legal fees.</b> The programme can accept conditions, negotiate scope, or decline to collect at a site whose terms are unacceptable. <b>Nothing is yet sunk</b></td></tr>
+    <tr><td class="lab">During development</td><td>Material collected under research authority; candidates in triage</td><td class="c amb">Moderate</td><td>Renegotiation while holding material whose value is still speculative. Workable</td></tr>
+    <tr class="hard"><td class="lab"><b>At commercialisation</b></td><td><b>Four seasons collected, patents filed, a licensee at the table, a deployment contract pending</b></td><td class="c neg"><b>Minimal</b></td><td><b>Whatever is asked.</b> The programme is negotiating for permission to use material it has already spent five years and most of <code>SPEC-141</code>'s ceiling developing, with a counterparty who can see that. <b>And a refusal does not return the money</b></td></tr>
+    <tr class="total"><td colspan="4"><b>The asymmetry is the finding.</b> The commercial-utilisation route costs least to establish at the moment it is least obviously needed, and most at the moment it becomes urgent &mdash; and the cost curve is not gradual, because the programme's sunk investment is the counterparty's information</td></tr>
+  </table>
+
+  <div class="note gold big">
+    <b>So the design rule is: establish the commercial-utilisation route at the time of collection, not at the time
+    of commercialisation.</b>
+    <br><br>
+    Concretely, that means the Phase-0 approval work seeks <b>both</b> the research authorisation the campaign needs
+    and a <b>determined pathway</b> &mdash; terms, counterparty, procedure, and if possible a conditional
+    instrument &mdash; for the commercial utilisation the programme intends. The programme may not need to exercise
+    it for years. <span class="hi">The point is to know its price before the price is set by circumstance.</span>
+    <br><br>
+    <b>And it has a corollary that affects the portfolio.</b> If the commercial route's terms differ by target,
+    by site or by counterparty, <b>those differences belong in
+    <span class="pend-ref">Vol III-00</span>'s ranking alongside tractability, patentability, load and compliance
+    driver</b>. A target whose material came from a site with onerous commercial terms is worth less than an
+    identical target from a site without them, and nothing in the portfolio architecture currently records that
+    axis. <b>This is the third axis <code>Vol III-00</code> has been owed</b> &mdash; after
+    <a href="01-04-discharge-standards.html"><code>Vol I-04</code></a> &sect;8's compliance driver and
+    <a href="01-05-incumbent-failure-analysis.html"><code>Vol I-05</code></a> &sect;7.1's attribution driver.
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <div class="shead"><span class="num">5</span><h2>Sequence Sovereignty</h2><span class="tag">Designing Around A Question Nobody Has Answered</span></div>
+
+  <p class="intro">
+    <a href="02-06-culturomics-strain-bank.html"><code>Vol II-06</code></a> &sect;10.1 handed this chapter the
+    question in its sharpest form: the isolates are physical material whose transfer is unambiguously covered;
+    <b>their genomes are data, and <code>SPEC-150</code>'s file-or-release deadline will publish them.</b> Whether
+    that publication is itself a utilisation carrying obligations is unsettled &mdash; and the programme has to act
+    before it is settled.
+  </p>
+
+  <h3 class="sub">5.1 &mdash; The chain, and the question of where it breaks</h3>
+  <div class="eq">
+<span class="cm">Each link is derived from the one before it. Where does the obligation stop?</span>
+
+  sediment or isolate          <span class="cm">&rarr; physical material; unambiguously in scope</span>
+       &darr;
+  genome sequence              <span class="cm">&rarr; contested</span>
+       &darr;
+  gene sequence                <span class="cm">&rarr; contested</span>
+       &darr;
+  engineered variant           <span class="cm">&rarr; a sequence that never existed in nature</span>
+       &darr;
+  expressed protein            <span class="cm">&rarr; further removed again</span>
+       &darr;
+  a reactor process using it   <span class="cm">&rarr; arguably not material at all</span>
+       &darr;
+  treated effluent             <span class="cm">&rarr; certainly not</span>
+
+<u>&rarr; Everyone agrees about the top link and the bottom one. The programme's entire
+   portfolio lives in the contested middle.</u>
+  </div>
+
+  <table>
+    <tr><th style="width:17%">Position</th><th style="width:30%">Reading</th><th>Consequence for this programme if it prevails</th></tr>
+    <tr><td class="lab"><b>Narrow</b></td><td>Obligations attach to the physical material and its direct utilisation. Sequence data is information and falls outside</td><td><b>Minimal.</b> The strain-bank transfers of <code>Vol II-06</code> &sect;8 carry obligations; the sequence-derived product line does not</td></tr>
+    <tr class="hard"><td class="lab"><b>Broad</b></td><td>Sequence data derived from accessed material carries the material's obligations, and utilising the data is utilising the material's value</td><td><b>Substantial and pervasive.</b> Every patent, every licence and every product descending from the collection carries a benefit-sharing obligation &mdash; <b>and publication does not discharge it</b></td></tr>
+    <tr><td class="lab">Intermediate</td><td>A decoupled or multilateral mechanism &mdash; contributions assessed at sector or revenue level rather than traced to individual accessions</td><td><b>Moderate and, importantly, predictable.</b> A known rate on known revenue is a cost; an untraceable obligation of unknown scope is a risk</td></tr>
+    <tr class="total"><td colspan="3"><b>This programme cannot resolve which prevails, and it should stop trying.</b> What it can do is ensure that none of the three destroys it</td></tr>
+  </table>
+
+  <h3 class="sub">5.2 &mdash; The design stance</h3>
+
+  <div class="note gold big">
+    <span class="hi">Design to the broadest plausible reading wherever the cost of doing so is bounded, and the
+    cost of being wrong is not.</span>
+    <br><br>
+    This is an ordinary engineering response to an unresolved parameter and it is available here because the
+    asymmetry is extreme: <b>complying with the broad reading costs a recording discipline, a contract clause and a
+    budget line &mdash; all bounded and all small. Being wrong about it costs the commercial value of everything
+    descending from the collection.</b> No reasonable estimate of the probabilities changes that comparison.
+    <br><br>
+    <b>Four things it requires, three of which the programme has already built for other reasons:</b>
+    <br><br>
+    <b>(1) Provenance on every sequence.</b> Already delivered: the accession architecture of
+    <a href="02-01-sampling-design.html"><code>Vol II-01</code></a> &sect;8.2,
+    <a href="02-03-assembly-binning-mags.html"><code>Vol II-03</code></a> &sect;7.3 and
+    <code>Vol II-06</code> &sect;7 traces every genome and strain to a collection event. <b>Built for science,
+    required for law</b> &mdash; &sect;6.
+    <b>(2) Benefit-sharing terms in every licence</b>, whether the licensed subject matter is material or data.
+    The register already states this; &sect;8 makes it enforceable through the chain.
+    <b>(3) A budgeted provision, not a contingency.</b> &sect;9.5.
+    <b>(4) And the one that is genuinely new: a business model that survives the broad reading.</b>
+    <br><br>
+    <b>The stress test, stated so the financial volume can answer it:</b> <i>if a benefit-sharing obligation
+    attached to every sequence-derived product at a plausible rate on licensing revenue, would the programme's
+    return still clear its threshold?</i> <b>If yes, the uncertainty is survivable and can be left unresolved. If
+    no, the model is a bet on an open legal question</b> &mdash; and a bet nobody has priced, because nobody has
+    asked. Owed to <span class="pend-ref">Vol X-06</span> and raised as <code>SPEC-167</code>.
+  </div>
+
+  <h3 class="sub">5.3 &mdash; And publication is not an escape hatch</h3>
+  <div class="note rose">
+    <b>There is an intuition worth killing explicitly, because it is attractive and it is probably wrong.</b> The
+    intuition runs: once a sequence is published it is in the public domain, so the obligation attached to it
+    lapses, and the <code>SPEC-150</code> file-or-release deadline therefore cleans the programme's position as it
+    runs.
+    <br><br>
+    <b>Under the broad reading it does not.</b> The obligation attaches to the programme's utilisation of material
+    it accessed, not to the data's availability to strangers. <b>Publishing may discharge nothing, and may itself
+    be an act of utilisation</b> &mdash; which would mean the deposition architecture of
+    <code>Vol II-03</code> &sect;9 needs an authorisation check, not merely an embargo check, before a submission
+    goes out.
+    <br><br>
+    <span class="hi">So the pre-deposition screen that <code>SPEC-150</code> requires for patent reasons may need
+    a second condition for access reasons</span>, and the two are independent: a sequence can be clear of the
+    embargo list and still be material the programme is not authorised to publish. <b>Raised as
+    <code>RV-17</code>, because the answer is a legal determination and the design consequence is large enough
+    that it should not be guessed.</b>
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <div class="shead"><span class="num">6</span><h2>Disclosure of Source</h2><span class="tag">Where The Provenance Chain Pays For Itself A Third Time</span></div>
+
+  <p class="intro">
+    <a href="00-03-glossary-nomenclature.html"><code>Vol 0-03</code></a> already records, among the normative
+    references, that patents legislation addresses <b>&ldquo;disclosure of source of biological
+    material&rdquo;</b>. That single clause has a consequence this document has not drawn out, and it is a
+    pleasant one.
+  </p>
+
+  <table>
+    <tr><th style="width:21%">Requirement</th><th style="width:30%">What it needs</th><th>Already built as</th></tr>
+    <tr><td class="lab">A patent application involving biological material must state the source</td><td>An auditable trail from the claimed subject matter back to the material it derived from</td><td><b>The accession chain</b> &mdash; collection event, genome, species cluster, strain, variant, construct, each carrying the one before it</td></tr>
+    <tr><td class="lab">The statement must survive examination and any later challenge</td><td>A standard of record-keeping higher than scientific good practice, because an adversary will test it</td><td><code>SPEC-123</code> metadata completeness as an <b>admissibility</b> condition; <code>SPEC-164</code>'s isolate&ndash;catalogue comparison; <code>SB-2</code> authentication from the master lot</td></tr>
+    <tr class="hard"><td class="lab"><b>A gap in the trail</b></td><td>&mdash;</td><td><b>A potential ground of challenge to the patent.</b> Not merely an audit finding &mdash; a route by which a competitor or an objector attacks a granted claim</td></tr>
+  </table>
+
+  <div class="note gold big">
+    <b>So the provenance architecture has now paid for itself three times, for three unrelated reasons, each
+    identified in a different chapter.</b>
+    <br><br>
+    <b>First, scientifically:</b> <a href="02-04-functional-annotation.html"><code>Vol II-04</code></a> &sect;6.1
+    spends the expression budget on environmental provenance, which only means anything if provenance is recorded
+    per candidate.
+    <b>Second, for benefit-sharing:</b> &sect;5.2 requires knowing which material a product descends from,
+    whichever reading of the data question prevails.
+    <b>Third, for patent validity:</b> the source-disclosure requirement makes the same chain the evidentiary basis
+    of the filing.
+    <br><br>
+    <span class="hi">A discipline adopted for one reason and found to be required by two others is usually a
+    discipline that was correct for a reason nobody had articulated.</span> It also means the chain's integrity is
+    no longer a quality matter that can be traded against schedule: <b>a broken link is simultaneously a lost
+    enrichment claim, an unprovable benefit-sharing position and an attackable patent.</b>
+    <br><br>
+    <b>What it requires that does not yet exist:</b> the chain must be <b>auditable end to end in a single
+    query</b> &mdash; from a product, a patent claim or a licensed variant, back to the collection event with its
+    date, coordinates, authorisation reference and every transfer record in between. <b>The links exist
+    individually and nothing requires them to resolve as one traversal.</b> That is a data-architecture
+    requirement, not a legal one, and it is raised as <code>SPEC-168</code>.
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <div class="shead"><span class="num">7</span><h2>Benefit Design</h2><span class="tag">What Can Be Delivered Now Versus What Can Only Be Promised</span></div>
+
+  <table>
+    <tr><th style="width:21%">Channel</th><th style="width:26%">Form</th><th class="c" style="width:13%">Deliverable when?</th><th>Note</th></tr>
+    <tr><td class="lab">Monetary</td><td>Revenue share, royalty, milestone payments, upfront consideration</td><td class="c neg">Years 3&ndash;5 at the earliest</td><td><b>From a programme with no revenue, monetary benefit-sharing is a promise</b>, and the first commercial deployment in the register is some years out. It is the right long-run channel and it cannot be demonstrated at the approval stage</td></tr>
+    <tr class="ok"><td class="lab"><b>Local employment</b></td><td>Staffing drawn from the region</td><td class="c pos"><b>Now</b></td><td><code>SPEC-142</code> sets 145 staff at peak including 90 specialists. <b>This is a structural feature of the programme rather than a concession</b> &mdash; the institute has to be staffed somewhere and it is being built here</td></tr>
+    <tr class="ok"><td class="lab"><b>Training and capacity</b></td><td>Technician and graduate training, shared instrumentation access, joint supervision</td><td class="c pos"><b>Now</b></td><td>The campus holds analytical capability that does not otherwise exist in the reach. <b>A trained local technician is a verifiable fact; a royalty projection is a model</b></td></tr>
+    <tr class="ok"><td class="lab"><b>Access to results</b></td><td>Publication, deposited genomes, the deposited strain collection</td><td class="c pos"><b>Now, and already planned</b></td><td><b>The programme's evidentiary strategy is already to publish</b> &mdash; <a href="01-05-incumbent-failure-analysis.html"><code>Vol I-05</code></a> &sect;7.1 makes verifiability the differentiation. <code>Vol II-06</code> deposits the strains and <code>SPEC-150</code> deposits the sequences. <b>The benefit is a by-product of a decision taken for commercial reasons</b></td></tr>
+    <tr><td class="lab">Infrastructure and shared facility</td><td>Analytical services, cold chain, field logistics available to regional institutions</td><td class="c amb">From Phase 1</td><td>Marginal cost on capacity already built</td></tr>
+    <tr class="total"><td><b>Technology transfer</b></td><td>Methods, protocols, trained use of the platform</td><td class="c amb">Phase 2 onward</td><td>Significant, and needs care: <b>transfer of method is not transfer of the apparatus and process claims</b> the IP strategy rests on, and the two must be distinguished in the instrument</td></tr>
+  </table>
+
+  <div class="note gold">
+    <b>The finding here is unusual: it is an unclaimed asset rather than a gap.</b>
+    <br><br>
+    Read the &ldquo;now&rdquo; rows. Local employment at the <code>SPEC-142</code> scale, training on capability
+    that does not exist in the reach, open publication as a deliberate commercial strategy, and a deposited strain
+    and sequence collection &mdash; <b>the programme has already committed to a substantial non-monetary
+    benefit-sharing package, for entirely unrelated reasons, and has never assembled it or characterised it as
+    one.</b>
+    <br><br>
+    <span class="hi">That matters at the approval stage, where a package of facts is worth more than a package of
+    projections.</span> It costs nothing to assemble because every component is already a commitment elsewhere in
+    this document. Raised as part of <code>SPEC-169</code>.
+    <br><br>
+    <b>And the caution that governs all of it:</b> <code>AB-2</code>'s beneficiary is <b>determined by the
+    instrument, not chosen by the user</b>. A package designed for the wrong counterparty has been designed for
+    nobody. <b>Who the beneficiary is at each collection location is <code>RV-15</code></b>, and it is to be
+    answered before the package is proposed rather than after.
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <div class="shead"><span class="num">8</span><h2>Flow-Down</h2><span class="tag">The Licence Is An ABS Instrument</span></div>
+
+  <p class="intro">
+    <code>SPEC-146</code> targets 95 patent families and the business model
+    <a href="01-05-incumbent-failure-analysis.html"><code>Vol I-05</code></a> &sect;7.1 arrives at is licensing
+    &mdash; <i>sell the dossier, not the dose</i>. <b>So the licence is the programme's principal commercial
+    instrument, and it is simultaneously the instrument through which its benefit-sharing obligation either travels
+    or breaks.</b>
+  </p>
+
+  <table>
+    <tr><th style="width:21%">Event</th><th style="width:26%">What breaks without a provision</th><th>Required provision</th></tr>
+    <tr class="hard"><td class="lab"><b>Licensee sublicenses</b></td><td><b>The chain breaks at the first tier.</b> The programme's own compliance becomes a liability the moment a sublicensee uses the material's value without obligation</td><td><b>Flow-down to all tiers</b>, binding each sublicensee on equivalent terms, with no sublicence permitted that omits them</td></tr>
+    <tr class="hard"><td class="lab"><b>Patent assigned or sold</b></td><td>The obligation is left behind with a party that no longer controls the asset</td><td><b>Survival on assignment</b>, and the obligation recorded against the patent family rather than against the counterparty</td></tr>
+    <tr><td class="lab">Licensee under-reports</td><td>A revenue-share obligation with no verification is a courtesy</td><td><b>Audit rights and a reporting obligation</b>, with the reporting basis declared &mdash; the same declared-denominator discipline as <code>DR-1</code></td></tr>
+    <tr><td class="lab">Licensee breaches the ABS terms specifically</td><td>Breach of a commercial term and breach of a compliance term get the same remedy, which is usually a negotiation</td><td><b>A separate termination right for ABS breach</b>, because the programme's exposure is not commercial and cannot be settled in damages</td></tr>
+    <tr class="total"><td>Material transferred alongside the licence</td><td>&mdash;</td><td><b><code>SB-4</code> and a material transfer agreement</b> per <code>SPEC-163</code>, as a condition precedent to the licence rather than an annexe to it</td></tr>
+  </table>
+
+  <div class="note rose big">
+    <b>And the structural point that the contract architecture cannot fix.</b>
+    <br><br>
+    <span class="hi">A flow-down clause protects the programme commercially. It does not transfer the programme's
+    own obligation.</span> The programme accessed the material; the obligation attaches to the programme; a
+    licensee's breach gives the programme a claim against the licensee and <b>does not give the authority a reason
+    to look elsewhere</b>.
+    <br><br>
+    So the obligation cannot be delegated by contract, only <i>mirrored</i> &mdash; which means the programme must
+    retain the ability to <b>monitor</b> what its licensees and their sublicensees do with the material's value.
+    <b>That is an operating cost and a staffing line, not a clause</b>: someone must read the reports, exercise the
+    audit rights and maintain the register of who holds what under which terms.
+    <br><br>
+    <b>Nothing in the register provides for it</b>, and it grows with <code>SPEC-146</code>'s 95 families rather
+    than staying fixed. Raised as <code>SPEC-170</code>, and owed jointly to
+    <span class="pend-ref">Vol X-05</span> for the instrument and
+    <span class="pend-ref">Vol X-04</span> for the function that operates it.
+  </div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+  <div class="shead"><span class="num">9</span><h2>Findings Raised By This Chapter</h2><span class="tag">Six Defects &middot; One Of Them A Precondition</span></div>
+
+  <p class="intro">
+    Raised and not carried, on the established pattern. <b>&sect;9.1 is the only finding in this document whose
+    window closes at the same moment as
+    <a href="02-02-extraction-library-prep.html"><code>Vol II-02</code></a> &sect;9.1's</b> &mdash; the first
+    sampling event &mdash; and unlike that one it cannot be remedied afterwards even at the cost of a year.
+  </p>
+
+  <h3 class="sub">9.1 &mdash; Finding 1 &middot; No gate requires the access authorisation to be in force</h3>
+  <table>
+    <tr><th style="width:12%">Criterion</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>G0-20</b><br><small>NEW &middot; Phase 0</small></td><td class="lab"><b>Access authorisation in force, for the declared purpose and the declared scope, before the first sampling event</b> &mdash; certified by counsel and by a person other than the field-campaign lead. <b>No sample of any kind may be taken until certified</b>, including pilot, method-development and reconnaissance samples. The certificate records the authority, the instrument, the permitted purpose, the permitted material, the geographic scope and the expiry</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;2. <a href="02-01-sampling-design.html"><code>Vol II-01</code></a> &sect;8.3 states this as programme policy and <b>no gate criterion requires it</b>. <code>G0-16</code>, added at Rev 1.1, covers the <i>discharge-standards</i> basis via <code>RV-01</code>&ndash;<code>RV-11</code> and does not touch access. <b>And this is the one defect the programme's architecture cannot detect later</b>, because unauthorised material is physically identical to authorised material and passes every acceptance criterion in Volume II. <b>The separate certifier matters because <code>G1-08</code> prices a missed season at a year, which puts the campaign lead under direct pressure to begin and regularise afterwards</b></td></tr>
+  </table>
+
+  <h3 class="sub">9.2 &mdash; Finding 2 &middot; The commercial-utilisation route is unplanned</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-166</b><br><small>NEW</small></td><td class="lab"><b>The commercial-utilisation route is determined at the time of collection</b> &mdash; counterparty, trigger, procedure, indicative terms, and a conditional instrument where one is obtainable &mdash; not at the time of commercialisation. <b>Where terms differ by site or by material, the difference becomes a ranking axis in <span class="pend-ref">Vol III-00</span></b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;4. Research authorisation characteristically does not cover commercial utilisation, and <b>the transition occurs after four seasons are collected, patents are filed and a licensee is at the table</b> &mdash; the programme's point of minimum leverage, negotiating for permission to use material it has already spent most of <code>SPEC-141</code>'s ceiling developing, <b>with a counterparty who can see that, and where refusal does not return the money</b>. The route costs least to establish when it is least obviously needed. <b>This is the third ranking axis <code>Vol III-00</code> has been owed</b></td></tr>
+  </table>
+
+  <h3 class="sub">9.3 &mdash; Finding 3 &middot; The sequence-data position is unstated, so the exposure is unpriced</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-167</b><br><small>NEW</small></td><td class="lab"><b>The programme declares and designs to the broadest plausible reading of the sequence-data question</b>: provenance on every sequence, benefit-sharing terms in every licence whether the subject matter is material or data, and a budgeted provision. <b>And the financial model is stress-tested against it</b> &mdash; if a benefit-sharing obligation attached to every sequence-derived product at a plausible rate on licensing revenue, the return must still clear its threshold. <b>A model that only works under the narrow reading is a declared bet and must be recorded as one</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;5. The question is unsettled internationally and domestically, the programme cannot resolve it, and the asymmetry is extreme: <b>complying with the broad reading costs a recording discipline, a contract clause and a budget line; being wrong costs the commercial value of everything descending from the collection.</b> Three of the four requirements are already built for unrelated reasons. <b>The fourth &mdash; the stress test &mdash; is a question the financial volume can answer and nobody has asked</b></td></tr>
+  </table>
+
+  <h3 class="sub">9.4 &mdash; Finding 4 &middot; The provenance chain does not resolve as one traversal</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-168</b><br><small>NEW</small></td><td class="lab"><b>The provenance chain is auditable end to end in a single query</b> &mdash; from a product, patent claim or licensed variant back to the collection event with its date, coordinates, authorisation reference, and every transfer record in between. <b>A broken link is a reportable defect at the same severity as a failed acceptance criterion</b></td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;6. The links exist individually across <code>Vol II-01</code> &sect;8.2, <code>Vol II-03</code> &sect;7.3 and <code>Vol II-06</code> &sect;7, and <b>nothing requires them to resolve as one traversal</b>. The requirement is sharper than record-keeping because <b>the same chain is the source-disclosure basis of the patent</b>: a gap is simultaneously a lost enrichment claim, an unprovable benefit-sharing position and <b>a route by which a competitor attacks a granted claim</b></td></tr>
+  </table>
+
+  <h3 class="sub">9.5 &mdash; Finding 5 &middot; No benefit-sharing head in the financial model, and an unclaimed package</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-169</b><br><small>NEW</small></td><td class="lab"><b>A named benefit-sharing head in the financial model</b>, not a contingency line, covering both monetary provision and the cost of the non-monetary channels. <b>And the non-monetary package assembled and characterised from the programme's existing commitments</b> &mdash; local employment at the <code>SPEC-142</code> scale, training on capability absent from the reach, open publication, and the deposited strain and sequence collections</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;7. <code>SPEC-141</code> sets a &#8377;600 crore ceiling across all heads and <b>names no benefit-sharing head</b>; an obligation that is certain in principle and unquantified in the model is unbudgeted. And the second half is an <b>unclaimed asset rather than a gap</b>: the programme has already committed to a substantial non-monetary package for unrelated reasons and never assembled it. <b>At the approval stage a package of facts is worth more than a package of projections</b>, and assembling it costs nothing</td></tr>
+  </table>
+
+  <h3 class="sub">9.6 &mdash; Finding 6 &middot; The licence chain has no flow-down, and the obligation is not delegable</h3>
+  <table>
+    <tr><th style="width:12%">Spec</th><th style="width:38%">Statement</th><th class="c" style="width:7%">Hard</th><th>Basis</th></tr>
+    <tr class="hard"><td class="id"><b>SPEC-170</b><br><small>NEW</small></td><td class="lab"><b>Every licence carries flow-down to all sublicence tiers, survival on assignment, audit rights with a declared reporting basis, and a separate termination right for breach of the ABS terms.</b> Material transfer under <code>SB-4</code> is a condition precedent. <b>And the programme retains and staffs a monitoring function</b>, because flow-down mirrors the obligation and does not transfer it</td><td class="c" style="color:var(--rose)">Hard</td><td>&sect;8. The business model is licensing, so <b>the licence is simultaneously the commercial instrument and the instrument through which the obligation travels or breaks</b> &mdash; and it breaks at the first sublicence without flow-down, at which point the programme's compliance becomes a liability. <b>The programme accessed the material, so the obligation attaches to the programme; a licensee's breach gives the programme a claim and gives the authority no reason to look elsewhere.</b> The monitoring load grows with <code>SPEC-146</code>'s 95 families</td></tr>
+  </table>
+
+  <h3 class="sub">9.7 &mdash; Verification items, <code>RV-12</code> onward</h3>
+  <p class="intro">
+    Extending the <code>RV</code> series established by
+    <a href="01-04-discharge-standards.html"><code>Vol I-04</code></a> for regulatory values, because these are the
+    same kind of item: a legal position the programme must have answered by counsel before it acts, which this
+    chapter has stated from recall and cannot verify. <b>All carry verification class V3 &mdash; low confidence, or
+    a position known to be contested &mdash; and no value is asserted for any of them.</b>
+  </p>
+  <table>
+    <tr><th style="width:9%">Item</th><th style="width:34%">Question</th><th>Why it is load-bearing</th></tr>
+    <tr class="hard"><td class="id"><b>RV-12</b></td><td class="lab">Which authority has jurisdiction over access at each candidate site, and by what route is authorisation obtained</td><td><b>Blocks <code>G0-20</code>, which blocks the campaign, which blocks the programme.</b> The first item to be answered of the nine</td></tr>
+    <tr class="hard"><td class="id"><b>RV-13</b></td><td class="lab">Whether a research authorisation covers metagenomic sequencing, data generation and data retention, or whether those require separate treatment</td><td>The campaign generates far more data than material. <b>If data generation is separately governed, the authorisation <code>G0-20</code> certifies may not cover what Volume II actually does</b></td></tr>
+    <tr class="hard"><td class="id"><b>RV-14</b></td><td class="lab">The commercial-utilisation route: its trigger, procedure, counterparty and whether a conditional instrument is obtainable in advance</td><td><code>SPEC-166</code>. Determines whether the &sect;4 leverage argument can be acted on at all</td></tr>
+    <tr class="hard"><td class="id"><b>RV-15</b></td><td class="lab">Who the determined beneficiary is at each collection location</td><td><code>SPEC-169</code>'s package is designed for a counterparty. <b>Designed for the wrong one it is designed for nobody</b></td></tr>
+    <tr class="hard"><td class="id"><b>RV-16</b></td><td class="lab">Whether sequence data derived from accessed material falls within scope, under which instrument, and whether the position differs domestically and internationally</td><td><code>SPEC-167</code>. The chapter's central question, and the one it explicitly declines to answer</td></tr>
+    <tr class="hard"><td class="id"><b>RV-17</b></td><td class="lab">Whether publication or public-archive deposition constitutes utilisation, and whether it requires authorisation independent of the <code>SPEC-150</code> embargo check</td><td>&sect;5.3. <b>Determines whether the pre-deposition screen needs a second, independent condition</b> &mdash; and the screen is mechanical, so the answer has to be encoded in it</td></tr>
+    <tr><td class="id"><b>RV-18</b></td><td class="lab">The source-disclosure requirement in patent practice &mdash; its form, its content, and the consequence of an error or omission</td><td><code>SPEC-168</code>. Sets the evidentiary standard the provenance chain must meet, which is higher than the scientific one</td></tr>
+    <tr><td class="id"><b>RV-19</b></td><td class="lab">Whether a deposit in an international depositary authority constitutes a transfer requiring an agreement, and whether its release terms create onward obligations</td><td><code>Vol II-06</code> &sect;8 treats the patent deposit as non-disclosing. <b>Non-disclosing is not the same as non-transferring</b></td></tr>
+    <tr class="total"><td class="id"><b>RV-20</b></td><td>Whether flow-down is enforceable against a sublicensee, and whether the programme's own obligation is delegable in any degree</td><td><code>SPEC-170</code>. &sect;8 assumes it is <b>not</b> delegable and designs for the worse case; if it is, the monitoring function can be scoped down</td></tr>
+  </table>
+
+  <div class="note rose">
+    <b>And a gate to close them, by analogy with <code>G0-16</code>.</b> <code>G0-16</code> requires the
+    discharge-standards verification programme closed clause-level for <code>RV-01</code>&ndash;<code>RV-11</code>
+    before Phase 0 completes. <b><code>RV-12</code>&ndash;<code>RV-20</code> need the same treatment &mdash; with
+    the exception of <code>RV-12</code>, which cannot wait for the end of Phase 0 because
+    <code>G0-20</code> depends on it and the campaign depends on <code>G0-20</code>.</b> Recorded as a
+    consequential update owed to <a href="00-02-programme-logic-gates.html"><code>Vol 0-02</code></a>.
+  </div>
+
+  <h3 class="sub">9.8 &mdash; Summary of register additions owed</h3>
+  <table>
+    <tr><th style="width:17%">Addition</th><th style="width:11%">Class</th><th style="width:30%">Closes</th><th>Owed to</th></tr>
+    <tr class="hard"><td class="id">G0-20</td><td class="c" style="color:var(--rose)"><b>1 hard<br>DEADLINE</b></td><td>No gate required the access authorisation in force before the first sample &mdash; the one defect the architecture cannot detect later</td><td><a href="00-02-programme-logic-gates.html"><code>Vol 0-02</code></a> Phase 0 &mdash; <b>before the first sampling event</b></td></tr>
+    <tr class="hard"><td class="id">SPEC-166</td><td class="c" style="color:var(--rose)">1 hard</td><td>Commercial-utilisation route unplanned; arranged at minimum leverage</td><td>Section F; <span class="pend-ref">Vol III-00</span> as a ranking axis</td></tr>
+    <tr class="hard"><td class="id">SPEC-167</td><td class="c" style="color:var(--rose)">1 hard</td><td>Sequence-data position unstated; model exposure unpriced</td><td>Section F; <span class="pend-ref">Vol X-06</span> for the stress test</td></tr>
+    <tr class="hard"><td class="id">SPEC-168</td><td class="c" style="color:var(--rose)">1 hard</td><td>Provenance chain does not resolve as one traversal, though it is the patent's source basis</td><td>Section F; the data architecture</td></tr>
+    <tr class="hard"><td class="id">SPEC-169</td><td class="c" style="color:var(--rose)">1 hard</td><td>No benefit-sharing head in the model; the non-monetary package unassembled</td><td>Section F; <span class="pend-ref">Vol X-06</span></td></tr>
+    <tr class="hard"><td class="id">SPEC-170</td><td class="c" style="color:var(--rose)">1 hard</td><td>No flow-down, no survival on assignment, no monitoring function</td><td>Section F; <span class="pend-ref">Vol X-05</span>, <span class="pend-ref">Vol X-04</span></td></tr>
+    <tr class="total"><td><b>RV-12 &ndash; RV-20</b><br><span class="mono">AB scheme</span></td><td class="c">9 items</td><td>The <code>RV</code> series covered discharge standards only. <b>All class V3, no value asserted</b></td><td>Section F; <code>Vol 0-02</code> for the closing gate</td></tr>
+  </table>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <div class="shead"><span class="num">10</span><h2>Volume II Closes</h2><span class="tag">Seven Chapters, One Argument, Three Lessons</span></div>
+
+  <p class="intro">
+    Volume II set out to find enzymes in a river. Read as a whole, its seven chapters make one argument with three
+    layers of consequence, and the argument is sharper than the brief it started from.
+  </p>
+
+  <div class="note gold big">
+    <b>The thesis &mdash; stated at <a href="02-04-functional-annotation.html"><code>02-04</code></a> &sect;10:</b>
+    <span class="hi">selection history is the signal, and every stage of the pipeline is an opportunity to destroy
+    it.</span>
+    <br><br>
+    <b><a href="02-01-sampling-design.html"><code>02-01</code></a></b> sampling can miss it &mdash; so 35% of a
+    120-site network sits in habitats of negligible area.
+    <b><a href="02-02-extraction-library-prep.html"><code>02-02</code></a></b> extraction can bias it &mdash; and
+    the bias does not cancel, because clay and metal loading differ between the arms of the contrast.
+    <b><a href="02-03-assembly-binning-mags.html"><code>02-03</code></a></b> assembly can collapse it &mdash; a
+    consensus path discards the allele spectrum selection already built.
+    <b><a href="02-04-functional-annotation.html"><code>02-04</code></a></b> triage can rank it away &mdash; score
+    ranks conventionality, which is the opposite of what the matrices require.
+    <b><a href="02-05-expression-evidence.html"><code>02-05</code></a></b> and usage evidence can recover it
+    &mdash; induction is the organism's own annotation, independent of sequence.
+    <b><a href="02-06-culturomics-strain-bank.html"><code>02-06</code></a></b> cultivation is the deliberate
+    exception, and the bank is where verifiability becomes an object.
+    <b><code>02-07</code></b> &mdash; and none of it belongs to the programme unless the legal position was right
+    at the moment of collection.
+  </div>
+
+  <div class="cards m2">
+    <div class="card">
+      <span class="chip gold">Second lesson &middot; 02-05 &sect;10.2</span>
+      <h4>The cheap instrument interrogates everything at once</h4>
+      <p>Co-assembling twenty routine samples buys two decades of abundance for no extra sequencing; tenfold depth
+      on one buys one. A single challenge experiment interrogates every gene in the community; an expression slot
+      interrogates one. One read-mapping pass recovers variants selection already tested; a laboratory round builds
+      10<sup>6</sup> untested ones.</p>
+      <p><b>Not a coincidence about three methods &mdash; a property of discovery on a natural community, where
+      the population already exists and the only cost is reading it.</b></p>
+    </div>
+    <div class="card">
+      <span class="chip rose">Third lesson &middot; this chapter</span>
+      <h4>An asset is only an asset if the chain of title holds</h4>
+      <p>The same accession architecture turns out to be the scientific record, the benefit-sharing basis and the
+      patent's source disclosure &mdash; three unrelated requirements met by one discipline, each identified in a
+      different chapter (&sect;6).</p>
+      <p><b>Which means its integrity cannot be traded against schedule.</b> A broken link is simultaneously a lost
+      enrichment claim, an unprovable benefit-sharing position and an attackable patent.</p>
+    </div>
+  </div>
+
+  <h3 class="sub">10.1 &mdash; The brief handed to Volume III</h3>
+  <div class="note rose big">
+    <b>Volume I handed Volume II a narrowed brief. Volume II hands Volume III a narrower one again, and in
+    particular it hands it a ranking problem with three more axes than it started with.</b>
+    <br><br>
+    <span class="hi">Find enzymes for matrix-specific chemistry, destined for a retained-catalyst sidestream
+    reactor, on targets someone is obliged to buy &mdash; selected by provenance rather than by score, graded on
+    both assignment confidence and usage evidence, reachable by a discovery route that actually works for that
+    target, and drawn from material whose access terms permit commercial use.</span>
+    <br><br>
+    <b><span class="pend-ref">Vol III-00</span> was scheduled to rank the portfolio on tractability &times;
+    patentability &times; load. It is now owed three further axes, each raised by a chapter that depended on
+    it:</b>
+    <b>(1)</b> the <b>compliance driver</b> &mdash; whether any party is legally obliged to buy the result
+    (<a href="01-04-discharge-standards.html"><code>Vol I-04</code></a> &sect;8);
+    <b>(2)</b> the <b>attribution driver</b> &mdash; whether verifiable proof is purchasable in that market
+    (<a href="01-05-incumbent-failure-analysis.html"><code>Vol I-05</code></a> &sect;7.1);
+    <b>(3)</b> the <b>access terms</b> on the material a target derives from (&sect;4 above).
+    <br><br>
+    <b>And a fourth that is a routing question rather than a ranking one:</b> the discovery route
+    <code>RT-1</code>&ndash;<code>RT-5</code> that a target requires, and whether a droplet-compatible functional
+    readout exists for it (<code>Vol II-04</code> &sect;4, <code>Vol II-06</code> &sect;3.1). <b>Five of twelve
+    targets are well conditioned for sequence mining; the other seven need the portfolio to say so.</b>
+  </div>
+
+  <div class="note rose">
+    <b>Forty-seven defects have now been found in this register, every one by writing a chapter that depended on
+    it.</b> Volume II alone raised twenty-nine across seven windows, and the distribution held throughout: most
+    were <b>absences</b>, invisible to review because review examines what is present.
+    <br><br>
+    Three of them had deadlines rather than amendment windows &mdash; <code>AQ-11</code>'s crosslinked aliquot,
+    <code>AQ-3</code>'s sizing, and <b><code>G0-20</code>'s authorisation, which is the only one that cannot be
+    remedied afterwards at any price</b>. <span class="hi">All three close at the first sampling event, and all
+    three were reachable only by writing the chapter that consumed the field plan rather than the chapter that
+    wrote it.</span> That is the argument for dependency-order construction stated as strongly as this document can
+    state it: <b>the field campaign could not have been specified correctly before the six chapters that use its
+    output existed.</b>
+  </div>
+</section>
+
+<div class="sources">
+  <b>SOURCES &amp; BASIS FOR THIS CHAPTER</b> &mdash; <b>No statute, rule, notification, international instrument,
+  authority guideline, form or judicial decision was read in preparing this chapter, and no legal proposition in it
+  has been verified against a primary source.</b> Every legal statement is reconstructed from the author's working
+  knowledge of the biodiversity-law framework and is carried at verification class V3 &mdash; low confidence, or a
+  position known to be contested &mdash; with the nine items of &sect;9.7 as the operative output.
+  <b>Instruments, authorities, routes and mechanisms are identified by function rather than by title, section,
+  schedule or number</b>, on the precedent and for the reason established in
+  <a href="01-04-discharge-standards.html"><span class="mono">Vol I-04</span></a> &sect;3: an incorrect citation in
+  a controlled document invites reliance it cannot support, and is more damaging than a described function.
+  <b>No authority, form, percentage, rate, timeline or threshold is asserted anywhere in this chapter, and the
+  absence is deliberate rather than an omission.</b>
+  <br><br>
+  <b>What is the author's own, and is offered as the chapter's substance, is the programme-design analysis:</b> the
+  irreversibility and undetectability argument of Section 2; the three-layer separation of Section 3; the
+  leverage-timing argument of Section 4; <b>the design-to-the-broadest-reading stance of &sect;5.2 and the
+  financial stress test that follows from it</b>; the observation in &sect;5.3 that publication may discharge
+  nothing; the three-way convergence of the provenance chain in Section 6; the deliverable-now argument and the
+  unclaimed-package observation of Section 7; and the non-delegability argument of Section 8. <b>None of these
+  depends on which way the legal uncertainty resolves</b>, which is what makes them usable before it does. The six
+  findings of Section 9 are raised against this programme's own register and are independent of the legal layer
+  entirely: <b>a gate that fails to require an authorisation is a defect whatever the authorisation turns out to
+  be.</b>
+  <br><br>
+  <b>BASIS OF ESTIMATES</b> &mdash; Nothing in this chapter is legal advice, and <b>no statement in it may be used
+  in an approval application, a patent filing, a licence, a transfer agreement, a representation to any authority
+  or any external claim.</b> The programme will obtain biodiversity-law, patent and contract advice on every matter
+  in this chapter during Phase 0, and <b><code>RV-12</code> must be answered before the first sampling event
+  because <code>G0-20</code> depends on it</b>. <span class="mono">G0-20</span>,
+  <span class="mono">SPEC-166</span>&ndash;<span class="mono">170</span>, the
+  <span class="mono">RV-12</span>&ndash;<span class="mono">RV-20</span> items and the
+  <span class="mono">AB</span> scheme are <b>proposals owed into the next amendment window and are not yet
+  binding</b>; they become binding only on adoption into <a href="index.html">index.html</a> Section F and
+  <a href="00-02-programme-logic-gates.html"><span class="mono">Vol 0-02</span></a> through change control &mdash;
+  <b>with the exception that no reading of this document's change-control discipline permits sampling to begin
+  before an access authorisation is in force</b>, that being a requirement of law rather than of this register.
+</div>
+
+<div class="authorblock">
+  <div class="a-l">
+    <div class="a-k">Author</div>
+    <div class="a-n">Mainaksh NP Singh</div>
+    <div class="a-d">M.Tech &mdash; National University of Singapore</div>
+    <a class="a-e" href="mailto:mainaksh@u.nus.edu">mainaksh@u.nus.edu</a>
+  </div>
+  <div class="a-r">
+    <div class="a-k">Document</div>
+    <div class="a-d">BGH-DPR-02-07 &middot; Rev 1.0 &middot; 10 December 2026</div>
+    <div class="a-d">Volume II, Chapter 07 &mdash; Access, Benefit-Sharing &amp; Sequence Sovereignty</div>
+    <div class="a-d">Project BHAGIRATH &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Kannauj, Uttar Pradesh</div>
+    <div class="a-d">Derived &middot; Unverified &middot; 9 Verification Items &middot; 6 Findings &middot; Closes Volume II</div>
+  </div>
+</div>
+
+<div class="foot">
+  <span>Project Bhagirath &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Volume II &middot; Chapter 07 &middot; Access, Benefit-Sharing &amp; Sequence Sovereignty</span>
+  <span class="r">Confidential &mdash; Not For Circulation</span>
+</div>
+
+</div>
+</body>
+</html>

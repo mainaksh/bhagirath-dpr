@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BHAGIRATH DPR 00-02 — Programme Logic, Phases, TRL &amp; Gates · Rev 1.1</title>
+<style>
+:root{
+  --bg:#050d08; --panel:#0a1811; --panel2:#0d1f15; --panel3:#081510;
+  --line:#1b3a28; --line2:#24503590;
+  --green:#6ee7a0; --green-dim:#3f9c68; --mint:#a9e9c2;
+  --gold:#d8b96a; --amber:#e0a44f; --cyan:#6fd4d0; --violet:#a894e0; --rose:#e08a8a;
+  --text:#c2d4c8; --muted:#7c9687; --faint:#55705f;
+  --mono:"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Helvetica Neue",Arial,"Segoe UI",sans-serif;font-size:13px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.sheet{max-width:1240px;margin:0 auto;padding:0 34px 70px}
+h1,h2,h3,h4,h5{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+a{color:var(--green);text-decoration:none;border-bottom:1px solid var(--line)}
+a:hover{border-bottom-color:var(--green)}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding:13px 0;margin-bottom:14px;font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--green-dim)}
+.topbar .dot{color:var(--green)} .topbar .r{color:var(--faint);text-align:right}
+.backnav{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:28px;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase}
+.backnav a{border:1px solid var(--line);background:var(--panel);border-radius:2px;padding:6px 10px;color:var(--muted)}
+.backnav a:hover{color:var(--green);border-color:var(--green-dim)}
+.backnav a.home{color:var(--gold);border-color:#3d3217}
+
+.crumb{font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.crumb i{color:var(--faint);font-style:normal;padding:0 10px}
+.chapno{font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:.14em;margin-bottom:10px}
+h1.word{font-size:54px;line-height:1.02;letter-spacing:-.02em;color:var(--green);margin-bottom:10px}
+.doctitle{font-family:Georgia,serif;font-size:21px;color:var(--mint);margin:0 0 18px;line-height:1.35}
+.lede{font-size:15px;line-height:1.72;max-width:930px;margin-bottom:26px}
+.lede b{color:var(--mint);font-weight:600}
+.lede em{color:var(--gold);font-style:normal;font-weight:600}
+.lede code{font-family:var(--mono);font-size:12px;color:var(--cyan)}
+
+.strip{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);background:var(--panel);border-radius:3px;overflow:hidden;margin-bottom:24px}
+.strip div{padding:14px 15px;border-right:1px solid var(--line)}
+.strip div:last-child{border-right:0}
+.strip .k{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+.strip .v{font-size:13px;color:var(--mint);font-weight:600}
+.strip .v.g{color:var(--green)} .strip .v.gold{color:var(--gold)} .strip .v.cy{color:var(--cyan)} .strip .v.ro{color:var(--rose)}
+
+.nav{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:30px}
+.nav a{display:block;border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:9px 11px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.nav a:hover{color:var(--green);background:var(--panel2);border-color:var(--green-dim)}
+.nav a span{display:block;font-family:var(--mono);font-size:8px;color:var(--faint);margin-bottom:3px}
+.nav a.new{border-left:2px solid var(--gold);color:var(--gold)}
+
+section{margin-bottom:44px;scroll-margin-top:16px}
+.shead{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:18px}
+.num{font-family:var(--mono);font-size:9px;color:var(--green);border:1px solid var(--line);border-radius:2px;padding:4px 7px;letter-spacing:.08em;white-space:nowrap}
+.shead h2{font-size:26px;color:var(--mint);letter-spacing:-.01em;flex:1}
+.tag{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.intro{max-width:1020px;margin-bottom:18px}
+.intro b{color:var(--mint);font-weight:600}
+.intro code{font-family:var(--mono);font-size:11px;color:var(--cyan)}
+h3.sub{font-size:16px;color:var(--mint);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line2)}
+
+.metrics{display:grid;gap:12px}
+.m6{grid-template-columns:repeat(6,1fr)} .m5{grid-template-columns:repeat(5,1fr)}
+.m4{grid-template-columns:repeat(4,1fr)} .m3{grid-template-columns:repeat(3,1fr)} .m2{grid-template-columns:repeat(2,1fr)}
+.metric{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:14px 15px}
+.metric .big{font-family:Georgia,serif;font-size:25px;color:var(--green);line-height:1;margin-bottom:8px}
+.metric .big.gold{color:var(--gold)} .metric .big.cyan{color:var(--cyan)} .metric .big.rose{color:var(--rose)} .metric .big.violet{color:var(--violet)}
+.metric p{font-size:10.8px;color:var(--muted);line-height:1.5}
+.metric .src{font-size:7.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:8px;border-top:1px solid var(--line2);padding-top:6px}
+
+.cards{display:grid;gap:12px}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:15px 16px}
+.chip{display:inline-block;font-size:7.5px;letter-spacing:.17em;text-transform:uppercase;border:1px solid var(--line);border-radius:2px;padding:3px 7px;margin-bottom:10px;color:var(--green);background:#0e2418}
+.chip.gold{color:var(--gold);border-color:#3d3217;background:#1c1609}
+.chip.cyan{color:var(--cyan);border-color:#17403e;background:#08201f}
+.chip.violet{color:var(--violet);border-color:#2e2545;background:#140f22}
+.chip.rose{color:var(--rose);border-color:#412424;background:#1e1010}
+.card h4{font-size:14.5px;color:var(--mint);margin-bottom:8px}
+.card p{font-size:11.2px;color:var(--muted);line-height:1.62}
+.card p+p{margin-top:8px}
+.card b{color:var(--text);font-weight:600}
+.card .hi{color:var(--green)}
+.card code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+
+.spec{list-style:none;margin-top:9px}
+.spec li{font-size:10.5px;color:var(--muted);line-height:1.55;padding:4px 0 4px 13px;border-top:1px solid var(--line2);position:relative}
+.spec li:first-child{border-top:0}
+.spec li:before{content:"\25B8";position:absolute;left:0;color:var(--green-dim);font-size:8px;top:5px}
+.spec li b{color:var(--text);font-weight:600}
+.spec li code{font-family:var(--mono);font-size:9.5px;color:var(--cyan)}
+
+table{width:100%;border-collapse:collapse;border:1px solid var(--line);background:var(--panel);border-radius:3px}
+th{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);text-align:left;padding:10px 12px;background:var(--panel2);border-bottom:1px solid var(--line);font-weight:400}
+td{padding:8px 12px;border-bottom:1px solid var(--line2);font-size:11.2px;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-family:var(--mono);font-size:10.6px;color:var(--mint)}
+th.n{text-align:right}
+td.c{text-align:center;font-family:var(--mono);font-size:10.4px;color:var(--cyan)}
+th.c{text-align:center}
+td.lab{color:var(--text)}
+td small{display:block;color:var(--faint);font-size:9.8px;margin-top:3px;line-height:1.45}
+tr.total td{background:var(--panel2);color:var(--gold);font-weight:600;border-top:1px solid var(--line)}
+tr.total td.n{color:var(--gold)}
+tr.sub td{background:var(--panel3);color:var(--mint);font-size:10.3px;letter-spacing:.06em;text-transform:uppercase}
+tr.sub td.n,tr.sub td.c{color:var(--mint)}
+tr.hard td{background:#140d0d}
+tr.newr td{background:#1a1208}
+tr.cp td{background:#1a1208}
+.pos{color:var(--green)} .neg{color:var(--rose)} .amb{color:var(--amber)}
+.mono{font-family:var(--mono);font-size:10.2px;color:var(--cyan)}
+.id{font-family:var(--mono);font-size:10px;color:var(--gold);white-space:nowrap}
+.fn{font-family:var(--mono);font-size:10px;color:var(--green);white-space:nowrap}
+.cls{font-family:var(--mono);font-size:8.8px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.cls.h{color:var(--rose)} .cls.s{color:var(--cyan)} .cls.i{color:var(--faint)}
+.amd{font-family:var(--mono);font-size:8.6px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.amd.new{color:var(--gold)} .amd.rev{color:var(--cyan)} .amd.un{color:var(--faint)}
+
+.note{border-left:2px solid var(--green-dim);background:#07140d;padding:11px 15px;margin-top:15px;font-size:10.5px;color:var(--muted);line-height:1.65}
+.note b{color:var(--mint);font-weight:600}
+.note code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+.note.warn{border-left-color:var(--amber)} .note.warn b{color:var(--amber)}
+.note.gold{border-left-color:var(--gold)} .note.gold b{color:var(--gold)}
+.note.rose{border-left-color:var(--rose)} .note.rose b{color:var(--rose)}
+.note.big{border-left-width:3px;font-size:11px;padding:14px 18px}
+
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}
+.two-eq{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+
+.eq{font-family:var(--mono);font-size:11px;color:var(--cyan);background:var(--panel3);border:1px solid var(--line);border-radius:3px;padding:11px 13px;margin:11px 0;overflow-x:auto;line-height:1.85;white-space:pre}
+.eq i{color:var(--mint);font-style:normal}
+.eq span.cm{color:var(--faint)}
+.eq b{color:var(--gold);font-weight:400}
+.eq u{color:var(--rose);text-decoration:none}
+
+.gantt{width:100%;border-collapse:collapse;border:1px solid var(--line);background:var(--panel);font-size:10.5px}
+.gantt th{font-size:7.5px;padding:8px 8px}
+.gantt td{padding:5px 8px;border-bottom:1px solid var(--line2)}
+.gcell{font-family:var(--mono);font-size:9px;letter-spacing:-.02em;color:var(--green)}
+
+.sources{font-size:9px;color:var(--faint);line-height:1.75;border-top:1px solid var(--line);padding-top:16px;margin-top:40px}
+.sources b{color:var(--muted);font-weight:600}
+.authorblock{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;
+  border:1px solid var(--line);border-left:2px solid var(--gold);background:var(--panel);
+  border-radius:3px;padding:18px 22px;margin-top:26px}
+.authorblock .a-k{font-size:7.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.authorblock .a-n{font-family:Georgia,serif;font-size:19px;color:var(--mint);margin-bottom:5px}
+.authorblock .a-d{font-size:11px;color:var(--muted);line-height:1.6}
+.authorblock .a-e{display:inline-block;margin-top:7px;font-size:11px;color:var(--green)}
+.authorblock .a-r{text-align:right}
+@media (max-width:1000px){.authorblock .a-r{text-align:left}}
+.foot{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:20px;padding-top:14px;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.foot .r{color:var(--gold)}
+
+@media (max-width:1100px){
+  .strip,.m6,.m5,.m4,.m3,.m2,.two,.two-eq,.nav{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr!important}
+  h1.word{font-size:36px}
+  .sheet{padding:0 18px 50px}
+  table{font-size:10px}
+}
+@media print{body{background:#fff} section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<div class="topbar">
+  <span><span class="dot">&#9679;</span> &nbsp;Detailed Project Report &middot; Volume 0 &middot; Chapter 02</span>
+  <span class="r">BGH-DPR-00-02 &middot; Rev 1.1 &middot; Confidential</span>
+</div>
+
+<div class="backnav">
+  <a class="home" href="index.html">&larr; Master Index &middot; Rev 1.1</a>
+  <a href="00-01-executive-summary.html">&larr; 00-01 Executive Summary</a>
+  <a href="00-03-glossary-nomenclature.html">00-03 Glossary &rarr;</a>
+  <a href="01-02-point-source-inventory.html">01-02 Point Sources</a>
+  <a href="01-04-discharge-standards.html">01-04 Discharge Standards</a>
+  <a href="10-07-governance-risk.html">10-07 Governance &amp; Risk</a>
+</div>
+
+<div class="crumb">BHAGIRATH <i>/</i> &#2349;&#2327;&#2368;&#2352;&#2341; <i>/</i> Volume 0 &mdash; Document Control &amp; Programme Definition</div>
+<div class="chapno">CHAPTER 00-02 &middot; REV 1.1</div>
+<h1 class="word">Programme Logic,<br>Phases, TRL &amp; Gates</h1>
+<div class="doctitle">How &#8377;600 crore is released against evidence rather than elapsed time &mdash; with the criteria, the verification method for each, and the rules that stop the programme</div>
+
+<p class="lede">
+This chapter is the control system. It defines five phases, a technology-readiness ladder written specifically for
+environmental biocatalysis rather than borrowed from aerospace, <b>five capital gates with 64 numbered criteria</b>,
+the verification method and verifier for every one of them, and the arithmetic that converts a gate result into a
+tranche decision. It also defines what stops the programme.
+<em>Rev 1.1 repairs four criteria that pointed at specifications superseded in the Rev 1.1 register &mdash; an
+unenforceable state &mdash; and adds six criteria for defects and obligations that Volume I exposed, including one
+that no criterion previously covered at all.</em>
+</p>
+
+<div class="strip">
+  <div><div class="k">Phases</div><div class="v">5 &middot; P0 to P4</div></div>
+  <div><div class="k">Gates &middot; Criteria</div><div class="v cy">5 &middot; 64</div></div>
+  <div><div class="k">Hard Criteria</div><div class="v ro">28 &middot; binary</div></div>
+  <div><div class="k">TRL Span</div><div class="v">2 &rarr; 8</div></div>
+  <div><div class="k">Capital Gated</div><div class="v gold">&#8377;385 Cr of &#8377;600 Cr</div></div>
+  <div><div class="k">Rev 1.1 Changes</div><div class="v ro">4 repaired &middot; 6 added</div></div>
+</div>
+
+<div class="note gold big" style="margin-bottom:30px">
+  <b>Amendment window notice.</b> &sect;10 of this chapter permits revision of gate criteria and scoring weights
+  <b>only before a phase opens</b>. <b>No phase has opened</b>, so the Rev 1.1 changes recorded in &sect;11 are made
+  in the only window in which they are permitted.
+  <br><br>
+  <b>The repairs were not optional.</b> Four criteria referenced <code>SPEC-105</code>, <code>SPEC-106</code> and
+  <code>SPEC-133</code>, all superseded in <a href="index.html">index.html</a> Rev 1.1, and one referenced five
+  reference matrices where there are now nine. <span class="hi">A gate criterion that points at a superseded
+  specification cannot be certified by an auditor and is therefore unenforceable &mdash; which would have left four
+  gates with holes in them.</span>
+</div>
+
+<div class="nav">
+  <a href="#s1"><span>1</span>Control Philosophy</a>
+  <a href="#s2"><span>2</span>TRL Ladder</a>
+  <a href="#s3"><span>3</span>Phase Definitions</a>
+  <a href="#s4" class="new"><span>4</span>Gate Criteria &middot; Rev 1.1</a>
+  <a href="#s5"><span>5</span>Decision Arithmetic</a>
+  <a href="#s6"><span>6</span>Target Kill-Gates</a>
+  <a href="#s7"><span>7</span>Critical Path</a>
+  <a href="#s8"><span>8</span>Audit &amp; Anti-Gaming</a>
+  <a href="#s9"><span>9</span>Falsifiers</a>
+  <a href="#s10"><span>10</span>Change Control</a>
+  <a href="#s11" class="new"><span>11</span>Amendment Record</a>
+</div>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <div class="shead"><span class="num">1</span><h2>Control Philosophy</h2><span class="tag">Why Gates And Not Milestones</span></div>
+
+  <p class="intro">
+    A milestone records that time has passed. A gate records that something was demonstrated. The distinction is the
+    whole of this chapter, because <b>the characteristic failure of a well-funded research programme is not that it
+    collapses but that it continues</b> &mdash; absorbing capital past the point where the evidence justified it,
+    because no one defined in advance what insufficient evidence would look like.
+  </p>
+
+  <div class="cards m3">
+    <div class="card">
+      <span class="chip gold">Principle I</span>
+      <h4>Capital follows evidence, never the calendar</h4>
+      <p>No tranche releases because a phase window has closed. Each release requires the gate criteria for that phase to be <b>independently verified as met</b>. A phase that overruns on schedule but meets its criteria is funded; a phase that is on schedule and has not met them is not.</p>
+      <p><b>Consequence accepted openly:</b> this makes the programme schedule-elastic and capital-inelastic. The five-year window is a plan, not a promise, and the board is asked to prefer a six-year programme that met its gates to a five-year one that was waved through.</p>
+    </div>
+    <div class="card">
+      <span class="chip gold">Principle II</span>
+      <h4>The authority boundary is drawn at the phase edge</h4>
+      <p>Inside an approved phase the Director holds <b>unconditional authority</b> over research agenda, hiring, procurement and target termination. No committee sits between a scientist and an experiment.</p>
+      <p>The board controls one thing: <b>whether the next phase opens at all</b>. It does not direct science, approve experiments or select targets. This boundary is what makes single-command execution and investor protection compatible rather than contradictory &mdash; detailed in <code>Vol X-07</code>.</p>
+    </div>
+    <div class="card">
+      <span class="chip rose">Principle III</span>
+      <h4>A missed gate is a decision point, not a delay</h4>
+      <p>Failure of a hard criterion triggers a <b>mandatory pivot-or-terminate review within 30 days</b>, conducted by the board on the independent auditor's evidence. The permitted outcomes are: re-scope with reduced tranche, pivot to a different target set at the same tranche, or terminate with orderly asset realisation.</p>
+      <p><b>&ldquo;Extend the deadline and try again&rdquo; is not an available outcome at a hard gate.</b> It is available at scored criteria, once, with a documented remediation plan and a reduced release &mdash; &sect;5.</p>
+    </div>
+  </div>
+
+  <div class="note gold">
+    <b>The design intent behind the criteria set.</b> Each gate is constructed so that it cannot be passed by activity
+    alone. Filing patents, hiring scientists, commissioning instruments and publishing papers are all
+    <b>inputs</b> &mdash; they appear in the criteria only as necessary conditions, never as sufficient ones. Every
+    gate from <code>GATE-P1</code> onward requires at least one criterion of the form <i>a measured performance
+    number on authentic material, verified by someone who did not generate it</i>. That is the only class of evidence
+    that distinguishes a working platform from a busy one.
+  </div>
+
+  <div class="note rose">
+    <b>What Rev 1.1 adds to the philosophy, learned the hard way.</b> A gate criterion is only as good as the
+    specification it points at, and <a href="index.html">index.html</a> F.6 records seven defects in the Rev 1.0
+    specification register &mdash; including a category error and an internal contradiction inside a hard criterion.
+    <b>None was found by reviewing the register; all were found by writing chapters against it.</b>
+    <br><br>
+    So a fourth principle is recorded here for the remaining volumes: <b>a criterion must be written against a
+    specification that names its format, its denominator and its matrix.</b> Rev 1.0 criteria cited
+    &ldquo;titre &ge;8 g/L&rdquo; and &ldquo;&ge;95% reduction&rdquo; as if those phrases were self-contained.
+    <span class="hi">They were not, and an auditor asked to certify them would have had to choose an interpretation
+    &mdash; which is precisely the discretion a gate exists to remove.</span>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <div class="shead"><span class="num">2</span><h2>Technology Readiness Ladder</h2><span class="tag">Written For Biocatalysis, Not Borrowed</span></div>
+
+  <p class="intro">
+    Generic TRL definitions are useless for environmental enzymology because they do not distinguish the two
+    transitions that actually matter: <b>buffer to authentic matrix</b>, and <b>bench to live effluent under variable
+    load</b>. Most published bioremediation work that claims TRL 5&ndash;6 is at TRL 3&ndash;4 on this ladder. The
+    ladder below is the programme's own and is binding on every target dossier in Volume III.
+  </p>
+
+  <table>
+    <tr><th class="c" style="width:6%">TRL</th><th style="width:20%">State</th><th style="width:38%">Definition &mdash; what must be true</th><th style="width:22%">Evidence artefact</th><th class="c" style="width:7%">Phase</th></tr>
+    <tr><td class="c">1</td><td class="lab">Family identified</td><td>Enzyme family known to catalyse the required reaction class; reaction thermodynamically feasible under ambient conditions; no candidate sequence yet</td><td>Literature dossier, thermodynamic assessment</td><td class="c">pre-P0</td></tr>
+    <tr><td class="c">2</td><td class="lab">Candidates recovered</td><td>Specific sequences recovered from the Ganga metagenome or named donor organisms; active-site motifs validated computationally; expression construct designed</td><td>Annotated sequence set, candidate ranking</td><td class="c">P0</td></tr>
+    <tr><td class="c">3</td><td class="lab">Activity confirmed in buffer</td><td>Protein expressed, purified, and activity measured on a model substrate in defined buffer; <i>k</i><sub>cat</sub> and <i>K</i><sub>M</sub> determined with active-site titration</td><td>Kinetic dataset to community reporting standard, matrix coded <code>BUF</code></td><td class="c">P0&ndash;P1</td></tr>
+    <tr class="hard"><td class="c" style="color:var(--amber)">4</td><td class="lab" style="color:var(--amber)"><b>Activity on the real pollutant in reference matrix</b></td><td><b>The first transition that matters.</b> Activity on the actual target pollutant measured in an M-series reference matrix (<code>Vol I-03</code>); engineered gain over wild-type parent measured in the same assay on the same day. <b>Where the matrix is sorptive, against measured free concentration per MR-06</b></td><td>Matrix-declared kinetics, paired WT control, lot number</td><td class="c">P1</td></tr>
+    <tr><td class="c">5</td><td class="lab">Performance in authentic effluent, bench</td><td>Immobilised or whole-cell format operating on authentic effluent at bench scale; operational half-life measured under continuous flow; <b>tolerance envelope mapped against the applicable <code>SPEC-106a&ndash;e</code>, and <code>SPEC-109</code> where M3 service is intended</b></td><td><code>SPEC-103</code>, <code>-106x</code>, <code>-109</code> dataset</td><td class="c">P2</td></tr>
+    <tr class="hard"><td class="c" style="color:var(--amber)">6</td><td class="lab" style="color:var(--amber)"><b>Pilot reactor on live effluent side-stream</b></td><td><b>The second transition that matters.</b> Continuous operation on a live, unmodified effluent side-stream at &ge;100 L/h for &ge;30 days; specifications met under real diurnal and load variation; ecotoxicity gate cleared at exit</td><td>Pilot run report, exit ecotoxicity certificate</td><td class="c">P2&ndash;P3</td></tr>
+    <tr><td class="c">7</td><td class="lab">Field reactor at point source</td><td>Reactor installed at an actual drain, CETP outfall or industrial discharge; continuous operation &ge;90 days through at least one shock-load event; <b>third-party verified</b>; cost per kilolitre measured from operating data <b>against Tier-3 flow metering per <code>Vol I-02</code> &sect;4</b></td><td>Independent verification certificate, operating log, metering record</td><td class="c">P3</td></tr>
+    <tr><td class="c">8</td><td class="lab">Multi-site validated</td><td>&ge;3 sites, &ge;12 months cumulative operation including a full monsoon cycle; performance reproducible across sites; manufacturing cost auditable at demonstration scale; technology-transfer package complete</td><td>Multi-site validation dossier, audited cost</td><td class="c">P4</td></tr>
+    <tr class="total"><td class="c">9</td><td>Licensed and operating</td><td>Operating at commercial scale under licensee management, with the licensee's own operators and the licensee's own compliance reporting</td><td>Executed licence, licensee performance data</td><td class="c">post-P4</td></tr>
+  </table>
+
+  <div class="two" style="margin-top:14px">
+    <div class="note warn">
+      <b>Why TRL 4 and TRL 6 are marked.</b> These are the two steps where most environmental-biotechnology
+      programmes silently fail and keep reporting progress. <b>TRL 3 &rarr; 4</b> is where a catalyst that works
+      beautifully on a chromogenic model substrate in clean buffer meets surfactants, chloride, sulphide, competing
+      metals and particulates &mdash; and loses one to three orders of magnitude. <b>TRL 5 &rarr; 6</b> is where a
+      bench reactor running on a drum of effluent collected on a good day meets diurnal concentration swings,
+      rainfall dilution, temperature excursion and the occasional industrial slug.
+      <br><br>
+      The programme therefore <b>front-loads both transitions deliberately</b>: authentic matrix is the selection
+      medium from Phase 1 rather than a validation step, and a live side-stream pilot is a Phase 2 gate criterion
+      rather than a Phase 3 one. <span class="hi">It is cheaper to fail at TRL 4 in Year 2 than to discover it at
+      TRL 6 in Year 4.</span>
+    </div>
+    <div>
+      <table>
+        <tr><th>TRL distribution target by phase end</th><th class="c">P0</th><th class="c">P1</th><th class="c">P2</th><th class="c">P3</th><th class="c">P4</th></tr>
+        <tr><td class="lab">Targets at TRL &le;3</td><td class="c">12</td><td class="c">6</td><td class="c">3</td><td class="c">2</td><td class="c">1</td></tr>
+        <tr><td class="lab">Targets at TRL 4</td><td class="c">&mdash;</td><td class="c">5</td><td class="c">3</td><td class="c">2</td><td class="c">1</td></tr>
+        <tr><td class="lab">Targets at TRL 5</td><td class="c">&mdash;</td><td class="c">1</td><td class="c">3</td><td class="c">2</td><td class="c">2</td></tr>
+        <tr><td class="lab">Targets at TRL 6</td><td class="c">&mdash;</td><td class="c">&mdash;</td><td class="c">3</td><td class="c">2</td><td class="c">2</td></tr>
+        <tr><td class="lab">Targets at TRL 7</td><td class="c">&mdash;</td><td class="c">&mdash;</td><td class="c">&mdash;</td><td class="c">4</td><td class="c">3</td></tr>
+        <tr><td class="lab">Targets at TRL 8</td><td class="c">&mdash;</td><td class="c">&mdash;</td><td class="c">&mdash;</td><td class="c">&mdash;</td><td class="c pos">3</td></tr>
+        <tr class="total"><td>Targets terminated (cumulative)</td><td class="c">&mdash;</td><td class="c">&mdash;</td><td class="c neg">1</td><td class="c neg">2</td><td class="c neg">3</td></tr>
+      </table>
+      <div class="note">
+        <b>Termination is planned, not feared.</b> The table above <b>budgets for three terminated targets by Year 5</b>
+        out of twelve. A portfolio that terminates nothing has either chosen only easy targets or is not applying its
+        own gates. <code>TGT-12</code> (PFAS) is expected to terminate; the other two are not pre-selected, because
+        pre-selecting which target will fail would be a reason not to start it.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <div class="shead"><span class="num">3</span><h2>Phase Definitions</h2><span class="tag">Scope &middot; Establishment &middot; Capital &middot; Exit State</span></div>
+
+  <table>
+    <tr><th style="width:17%">Phase</th><th style="width:8%">Window</th><th class="c" style="width:6%">FTE</th><th class="n" style="width:8%">&#8377; Cr</th><th style="width:30%">Scope &mdash; what is actually done</th><th>Exit state &mdash; what is true at the end</th></tr>
+
+    <tr><td class="lab"><b>P0 &middot; Found, Build &amp; Bioprospect</b><br><span class="cls i">TRL 2&rarr;3</span></td><td>Year 1</td><td class="c">42</td><td class="n" style="color:var(--gold)">215</td><td>SPV incorporation; land assembly, conversion and registration; architectural tender and construction start; <b>interim leased laboratory operational by Month 4</b>; long-lead instrument orders placed; founding team of 42 including 26 senior specialists; two sampling campaigns across contrasting hydrological seasons; first MAG catalogue; techno-economic model built and populated; ABS filings lodged; <b>regulatory verification programme closed</b></td><td>Land owned and construction underway. A working laboratory exists and is generating data. A genome catalogue exists. Four provisional patent families are filed, establishing priority. <b>And the compliance envelope is known rather than assumed</b></td></tr>
+
+    <tr><td class="lab"><b>P1 &middot; Discover &amp; Design</b><br><span class="cls i">TRL 3&rarr;5</span></td><td>Year 2</td><td class="c">88</td><td class="n">165</td><td>Campus handover; microgrid energised; compute cluster live; on-site DNA synthesis and automation workcells commissioned; DBTL loop closed and cycle time measured; growth-coupled selection circuits built and validated; all four sampling seasons completed; <b>reference matrices certified</b>; <b>inhibitor inventory established</b>; first engineering campaigns on lead targets; contract-research revenue opened</td><td>The platform demonstrably works: a measured cycle time, and <b>&ge;10&times; activity gain on two independent leads in authentic effluent</b> &mdash; not in buffer. 14 patent families, 8 into PCT. First external revenue received</td></tr>
+
+    <tr><td class="lab"><b>P2 &middot; Evolve &amp; Engineer</b><br><span class="cls i">TRL 5&rarr;6</span></td><td>Year 3</td><td class="c">128</td><td class="n">105</td><td>Ultra-high-throughput evolution at full rate across parallel lanes; immobilisation and formulation development; bioprocess block commissioned to 300 L; first live-effluent side-stream pilots; first licence negotiated and executed; <b>first formal target termination with data</b>; regulatory dossiers opened for engineered-host work</td><td>Three leads meet their full applicable specification set including half-life, class-appropriate titre and matrix-appropriate tolerance envelope. A pilot has run on live effluent. 34 families cumulative. <b>Revenue is no longer only services</b></td></tr>
+
+    <tr><td class="lab"><b>P3 &middot; Scale &amp; Pilot</b><br><span class="cls i">TRL 6&rarr;7</span></td><td>Year 4</td><td class="c">145</td><td class="n">70</td><td>2,000 L demonstration train commissioned and campaigned; manufacturing cost measured from real batches; four contained field reactors installed and operated at point sources <b>with Tier-3 metering</b>; third-party verification at every exit; running royalties commence; multi-jurisdiction prosecution at scale</td><td><b>Cost is measured, not modelled.</b> Four field units running with independently verified exit data and cleared ecotoxicity gates. 62 families. First running royalties received</td></tr>
+
+    <tr><td class="lab"><b>P4 &middot; Validate &amp; License</b><br><span class="cls i">TRL 7&rarr;8</span></td><td>Year 5</td><td class="c">145</td><td class="n">45</td><td>Multi-site validation across &ge;3 sites through a full monsoon; independent audit of the complete performance record; portfolio licensing into multiple fields of use and territories; technology-transfer packages productised; ongoing R&amp;D transitions to self-funding</td><td>Eight field units independently audited. 95 families with &ge;28 granted. &#8377;212 Cr revenue, 64% from IP. <b>Positive EBITDA and no further programme capital required</b></td></tr>
+
+    <tr class="total"><td>Programme total</td><td>5 years</td><td class="c">145</td><td class="n">600</td><td>Five gated phases, 12 targets managed, 3 expected terminations</td><td>A licensed platform, a granted estate, a proprietary dataset and a self-funding institute</td></tr>
+  </table>
+
+  <div class="note warn">
+    <b>The structural weakness of this phasing, stated plainly.</b> <code>P0</code> is &#8377;215 Cr &mdash; 36% of the
+    programme &mdash; and it is the <b>least protected tranche</b>, because land, registration, construction
+    mobilisation and long-lead instrument deposits all precede any scientific result. There is no way to arrange a
+    built, autonomous campus otherwise: concrete and customs do not wait for enzymology.
+    <br><br>
+    <b>Three things reduce the exposure without disguising it.</b> <b>(1)</b> The interim leased laboratory from
+    Month 4 means <code>GATE-P0</code> carries real scientific criteria, not only construction ones &mdash; the gate
+    can fail on science even though the money was spent on concrete. <b>(2)</b> Land and campus are
+    <b>realisable assets</b>: the failure-case recovery of roughly &#8377;210 Cr in <code>Vol X-06</code> is almost
+    entirely P0 spend. <b>(3)</b> Instrument deposits are staged against construction milestones, so a construction
+    stop is also a procurement stop. <span class="hi">Investors in P0 are underwriting execution and land, not yet
+    science.</span>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <div class="shead"><span class="num">4</span><h2>Gate Criteria</h2><span class="tag">64 Criteria &middot; Rev 1.1 &middot; Method And Verifier For Each</span></div>
+
+  <p class="intro">
+    Criterion classes: <span class="cls h">Hard</span> is binary and must pass &mdash; failure triggers the &sect;5
+    pivot-or-terminate review. <span class="cls s">Scored</span> contributes to a weighted total with a release
+    threshold. <span class="cls i">Info</span> is reported but does not gate. <b>Verifier</b> states who certifies:
+    <i>Internal</i> is the institute's own QA function; <i>Independent</i> is the board-appointed technical auditor
+    (&sect;8); <i>Accredited</i> is an external accredited testing laboratory with no other relationship to the
+    institute. <b>Amendment markers:</b> <span class="amd new">NEW</span> added at Rev 1.1,
+    <span class="amd rev">REV</span> repaired at Rev 1.1, <span class="amd un">&mdash;</span> unchanged.
+  </p>
+
+  <h3 class="sub">GATE-P0 &mdash; releases &#8377;165 Cr for Phase 1</h3>
+  <table>
+    <tr><th style="width:7%">ID</th><th class="c" style="width:5%">Amd</th><th style="width:24%">Criterion</th><th style="width:13%">Threshold</th><th class="c" style="width:6%">Class</th><th style="width:9%">Verifier</th><th>Method / evidence</th></tr>
+    <tr class="hard"><td class="id">G0-01</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Land registered in the SPV's name, clear title</td><td class="n">18 ac &plusmn;10%</td><td class="c"><span class="cls h">Hard</span></td><td>Independent</td><td>Registered sale deed or allotment letter plus title opinion from independent counsel; encumbrance certificate</td></tr>
+    <tr class="hard"><td class="id">G0-02</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Industrial land-use conversion and building-plan approval in force</td><td class="n">approved</td><td class="c"><span class="cls h">Hard</span></td><td>Independent</td><td>Statutory approval documents; no conditional or provisional status accepted</td></tr>
+    <tr class="hard"><td class="id">G0-03</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Interim laboratory operational and generating data</td><td class="n">by Month 4</td><td class="c"><span class="cls h">Hard</span></td><td>Independent</td><td>Site inspection plus a demonstrated end-to-end workflow run witnessed by the auditor</td></tr>
+    <tr class="hard"><td class="id">G0-04</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Provisional patent families filed</td><td class="n">&ge;4</td><td class="c"><span class="cls h">Hard</span></td><td>Independent</td><td>Filing receipts with application numbers and priority dates; patent-counsel confirmation of enablement</td></tr>
+    <tr class="hard"><td class="id">G0-05</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Access and benefit-sharing filings lodged for all sampled material</td><td class="n">100% of sites</td><td class="c"><span class="cls h">Hard</span></td><td>Independent</td><td>Acknowledged filings with the competent authority; <b>no sample without a corresponding filing</b> &mdash; <code>Vol II-07</code></td></tr>
+    <tr class="newr"><td class="id">G0-16</td><td class="c"><span class="amd new">NEW</span></td><td class="lab"><b>Regulatory verification programme closed, clause-level</b></td><td class="n">RV-01 to RV-11</td><td class="c"><span class="cls h">Hard</span></td><td>Independent</td><td><b>New at Rev 1.1.</b> <code>Vol I-04</code> establishes that every regulatory value in the DPR is reconstructed and unverified. Each of the eleven items confirmed against the gazetted instrument by environmental counsel, with written opinion. <b>Without this no design freeze is lawful and <code>SPEC-133a</code>'s basis is unconfirmed.</b> See &sect;11-E</td></tr>
+    <tr><td class="id">G0-06</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Metagenome-assembled genomes recovered at defined quality</td><td class="n">&ge;800 MAGs</td><td class="c"><span class="cls s">Scored</span></td><td>Internal</td><td>Completeness and contamination reported per MAG against community genome-reporting standards; raw data retained</td></tr>
+    <tr class="newr"><td class="id">G0-07</td><td class="c"><span class="amd rev">REV</span></td><td class="lab">Sampling campaigns completed across contrasting hydrological seasons, <b>including reference-reach stations</b></td><td class="n">&ge;2 of 4, <b>RK-01 included</b></td><td class="c"><span class="cls s">Scored</span></td><td>Internal</td><td>Chain-of-custody records, site metadata to MIxS, archived aliquots. <b>Rev 1.1: stations above the Kali confluence (RK-01) are now explicitly required</b>, following the <code>Vol I-01</code> &sect;7 correction that Kannauj is not a low-load reference reach</td></tr>
+    <tr><td class="id">G0-08</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Candidate enzymes expressed and activity-screened</td><td class="n">&ge;120</td><td class="c"><span class="cls s">Scored</span></td><td>Internal</td><td>Expression and screening dataset with matrix declaration; negative results included</td></tr>
+    <tr><td class="id">G0-09</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Senior specialist recruitment</td><td class="n">&ge;26 of 42</td><td class="c"><span class="cls s">Scored</span></td><td>Internal</td><td>Executed contracts with start dates; competency mapping against <code>Vol X-04</code> post specifications</td></tr>
+    <tr><td class="id">G0-10</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Long-lead instrument orders placed with confirmed delivery slots</td><td class="n">6 of 6</td><td class="c"><span class="cls s">Scored</span></td><td>Independent</td><td>Purchase orders and vendor acknowledgements for MS &times;2, sequencers &times;2, droplet platform, 2,000 L fermenter</td></tr>
+    <tr><td class="id">G0-11</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Construction physical progress against tendered programme</td><td class="n">&ge;25%</td><td class="c"><span class="cls s">Scored</span></td><td>Independent</td><td>Quantity-surveyor certification; not expenditure-based</td></tr>
+    <tr><td class="id">G0-12</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Techno-economic model live, populated with measured inputs</td><td class="n">operational</td><td class="c"><span class="cls s">Scored</span></td><td>Independent</td><td>Model walkthrough; every input traceable to a quotation, a measurement or a declared assumption</td></tr>
+    <tr><td class="id">G0-13</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Institutional Biosafety Committee constituted and first meeting held</td><td class="n">constituted</td><td class="c"><span class="cls s">Scored</span></td><td>Independent</td><td>Constitution documents with external member appointments; minuted first meeting &mdash; <code>Vol IX-02</code></td></tr>
+    <tr class="newr"><td class="id">G0-14</td><td class="c"><span class="amd rev">REV</span></td><td class="lab">Electronic laboratory notebook live with audit trail <b>and matrix-rule enforcement</b></td><td class="n">from Month 4</td><td class="c"><span class="cls s">Scored</span></td><td>Internal</td><td>System validation record; audit-trail demonstration. <b>Rev 1.1: must demonstrate that <code>MR-01</code> to <code>MR-08</code> are enforced as schema constraints</b> &mdash; a record without a matrix identifier, a declared denominator or a BOD convention cannot be saved</td></tr>
+    <tr class="total"><td class="id">G0-15</td><td class="c"><span class="amd un">&mdash;</span></td><td>Capital deployed against budget</td><td class="n">&le;&#8377;215 Cr</td><td class="c"><span class="cls i">Info</span></td><td>Independent</td><td>Audited accounts; overspend requires board ratification under &sect;10</td></tr>
+  </table>
+
+  <h3 class="sub">GATE-P1 &mdash; releases &#8377;105 Cr for Phase 2</h3>
+  <table>
+    <tr><th style="width:7%">ID</th><th class="c" style="width:5%">Amd</th><th style="width:24%">Criterion</th><th style="width:13%">Threshold</th><th class="c" style="width:6%">Class</th><th style="width:9%">Verifier</th><th>Method / evidence</th></tr>
+    <tr class="hard"><td class="id">G1-01</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab"><b>Activity gain over wild-type parent, in authentic effluent or M-series matrix</b></td><td class="n">&ge;10&times; on &ge;2 independent leads</td><td class="c"><span class="cls h">Hard</span></td><td>Independent</td><td><b>The criterion the whole phase exists to produce.</b> Paired WT control in the same assay on the same day; matrix declared; free concentration where sorptive per <code>MR-06</code>; auditor witnesses a live re-run on retained material</td></tr>
+    <tr class="hard"><td class="id">G1-02</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Design&ndash;build&ndash;test&ndash;learn cycle time, measured over &ge;10 consecutive cycles</td><td class="n">&lt;14 days median</td><td class="c"><span class="cls h">Hard</span></td><td>Independent</td><td><code>SPEC-118</code>. Timestamped ELN records from design freeze to analysed result; median not best-case. Decomposition in <code>Vol I-02</code> &sect;7</td></tr>
+    <tr class="hard"><td class="id">G1-03</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Assay quality for every open screening campaign</td><td class="n"><i>Z</i>&prime; &ge;0.5</td><td class="c"><span class="cls h">Hard</span></td><td>Internal</td><td><code>SPEC-119</code>. Validation pack per assay &mdash; <code>Vol V-07</code>. <b>No campaign may be open on an assay below threshold</b></td></tr>
+    <tr class="hard"><td class="id">G1-04</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Growth-coupled selection demonstrated end-to-end</td><td class="n">&ge;1 target, &ge;10&#8310;/round</td><td class="c"><span class="cls h">Hard</span></td><td>Independent</td><td>Selection-vessel run record with population sequencing showing a verified sweep of an improved variant &mdash; <code>Vol V-03</code></td></tr>
+    <tr><td class="id">G1-05</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Campus handover and occupation</td><td class="n">&ge;80% of built area</td><td class="c"><span class="cls s">Scored</span></td><td>Independent</td><td>Completion certificates; occupancy permit; functional commissioning of BSL-2 containment</td></tr>
+    <tr><td class="id">G1-06</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Microgrid energised and captive fraction measured</td><td class="n">&ge;50% interim</td><td class="c"><span class="cls s">Scored</span></td><td>Independent</td><td>Metered generation and consumption over &ge;60 days; &ge;70% is the Phase 3 threshold, not Phase 1</td></tr>
+    <tr><td class="id">G1-07</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">On-site DNA synthesis operational, vendor dependency removed</td><td class="n">&ge;95% of oligos in-house</td><td class="c"><span class="cls s">Scored</span></td><td>Internal</td><td>Synthesis logs against total construct demand; turnaround time distribution</td></tr>
+    <tr><td class="id">G1-08</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">All four hydrological seasons sampled</td><td class="n">4 of 4</td><td class="c"><span class="cls s">Scored</span></td><td>Internal</td><td>Completed seasonal series; <b>non-recoverable if missed</b> &mdash; see &sect;9 falsifier <code>F4</code> and the absolute-zero-float chain in &sect;7</td></tr>
+    <tr><td class="id">G1-09</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">MAG catalogue</td><td class="n">&ge;2,000 cumulative</td><td class="c"><span class="cls s">Scored</span></td><td>Internal</td><td><code>SPEC-145</code>. Quality-filtered count with per-MAG metrics</td></tr>
+    <tr><td class="id">G1-10</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Patent families filed &middot; PCT entries</td><td class="n">14 &middot; 8</td><td class="c"><span class="cls s">Scored</span></td><td>Independent</td><td>Filing receipts; counsel opinion on claim scope for the two lead families</td></tr>
+    <tr><td class="id">G1-11</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">External revenue recognised</td><td class="n">&ge;&#8377;6 Cr</td><td class="c"><span class="cls s">Scored</span></td><td>Independent</td><td>Audited revenue from contract research and analytical services; signed customer contracts</td></tr>
+    <tr class="newr"><td class="id">G1-12</td><td class="c"><span class="amd rev">REV</span></td><td class="lab">Reference matrices defined, produced, reconciled and inter-laboratory verified</td><td class="n"><b>9 of 9</b></td><td class="c"><span class="cls s">Scored</span></td><td>Accredited</td><td><b>Rev 1.1: nine matrices, not five</b> &mdash; M1, M1-W, M2, M2-C, M3, M3-H, M3-H0, M4, M5. Three independent batches per matrix, <b>different operators on different days</b>, full envelope analysed externally; retained reference lot; <b>and formulation targets reconciled against measured AUTH composition per <code>Vol I-03</code> &sect;2 Principle 8 before certification</b>. See &sect;11-D</td></tr>
+    <tr><td class="id">G1-13</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Enzyme data registry populated and schema-complete</td><td class="n">&ge;90% records complete</td><td class="c"><span class="cls s">Scored</span></td><td>Independent</td><td><code>Vol VI-05</code>. Completeness audit against the registry join: no orphan measurements, no undeclared matrices, no undeclared denominators</td></tr>
+    <tr class="newr"><td class="id">G1-14</td><td class="c"><span class="amd new">NEW</span></td><td class="lab"><b>Inhibitor inventory established against matrix fractions</b></td><td class="n">&ge;4 matrices, all lead targets</td><td class="c"><span class="cls s">Scored</span></td><td>Internal</td><td><b>New at Rev 1.1.</b> Closes <code>DG-09</code>, the gap <code>Vol I-01</code> &sect;9 identifies as the most undervalued. Systematic <i>K</i><sub>i</sub> determination against fractionated matrix components for every lead. <b>This is the early-warning instrument for falsifier <code>F1</code></b> &mdash; it converts a fatal Phase-2 surprise into a Phase-1 design constraint. See &sect;11-F</td></tr>
+  </table>
+
+  <h3 class="sub">GATE-P2 &mdash; releases &#8377;70 Cr for Phase 3</h3>
+  <table>
+    <tr><th style="width:7%">ID</th><th class="c" style="width:5%">Amd</th><th style="width:24%">Criterion</th><th style="width:13%">Threshold</th><th class="c" style="width:6%">Class</th><th style="width:9%">Verifier</th><th>Method / evidence</th></tr>
+    <tr class="newr"><td class="id">G2-01</td><td class="c"><span class="amd rev">REV</span></td><td class="lab"><b>Full applicable specification set met on lead targets</b></td><td class="n">&ge;3 leads</td><td class="c"><span class="cls h">Hard</span></td><td>Independent</td><td><b>Rev 1.1 restatement.</b> <code>SPEC-101</code>, <code>-103</code>, <code>-104</code>; <b>the applicable member of <code>SPEC-105a&ndash;d</code> for the lead's enzyme class</b>; <b>the applicable member of <code>SPEC-106a&ndash;e</code> for its intended matrix</b>; and <code>SPEC-109</code> where M3 or PS-A service is intended &mdash; <b>all simultaneously on the same variant in the same format</b>. Not a best-of composite across variants. See &sect;11-A</td></tr>
+    <tr class="hard"><td class="id">G2-02</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Operational half-life, immobilised, in authentic effluent</td><td class="n">&ge;720 h</td><td class="c"><span class="cls h">Hard</span></td><td>Accredited</td><td><code>SPEC-103</code>. Continuous-flow reactor, activity tracked to the half-life point; <b>extrapolation from short runs not accepted</b></td></tr>
+    <tr class="newr"><td class="id">G2-03</td><td class="c"><span class="amd rev">REV</span></td><td class="lab">Expression level at &ge;300 L scale, <b>against the class-appropriate specification</b></td><td class="n"><b>per SPEC-105a&ndash;d</b></td><td class="c"><span class="cls h">Hard</span></td><td>Independent</td><td><b>Rev 1.1 repair.</b> Rev 1.0 required a universal secreted titre of &ge;8 g/L, which is <b>meaningless for the intracellular reductases of <code>TGT-02</code> and <code>TGT-05</code></b> and not credible for multi-copper oxidases. Now: &ge;8 g/L secreted for hydrolases, &ge;1.5 g/L for multi-copper oxidases, &ge;1.0 g/L for haem peroxidases, <b>&ge;25% of total soluble protein for intracellular reductases</b>. Three consecutive batches; auditor present for one. See &sect;11-B</td></tr>
+    <tr class="hard"><td class="id">G2-04</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Live-effluent side-stream pilot operated</td><td class="n">&ge;100 L/h, &ge;30 days</td><td class="c"><span class="cls h">Hard</span></td><td>Accredited</td><td>TRL 6 definition. Unmodified live stream; influent and effluent characterised; downtime logged</td></tr>
+    <tr class="hard"><td class="id">G2-05</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Ecotoxicity gate cleared at pilot exit</td><td class="n">EC<sub>50</sub> &ge;5&times; improved</td><td class="c"><span class="cls h">Hard</span></td><td>Accredited</td><td><code>SPEC-134</code>. Crustacean acute immobilisation and luminescent-bacteria inhibition, accredited laboratory, split samples</td></tr>
+    <tr class="hard"><td class="id">G2-06</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">First licence executed with an unaffiliated counterparty</td><td class="n">&ge;1</td><td class="c"><span class="cls h">Hard</span></td><td>Independent</td><td>Executed agreement with consideration received; <b>related-party licences do not satisfy this criterion</b></td></tr>
+    <tr class="newr"><td class="id">G2-14</td><td class="c"><span class="amd new">NEW</span></td><td class="lab"><b>Sulphide tolerance demonstrated for M3 / PS-A leads</b></td><td class="n">&ge;60% at 150 mg/L S&sup2;&#8315;</td><td class="c"><span class="cls h">Hard</span></td><td>Accredited</td><td><b>New at Rev 1.1.</b> <code>SPEC-109</code>, absent from the Rev 1.0 register entirely. Activity retention after exposure, <b>with metal-centre retention verified analytically</b> &mdash; a laccase that retains apparent activity while losing copper has not passed. Applies to every lead intended for the programme's first commercial target. See &sect;11-C</td></tr>
+    <tr class="newr"><td class="id">G2-15</td><td class="c"><span class="amd new">NEW</span></td><td class="lab"><b>Abiotic attribution control operating</b></td><td class="n">full set, 2 estimates agree</td><td class="c"><span class="cls h">Hard</span></td><td>Independent</td><td><b>New at Rev 1.1.</b> <code>SPEC-140</code>. The five-condition control set of <code>Vol I-03</code> &sect;6.3 in routine use for <code>TGT-05</code>, with the biocatalytic rate reported as a difference and cross-checked against the sulphide-free M3-H0 variant. <b>Without this, chemical Cr(VI) reduction by sulphide is indistinguishable from biocatalysis</b>, and the artefact grows with matrix realism. See &sect;11-G</td></tr>
+    <tr><td class="id">G2-07</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Transformation products identified, mass accounted</td><td class="n">&ge;90%</td><td class="c"><span class="cls s">Scored</span></td><td>Accredited</td><td><code>SPEC-135</code>. High-resolution MS non-target screening on pilot exit</td></tr>
+    <tr><td class="id">G2-08</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Targets formally terminated with published internal data</td><td class="n">&ge;1</td><td class="c"><span class="cls s">Scored</span></td><td>Independent</td><td><b>Scored because termination is evidence the gates are real.</b> Termination dossier with the data that caused it</td></tr>
+    <tr><td class="id">G2-09</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Patent families cumulative &middot; grants</td><td class="n">34 &middot; &ge;3</td><td class="c"><span class="cls s">Scored</span></td><td>Independent</td><td>Register extract; grant certificates</td></tr>
+    <tr><td class="id">G2-10</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Consortium stability under continuous operation</td><td class="n">drift &le;15%, &ge;60 d</td><td class="c"><span class="cls s">Scored</span></td><td>Internal</td><td><code>SPEC-120</code>. Amplicon sequencing and digital PCR time series</td></tr>
+    <tr><td class="id">G2-11</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Bioprocess block commissioned to 300 L with CIP/SIP qualified</td><td class="n">qualified</td><td class="c"><span class="cls s">Scored</span></td><td>Independent</td><td>Installation, operational and performance qualification records</td></tr>
+    <tr><td class="id">G2-12</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Revenue</td><td class="n">&ge;&#8377;34 Cr</td><td class="c"><span class="cls s">Scored</span></td><td>Independent</td><td>Audited; licence consideration separately disclosed from services</td></tr>
+    <tr class="total"><td class="id">G2-13</td><td class="c"><span class="amd un">&mdash;</span></td><td>Regulatory dossier for engineered-host work accepted for review</td><td class="n">accepted</td><td class="c"><span class="cls i">Info</span></td><td>Independent</td><td><code>Vol IX-03</code>. <b>Info class because the native-strain deployment path does not depend on it</b></td></tr>
+  </table>
+
+  <h3 class="sub">GATE-P3 &mdash; releases &#8377;45 Cr for Phase 4</h3>
+  <table>
+    <tr><th style="width:7%">ID</th><th class="c" style="width:5%">Amd</th><th style="width:24%">Criterion</th><th style="width:13%">Threshold</th><th class="c" style="width:6%">Class</th><th style="width:9%">Verifier</th><th>Method / evidence</th></tr>
+    <tr class="hard"><td class="id">G3-01</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Manufacturing cost from real demonstration batches</td><td class="n">&#8377;1,400&ndash;2,600/kg</td><td class="c"><span class="cls h">Hard</span></td><td>Independent</td><td><code>SPEC-138</code>. Full absorption costing on &ge;5 batches at 2,000 L; auditor reconciles to the general ledger</td></tr>
+    <tr class="hard"><td class="id">G3-02</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Incremental treatment cost from field operating data</td><td class="n">&#8377;4&ndash;9/kL</td><td class="c"><span class="cls h">Hard</span></td><td>Independent</td><td><code>SPEC-139</code>. Includes aeration energy, catalyst replacement, sludge handling and labour. <b>Modelled figures not accepted</b></td></tr>
+    <tr class="newr"><td class="id">G3-12</td><td class="c"><span class="amd new">NEW</span></td><td class="lab"><b>Tier-3 flow metering installed at every field reactor</b></td><td class="n">&plusmn;2&ndash;5%, all units</td><td class="c"><span class="cls h">Hard</span></td><td>Independent</td><td><b>New at Rev 1.1, and it closes a hole.</b> <code>G3-02</code> requires &#8377;/kL from field data, but <b>nothing previously required the metering that makes &#8377;/kL measurable.</b> <code>Vol I-02</code> &sect;4 establishes that flow uncertainty, not analysis, is the binding constraint: with Manning gauging, load uncertainty is 27%; with an installed flume, 10.4%. Installed structure with continuous level recording, periodic dilution-gauging verification, <b>and a desilting schedule &mdash; a silted flume over-reads and would corrupt the payment basis</b>. See &sect;11-H</td></tr>
+    <tr class="hard"><td class="id">G3-03</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Contained field reactors in continuous operation at point sources</td><td class="n">&ge;4 units, &ge;90 d each</td><td class="c"><span class="cls h">Hard</span></td><td>Accredited</td><td>TRL 7. Each through &ge;1 documented shock-load event; operating logs and telemetry retained</td></tr>
+    <tr class="hard"><td class="id">G3-04</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Ecotoxicity gate cleared at every field reactor exit</td><td class="n">100% of exits</td><td class="c"><span class="cls h">Hard</span></td><td>Accredited</td><td><code>SPEC-134</code>. <b>Any single exit failure fails the criterion</b> &mdash; not an average across sites</td></tr>
+    <tr class="newr"><td class="id">G3-05</td><td class="c"><span class="amd rev">REV</span></td><td class="lab"><b>Residual Cr(VI) at reactor exit</b></td><td class="n">&lt;0.05 mg/L</td><td class="c"><span class="cls h">Hard</span></td><td>Accredited</td><td><b>Rev 1.1 repair, split from a contradictory criterion.</b> <code>SPEC-133a</code>. Speciated by HPLC-ICP-MS, from a declared inlet envelope &le;30 mg/L. Rev 1.0 required &ldquo;&ge;95%, to &lt;0.1 mg/L&rdquo; &mdash; <b>from a 25 mg/L inlet, 95% leaves 1.25 mg/L, twelve times the concentration clause</b>. See &sect;11-I</td></tr>
+    <tr class="newr"><td class="id">G3-13</td><td class="c"><span class="amd new">NEW</span></td><td class="lab"><b>Chromium mass balance closed</b></td><td class="n">&ge;95% accounted</td><td class="c"><span class="cls h">Hard</span></td><td>Accredited</td><td><b>Separated at Rev 1.1.</b> <code>SPEC-133b</code>. Speciated inlet, outlet, sludge and recovered fractions. <b>Reduction and removal are different claims</b> &mdash; a solution-phase measurement reads sorption and precipitation as reduction, and reduction without sludge accounting is not a result. See &sect;11-I</td></tr>
+    <tr class="hard"><td class="id">G3-06</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Containment escape frequency, where engineered organisms are used in any field format</td><td class="n">&lt;1 in 10&#8312;</td><td class="c"><span class="cls h">Hard</span></td><td>Accredited</td><td><code>SPEC-137</code>. Measured, not asserted &mdash; <code>Vol VII-04</code>. <b>Marked not-applicable rather than passed if only native strains are deployed</b></td></tr>
+    <tr><td class="id">G3-07</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Running royalties received</td><td class="n">&ge;&#8377;12 Cr</td><td class="c"><span class="cls s">Scored</span></td><td>Independent</td><td>Royalty statements from licensees, reconciled to audited revenue</td></tr>
+    <tr><td class="id">G3-08</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Resistance-gene abundance across reactor, pharmaceutical line</td><td class="n">net reduction</td><td class="c"><span class="cls s">Scored</span></td><td>Accredited</td><td><code>SPEC-136</code>. Paired inlet/outlet digital PCR across &ge;3 sampling events. <b>AUTH only &mdash; M5 cannot support this claim</b></td></tr>
+    <tr><td class="id">G3-09</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Patent families cumulative &middot; grants</td><td class="n">62 &middot; &ge;12</td><td class="c"><span class="cls s">Scored</span></td><td>Independent</td><td>Register extract; freedom-to-operate update</td></tr>
+    <tr><td class="id">G3-10</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Energy and water autonomy at design intent</td><td class="n">&ge;70% &middot; &ge;85%</td><td class="c"><span class="cls s">Scored</span></td><td>Independent</td><td><code>SPEC-143</code>, <code>SPEC-144</code>. Metered over &ge;180 days including a monsoon period</td></tr>
+    <tr class="total"><td class="id">G3-11</td><td class="c"><span class="amd un">&mdash;</span></td><td>Revenue &middot; EBITDA</td><td class="n">&#8377;96 Cr &middot; &ge;&#8377;40 Cr</td><td class="c"><span class="cls s">Scored</span></td><td>Independent</td><td>Audited financial statements</td></tr>
+  </table>
+
+  <h3 class="sub">GATE-P4 &mdash; programme completion; releases nothing, certifies self-funding</h3>
+  <table>
+    <tr><th style="width:7%">ID</th><th class="c" style="width:5%">Amd</th><th style="width:24%">Criterion</th><th style="width:13%">Threshold</th><th class="c" style="width:6%">Class</th><th style="width:9%">Verifier</th><th>Method / evidence</th></tr>
+    <tr class="hard"><td class="id">G4-01</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Field units independently audited across multiple sites</td><td class="n">&ge;8 units, &ge;3 sites</td><td class="c"><span class="cls h">Hard</span></td><td>Accredited</td><td>TRL 8. &ge;12 months cumulative operation including a full monsoon cycle; cross-site reproducibility demonstrated</td></tr>
+    <tr class="hard"><td class="id">G4-02</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Positive EBITDA with no further programme capital required</td><td class="n">EBITDA &gt;0</td><td class="c"><span class="cls h">Hard</span></td><td>Independent</td><td>Audited statements plus a 24-month cash forecast showing no funding requirement</td></tr>
+    <tr class="hard"><td class="id">G4-03</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Granted patent families</td><td class="n">&ge;28</td><td class="c"><span class="cls h">Hard</span></td><td>Independent</td><td><code>SPEC-146</code>. Grant certificates across &ge;3 jurisdictions; <b>the royalty thesis in <code>Vol X-08</code> is unsupportable without this</b></td></tr>
+    <tr><td class="id">G4-04</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Active licences &middot; IP share of revenue</td><td class="n">&ge;14 &middot; &ge;60%</td><td class="c"><span class="cls s">Scored</span></td><td>Independent</td><td>Executed agreements; revenue analysis by line</td></tr>
+    <tr><td class="id">G4-05</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Technology-transfer packages productised and transferred</td><td class="n">&ge;3</td><td class="c"><span class="cls s">Scored</span></td><td>Independent</td><td>Completed transfers with licensee sign-off on process reproducibility at the licensee's own site</td></tr>
+    <tr><td class="id">G4-06</td><td class="c"><span class="amd un">&mdash;</span></td><td class="lab">Registry completeness and licensability</td><td class="n">&ge;95%</td><td class="c"><span class="cls s">Scored</span></td><td>Independent</td><td>Audit of the full sequence-to-reactor-performance join; <b>this is the asset being valued at exit</b></td></tr>
+    <tr class="total"><td class="id">G4-07</td><td class="c"><span class="amd un">&mdash;</span></td><td>Laboratory accreditation achieved for the analytical scope</td><td class="n">accredited</td><td class="c"><span class="cls s">Scored</span></td><td>Independent</td><td><code>Vol IX-01</code>. Accreditation certificate with declared scope</td></tr>
+  </table>
+
+  <div class="metrics m5" style="margin-top:14px">
+    <div class="metric"><div class="big rose">28</div><p>Hard criteria across five gates &mdash; each individually capable of stopping the programme. <b>Was 23 at Rev 1.0</b></p></div>
+    <div class="metric"><div class="big cyan">34</div><p>Scored criteria feeding the weighted release calculation in &sect;5</p></div>
+    <div class="metric"><div class="big">28</div><p>Criteria verified by the <b>independent</b> auditor rather than internally</p></div>
+    <div class="metric"><div class="big gold">13</div><p>Criteria requiring an <b>external accredited laboratory</b> with no other relationship to the institute</p></div>
+    <div class="metric"><div class="big violet">11</div><p>Criteria requiring a measured performance number <b>on authentic material</b></p></div>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <div class="shead"><span class="num">5</span><h2>Decision Arithmetic</h2><span class="tag">From Gate Result To Tranche</span></div>
+
+  <div class="two">
+    <div>
+      <div class="eq">
+<span class="cm">&mdash; Scored total. Weights fixed at gate opening; never changed retrospectively.</span>
+
+<i>S</i> = &Sigma; ( <i>w</i><sub>i</sub> &times; <i>p</i><sub>i</sub> ) / &Sigma; <i>w</i><sub>i</sub>  &times; 100      <i>p</i><sub>i</sub> &isin; [0,1], linear between
+                                        50% and 100% of threshold
+
+<span class="cm">&mdash; Decision rule. H = all hard criteria passed.</span>
+
+<b>PASS</b>              H = true  <i>and</i>  <i>S</i> &ge; 75     &rarr; full tranche released
+<b>CONDITIONAL PASS</b>  H = true  <i>and</i>  55 &le; <i>S</i> &lt; 75 &rarr; 70% of tranche; balance on
+                                        remediation of named criteria
+                                        within 120 days; available once
+                                        per gate, never twice running
+<u>PIVOT-OR-TERMINATE</u>  H = false  <i>or</i>  <i>S</i> &lt; 55      &rarr; no release; board review within
+                                        30 days on auditor evidence
+
+<span class="cm">&mdash; Permitted outcomes of a pivot-or-terminate review. "Extend and retry" is not among them.</span>
+
+  <b>RE-SCOPE</b>    narrower target set, reduced tranche, revised gate criteria
+  <b>PIVOT</b>       different target set at the same tranche, new criteria set
+  <b>TERMINATE</b>   orderly realisation under the Vol X-06 failure case
+      </div>
+
+      <div class="note rose">
+        <b>Three anti-drift rules that make the arithmetic mean something.</b>
+        <br><br>
+        <b>(1) Weights are set before the phase begins, not at the gate.</b> A gate whose weights are negotiated once
+        the results are known is theatre. Weights are fixed in the board resolution that opens the phase.
+        <br>
+        <b>(2) Partial credit floors at 50% of threshold.</b> A criterion at less than half its threshold scores zero,
+        not a proportional fraction &mdash; because half of a half is not progress, it is a different result.
+        <br>
+        <b>(3) Conditional pass cannot be used in consecutive gates.</b> Two conditional passes in a row is a
+        pivot-or-terminate review regardless of the arithmetic. <span class="hi">The pattern is the signal, not the
+        individual score.</span>
+      </div>
+    </div>
+
+    <div>
+      <table>
+        <tr><th>Gate</th><th class="n">Tranche</th><th class="c">Hard</th><th class="c">Scored</th><th class="n">Cumulative</th></tr>
+        <tr><td class="lab"><b>Formation</b><small>Promoter and anchor equity &mdash; ungated by construction</small></td><td class="n" style="color:var(--gold)">215</td><td class="c">&mdash;</td><td class="c">&mdash;</td><td class="n">215</td></tr>
+        <tr><td class="lab"><b>GATE-P0</b></td><td class="n">165</td><td class="c">6</td><td class="c">9</td><td class="n">380</td></tr>
+        <tr><td class="lab"><b>GATE-P1</b></td><td class="n">105</td><td class="c">4</td><td class="c">10</td><td class="n">485</td></tr>
+        <tr><td class="lab"><b>GATE-P2</b></td><td class="n">70</td><td class="c">8</td><td class="c">6</td><td class="n">555</td></tr>
+        <tr><td class="lab"><b>GATE-P3</b></td><td class="n">45</td><td class="c">7</td><td class="c">5</td><td class="n">600</td></tr>
+        <tr><td class="lab"><b>GATE-P4</b><small>Certifies self-funding; releases no capital</small></td><td class="n">&mdash;</td><td class="c">3</td><td class="c">4</td><td class="n">600</td></tr>
+        <tr class="total"><td>Gated fraction of programme</td><td class="n">385</td><td class="c">28</td><td class="c">34</td><td class="n">64%</td></tr>
+      </table>
+
+      <div class="note warn" style="margin-top:12px">
+        <b>64% of the programme is gated. 36% is not.</b> The formation tranche of &#8377;215 Cr cannot be gated on
+        scientific evidence because it buys the capacity to generate scientific evidence. This is the single most
+        important structural fact for an investor to hold, and it is stated here rather than in a footnote:
+        <b>Phase 0 investors are underwriting land, construction execution and recruitment &mdash; three risks that
+        are real but conventional</b>. From <code>GATE-P0</code> onward, every rupee is contingent on measured
+        performance.
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <span class="chip violet">Acceleration</span>
+        <h4>The gate works in both directions</h4>
+        <p>If a gate passes with <i>S</i> &ge; 90 <b>and</b> at least one hard criterion exceeded by &ge;50% of its threshold margin, the board may bring forward up to <b>30% of the following tranche</b> at the Director's request.</p>
+        <p><b>Why this matters.</b> A control system that can only slow a programme down teaches the institute to manage the gate rather than the science. Acceleration on demonstrated over-performance is what makes the gate a measurement instrument rather than a brake.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <div class="shead"><span class="num">6</span><h2>Target-Level Kill-Gates</h2><span class="tag">Inside The Director's Authority</span></div>
+
+  <p class="intro">
+    Programme gates govern capital. <b>Target kill-gates govern attention</b>, and they sit entirely within the
+    Director's delegated authority &mdash; the board is informed, not consulted. Each target carries a resource
+    ceiling and a decision point; exceeding the ceiling without meeting the decision criterion terminates the target
+    and reallocates its budget within the same phase.
+  </p>
+
+  <table>
+    <tr><th style="width:9%">Code</th><th style="width:15%">Target</th><th style="width:12%">Decision point</th><th style="width:20%">Continue criterion</th><th class="n" style="width:8%">Ceiling</th><th>Termination consequence</th></tr>
+    <tr><td class="id">TGT-01</td><td class="lab">Organic load</td><td>End P1</td><td>TRL 4 reached; &#8377;/kL pathway credible at projected titre</td><td class="n">8%</td><td>Would remove the credibility anchor &mdash; termination requires board notification, not approval</td></tr>
+    <tr><td class="id">TGT-06</td><td class="lab">Organophosphates</td><td>End P1</td><td>TRL 4 reached; &ge;10&times; gain in matrix at <b>measured free concentration</b></td><td class="n">8%</td><td>Earliest revenue line lost; reallocate to <code>TGT-07</code> which shares the assay infrastructure</td></tr>
+    <tr><td class="id">TGT-09</td><td class="lab">Oxidative scaffolds</td><td>End P1</td><td>&ge;3 usable scaffolds meeting the class-appropriate <code>SPEC-105b/c</code></td><td class="n">10%</td><td>Platform-wide impact on <code>TGT-03/04/08</code>; triggers portfolio re-plan</td></tr>
+    <tr><td class="id">TGT-02</td><td class="lab">Azo reduction</td><td>Mid P2</td><td>Reduction rate met <b>and</b> downstream amine mineralisation demonstrated</td><td class="n">9%</td><td>Decolourisation-only is not a deliverable; terminate rather than ship a partial result</td></tr>
+    <tr class="newr"><td class="id">TGT-03</td><td class="lab">Laccase&ndash;mediator</td><td>Mid P2</td><td>Mediator recovery &ge;90% <b>or</b> mediator-free route viable; <b>and <code>SPEC-106c</code> met in M2-C at 6% NaCl</b></td><td class="n"><b>11%</b></td><td><b>Ceiling raised at Rev 1.1 from 9%</b>, following the <code>Vol I-04</code> &sect;8 finding that this is the only target family both differentiated and compliance-driven. Mediator cost remains the known killer</td></tr>
+    <tr><td class="id">TGT-04</td><td class="lab">DyP / peroxygenase</td><td>Mid P2</td><td>Peroxide cost &le;15% of &#8377;/kL target; inactivation controlled</td><td class="n">7%</td><td>Fold into <code>TGT-03</code> as a polishing option rather than a line</td></tr>
+    <tr class="newr"><td class="id">TGT-05</td><td class="lab">Chromium Cr(VI)</td><td>End P2</td><td><code>SPEC-133a</code> met <b>and</b> <code>SPEC-133b</code> mass balance closed <b>and</b> <code>SPEC-140</code> attribution demonstrated <b>and</b> a disposal or recovery route costed</td><td class="n">11%</td><td><b>Rev 1.1: the attribution requirement is new.</b> Chemistry is not the risk; sludge economics and <b>provable attribution against the sulphide pathway</b> are. Terminate if recovery does not pay</td></tr>
+    <tr><td class="id">TGT-07</td><td class="lab">Triazines / haloalkanes</td><td>End P2</td><td>Complete-pathway mineralisation without intermediate accumulation</td><td class="n">7%</td><td>Reallocate to <code>TGT-06</code></td></tr>
+    <tr><td class="id">TGT-10</td><td class="lab">Nutrient recovery</td><td>End P2</td><td>Recovered-product value &ge; process cost at pilot scale</td><td class="n">6%</td><td>Low scientific risk, pure economics gate; terminate quietly if the product does not sell</td></tr>
+    <tr class="newr"><td class="id">TGT-08</td><td class="lab">Pharmaceuticals &amp; AMR</td><td>Mid P3</td><td>Degradation met <b>and</b> <code>SPEC-136</code> net reduction demonstrated <b>and a named counterparty with a purchase mechanism identified</b></td><td class="n"><b>9%</b></td><td><b>Rev 1.1: ceiling reduced from 10% and a commercial criterion added</b>, following the <code>Vol I-04</code> &sect;8 finding that this line has <b>no compliance driver at all</b>. Highest patent value; weakest purchase obligation. If resistance genes are enriched rather than reduced, <b>the claim inverts and the line must be terminated, not softened</b></td></tr>
+    <tr><td class="id">TGT-11</td><td class="lab">Polyesters</td><td>End P3</td><td>Pre-treatment energy &le; recovered value</td><td class="n">5%</td><td>High visibility; terminate rather than oversell</td></tr>
+    <tr class="hard"><td class="id">TGT-12</td><td class="lab"><b>PFAS</b></td><td>End P3, hard</td><td>Stoichiometric fluoride release measurably above detection limit</td><td class="n" style="color:var(--rose)">2%</td><td><b>Expected to terminate.</b> Hard cap; no extension mechanism; no reallocation into it from any other line. <b>Note released fluoride itself enters a regulated parameter</b></td></tr>
+    <tr class="total"><td>&mdash;</td><td>Portfolio</td><td>&mdash;</td><td>&ge;3 targets expected to terminate by end P4</td><td class="n">93%</td><td>7% held as unallocated reserve for reallocation on termination</td></tr>
+  </table>
+
+  <div class="note">
+    <b>Ceilings are percentages of science budget, not absolute sums</b>, so a reduced tranche shrinks every target
+    proportionally rather than forcing an immediate portfolio decision. The unallocated reserve exists specifically so
+    that a termination can be converted into acceleration elsewhere <b>within the same phase</b>, without a board
+    resolution &mdash; which is the practical mechanism that makes killing a target attractive to the Director rather
+    than an admission of failure. <b>Rev 1.1 reallocated 2% from <code>TGT-08</code> to <code>TGT-03</code> and
+    reduced the reserve from 8% to 7%</b> to fund the M2-C high-salinity engineering that <code>SPEC-106c</code> now
+    requires.
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <div class="shead"><span class="num">7</span><h2>Critical Path</h2><span class="tag">Phase 0 &middot; Where The Schedule Actually Lives</span></div>
+
+  <p class="intro">
+    Phase 0 determines whether the five-year window holds, and within Phase 0 a single activity has zero float.
+    <b>Land registration gates construction, which gates campus handover, which gates every instrument that cannot be
+    installed in a leased interim facility.</b> Everything else has been arranged to run in parallel around it.
+  </p>
+
+  <table class="gantt">
+    <tr><th style="width:26%">Activity</th><th style="width:9%">Predecessor</th><th class="c" style="width:7%">Dur.</th><th class="c" style="width:7%">Float</th><th>Months 1 &mdash; 18</th></tr>
+    <tr class="cp"><td class="lab"><b>Land identification &amp; due diligence</b></td><td class="mono">&mdash;</td><td class="c">3 mo</td><td class="c neg">0</td><td class="gcell">&#9608;&#9608;&#9608;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;</td></tr>
+    <tr class="cp"><td class="lab"><b>Allotment / acquisition &amp; registration</b><small>Zero float. The whole programme schedule pivots here</small></td><td class="mono">above</td><td class="c">4 mo</td><td class="c neg">0</td><td class="gcell">&#9472;&#9472;&#9608;&#9608;&#9608;&#9608;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;</td></tr>
+    <tr class="cp"><td class="lab"><b>Land-use conversion &amp; plan approval</b></td><td class="mono">registration</td><td class="c">4 mo</td><td class="c neg">0</td><td class="gcell">&#9472;&#9472;&#9472;&#9472;&#9472;&#9608;&#9608;&#9608;&#9608;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;</td></tr>
+    <tr class="cp"><td class="lab"><b>Construction mobilisation &amp; substructure</b></td><td class="mono">approvals</td><td class="c">6 mo</td><td class="c neg">0</td><td class="gcell">&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9472;&#9472;&#9472;&#9472;</td></tr>
+    <tr class="cp"><td class="lab"><b>Superstructure &amp; services to handover</b></td><td class="mono">substructure</td><td class="c">10 mo</td><td class="c neg">0</td><td class="gcell">&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9608;&#9608;&#9608;&#9608;</td></tr>
+    <tr><td class="lab">Architectural tender &amp; detailed design</td><td class="mono">due diligence</td><td class="c">5 mo</td><td class="c">2 mo</td><td class="gcell">&#9472;&#9472;&#9608;&#9608;&#9608;&#9608;&#9608;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;</td></tr>
+    <tr><td class="lab">Interim laboratory lease &amp; fit-out<small>The decoupling decision &mdash; science starts without the campus</small></td><td class="mono">&mdash;</td><td class="c">3 mo</td><td class="c pos">6 mo</td><td class="gcell">&#9608;&#9608;&#9608;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;</td></tr>
+    <tr><td class="lab">Founding team recruitment, senior-first</td><td class="mono">&mdash;</td><td class="c">9 mo</td><td class="c">1 mo</td><td class="gcell">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;</td></tr>
+    <tr><td class="lab">ABS filings with competent authority</td><td class="mono">&mdash;</td><td class="c">3 mo</td><td class="c neg">0</td><td class="gcell">&#9608;&#9608;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;</td></tr>
+    <tr class="newr"><td class="lab"><b>Regulatory verification programme RV-01 to RV-11</b><small>New at Rev 1.1 &mdash; gates G0-16</small></td><td class="mono">&mdash;</td><td class="c">4 mo</td><td class="c pos">5 mo</td><td class="gcell">&#9608;&#9608;&#9608;&#9608;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;</td></tr>
+    <tr><td class="lab">Sampling campaign 1 &mdash; pre-monsoon<small>Season-locked: cannot be moved</small></td><td class="mono">ABS filing</td><td class="c">2 mo</td><td class="c neg">0</td><td class="gcell">&#9472;&#9472;&#9608;&#9608;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;</td></tr>
+    <tr><td class="lab">Sampling campaign 2 &mdash; monsoon<small>Season-locked</small></td><td class="mono">&mdash;</td><td class="c">3 mo</td><td class="c neg">0</td><td class="gcell">&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9608;&#9608;&#9608;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;</td></tr>
+    <tr><td class="lab">Sampling campaigns 3 &amp; 4 &mdash; post-monsoon, winter</td><td class="mono">&mdash;</td><td class="c">5 mo</td><td class="c neg">0</td><td class="gcell">&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9608;&#9608;&#9608;&#9608;&#9608;&#9472;&#9472;&#9472;&#9472;&#9472;</td></tr>
+    <tr><td class="lab">Long-lead instrument order placement</td><td class="mono">design freeze</td><td class="c">2 mo</td><td class="c">3 mo</td><td class="gcell">&#9472;&#9472;&#9608;&#9608;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;</td></tr>
+    <tr><td class="lab">Long-lead manufacture, shipping &amp; customs</td><td class="mono">order</td><td class="c">10 mo</td><td class="c">1 mo</td><td class="gcell">&#9472;&#9472;&#9472;&#9472;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9472;&#9472;&#9472;&#9472;</td></tr>
+    <tr><td class="lab">Instrument installation &amp; qualification</td><td class="mono">handover + delivery</td><td class="c">4 mo</td><td class="c neg">0</td><td class="gcell">&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9608;&#9608;&#9608;&#9608;</td></tr>
+    <tr><td class="lab">Sequencing, assembly &amp; MAG recovery</td><td class="mono">campaign 1</td><td class="c">8 mo</td><td class="c">2 mo</td><td class="gcell">&#9472;&#9472;&#9472;&#9472;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;</td></tr>
+    <tr><td class="lab">Candidate expression &amp; first screening</td><td class="mono">MAGs (partial)</td><td class="c">6 mo</td><td class="c">1 mo</td><td class="gcell">&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9472;&#9472;&#9472;&#9472;&#9472;</td></tr>
+    <tr class="total"><td>Patent drafting &amp; provisional filing</td><td class="mono">screening data</td><td class="c">3 mo</td><td class="c neg">0</td><td class="gcell">&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9608;&#9608;&#9608;&#9472;&#9472;&#9472;&#9472;&#9472;</td></tr>
+  </table>
+
+  <div class="two" style="margin-top:14px">
+    <div class="note rose">
+      <b>Two independent zero-float chains, and they are different in kind.</b>
+      <br><br>
+      <b>Chain A &mdash; land to handover.</b> Fifteen months with no slack, and the only mitigation is commercial:
+      pursue multiple parcels in parallel, pre-negotiate conversion, and hold the interim laboratory as the release
+      valve. <b>Slippage here delays the campus but not the science</b>, which is the entire justification for the
+      interim facility's cost.
+      <br><br>
+      <b>Chain B &mdash; the seasonal sampling series.</b> Zero float of an absolute kind: a monsoon sampling window
+      missed in Year 1 cannot be recovered in Year 1. It can only be recovered in Year 2, which pushes the complete
+      four-season dataset &mdash; and therefore <code>G1-08</code> &mdash; out by twelve months.
+      <span class="hi">This is the only schedule risk in the programme that money cannot compress</span>, and it is
+      why ABS filings sit on the critical path at Month 1: no filing, no lawful sampling, no season.
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:12px">
+        <span class="chip cyan">Cycle-Time Arithmetic</span>
+        <h4>Why <code>SPEC-118</code> is set at 14 days</h4>
+        <div class="eq">
+design freeze &rarr; candidate set       <b>2 d</b>
+enzymatic DNA synthesis, on site    <b>1 d</b>
+assembly + transformation           <b>2 d</b>
+expression + harvest                <b>2 d</b>
+purification / cell-free prep       <b>1 d</b>
+assay in declared matrix            <b>2 d</b>
+analysis + model retrain            <b>2 d</b>
+                                   &#9472;&#9472;&#9472;&#9472;&#9472;
+                            total  <b>12 d</b>  + 2 d buffer
+
+<span class="cm">&rarr; ~26 cycles/year/lane &times; 4 parallel lanes
+  = ~104 campaign cycles per year</span>
+
+<span class="cm">Growth-coupled selection runs alongside, not
+within, this loop: 72 h sweep &rarr; ~120 sweeps
+per vessel-year, continuously, unattended.</span>
+        </div>
+        <p style="margin-top:8px">The 14-day figure is not aspirational &mdash; it is the sum of steps that each have a measured duration, and the single largest contributor removed from the conventional version of this loop is <b>the external oligo vendor</b>, which alone typically adds 5&ndash;15 days. <span class="hi">That is why the benchtop synthesiser is called the keystone autonomy instrument rather than a convenience.</span></p>
+      </div>
+      <div class="note">
+        <b>Seasonal definition used throughout the DPR.</b> Pre-monsoon (March&ndash;May), monsoon
+        (July&ndash;September), post-monsoon (October&ndash;November) and winter (December&ndash;February), with June
+        and the monsoon-onset transition excluded from campaign windows because flow and turbidity change faster than
+        a sampling transect can be completed. Each campaign samples the same &ge;120 stations so that seasonal
+        comparison is station-paired rather than pooled &mdash; and <b>Rev 1.1 adds the RK-01 reference stations above
+        the Kali confluence</b> per <code>G0-07</code>. Specified in <code>Vol II-01</code>.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <div class="shead"><span class="num">8</span><h2>Independent Audit &amp; Anti-Gaming</h2><span class="tag">Who Certifies, And How It Is Kept Honest</span></div>
+
+  <div class="cards m2">
+    <div class="card">
+      <span class="chip gold">The Auditor</span>
+      <h4>Appointed by the board, not the institute</h4>
+      <ul class="spec">
+        <li><b>Commissioned and paid by the board</b>, reporting to the board; the Director has no role in appointment, scope or removal</li>
+        <li>Composition: a protein engineer or enzymologist, a process or environmental engineer, and an analytical chemist &mdash; <b>at least one must be an active practitioner, not a consultant</b></li>
+        <li><b>Unrestricted read access</b> to the electronic notebook including the audit trail, raw instrument files, the registry, and all negative and terminated-target data</li>
+        <li>Right to <b>witness a live re-run</b> of any claimed result on retained material, unannounced, at any time during the gate review window</li>
+        <li>Right to <b>split any sample</b> and send the duplicate to an accredited laboratory of the auditor's choosing, at programme cost</li>
+        <li>Certifies each criterion individually as met, not met, or not assessable &mdash; <b>and &ldquo;not assessable&rdquo; counts as not met</b></li>
+        <li>No contingent fee, no success fee, no equity, and a standing bar on subsequent employment by the institute for 24 months</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="chip rose">Anti-Gaming</span>
+      <h4>Seven controls against the specific temptations</h4>
+      <ul class="spec">
+        <li><b>Blind reference standards.</b> The QA function inserts characterised blind samples into the routine analytical queue at &ge;5% frequency. <b>Recovery outside tolerance invalidates the batch</b>, and the insertion schedule is unknown to the analysts &mdash; <code>Vol IX-01</code></li>
+        <li><b>Paired same-day wild-type controls.</b> Every engineered-variant claim requires its parent measured in the same assay, same operator, same day. A literature baseline is never an acceptable comparator</li>
+        <li><b>Matrix declaration enforced in the schema.</b> The notebook will not accept an activity record without a matrix identifier, so a buffer result cannot be silently reported as a matrix result</li>
+        <li><b>Declared denominators enforced in the schema.</b> <b>New at Rev 1.1.</b> A specific-rate record without a declared denominator cannot be saved &mdash; the defect that made Rev 1.0's <code>SPEC-114</code> uncertifiable</li>
+        <li><b>No best-of composites.</b> <code>G2-01</code> requires the full applicable specification set on <b>one variant in one format</b>. Assembling a passing profile from different variants is explicitly excluded</li>
+        <li><b>No extrapolated half-lives.</b> <code>SPEC-103</code> must be observed to the half-life point. A 200-hour run with a fitted decay curve does not satisfy a 720-hour criterion</li>
+        <li><b>Unaffiliated counterparty test.</b> The first licence (<code>G2-06</code>) must be with a party having no common ownership, directorship or promoter relationship. <b>A licence to a friendly entity is the easiest gate in the world to fake and is therefore named out</b></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note gold">
+    <b>Why this section exists at all.</b> Every control above is designed against a temptation that a competent,
+    well-intentioned team will genuinely face under tranche pressure &mdash; not against fraud. The honest version of
+    the risk is this: at a gate, with payroll for 128 people and a construction contractor waiting, the gap between
+    &ldquo;our best variant hit 10&times;&rdquo; and &ldquo;one variant hit 10&times; in a matrix we characterised
+    ourselves, measured against a literature baseline, with half-life extrapolated from 200 hours&rdquo; is
+    <b>very easy to cross without anyone deciding to be dishonest.</b>
+    <br><br>
+    <b>Rev 1.1 adds a further reason.</b> Three of the seven defects in <a href="index.html">index.html</a> F.6 were
+    <b>ambiguities an auditor would have had to resolve by choosing an interpretation</b> &mdash; an undeclared
+    denominator, a universal titre that could not apply to half the portfolio, and a criterion whose two clauses
+    contradicted each other. <span class="hi">Ambiguity is a gaming surface even when nobody is gaming, because the
+    interpretation that gets chosen under pressure is predictable.</span>
+  </div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+  <div class="shead"><span class="num">9</span><h2>Falsifiers</h2><span class="tag">What Would Mean Stopping</span></div>
+
+  <p class="intro">
+    Four observations would mean the proposition is wrong rather than merely delayed. Each is specified with the phase
+    in which it becomes detectable, the criterion that detects it, and the mandated action. <b>They are listed here,
+    in the control chapter, so that they are reachable long before the capital is spent.</b>
+  </p>
+
+  <table>
+    <tr><th style="width:7%">ID</th><th style="width:21%">Falsifier</th><th class="c" style="width:8%">Detectable</th><th style="width:17%">Detected by</th><th>Why it is fatal rather than a setback, and the mandated action</th></tr>
+    <tr class="hard"><td class="id">F1</td><td class="lab"><b>The matrix wall</b><small>Variants gain activity in buffer but not in authentic effluent</small></td><td class="c">P1</td><td><code>G1-01</code>, <b>and <code>G1-14</code> as early warning</b></td><td>If engineering gains do not survive the transition to real matrix, the entire thesis &mdash; that catalytic performance under industrial conditions is the engineerable scarce resource &mdash; is wrong. <b>This is the most likely fatal outcome and the reason authentic matrix is the Phase 1 hard gate.</b> <b>Rev 1.1:</b> the new inhibitor-inventory criterion <code>G1-14</code> gives earlier, mechanistic warning &mdash; a variant that loses tenfold in matrix has almost always met a specific inhibitor, and identifying it converts a fatal surprise into a design constraint. Action: pivot-or-terminate review; a re-scope to buffer-phase industrial enzymes would be a different business and requires board re-underwriting</td></tr>
+    <tr class="hard"><td class="id">F2</td><td class="lab"><b>The stability ceiling</b><small>Operational half-life plateaus an order of magnitude below target</small></td><td class="c">P2</td><td><code>G2-02</code></td><td>Catalyst replacement frequency dominates &#8377;/kL. At ~72 h rather than &ge;720 h, no immobilisation economics reach the cost gate at any achievable titre. Action: terminate the cell-free product lines; the programme survives only as whole-cell consortia, which is a materially smaller patent estate and must be re-underwritten</td></tr>
+    <tr class="hard"><td class="id">F3</td><td class="lab"><b>The cost floor</b><small>&#8377;/kL cannot be brought under conventional treatment cost at any realistic titre</small></td><td class="c">P2&ndash;P3</td><td><code>G3-02</code>, <b><code>G3-12</code></b>, TEA model</td><td>The product has no buyer. An operator does not purchase a cleaner mechanism, it purchases a lower cost at equal compliance. <b>Rev 1.1:</b> <code>G3-12</code> makes the measurement possible &mdash; without Tier-3 metering, &#8377;/kL carries 27% uncertainty from flow alone and the falsifier cannot be evaluated. Action: terminate deployment lines and re-scope to licensing enzymes into industrial applications outside water treatment &mdash; a legitimate business, but <b>not the one described in this DPR</b></td></tr>
+    <tr><td class="id">F4</td><td class="lab"><b>The dataset is not proprietary</b><small>Comparable effluent-specific data enters the public domain, or the seasonal series is lost</small></td><td class="c">any</td><td><code>G1-08</code>, landscape monitoring</td><td>The competitive argument in <code>Vol X-08</code> rests on three assets, and the dataset is the only one that cannot be bought. If it is commoditised, the institute becomes a 145-person service laboratory competing on cost with no moat. Action: board strategy review; accelerate filing and licensing while the window holds rather than continuing to build</td></tr>
+  </table>
+
+  <div class="note rose">
+    <b>The asymmetry worth stating.</b> <code>F1</code> and <code>F2</code> are <b>scientific</b> falsifiers and are
+    detectable inside the first &#8377;380 Cr &mdash; which is why both are hard gates rather than scored criteria.
+    <code>F3</code> is <b>economic</b> and is partially detectable earlier through the techno-economic model, which is
+    required live from Month 1 for exactly this reason: the model's purpose is not to forecast returns but to answer,
+    continuously, <i>what would the titre and half-life have to be for this to cost &#8377;6/kL</i> &mdash; and to say
+    so while there is still time to act. <code>F4</code> is <b>strategic</b>, cannot be detected by any internal
+    measurement, and is the one falsifier against which the programme has no technical defence, only speed.
+    <br><br>
+    <b>Rev 1.1 note on a fifth candidate, considered and rejected.</b> <code>Vol I-04</code> &sect;8 establishes that
+    three targets have <b>no compliance driver</b> and that only one target family is both differentiated and
+    compliance-driven. That is a serious commercial finding and it was considered as a falsifier
+    <code>F5</code>. <b>It is not one</b>, because it does not falsify the technical proposition &mdash; it changes
+    which targets should be prioritised and how they must be sold. <span class="hi">It is therefore handled as a
+    portfolio re-weighting in &sect;6 and a commercial-mechanism analysis in <code>Vol X-08</code>, not as a reason
+    to stop.</span>
+  </div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <div class="shead"><span class="num">10</span><h2>Change Control</h2><span class="tag">Who May Change What</span></div>
+
+  <table>
+    <tr><th style="width:30%">Change</th><th style="width:20%">Authority</th><th style="width:14%">Instrument</th><th>Condition and limit</th></tr>
+    <tr><td class="lab">Research agenda, experimental direction, method selection</td><td class="pos">Director, absolute</td><td class="mono">none</td><td>No condition. Within an approved phase this is not a board matter in any circumstance</td></tr>
+    <tr><td class="lab">Hiring, including senior appointments</td><td class="pos">Director, absolute</td><td class="mono">none</td><td>Within approved establishment and personnel budget</td></tr>
+    <tr><td class="lab">Procurement within an approved head</td><td class="pos">Director, absolute</td><td class="mono">none</td><td>Within the head's budget; substitution of instrument make or model is a Director decision</td></tr>
+    <tr><td class="lab">Target termination and reallocation of its ceiling</td><td class="pos">Director, absolute</td><td class="mono">Notification</td><td>Board informed within 30 days with the data; reallocation within the same phase and from the unallocated reserve</td></tr>
+    <tr><td class="lab">Budget reallocation between heads</td><td class="amb">Director to 10%; board above</td><td class="mono">Board resolution</td><td>Cumulative within a phase, measured against the phase-opening allocation</td></tr>
+    <tr class="hard"><td class="lab"><b>Specification threshold revision</b></td><td class="neg">Board only</td><td class="mono">Resolution + auditor opinion</td><td><b>Never retrospectively, and never within an open gate window.</b> Requires the auditor's written opinion on whether the revision changes the programme's thesis</td></tr>
+    <tr class="hard"><td class="lab"><b>Gate criterion or weight revision</b></td><td class="neg">Board only</td><td class="mono">Resolution</td><td><b>Only before the phase opens.</b> A gate's criteria and weights are frozen from the moment the phase begins. <b>The Rev 1.1 changes in &sect;11 are made under this rule, in the pre-Phase-0 window</b></td></tr>
+    <tr><td class="lab">Reference matrix composition or version</td><td class="neg">Board, with auditor opinion</td><td class="mono">Resolution</td><td><b>New at Rev 1.1.</b> A certified matrix is frozen; a change creates a new version requiring full re-certification, and historical results remain tagged to their version &mdash; <code>Vol I-03</code> &sect;9.4</td></tr>
+    <tr><td class="lab">Licensing terms above threshold; any disposal of IP</td><td class="neg">Board only</td><td class="mono">Resolution</td><td>Reserved matter per <code>Vol X-07</code></td></tr>
+    <tr class="total"><td>Phase opening and tranche release</td><td>Board only</td><td class="mono">Resolution</td><td>On auditor certification per &sect;4 and &sect;5</td></tr>
+  </table>
+
+  <div class="note warn">
+    <b>The one rule that protects everything else in this chapter.</b> Specification thresholds and gate criteria may
+    be revised <b>only before a phase opens</b>. Once the phase is running they are frozen, including the scoring
+    weights. Without that rule every number in this DPR becomes negotiable at precisely the moment when there is most
+    pressure to negotiate it &mdash; and a control system that can be amended under pressure is not a control system,
+    it is a document. <span class="hi">The board's power to change the criteria and its power to release capital
+    against them are deliberately separated in time so that they cannot be exercised together.</span>
+    <br><br>
+    <b>Rev 1.1 is the test case for that rule working correctly.</b> Seven register defects and four unenforceable
+    criteria were found and corrected <b>before any phase opened and before any capital was released</b>. Had they
+    been found after the Phase 0 resolution, the correct action would have been to run the gate on the defective
+    criteria and correct at <code>GATE-P0</code> &mdash; which would have meant certifying <code>G2-03</code> against
+    a titre specification that cannot apply to half the portfolio.
+  </div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="s11">
+  <div class="shead"><span class="num">11</span><h2>Amendment Record</h2><span class="tag">Rev 1.0 &rarr; Rev 1.1 &middot; 4 Repaired &middot; 6 Added</span></div>
+
+  <table>
+    <tr><th style="width:5%">&nbsp;</th><th style="width:12%">Criterion</th><th class="c" style="width:7%">Action</th><th style="width:26%">Reason</th><th style="width:16%">Raised by</th><th>Change</th></tr>
+    <tr class="hard"><td class="id">A</td><td class="lab"><b>G2-01</b></td><td class="c"><span class="amd rev">REV</span></td><td>Referenced <code>SPEC-105</code> and <code>SPEC-106</code>, both superseded. <b>A criterion pointing at a superseded specification cannot be certified</b></td><td><a href="index.html">index.html</a> F.6-A, F.6-B</td><td>Restated to require the applicable member of <code>SPEC-105a&ndash;d</code> for the lead's enzyme class and of <code>SPEC-106a&ndash;e</code> for its intended matrix, plus <code>SPEC-109</code> where M3 service is intended</td></tr>
+    <tr class="hard"><td class="id">B</td><td class="lab"><b>G2-03</b></td><td class="c"><span class="amd rev">REV</span></td><td>Required a universal secreted titre of &ge;8 g/L. <b>Meaningless for the cytoplasmic reductases of <code>TGT-02</code> and <code>TGT-05</code>, which are never secreted</b>, and not credible for multi-copper oxidases where secretion is limited by copper incorporation</td><td><a href="index.html">index.html</a> F.6-A</td><td>Restated against the class-appropriate member of <code>SPEC-105a&ndash;d</code>, including the entirely different metric (&ge;25% of total soluble protein) for the intracellular class</td></tr>
+    <tr class="hard"><td class="id">C</td><td class="lab"><b>G2-14</b></td><td class="c"><span class="amd new">NEW</span></td><td>No criterion required sulphide tolerance, although sulphide is plausibly the most destructive component in the matrix set for metalloenzymes and is <b>unavoidable at the programme's first commercial target</b></td><td><code>Vol I-03</code> &sect;10.2</td><td>New hard criterion against the new <code>SPEC-109</code>: &ge;60% activity at 150 mg/L S&sup2;&#8315; <b>with metal-centre retention verified analytically</b></td></tr>
+    <tr class="hard"><td class="id">D</td><td class="lab"><b>G1-12</b></td><td class="c"><span class="amd rev">REV</span></td><td>Required certification of <b>five</b> reference matrices. <code>Vol I-03</code> defines <b>nine</b> &mdash; five base plus four variants, including the M3-H0 discriminating control without which <code>TGT-05</code> attribution is impossible</td><td><code>Vol I-03</code> &sect;3</td><td>Threshold changed to 9 of 9, and the Principle-8 reconciliation of formulation targets against authentic composition made explicit as a precondition of certification</td></tr>
+    <tr class="newr"><td class="id">E</td><td class="lab"><b>G0-16</b></td><td class="c"><span class="amd new">NEW</span></td><td><b>No criterion required that the programme's regulatory basis be verified at all.</b> <code>Vol I-04</code> establishes that every limit in the DPR is reconstructed from recollection and unverified, including the limit <code>SPEC-133a</code> is set against</td><td><code>Vol I-04</code> &sect;10</td><td>New hard criterion: <code>RV-01</code> to <code>RV-11</code> closed clause-level by environmental counsel with written opinion. <b>Four months of specialist time, five months of float, and a hard gate</b></td></tr>
+    <tr class="newr"><td class="id">F</td><td class="lab"><b>G1-14</b></td><td class="c"><span class="amd new">NEW</span></td><td>No criterion required the inhibitor inventory, which <code>Vol I-01</code> &sect;9 identifies as the most undervalued gap and the mechanism of falsifier <code>F1</code></td><td><code>Vol I-01</code> &sect;9, <code>DG-09</code></td><td>New scored criterion: systematic <i>K</i><sub>i</sub> determination against fractionated matrix components for every lead, &ge;4 matrices. <b>Converts a fatal Phase-2 surprise into a Phase-1 design constraint for a few months of one scientist's time</b></td></tr>
+    <tr class="hard"><td class="id">G</td><td class="lab"><b>G2-15</b></td><td class="c"><span class="amd new">NEW</span></td><td>No criterion required discrimination of biocatalytic from abiotic effect. <b>Sulphide reduces Cr(VI) chemically with no enzyme present, and the artefact grows with matrix realism</b> &mdash; so a team would see excellent apparent reduction before engineering anything</td><td><code>Vol I-03</code> &sect;6.3</td><td>New hard criterion against the new <code>SPEC-140</code>: five-condition control set in routine use, biocatalytic rate reported as a difference, cross-checked against M3-H0</td></tr>
+    <tr class="hard"><td class="id">H</td><td class="lab"><b>G3-12</b></td><td class="c"><span class="amd new">NEW</span></td><td><b>A hole, not a defect.</b> <code>G3-02</code> required &#8377;/kL from field operating data, but <b>nothing required the flow metering that makes &#8377;/kL measurable</b>. With Manning gauging, load uncertainty is 27% &mdash; flow, not analysis, is the binding constraint</td><td><code>Vol I-02</code> &sect;4</td><td>New hard criterion: Tier-3 installed metering at &plusmn;2&ndash;5% on every field reactor, with periodic independent verification and a desilting schedule, <b>before any &#8377;/kL claim or treat-per-kilolitre contract</b></td></tr>
+    <tr class="hard"><td class="id">I</td><td class="lab"><b>G3-05</b>, <b>G3-13</b></td><td class="c"><span class="amd rev">REV</span></td><td><code>G3-05</code> required &ldquo;&ge;95%, to &lt;0.1 mg/L&rdquo;. <b>From a 25 mg/L inlet, 95% leaves 1.25 mg/L &mdash; twelve times the concentration clause.</b> Two mutually contradictory requirements inside one hard criterion, with zero design margin on the concentration</td><td><code>Vol I-04</code> &sect;9.1</td><td>Split into <code>G3-05</code> (<code>SPEC-133a</code>, residual &lt;0.05 mg/L from declared inlet &le;30 mg/L, percentage dropped) and <code>G3-13</code> (<code>SPEC-133b</code>, mass-balance closure) &mdash; <b>because reduction and removal are different claims</b></td></tr>
+    <tr class="newr"><td class="id">J</td><td class="lab"><b>G0-07</b>, <b>G0-14</b></td><td class="c"><span class="amd rev">REV</span></td><td><code>G0-07</code> did not require reference-reach stations; <code>Vol I-01</code> &sect;7 corrects the Rev 0.9 claim that Kannauj is a low-load reference. <code>G0-14</code> did not require the matrix rules to be enforced as schema constraints</td><td><code>Vol I-01</code> &sect;7; <code>Vol I-03</code> &sect;10.3</td><td><code>G0-07</code>: RK-01 stations above the Kali confluence now explicitly required. <code>G0-14</code>: <code>MR-01</code> to <code>MR-08</code> must be demonstrated as schema constraints, not policy</td></tr>
+    <tr class="total"><td>K</td><td>&sect;6 ceilings</td><td class="c"><span class="amd rev">REV</span></td><td>Target ceilings reflected tractability and patentability only, not whether any party is obliged to buy the result</td><td><code>Vol I-04</code> &sect;8</td><td><code>TGT-03</code> raised 9% &rarr; 11% to fund M2-C high-salinity engineering; <code>TGT-08</code> reduced 10% &rarr; 9% with a named-counterparty continue criterion added; reserve 8% &rarr; 7%</td></tr>
+  </table>
+
+  <div class="note gold">
+    <b>What this amendment pass demonstrates, and the lesson carried forward.</b> Ten changes across four repaired and
+    six added criteria, every one of them traceable to a Volume I chapter rather than to a review of the control
+    system itself. <b>The control system did not find its own defects; writing the technical chapters against it
+    did.</b>
+    <br><br>
+    Three of the four repairs were the same error in different clothes: <b>a single portfolio-wide number written
+    where the underlying chemistry is format-dependent or target-dependent.</b> Two of the six additions were holes
+    rather than errors &mdash; a measurement required without requiring the instrument that makes it measurable
+    (<code>G3-12</code>), and a regulatory basis relied upon without requiring it to be verified
+    (<code>G0-16</code>).
+    <span class="hi">The operating rule for Volumes II to X: before writing a criterion, ask what format, what
+    denominator, what matrix, and what instrument makes it measurable. If any of the four is unanswered, the
+    criterion is not yet written.</span>
+  </div>
+</section>
+
+<div class="sources">
+  <b>BASIS FOR THIS CHAPTER</b> &mdash; The phase structure, capital schedule, criterion set, scoring arithmetic,
+  target ceilings, audit protocol and change-control authorities set out above are the promoter's design for the
+  programme's control system and are binding on all subsequent volumes. Specification thresholds referenced by
+  identifier are defined in the master register at <a href="index.html">index.html</a> Section F <b>as amended at
+  Rev 1.1</b>, and are reproduced here only as gate criteria, not restated or varied; where this chapter and that
+  register differ, the register governs. The technology-readiness ladder in &sect;2 is written specifically for this
+  programme; it is informed by general readiness-level practice but is <b>not equivalent to any published scale</b>
+  and should not be mapped onto one without reference to the definitions given. Seasonal windows follow conventional
+  Indian hydrological stratification and are specified operationally in <span class="mono">Vol II-01</span>.
+  Long-lead delivery durations, construction durations, statutory approval durations and the regulatory-verification
+  duration in &sect;7 are planning assumptions to be replaced with tendered and quoted durations during Phase 0; the
+  float analysis is only as good as those inputs and is to be re-baselined at <span class="mono">GATE-P0</span>.
+  Regulatory and access-and-benefit-sharing obligations referred to in criteria <span class="mono">G0-02</span>,
+  <span class="mono">G0-05</span>, <span class="mono">G0-16</span> and <span class="mono">G2-13</span> are stated at
+  the level of the obligation; <b>the governing instruments, filings and timing are specified in
+  <span class="mono">Vol II-07</span> and <span class="mono">Vol IX-03</span>, and <span class="mono">Vol I-04</span>
+  establishes that the programme's regulatory values are reconstructed and unverified pending
+  <span class="mono">G0-16</span></b>. The Rev 1.1 amendments recorded in &sect;11 are made in the pre-Phase-0 window
+  permitted by &sect;10; after the Phase 0 board resolution the criteria and weights in &sect;4 and &sect;5 are
+  frozen until <span class="mono">GATE-P0</span>.
+  <br><br>
+  <b>BASIS OF ESTIMATES</b> &mdash; All financial figures, headcounts, durations, float, phase windows, specification
+  thresholds, TRL progressions, patent projections and portfolio allocations are <b>forward-looking planning estimates
+  prepared by the promoter</b>. They are not quotations, commitments, guarantees or an offer of securities. Gate
+  criteria are what the programme undertakes to be measured against; they are <b>not predictions that the criteria
+  will be met</b>, and the termination and falsification provisions in &sect;5, &sect;6 and &sect;9 exist because
+  they may not be.
+</div>
+
+<div class="authorblock">
+  <div class="a-l">
+    <div class="a-k">Author</div>
+    <div class="a-n">Mainaksh NP Singh</div>
+    <div class="a-d">M.Tech &mdash; National University of Singapore</div>
+    <a class="a-e" href="mailto:mainaksh@u.nus.edu">mainaksh@u.nus.edu</a>
+  </div>
+  <div class="a-r">
+    <div class="a-k">Document</div>
+    <div class="a-d">BGH-DPR-00-02 &middot; Rev 1.1 &middot; 09 December 2026</div>
+    <div class="a-d">Volume 0, Chapter 02 &mdash; Programme Logic, Phases, TRL &amp; Gates</div>
+    <div class="a-d">Project BHAGIRATH &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Kannauj, Uttar Pradesh</div>
+    <div class="a-d">5 Gates &middot; 64 Criteria &middot; 28 Hard &middot; &#8377;385 Cr Gated</div>
+  </div>
+</div>
+
+<div class="foot">
+  <span>Project Bhagirath &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Volume 0 &middot; Chapter 02 &middot; Programme Logic, Phases, TRL &amp; Gates &middot; Rev 1.1</span>
+  <span class="r">Confidential &mdash; Not For Circulation</span>
+</div>
+
+</div>
+</body>
+</html>

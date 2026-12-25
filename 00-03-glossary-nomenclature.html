@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BHAGIRATH DPR 00-03 — Glossary, Nomenclature &amp; Unit Conventions · Rev 1.1</title>
+<style>
+:root{
+  --bg:#050d08; --panel:#0a1811; --panel2:#0d1f15; --panel3:#081510;
+  --line:#1b3a28; --line2:#24503590;
+  --green:#6ee7a0; --green-dim:#3f9c68; --mint:#a9e9c2;
+  --gold:#d8b96a; --amber:#e0a44f; --cyan:#6fd4d0; --violet:#a894e0; --rose:#e08a8a;
+  --text:#c2d4c8; --muted:#7c9687; --faint:#55705f;
+  --mono:"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Helvetica Neue",Arial,"Segoe UI",sans-serif;font-size:13px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.sheet{max-width:1240px;margin:0 auto;padding:0 34px 70px}
+h1,h2,h3,h4,h5{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+a{color:var(--green);text-decoration:none;border-bottom:1px solid var(--line)}
+a:hover{border-bottom-color:var(--green)}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding:13px 0;margin-bottom:14px;font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--green-dim)}
+.topbar .dot{color:var(--green)} .topbar .r{color:var(--faint);text-align:right}
+.backnav{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:28px;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase}
+.backnav a{border:1px solid var(--line);background:var(--panel);border-radius:2px;padding:6px 10px;color:var(--muted)}
+.backnav a:hover{color:var(--green);border-color:var(--green-dim)}
+.backnav a.home{color:var(--gold);border-color:#3d3217}
+
+.crumb{font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.crumb i{color:var(--faint);font-style:normal;padding:0 10px}
+.chapno{font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:.14em;margin-bottom:10px}
+h1.word{font-size:52px;line-height:1.04;letter-spacing:-.02em;color:var(--green);margin-bottom:10px}
+.doctitle{font-family:Georgia,serif;font-size:21px;color:var(--mint);margin:0 0 18px;line-height:1.35}
+.lede{font-size:15px;line-height:1.72;max-width:930px;margin-bottom:26px}
+.lede b{color:var(--mint);font-weight:600}
+.lede em{color:var(--gold);font-style:normal;font-weight:600}
+.lede code{font-family:var(--mono);font-size:12px;color:var(--cyan)}
+
+.strip{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);background:var(--panel);border-radius:3px;overflow:hidden;margin-bottom:24px}
+.strip div{padding:14px 15px;border-right:1px solid var(--line)}
+.strip div:last-child{border-right:0}
+.strip .k{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+.strip .v{font-size:13px;color:var(--mint);font-weight:600}
+.strip .v.g{color:var(--green)} .strip .v.gold{color:var(--gold)} .strip .v.cy{color:var(--cyan)} .strip .v.ro{color:var(--rose)}
+
+.nav{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:30px}
+.nav a{display:block;border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:9px 11px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.nav a:hover{color:var(--green);background:var(--panel2);border-color:var(--green-dim)}
+.nav a span{display:block;font-family:var(--mono);font-size:8px;color:var(--faint);margin-bottom:3px}
+.nav a.new{border-left:2px solid var(--gold);color:var(--gold)}
+
+section{margin-bottom:44px;scroll-margin-top:16px}
+.shead{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:18px}
+.num{font-family:var(--mono);font-size:9px;color:var(--green);border:1px solid var(--line);border-radius:2px;padding:4px 7px;letter-spacing:.08em;white-space:nowrap}
+.shead h2{font-size:26px;color:var(--mint);letter-spacing:-.01em;flex:1}
+.tag{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.intro{max-width:1020px;margin-bottom:18px}
+.intro b{color:var(--mint);font-weight:600}
+.intro code{font-family:var(--mono);font-size:11px;color:var(--cyan)}
+h3.sub{font-size:16px;color:var(--mint);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line2)}
+
+.cards{display:grid;gap:12px}
+.m4{grid-template-columns:repeat(4,1fr)} .m3{grid-template-columns:repeat(3,1fr)} .m2{grid-template-columns:repeat(2,1fr)}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:15px 16px}
+.chip{display:inline-block;font-size:7.5px;letter-spacing:.17em;text-transform:uppercase;border:1px solid var(--line);border-radius:2px;padding:3px 7px;margin-bottom:10px;color:var(--green);background:#0e2418}
+.chip.gold{color:var(--gold);border-color:#3d3217;background:#1c1609}
+.chip.cyan{color:var(--cyan);border-color:#17403e;background:#08201f}
+.chip.violet{color:var(--violet);border-color:#2e2545;background:#140f22}
+.chip.rose{color:var(--rose);border-color:#412424;background:#1e1010}
+.card h4{font-size:14.5px;color:var(--mint);margin-bottom:8px}
+.card p{font-size:11.2px;color:var(--muted);line-height:1.62}
+.card p+p{margin-top:8px}
+.card b{color:var(--text);font-weight:600}
+.card .hi{color:var(--green)}
+.card code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+
+.spec{list-style:none;margin-top:9px}
+.spec li{font-size:10.5px;color:var(--muted);line-height:1.55;padding:4px 0 4px 13px;border-top:1px solid var(--line2);position:relative}
+.spec li:first-child{border-top:0}
+.spec li:before{content:"\25B8";position:absolute;left:0;color:var(--green-dim);font-size:8px;top:5px}
+.spec li b{color:var(--text);font-weight:600}
+.spec li code{font-family:var(--mono);font-size:9.5px;color:var(--cyan)}
+
+table{width:100%;border-collapse:collapse;border:1px solid var(--line);background:var(--panel);border-radius:3px}
+th{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);text-align:left;padding:10px 12px;background:var(--panel2);border-bottom:1px solid var(--line);font-weight:400}
+td{padding:8px 12px;border-bottom:1px solid var(--line2);font-size:11.2px;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-family:var(--mono);font-size:10.6px;color:var(--mint)}
+th.n{text-align:right}
+td.c{text-align:center;font-family:var(--mono);font-size:10.4px;color:var(--cyan)}
+th.c{text-align:center}
+td.lab{color:var(--text)}
+td small{display:block;color:var(--faint);font-size:9.8px;margin-top:3px;line-height:1.45}
+tr.total td{background:var(--panel2);color:var(--gold);font-weight:600;border-top:1px solid var(--line)}
+tr.total td.n{color:var(--gold)}
+tr.sub td{background:var(--panel3);color:var(--mint);font-size:10.3px;letter-spacing:.06em;text-transform:uppercase}
+tr.hard td{background:#140d0d}
+tr.newr td{background:#1a1208}
+tr.ok td{background:#0c1d14}
+.pos{color:var(--green)} .neg{color:var(--rose)} .amb{color:var(--amber)}
+.mono{font-family:var(--mono);font-size:10.2px;color:var(--cyan)}
+.id{font-family:var(--mono);font-size:10px;color:var(--gold);white-space:nowrap}
+.term{font-family:var(--mono);font-size:10.4px;color:var(--mint);white-space:nowrap}
+.abbr{font-family:var(--mono);font-size:10.4px;color:var(--gold);white-space:nowrap}
+.dom{font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.amd{font-family:var(--mono);font-size:8.6px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.amd.new{color:var(--gold)} .amd.rev{color:var(--cyan)} .amd.un{color:var(--faint)}
+
+.note{border-left:2px solid var(--green-dim);background:#07140d;padding:11px 15px;margin-top:15px;font-size:10.5px;color:var(--muted);line-height:1.65}
+.note b{color:var(--mint);font-weight:600}
+.note code{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+.note.warn{border-left-color:var(--amber)} .note.warn b{color:var(--amber)}
+.note.gold{border-left-color:var(--gold)} .note.gold b{color:var(--gold)}
+.note.rose{border-left-color:var(--rose)} .note.rose b{color:var(--rose)}
+.note.big{border-left-width:3px;font-size:11px;padding:14px 18px}
+
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}
+.two-eq{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+
+.eq{font-family:var(--mono);font-size:11px;color:var(--cyan);background:var(--panel3);border:1px solid var(--line);border-radius:3px;padding:11px 13px;margin:11px 0;overflow-x:auto;line-height:1.85;white-space:pre}
+.eq i{color:var(--mint);font-style:normal}
+.eq span.cm{color:var(--faint)}
+.eq b{color:var(--gold);font-weight:400}
+.eq u{color:var(--rose);text-decoration:none}
+
+.sources{font-size:9px;color:var(--faint);line-height:1.75;border-top:1px solid var(--line);padding-top:16px;margin-top:40px}
+.sources b{color:var(--muted);font-weight:600}
+.authorblock{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;
+  border:1px solid var(--line);border-left:2px solid var(--gold);background:var(--panel);
+  border-radius:3px;padding:18px 22px;margin-top:26px}
+.authorblock .a-k{font-size:7.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.authorblock .a-n{font-family:Georgia,serif;font-size:19px;color:var(--mint);margin-bottom:5px}
+.authorblock .a-d{font-size:11px;color:var(--muted);line-height:1.6}
+.authorblock .a-e{display:inline-block;margin-top:7px;font-size:11px;color:var(--green)}
+.authorblock .a-r{text-align:right}
+@media (max-width:1000px){.authorblock .a-r{text-align:left}}
+.foot{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:20px;padding-top:14px;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.foot .r{color:var(--gold)}
+
+@media (max-width:1100px){
+  .strip,.m4,.m3,.m2,.two,.two-eq,.nav{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr!important}
+  h1.word{font-size:34px}
+  .sheet{padding:0 18px 50px}
+  table{font-size:10px}
+}
+@media print{body{background:#fff} section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<div class="topbar">
+  <span><span class="dot">&#9679;</span> &nbsp;Detailed Project Report &middot; Volume 0 &middot; Chapter 03</span>
+  <span class="r">BGH-DPR-00-03 &middot; Rev 1.1 &middot; Confidential</span>
+</div>
+
+<div class="backnav">
+  <a class="home" href="index.html">&larr; Master Index &middot; Rev 1.1</a>
+  <a href="00-02-programme-logic-gates.html">&larr; 00-02 Phases &amp; Gates &middot; Rev 1.1</a>
+  <a href="01-01-pollution-load.html">01-01 Pollution Load &rarr;</a>
+  <a href="01-03-reference-matrices.html">01-03 Reference Matrices</a>
+  <a href="06-02-kinetics-standards.html">06-02 Kinetics Standards</a>
+  <a href="06-05-enzyme-data-registry.html">06-05 Data Registry</a>
+</div>
+
+<div class="crumb">BHAGIRATH <i>/</i> &#2349;&#2327;&#2368;&#2352;&#2341; <i>/</i> Volume 0 &mdash; Document Control &amp; Programme Definition</div>
+<div class="chapno">CHAPTER 00-03 &middot; REV 1.1</div>
+<h1 class="word">Glossary, Nomenclature<br>&amp; Unit Conventions</h1>
+<div class="doctitle">The controlled vocabulary of the programme &mdash; naming rules, unit discipline, the distinctions that must not be blurred, and the words this DPR will not use</div>
+
+<p class="lede">
+A technical document that uses its own terms loosely cannot be audited, and a programme whose central claim is
+<b>auditability against an incumbent industry that hides behind trade secrets</b> cannot afford loose terms.
+This chapter fixes the vocabulary: how enzymes, variants, strains, constructs, consortia, samples and reactors are
+named; which units are used and which are prohibited; and <b>ten pairs of words that are routinely treated as
+synonyms in bioremediation literature and are not synonyms here.</b>
+<em>Rev 1.1 adds three reporting rules, each of which exists because its absence caused a specification defect:
+declared denominators, declared BOD conventions, and declared inlet envelopes for any percentage.</em>
+</p>
+
+<div class="strip">
+  <div><div class="k">Glossary Entries</div><div class="v">248</div></div>
+  <div><div class="k">Abbreviations</div><div class="v cy">163</div></div>
+  <div><div class="k">Naming Schemes</div><div class="v">9 controlled</div></div>
+  <div><div class="k">Disambiguations</div><div class="v gold">10 critical pairs</div></div>
+  <div><div class="k">Prohibited Terms</div><div class="v ro">25</div></div>
+  <div><div class="k">Rev 1.1 Additions</div><div class="v ro">3 reporting rules</div></div>
+</div>
+
+<div class="note gold big" style="margin-bottom:30px">
+  <b>Why Rev 1.1 of a glossary matters more than it sounds.</b> Three of the seven specification defects recorded at
+  <a href="index.html">index.html</a> F.6 were <b>vocabulary failures, not scientific ones</b>:
+  <code>SPEC-114</code> stated a specific rate <i>without declaring its denominator</i>;
+  <code>SPEC-133</code> stated a percentage <i>without declaring its inlet</i>; and the matrix envelopes stated BOD
+  <i>without declaring its incubation convention</i>, which differs between the Indian statutory definition and the
+  international one.
+  <br><br>
+  Each was unfalsifiable as written, and <b>each would have been prevented by a reporting rule in this chapter.</b>
+  <span class="hi">The three rules are added at &sect;3.1 and the corresponding prohibitions at &sect;6. A convention
+  that is merely good practice gets broken under deadline; one that is a schema constraint does not.</span>
+</div>
+
+<div class="nav">
+  <a href="#s1"><span>1</span>Status &amp; Use</a>
+  <a href="#s2"><span>2</span>Naming Rules</a>
+  <a href="#s3" class="new"><span>3</span>Units &middot; Rev 1.1</a>
+  <a href="#s4" class="new"><span>4</span>Distinctions &middot; 10</a>
+  <a href="#s5"><span>5</span>Terms of Art</a>
+  <a href="#s6" class="new"><span>6</span>Prohibited &middot; 25</a>
+  <a href="#s7"><span>7</span>Glossary</a>
+  <a href="#s8"><span>8</span>Abbreviations</a>
+  <a href="#s9"><span>9</span>Symbols</a>
+  <a href="#s10"><span>10</span>Maintenance</a>
+  <a href="#s11" class="new"><span>11</span>Amendment Record</a>
+</div>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <div class="shead"><span class="num">1</span><h2>Status and Use</h2><span class="tag">Controlled Vocabulary</span></div>
+
+  <p class="intro">
+    This chapter is <b>normative, not explanatory</b>. Where a term defined here appears anywhere in the 58-file set,
+    it carries the meaning given here and no other. Where a chapter needs a narrower or extended sense, it must say so
+    explicitly at first use and the definition in this chapter still governs the general case.
+  </p>
+
+  <div class="cards m3">
+    <div class="card">
+      <span class="chip gold">Precedence</span>
+      <h4>Which definition wins</h4>
+      <ul class="spec">
+        <li><b>1. Statutory definitions</b> in a cited instrument, where the statement is a compliance statement. A regulatory limit means what the regulation says it means, not what this glossary prefers &mdash; and <code>Vol I-04</code> &sect;2 is where that rule operates</li>
+        <li><b>2. Published community standards</b> &mdash; Enzyme Commission classification, bacterial nomenclature codes, genome-reporting standards, enzymology reporting standards</li>
+        <li><b>3. This chapter</b>, for everything else, including every internal identifier scheme</li>
+        <li><b>4. The owning chapter</b>, for a narrower operational sense it declares at first use</li>
+        <li><b>Never:</b> a vendor's marketing definition, a licensee's preferred phrasing, or a usage adopted silently because it reads better</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="chip cyan">Scope</span>
+      <h4>What is covered</h4>
+      <ul class="spec">
+        <li>Nine controlled naming schemes, &sect;2 &mdash; every object the programme creates has exactly one canonical name</li>
+        <li>Unit, precision, uncertainty and date conventions, &sect;3, <b>including three declaration rules new at Rev 1.1</b></li>
+        <li>Ten disambiguated term pairs, &sect;4 &mdash; <b>the technically load-bearing part of this chapter</b></li>
+        <li>Terms used in a narrower sense than general usage, &sect;5</li>
+        <li>Prohibited and deprecated terms with required replacements, &sect;6</li>
+        <li>Alphabetical glossary by domain, &sect;7; abbreviation register, &sect;8; symbol register, &sect;9</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="chip rose">Why This Is Chapter 3</span>
+      <h4>Vocabulary before data</h4>
+      <p>The electronic laboratory notebook schema, the registry join and the gate criteria all encode terms from this chapter as <b>enumerated fields and required constraints</b>. A record cannot be entered with an undeclared matrix, an undeclared rate denominator or an undeclared BOD convention; an activity cannot be filed without its measurement basis; and a result cannot be reported as mineralisation when only decolourisation was measured.</p>
+      <p><b>The vocabulary is therefore enforced in software, not in style guidance</b> &mdash; and <code>G0-14</code> at Rev 1.1 makes demonstrating that enforcement a gate criterion. <span class="hi">Writing the conventions down after the systems were built would have made them advisory; writing them before makes them structural.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <div class="shead"><span class="num">2</span><h2>Naming Rules</h2><span class="tag">Nine Controlled Schemes</span></div>
+
+  <h3 class="sub">2.1 &mdash; Enzymes, genes and proteins</h3>
+
+  <div class="two">
+    <div>
+      <table>
+        <tr><th style="width:26%">Object</th><th style="width:26%">Form</th><th>Rule</th></tr>
+        <tr><td class="lab">Enzyme activity</td><td class="term">laccase (EC 1.10.3.2)</td><td>Recommended name plus EC number at first use in every chapter. Systematic name only where the recommended name is ambiguous across families</td></tr>
+        <tr class="hard"><td class="lab"><b>Activity with no assigned EC number</b></td><td class="term">chromate reductase activity, flavin-dependent (ChrR/YieF-type)</td><td><b>Family and reaction described; no number invented, ever.</b> If a plausible EC number exists for a related activity it may be cited as <i>cf.</i> but never as the assignment</td></tr>
+        <tr><td class="lab">Gene</td><td class="term"><i>atzA</i></td><td>Italic, lower-case initial, three letters plus capital for the locus. Operons italic: <i>atzABC</i></td></tr>
+        <tr><td class="lab">Protein product</td><td class="term">AtzA</td><td>Roman, capital initial. <b>The typographic distinction between gene and protein is not optional in this DPR</b></td></tr>
+        <tr><td class="lab">Single substitution</td><td class="term">A128V</td><td>One-letter codes, wild-type first, position, variant. No spaces</td></tr>
+        <tr><td class="lab">Multiple substitutions</td><td class="term">A128V/T201S/F310L</td><td>Solidus-separated, ascending position order</td></tr>
+        <tr><td class="lab">Insertion, deletion, truncation</td><td class="term">&Delta;F142; 128insG; &Delta;C-term(305&ndash;318)</td><td>Explicit ranges for truncations, inclusive</td></tr>
+        <tr class="hard"><td class="lab"><b>Numbering reference</b></td><td class="term">numbered on the mature chain, residue 1 = first residue after signal cleavage</td><td><b>Mandatory statement at first use in every dossier.</b> Precursor versus mature numbering is the commonest source of irreproducible variant reporting, and the registry rejects a variant record without a declared numbering basis</td></tr>
+        <tr><td class="lab">Internal variant accession</td><td class="term">BGH-V-LAC-00417</td><td>Family code, five-digit serial. Immutable once allocated; a re-made construct of the same sequence keeps the original accession</td></tr>
+        <tr class="total"><td>Chimera or designed scaffold</td><td class="term">BGH-V-DYP-01102 (de novo, 3 catalytic residues grafted)</td><td>Design provenance recorded: which method proposed it, which parent contributed what</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="note rose">
+        <b>The two rules in this table that will be broken most often, and why they are hard.</b>
+        <br><br>
+        <b>Inventing an EC number.</b> Several of the programme's most valuable activities &mdash; notably chromate
+        reduction &mdash; are catalysed by enzymes whose physiological function is something else entirely and which
+        have no EC assignment for the reaction we care about. Writing a confident-looking number next to them makes a
+        patent claim and a publication look authoritative while being <b>factually a fabrication</b>, and it is the
+        kind of error an examiner or a referee finds.
+        <br><br>
+        <b>Undeclared residue numbering.</b> A laccase reported as improved at position 229 is meaningless unless the
+        reader knows whether residue 1 is the initiator methionine of the precursor or the first residue of the mature
+        protein after a 21-residue signal peptide. The difference silently shifts every number in the dossier by 21,
+        and two internal groups using different conventions on the same enzyme will produce datasets that cannot be
+        merged. <span class="hi">The registry enforces this as a required field precisely because goodwill does not
+        survive a deadline.</span>
+      </div>
+      <div class="note warn">
+        <b>Rev 1.1 note on enzyme-class vocabulary, following the <code>SPEC-105</code> defect.</b> The register now
+        distinguishes <b>secreted</b> from <b>intracellular</b> enzymes as a first-class property, because a titre
+        specification written without that distinction was meaningless for half the portfolio. Every dossier must
+        therefore state, at first use: <b>secreted or intracellular; and if secreted, into medium or into
+        periplasm.</b> <span class="hi">&ldquo;Expression level&rdquo; without that statement is not a quantity &mdash;
+        it is two different quantities sharing a phrase.</span>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="sub">2.2 &mdash; Organisms, strains and communities</h3>
+  <table>
+    <tr><th style="width:22%">Object</th><th style="width:28%">Form</th><th>Rule</th></tr>
+    <tr><td class="lab">Named species</td><td class="term"><i>Pseudomonas veronii</i></td><td>Italic, genus capitalised, species lower-case. Abbreviated to <i>P. veronii</i> after first use within a chapter, never across chapters</td></tr>
+    <tr><td class="lab">Species with strain designation</td><td class="term"><i>Shewanella oneidensis</i> MR-1</td><td>Strain designation roman, not italic</td></tr>
+    <tr><td class="lab">Uncultivated taxon</td><td class="term"><i>Candidatus</i> Brocadia sp.</td><td><i>Candidatus</i> italic, taxon name roman. Used for taxa not validly published because no pure culture exists</td></tr>
+    <tr><td class="lab">Higher taxa &mdash; current names</td><td class="term">Pseudomonadota, Bacillota, Actinomycetota, Bacteroidota, Nitrospirota, Planctomycetota</td><td><b>Current validly published phylum names throughout.</b> Former names (Proteobacteria, Firmicutes, Actinobacteria, Bacteroidetes) may appear once in parentheses where a cited source uses them, and never alone</td></tr>
+    <tr><td class="lab">Internal isolate</td><td class="term">BGH-ST-0412</td><td>Four-digit serial. Requires an authenticating genome before the accession is confirmed &mdash; an isolate identified only by colony morphology or a partial marker gene is a <i>provisional</i> accession, flagged as such</td></tr>
+    <tr><td class="lab">Metagenome-assembled genome</td><td class="term">BGH-MAG-S047-M2-0113</td><td>Site, season, serial. <b>Completeness and contamination reported with every citation, without exception</b></td></tr>
+    <tr><td class="lab">Designed consortium</td><td class="term">BGH-CON-DYE-03 (v2)</td><td>Target code, serial, version. Member list and designed ratio are part of the identity: <b>a changed ratio is a new version, not the same consortium</b></td></tr>
+    <tr><td class="lab">Enriched (undesigned) community</td><td class="term">BGH-ENR-AMX-07</td><td>Distinguished from CON because an enrichment has no designed composition and its membership is descriptive, not specified</td></tr>
+    <tr class="total"><td>Expression chassis</td><td class="term">BGH-CH-KP-0009</td><td>Host code plus serial; genotype recorded in full, including every deletion and insertion</td></tr>
+  </table>
+
+  <h3 class="sub">2.3 &mdash; Samples, matrices, constructs, reactors, sites and documents</h3>
+  <table>
+    <tr><th style="width:22%">Object</th><th style="width:28%">Form</th><th>Rule</th></tr>
+    <tr><td class="lab">Field sample</td><td class="term">BGH-S-S047-M2-R3</td><td>Site, season (M1 pre-monsoon, M2 monsoon, M3 post-monsoon, M4 winter), replicate. Geolocation, depth, matrix type and field physico-chemistry captured at collection, not later</td></tr>
+    <tr class="hard"><td class="lab"><b>Assay matrix &mdash; reference</b></td><td class="term">M1, M1-W, M2, M2-C, M3, M3-H, M3-H0, M4, M5</td><td><b>The nine reference matrices of <code>Vol I-03</code>.</b> M-series identifiers are reserved and may not be used for any other purpose anywhere in the DPR. <b>Rev 1.1: nine, not five</b></td></tr>
+    <tr class="hard"><td class="lab"><b>Assay matrix &mdash; authentic</b></td><td class="term">AUTH-JAJ-2027-03-14</td><td>Source, date of collection. Authentic effluent is matrix-identified by <i>collection event</i>, because two drums from the same drain a month apart are not the same matrix</td></tr>
+    <tr class="hard"><td class="lab"><b>Assay matrix &mdash; buffer</b></td><td class="term">BUF-&lt;composition code&gt;</td><td><b>A buffer result is labelled BUF and is never compared with an M- or AUTH- result in the same table without the comparison being stated as cross-matrix</b></td></tr>
+    <tr class="newr"><td class="lab">Matrix lot</td><td class="term">M3/L0147</td><td><b>New at Rev 1.1.</b> Every batch carries a lot number linked to the matrix version; every result records the lot, so that a later QC failure identifies affected results rather than requiring a guess &mdash; <code>MR-07</code></td></tr>
+    <tr><td class="lab">Plasmid / construct</td><td class="term">pBGH-0734</td><td>Fully annotated sequence in the registry; assembly record and verification trace attached. A construct without a verified full sequence is <i>unverified</i> and cannot support a reported result</td></tr>
+    <tr class="newr"><td class="lab">River reach</td><td class="term">RK-01 &hellip; RK-05</td><td><b>New at Rev 1.1.</b> The five reaches of <code>Vol I-01</code> &sect;2, bounded by confluence and abstraction nodes rather than administrative boundary. <b>RK-01 is the low-load reference reach; RK-02 is the campus reach and is not a reference</b></td></tr>
+    <tr class="newr"><td class="lab">Point source</td><td class="term">PS-A &hellip; PS-G</td><td><b>New at Rev 1.1.</b> The seven source classes of <code>Vol I-02</code> &sect;3, classified by hydraulic and contractual character rather than by industry</td></tr>
+    <tr><td class="lab">Reactor &mdash; laboratory, pilot, field</td><td class="term">BGH-RX-L-012 / -P-003 / -F-007</td><td>Scale class and serial. Field reactors additionally carry site and consent reference</td></tr>
+    <tr><td class="lab">Reactor run</td><td class="term">BGH-RX-F-007/R014</td><td>Run serial under the reactor. Influent characterisation, operating log, exit analysis and verification certificate are all children of the run identifier</td></tr>
+    <tr><td class="lab">Specification</td><td class="term">SPEC-114, SPEC-114a</td><td>Allocated once, never reused. <b>A superseded specification is marked superseded with its replacement named, never deleted</b> &mdash; as <a href="index.html">index.html</a> F.6 now demonstrates. Suffixed letters denote disaggregation of a parent specification</td></tr>
+    <tr><td class="lab">Gate criterion</td><td class="term">G2-05</td><td>Gate number, criterion serial. Frozen once the phase opens &mdash; <code>Vol 0-02</code> &sect;10</td></tr>
+    <tr class="newr"><td class="lab">Matrix rule</td><td class="term">MR-01 &hellip; MR-08</td><td><b>New at Rev 1.1.</b> The binding matrix rules of <code>Vol I-03</code> &sect;10.3, reproduced at <a href="index.html">index.html</a> F.5 and enforced as notebook schema constraints</td></tr>
+    <tr class="newr"><td class="lab">Data gap &middot; regulatory verification item</td><td class="term">DG-01 &hellip; DG-10 &middot; RV-01 &hellip; RV-11</td><td><b>New at Rev 1.1.</b> Phase-0 closure obligations from <code>Vol I-01</code> &sect;9 and <code>Vol I-04</code> &sect;10, gated by <code>G0-07</code> and <code>G0-16</code></td></tr>
+    <tr><td class="lab">Standard operating procedure</td><td class="term">SOP-06-02-003</td><td>Volume, chapter, serial. Version and effective date on every page; deviations recorded in the notebook with justification and signature</td></tr>
+    <tr class="total"><td>Chapter cross-reference</td><td class="term">Vol V-03 &sect;4.2, SPEC-114</td><td><b>By reference number, never by page.</b> Page numbers do not survive re-issue</td></tr>
+  </table>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <div class="shead"><span class="num">3</span><h2>Units and Reporting</h2><span class="tag">Rev 1.1 &middot; Three Declaration Rules Added</span></div>
+
+  <h3 class="sub">3.1 &mdash; The three declaration rules</h3>
+  <p class="intro">
+    <b>New at Rev 1.1, and each exists because its absence caused a specification defect.</b> These are not style
+    preferences. They are schema constraints, demonstrable under <code>G0-14</code>, and a record that violates one
+    cannot be saved.
+  </p>
+
+  <div class="cards m3">
+    <div class="card">
+      <span class="chip rose">Rule DR-1</span>
+      <h4>Declared denominator</h4>
+      <p><b>Any specific rate must declare what it is specific to.</b> A figure in g&middot;g&#8315;&sup1;&middot;h&#8315;&sup1; is three different quantities depending on whether the denominator is volatile suspended solids, cell dry weight, total immobilised catalyst including carrier, or purified protein &mdash; and they differ by an order of magnitude or more.</p>
+      <p><b>What it prevented, too late:</b> <code>SPEC-114</code> at Rev 1.0 required <i>q</i> &ge; 2.5 g&middot;g&#8315;&sup1;&middot;h&#8315;&sup1; with no denominator stated. An auditor asked to certify it would have had to choose one. <span class="hi">The specification was uncertifiable, and the gate criterion that pointed at it was unenforceable.</span></p>
+      <p><b>Permitted forms:</b> <code>g&middot;g VSS&#8315;&sup1;&middot;h&#8315;&sup1;</code>, <code>g&middot;g DW&#8315;&sup1;&middot;h&#8315;&sup1;</code>, <code>g&middot;g cat&#8315;&sup1;&middot;h&#8315;&sup1;</code>, <code>g&middot;g protein&#8315;&sup1;&middot;h&#8315;&sup1;</code>. <b>No bare form.</b></p>
+    </div>
+    <div class="card">
+      <span class="chip rose">Rule DR-2</span>
+      <h4>Declared BOD convention</h4>
+      <p><b>Every BOD figure carries its incubation period and temperature as a subscript and superscript.</b> The Indian statutory convention and the international laboratory convention are <b>different measurements of different things</b>, and the numbers are not equal &mdash; <code>Vol I-04</code> &sect;9.2.</p>
+      <p><b>Permitted forms:</b> <code>BOD&#8325;&sup2;&#8304;</code> (five days, 20 &deg;C &mdash; the international convention, used in the reference matrices) and <code>BOD&#8323;&sup2;&#8311;</code> (three days, 27 &deg;C &mdash; the recalled Indian statutory convention, pending confirmation under <code>RV-03</code>). <b>Bare &ldquo;BOD&rdquo; is prohibited everywhere in the set.</b></p>
+      <p><b>And the relationship is measured, not converted.</b> The ratio depends on the matrix's own degradation kinetics &mdash; readily degradable sewage approaches its ultimate demand faster than recalcitrant syntans &mdash; so <b>a single conversion factor across M1, M2 and M3 would reintroduce the error in a less visible form.</b> <span class="hi">Both are determined for each certified matrix.</span></p>
+    </div>
+    <div class="card">
+      <span class="chip rose">Rule DR-3</span>
+      <h4>Declared inlet envelope</h4>
+      <p><b>A percentage reduction is reported only with its inlet concentration, or not at all.</b> &ldquo;95% reduction&rdquo; is not a performance statement: it is a ratio whose numerator depends entirely on what went in.</p>
+      <p><b>What it prevented, too late:</b> <code>SPEC-133</code> at Rev 1.0 required &ldquo;&ge;95%, to &lt;0.1 mg/L&rdquo;. From a 25 mg/L inlet, 95% leaves 1.25 mg/L &mdash; <b>twelve times the concentration clause</b>. Two contradictory requirements inside one hard criterion, and neither clause disclosed the inlet that reconciled them.</p>
+      <p><b>Preferred form:</b> state the <b>outcome as a concentration with a declared inlet envelope</b> &mdash; <i>residual &lt;0.05 mg/L from an inlet of up to 30 mg/L</i> &mdash; and give the percentage, if at all, as a derived consequence. <span class="hi">A percentage without an inlet is unfalsifiable.</span></p>
+    </div>
+  </div>
+
+  <h3 class="sub">3.2 &mdash; Units by quantity class</h3>
+  <div class="two-eq">
+    <div>
+      <table>
+        <tr><th style="width:32%">Quantity class</th><th style="width:26%">Unit used</th><th>Convention</th></tr>
+        <tr><td class="lab">Enzyme activity, volumetric</td><td class="term">U/mL</td><td>1 U = 1 &micro;mol substrate converted per minute at declared conditions</td></tr>
+        <tr><td class="lab">Enzyme activity, specific</td><td class="term">U/mg</td><td>Per mg of <b>total protein</b> unless stated as per mg of target enzyme; the basis is a required field</td></tr>
+        <tr><td class="lab">Catalytic constants</td><td class="term">s&#8315;&sup1;, M, M&#8315;&sup1;s&#8315;&sup1;</td><td><i>k</i><sub>cat</sub> per active site from titrated enzyme; <i>K</i><sub>M</sub> in &micro;M or mM, declared, never mixed within one table</td></tr>
+        <tr class="newr"><td class="lab"><b>Specific degradation rate</b></td><td class="term">g&middot;g X&#8315;&sup1;&middot;h&#8315;&sup1;</td><td><b>Denominator mandatory per DR-1</b></td></tr>
+        <tr class="newr"><td class="lab"><b>Volumetric degradation rate</b></td><td class="term">mg&middot;L&#8315;&sup1;&middot;h&#8315;&sup1;</td><td>Format-agnostic; <b>the hard reactor criterion</b>, and it needs no denominator because the volume is the denominator</td></tr>
+        <tr><td class="lab">Concentration, aqueous</td><td class="term">mg/L, &micro;g/L, ng/L</td><td><b>ppm, ppb and ppt are prohibited</b> &mdash; mass ratios misused as concentrations, ambiguous for anything but dilute aqueous solution</td></tr>
+        <tr><td class="lab">Flow, plant scale</td><td class="term">MLD</td><td>Million litres per day. 1 MLD = 1,000 m&sup3;/d = 1,000 KLD</td></tr>
+        <tr class="newr"><td class="lab">Flow, with uncertainty</td><td class="term">MLD &plusmn;%</td><td><b>New at Rev 1.1.</b> Flow carries its measurement uncertainty and method as a required field &mdash; <code>Vol I-02</code> &sect;4 shows flow, not analysis, is the binding constraint on every load figure</td></tr>
+        <tr><td class="lab">Flow, laboratory and pilot</td><td class="term">L/h</td><td>With reactor working volume stated, so that HRT is derivable</td></tr>
+        <tr><td class="lab">Colour</td><td class="term">Pt&ndash;Co units; ADMI</td><td>Method stated. <b>Reported as a full spectrum where a hue shift is possible</b>, never as a bare index</td></tr>
+        <tr class="newr"><td class="lab">Oxygen demand</td><td class="term">BOD&#8325;&sup2;&#8304; or BOD&#8323;&sup2;&#8311;; COD</td><td><b>DR-2 mandatory.</b> COD with the digestion method named</td></tr>
+        <tr><td class="lab">Temperature</td><td class="term">&deg;C</td><td>Kelvin only in thermodynamic expressions</td></tr>
+        <tr><td class="lab">Pressure</td><td class="term">bar (g) or kPa</td><td>Gauge or absolute stated explicitly</td></tr>
+        <tr><td class="lab">Energy, campus</td><td class="term">kWh, MWh; kWp</td><td>Peak rating distinguished from delivered energy throughout <code>Vol X-02</code></td></tr>
+        <tr><td class="lab">Currency, programme</td><td class="term">&#8377; Cr</td><td>1 Cr = &#8377;10 million (10&#8311;). Unit economics in &#8377;/kg and &#8377;/kL</td></tr>
+        <tr class="total"><td>Dates and timestamps</td><td class="term">ISO 8601</td><td><b>2027-03-14; 2027-03-14T09:22:31+05:30.</b> No other format in any record, filename or table</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:12px">
+        <span class="chip violet">Precision</span>
+        <h4>Significant figures and uncertainty</h4>
+        <ul class="spec">
+          <li><b>Kinetic constants: 3 significant figures maximum.</b> A <i>k</i><sub>cat</sub> quoted to five figures asserts a precision no steady-state measurement supports</li>
+          <li><b>Process and cost figures: 2 significant figures.</b> &#8377;6.4/kL, not &#8377;6.38/kL</li>
+          <li><b>Percentages: integer</b> unless the method resolves better than 1%, which few of ours do &mdash; and <b>never without a declared inlet per DR-3</b></li>
+          <li><b>Every mean carries <i>n</i>, the replicate structure and a dispersion measure.</b> Technical and biological replicates are distinguished &mdash; averaging three injections of one sample is not <i>n</i> = 3</li>
+          <li><b>A single measurement is reported as a single measurement</b>, with no error bar and no implication of reproducibility</li>
+          <li>Uncertainty as standard deviation by default; standard error only where the inference is about the mean, and labelled</li>
+          <li><b>Ranges from different measurements are never merged into one &plusmn; figure</b></li>
+          <li>Below detection: reported as &ldquo;&lt; LOD (LOD = x &micro;g/L by method y)&rdquo;, never as zero and never as a substituted half-LOD value without saying so</li>
+          <li><b>Propagated uncertainty is reported for any derived quantity.</b> New at Rev 1.1: a load figure carries the quadrature sum of its flow and concentration uncertainties &mdash; <code>Vol I-02</code> &sect;4</li>
+        </ul>
+      </div>
+      <div class="note warn">
+        <b>The prohibition on ppm deserves its own note</b>, because it is the most ingrained habit in the Indian
+        water-treatment industry and it will be resisted. Three reasons it is barred. <b>(1)</b> ppm is a mass ratio;
+        for effluent with significant dissolved and suspended solids it is not equal to mg/L, and the error grows
+        exactly where our streams are most concentrated. <b>(2)</b> It is routinely used for gas-phase and solid-phase
+        values in the same documents, where the conversion is entirely different. <b>(3)</b> Regulatory limits are
+        written in mg/L, so a compliance statement in ppm has to be silently converted by the reader &mdash; which is
+        how a non-compliance becomes a rounding discussion. <span class="hi">Vendor data arriving in ppm is converted
+        on receipt, with the conversion recorded.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <div class="shead"><span class="num">4</span><h2>Critical Distinctions</h2><span class="tag">Rev 1.1 &middot; Ten Pairs That Are Not Synonyms</span></div>
+
+  <p class="intro">
+    These distinctions are the technical core of this chapter. Each pair is treated as interchangeable somewhere in the
+    bioremediation literature, and in each case <b>the conflation is how an unimpressive result gets reported as an
+    impressive one</b> &mdash; usually without anyone intending to mislead. <b>Rev 1.1 adds D9 and D10</b>, both of
+    which caused real specification defects.
+  </p>
+
+  <table>
+    <tr><th style="width:20%">Term</th><th style="width:33%">Means in this DPR</th><th>Does not mean &mdash; and why the difference matters</th></tr>
+
+    <tr class="sub"><td colspan="3">D1 &middot; The outcome family &mdash; the most abused set of words in the field</td></tr>
+    <tr><td class="term">removal</td><td>A measured <b>decrease in aqueous-phase concentration</b> across a process boundary. A mass-transfer statement, nothing more</td><td>Not destruction. Sorption to biomass or carrier, volatilisation, precipitation and partition into sludge all produce &ldquo;removal&rdquo;. <b>Every removal figure is accompanied by the mechanism or by a mass balance</b></td></tr>
+    <tr><td class="term">degradation</td><td><b>Structural modification</b> of the target molecule, evidenced by loss of the parent compound with identification of at least one product</td><td>Not mineralisation and not detoxification. A cleaved azo bond is degradation; the aromatic amines are still there and are frequently worse</td></tr>
+    <tr class="hard"><td class="term"><b>mineralisation</b></td><td><b>Complete conversion to inorganic end products</b> &mdash; CO&#8322;, H&#8322;O and inorganic ions &mdash; demonstrated by carbon or heteroatom balance, not inferred</td><td>Not &ldquo;extensive degradation&rdquo;. Requires closing a balance: labelled carbon, inorganic ion release, or non-target screening showing no residual organic mass. <b>May not be used on the strength of parent-compound disappearance alone</b></td></tr>
+    <tr class="hard"><td class="term"><b>detoxification</b></td><td>A <b>measured reduction in toxicity by bioassay</b> &mdash; EC<sub>50</sub> or equivalent improved, species and duration stated</td><td>Not implied by any chemical measurement whatsoever. Decolourisation can coincide with increased toxicity. <b><code>SPEC-134</code> exists because this is the distinction the incumbent industry most often elides</b></td></tr>
+    <tr><td class="term">decolourisation</td><td>Loss of absorbance or colour units at a stated wavelength or scale</td><td>Not degradation, not detoxification, not removal of the chromophore's carbon. It is an optical measurement and is reported as one</td></tr>
+
+    <tr class="sub"><td colspan="3">D2 &middot; Activity, amount and productivity</td></tr>
+    <tr><td class="term">activity</td><td>Rate of catalysis under stated conditions, in U or U/mL</td><td>Not an intrinsic property of the protein. Meaningless without temperature, pH, substrate concentration and <b>matrix</b></td></tr>
+    <tr><td class="term">specific activity</td><td>Activity per unit protein mass, U/mg, with the basis declared</td><td>Not <i>k</i><sub>cat</sub>. Rises with purification without any change to the enzyme, which is why it is a process metric and not an engineering one</td></tr>
+    <tr><td class="term"><i>k</i><sub>cat</sub></td><td>Turnover number <b>per active site</b>, from enzyme quantified by active-site titration</td><td>Not derivable from specific activity unless the fraction of correctly folded, cofactor-loaded, active protein is known. A <i>k</i><sub>cat</sub> computed from total protein mass is a lower bound and is labelled <b>apparent</b></td></tr>
+    <tr class="newr"><td class="term">titre vs expression level</td><td><b>Titre</b> is product concentration in the broth, g/L, and applies to <b>secreted</b> enzymes. <b>Expression level</b> for an intracellular enzyme is a fraction of total soluble protein</td><td><b>Rev 1.1.</b> Not interchangeable, and conflating them produced the <code>SPEC-105</code> category error: a secreted-titre target cannot be met by an enzyme that is never secreted. <b>Every dossier declares secreted or intracellular at first use</b></td></tr>
+
+    <tr class="sub"><td colspan="3">D3 &middot; Stability &mdash; three different quantities with one name</td></tr>
+    <tr><td class="term">thermodynamic stability</td><td>Free energy of folding; measured as <i>T</i><sub>m</sub> or &Delta;G<sub>unfolding</sub></td><td>Not operational lifetime. A high-<i>T</i><sub>m</sub> protein can inactivate in hours by oxidation, proteolysis or metal loss</td></tr>
+    <tr><td class="term">kinetic stability</td><td>Resistance to <b>irreversible</b> inactivation; measured as <i>t</i><sub>&frac12;</sub> at a stated temperature</td><td>Not thermodynamic stability. The two are decoupled and are engineered by different means</td></tr>
+    <tr class="hard"><td class="term"><b>operational stability</b></td><td><b>Retention of activity under process conditions in the real matrix, in the deployed format</b> &mdash; what <code>SPEC-103</code> measures</td><td>The only one of the three with economic meaning. A result quoted as &ldquo;stable&rdquo; without specifying which of the three is meant is returned to the author</td></tr>
+
+    <tr class="sub"><td colspan="3">D4 &middot; Specificity, selectivity, promiscuity</td></tr>
+    <tr><td class="term">substrate specificity</td><td>The range of substrates accepted, and the relative efficiency across them</td><td>Not selectivity</td></tr>
+    <tr><td class="term">selectivity</td><td>Preference among competing substrates or possible products &mdash; regio-, chemo-, stereoselectivity</td><td>Not specificity. Broad specificity with high selectivity is both possible and, for effluent work, desirable</td></tr>
+    <tr><td class="term">catalytic promiscuity</td><td>Ability to catalyse a <b>different reaction type</b> from the native one</td><td>Not broad substrate range. The property being exploited in several target dossiers, and load-bearing for claim drafting</td></tr>
+
+    <tr class="sub"><td colspan="3">D5&ndash;D8 &middot; Four further pairs</td></tr>
+    <tr><td class="term"><i>K</i><sub>M</sub> vs <i>K</i><sub>s</sub></td><td><i>K</i><sub>M</sub> is the Michaelis constant of an <b>enzyme</b>; <i>K</i><sub>s</sub> is the Monod half-saturation constant of a <b>growing culture</b></td><td>Same units, different meanings. Not interchangeable and never in the same column</td></tr>
+    <tr><td class="term">consortium vs community vs culture</td><td><b>Consortium</b>: designed, specified members and ratio. <b>Community</b>: whatever is present, described. <b>Culture</b>: a maintained growth of one or more organisms</td><td>A designed consortium that has drifted beyond <code>SPEC-120</code> is a community, and is reported as one until re-established</td></tr>
+    <tr><td class="term">inoculum vs catalyst</td><td><b>Inoculum</b>: biomass added to establish a population. <b>Catalyst</b>: the entity performing the conversion, quantified and specified</td><td>The incumbent industry sells inocula and describes them as catalysts. The difference is that a catalyst has a stated loading, activity and replacement interval</td></tr>
+    <tr><td class="term">yield</td><td>Always subscripted: <i>Y</i><sub>x/s</sub> biomass on substrate, <i>Y</i><sub>p/s</sub> product on substrate, <i>Y</i><sub>p/x</sub> product on biomass</td><td><b>Unsubscripted &ldquo;yield&rdquo; is prohibited.</b> This programme minimises <i>Y</i><sub>x/s</sub> and maximises <i>Y</i><sub>p/s</sub>, so the ambiguity inverts the meaning of the sentence</td></tr>
+
+    <tr class="sub"><td colspan="3">D9&ndash;D10 &middot; Added at Rev 1.1, each following a specification defect</td></tr>
+    <tr class="newr"><td class="term"><b>specific rate vs volumetric rate</b></td><td><b><i>q</i></b> is per unit of <i>catalyst or biomass</i>, with a declared denominator per DR-1. <b><i>r</i><sub>V</sub></b> is per unit of <i>reactor volume</i>, and <i>r</i><sub>V</sub> = <i>q</i>&middot;<i>X</i></td><td><b>Rev 1.1.</b> They answer different questions. <i>q</i> says how good the catalyst is; <b><i>r</i><sub>V</sub> says how big the reactor must be</b>, because <i>V</i> = <i>Q</i>&middot;&Delta;[S]/<i>r</i><sub>V</sub>. Rev 1.0 made <i>q</i> the hard reactor criterion, which was the wrong quantity for the purpose &mdash; and stated it without a denominator, which made it no quantity at all</td></tr>
+    <tr class="newr"><td class="term"><b>percentage reduction vs residual concentration</b></td><td>A <b>percentage</b> is a ratio requiring a declared inlet (DR-3). A <b>residual concentration</b> is an absolute outcome and is what a consent, a licensee and a receiving water actually care about</td><td><b>Rev 1.1.</b> A percentage can be met while the residual is an order of magnitude out of compliance, which is precisely what Rev 1.0's <code>SPEC-133</code> permitted. <b>Specifications are written as residual concentrations with declared inlet envelopes; percentages are derived consequences, never requirements</b></td></tr>
+    <tr class="total"><td>&mdash;</td><td>Ten pairs</td><td>Each enforced as a schema constraint or a required field, not as writing guidance</td></tr>
+  </table>
+
+  <div class="note gold">
+    <b>How these are enforced rather than hoped for.</b> The notebook's result-entry form presents
+    <i>removal / degradation / mineralisation / detoxification / decolourisation</i> as <b>mutually exclusive
+    enumerated outcome types</b>, each with its own required evidence fields: a removal record demands a mechanism or
+    a balance; a mineralisation record demands a closed balance; a detoxification record demands a bioassay result
+    with species and duration. <span class="hi">It is not possible to file a decolourisation measurement as a
+    detoxification claim.</span>
+    <br><br>
+    <b>Rev 1.1 extends the same mechanism to D2, D9 and D10:</b> an expression record requires the
+    secreted/intracellular flag; a rate record requires its denominator; and a percentage field is unavailable
+    without a populated inlet field. The schema is specified in <code>Vol VI-05</code> and
+    <code>G0-14</code> now makes demonstrating it a gate criterion.
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <div class="shead"><span class="num">5</span><h2>Terms of Art</h2><span class="tag">Narrower Here Than In General Use</span></div>
+
+  <table>
+    <tr><th style="width:17%">Term</th><th style="width:38%">Meaning in this DPR</th><th>Note</th></tr>
+    <tr><td class="term">specification</td><td>A numbered, numerical acceptance criterion with a defined measurement method &mdash; <code>SPEC-nnn</code></td><td>Met or not met. Never &ldquo;approached&rdquo;, &ldquo;substantially met&rdquo; or &ldquo;on track to&rdquo;</td></tr>
+    <tr><td class="term">gate</td><td>A board decision point at which capital is released against independently verified criteria</td><td>Not a milestone. A milestone records elapsed time; a gate records demonstrated evidence</td></tr>
+    <tr><td class="term">hard</td><td>A criterion class: binary, must pass, failure triggers pivot-or-terminate review</td><td>Twenty-eight exist at Rev 1.1. The word is not used loosely as an intensifier anywhere in the set</td></tr>
+    <tr class="hard"><td class="term"><b>authentic</b></td><td><b>Real effluent collected from a real discharge, unmodified except for declared preservation</b>, identified by collection event</td><td>Diluted, spiked, filtered or reconstituted effluent is <b>not authentic</b> and is matrix-coded separately. The word on which <code>G1-01</code> turns</td></tr>
+    <tr><td class="term">matrix</td><td>The complete liquid medium in which a measurement was made, identified by code</td><td>Never used in its mathematical sense; a mathematical matrix is called an array</td></tr>
+    <tr class="newr"><td class="term">reference matrix</td><td><b>One of the nine certified M-series media of <code>Vol I-03</code></b>, prepared to a frozen, externally certified composition</td><td><b>Rev 1.1.</b> Not any convenient standard medium, and not an authentic sample that happens to be reused. <b>A matrix that is not certified and frozen is not a reference matrix</b></td></tr>
+    <tr class="newr"><td class="term">declared departure</td><td>A simplification in a reference matrix, recorded with <b>its expected direction of bias</b></td><td><b>Rev 1.1.</b> Every matrix lists its departures, and they are reproduced in any report citing a result from it &mdash; <code>MR-08</code>. A departure that makes a matrix easier must say so</td></tr>
+    <tr><td class="term">lead</td><td>A variant that has met TRL 4 on its target and been accepted into an engineering campaign</td><td>A promising hit is a <b>hit</b>, not a lead. Gate criteria counting &ldquo;leads&rdquo; count TRL-4-qualified entities only</td></tr>
+    <tr><td class="term">campaign</td><td>A resourced, time-boxed engineering effort on one target with a defined objective and budget</td><td>Has a start, an objective, a measurement plan and a termination condition</td></tr>
+    <tr><td class="term">lane</td><td>A parallel execution track through the design&ndash;build&ndash;test&ndash;learn loop; four run concurrently</td><td>A scheduling unit, not an organisational one. Lanes are reassigned between targets</td></tr>
+    <tr><td class="term">dossier</td><td>The complete controlled technical file for one pollutant target &mdash; <code>TGT-nn</code></td><td>Chemistry, enzymology, assay, engineering plan, reactor format, economics, kill criteria. Not a summary</td></tr>
+    <tr><td class="term">contained</td><td>Physically enclosed such that neither organisms nor untreated stream exit except through a monitored boundary</td><td>Used only where the containment is engineered and verifiable. A bunded area is not containment for biological purposes</td></tr>
+    <tr><td class="term">point source</td><td>A discrete, bounded discharge with measurable flow and composition, <b>and passing all five addressability tests of <code>Vol I-02</code> &sect;2</b></td><td>Distinguished from diffuse catchment load, which this programme does not address. <b>Rev 1.1: four of the five tests are not technical</b></td></tr>
+    <tr class="newr"><td class="term">addressable</td><td>A discharge passing all five tests: bounded conveyance, gaugeable flow, identified operator, physical siting, consent route</td><td><b>Rev 1.1.</b> <b>Not the same as treatable.</b> A technically ideal drain with no accountable operator is treatable and not addressable, and is worth nothing commercially</td></tr>
+    <tr><td class="term">verified</td><td>Certified by the independent auditor or an accredited external laboratory, per <code>Vol 0-02</code> &sect;8</td><td><b>Internal QA sign-off is &ldquo;checked&rdquo;, not &ldquo;verified&rdquo;.</b> Not interchangeable in any document going to the board</td></tr>
+    <tr class="total"><td class="term">compliant</td><td>Meeting the applicable consent conditions and standards <b>as in force at that site</b></td><td><b>Rev 1.1.</b> Not the same as safe: <code>Vol I-04</code> &sect;5.2 shows a compliant discharge can exceed the drinking-water limit for the same metal by one to two orders of magnitude. <b>Compliance is a legal state, not a quality claim</b></td></tr>
+  </table>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <div class="shead"><span class="num">6</span><h2>Prohibited and Deprecated Terms</h2><span class="tag">Rev 1.1 &middot; 25 Terms</span></div>
+
+  <p class="intro">
+    Twenty-five terms the DPR, its chapters, its publications, its licence documents and its external communications
+    are forbidden to use, each with the required replacement. <b>This list exists because the programme's entire
+    commercial differentiation is that its claims can be audited</b> &mdash; and the fastest way to lose that position
+    is to describe honest work in the vocabulary of the industry whose unverifiability we are positioned against.
+  </p>
+
+  <table>
+    <tr><th style="width:24%">Prohibited</th><th class="c" style="width:5%">Amd</th><th style="width:30%">Required instead</th><th>Reason</th></tr>
+
+    <tr class="sub"><td colspan="4">Claims that overstate the mechanism</td></tr>
+    <tr><td class="term neg">cleans the Ganga</td><td class="c"><span class="amd un">&mdash;</span></td><td>treats captured effluent at point sources upstream of the river</td><td>The programme does not treat the river. It treats discharges before they reach it, and the distinction is the difference between a defensible claim and a false one</td></tr>
+    <tr><td class="term neg">bioremediation of the river</td><td class="c"><span class="amd un">&mdash;</span></td><td>contained-reactor treatment of drain and industrial discharge</td><td>Implies in-situ open-water intervention, which this programme explicitly does not do &mdash; and <code>Vol I-01</code> &sect;4 shows would require ~43 tonnes of enzyme per day</td></tr>
+    <tr><td class="term neg">destroys heavy metals</td><td class="c"><span class="amd un">&mdash;</span></td><td>reduces Cr(VI) to Cr(III), then immobilises and recovers it</td><td>Elements are not destroyed. Any sentence implying otherwise is factually false</td></tr>
+    <tr class="newr"><td class="term neg">reduces chromium</td><td class="c"><span class="amd new">NEW</span></td><td>reduces Cr(VI) at a rate attributable to the biocatalyst after the <code>SPEC-140</code> control set, with mass balance closed</td><td><b>Rev 1.1.</b> Sulphide reduces Cr(VI) chemically with no enzyme present. An unqualified claim is indistinguishable from the abiotic artefact &mdash; and the artefact <b>grows with matrix realism</b>, so it looks more credible the more realistic the test</td></tr>
+    <tr><td class="term neg">eliminates / completely removes</td><td class="c"><span class="amd un">&mdash;</span></td><td>reduces to &lt; x mg/L, measured by method y</td><td>Absolutes are unmeasurable; every analytical method has a detection limit</td></tr>
+    <tr><td class="term neg">non-toxic after treatment</td><td class="c"><span class="amd un">&mdash;</span></td><td>EC<sub>50</sub> improved n-fold, species and duration stated</td><td>Toxicity is relative to an organism and an endpoint, never absolute</td></tr>
+    <tr><td class="term neg">self-sustaining / perpetual</td><td class="c"><span class="amd un">&mdash;</span></td><td>catalyst replacement interval of n hours at stated loading</td><td>Every catalyst has a lifetime. Concealing it conceals the dominant cost term</td></tr>
+    <tr class="newr"><td class="term neg">removes salinity / TDS</td><td class="c"><span class="amd new">NEW</span></td><td>does not address chloride or dissolved solids; these require dilution, segregation or evaporation</td><td><b>Rev 1.1.</b> <code>Vol I-04</code> &sect;7 establishes these are the <b>binding compliance parameters at the programme's first commercial target</b> and that biocatalysis does not touch them. Implying otherwise would be the most consequential false claim available</td></tr>
+
+    <tr class="sub"><td colspan="4">Claims that conceal the measurement</td></tr>
+    <tr><td class="term neg">up to 95% removal</td><td class="c"><span class="amd un">&mdash;</span></td><td>median 87%, range 71&ndash;95%, n = 14</td><td><b>&ldquo;Up to&rdquo; reports the best outlier as the result.</b> The commonest dishonesty in treatment-technology marketing</td></tr>
+    <tr class="newr"><td class="term neg">n% reduction (bare)</td><td class="c"><span class="amd new">NEW</span></td><td>residual x mg/L from a declared inlet envelope of up to y mg/L</td><td><b>Rev 1.1, rule DR-3.</b> A percentage without an inlet is unfalsifiable, and Rev 1.0's <code>SPEC-133</code> showed it can be met while the residual is twelve times out of compliance</td></tr>
+    <tr class="newr"><td class="term neg">q = n g&middot;g&#8315;&sup1;&middot;h&#8315;&sup1; (bare)</td><td class="c"><span class="amd new">NEW</span></td><td>q = n g&middot;g VSS&#8315;&sup1;&middot;h&#8315;&sup1; / g DW&#8315;&sup1; / g cat&#8315;&sup1;, denominator declared</td><td><b>Rev 1.1, rule DR-1.</b> Three different quantities share the units and differ by an order of magnitude. An undeclared denominator made <code>SPEC-114</code> uncertifiable</td></tr>
+    <tr class="newr"><td class="term neg">BOD (bare)</td><td class="c"><span class="amd new">NEW</span></td><td>BOD&#8325;&sup2;&#8304; or BOD&#8323;&sup2;&#8311;, period and temperature declared</td><td><b>Rev 1.1, rule DR-2.</b> The Indian statutory and international conventions are different measurements and the numbers are not equal</td></tr>
+    <tr><td class="term neg">proprietary blend / proprietary consortium</td><td class="c"><span class="amd un">&mdash;</span></td><td>named, sequenced members with deposited accessions and designed ratio</td><td><b>The exact incumbent practice the regulator recorded as making claims unverifiable.</b> Prohibited even in internal use</td></tr>
+    <tr><td class="term neg">laboratory-proven</td><td class="c"><span class="amd un">&mdash;</span></td><td>demonstrated in matrix M3 at bench scale; not yet demonstrated in authentic effluent</td><td>States the readiness level rather than implying field validity</td></tr>
+    <tr><td class="term neg">field-proven (before TRL 7)</td><td class="c"><span class="amd un">&mdash;</span></td><td>operated for n days at site x under independent verification</td><td>&ldquo;Proven&rdquo; is reserved for independently verified multi-site operation</td></tr>
+    <tr><td class="term neg">significant improvement</td><td class="c"><span class="amd un">&mdash;</span></td><td>n-fold improvement, p-value and test stated, or the raw numbers</td><td>&ldquo;Significant&rdquo; is a statistical term and is used only with a test behind it</td></tr>
+    <tr><td class="term neg">optimised</td><td class="c"><span class="amd un">&mdash;</span></td><td>improved from a to b under condition c; further improvement not pursued because d</td><td>Optimisation implies a demonstrated optimum, which almost no campaign establishes</td></tr>
+    <tr><td class="term neg">ppm / ppb / ppt</td><td class="c"><span class="amd un">&mdash;</span></td><td>mg/L, &micro;g/L, ng/L</td><td>&sect;3.2. Ambiguous and not equal to mg/L in loaded streams</td></tr>
+
+    <tr class="sub"><td colspan="4">Promotional vocabulary with no technical content</td></tr>
+    <tr><td class="term neg">eco-friendly, green, sustainable</td><td class="c"><span class="amd un">&mdash;</span></td><td>the measured quantity &mdash; energy per kilolitre, sludge per kilolitre, captive energy fraction</td><td>Unmeasurable as stated. Where an environmental benefit exists it has a number, and the number is more persuasive</td></tr>
+    <tr><td class="term neg">revolutionary, breakthrough, game-changing, world-first</td><td class="c"><span class="amd un">&mdash;</span></td><td>a statement of what is new, relative to what, with the prior art named</td><td>No place in a controlled technical document, and in a patent context an unsupported novelty claim is actively harmful</td></tr>
+    <tr><td class="term neg">cutting-edge, state-of-the-art</td><td class="c"><span class="amd un">&mdash;</span></td><td>the method, with its publication year</td><td>Dates badly and says nothing. Name the technique</td></tr>
+    <tr><td class="term neg">natural / chemical-free</td><td class="c"><span class="amd un">&mdash;</span></td><td>the composition</td><td>Enzymes are chemicals. The distinction implied does not exist</td></tr>
+    <tr><td class="term neg">GMO-free</td><td class="c"><span class="amd un">&mdash;</span></td><td>native strains, not genetically modified; or: engineered strains, contained, not field-deployed</td><td>Imprecise and invites the wrong regulatory reading. State what the organisms are and where they operate</td></tr>
+
+    <tr class="sub"><td colspan="4">Internally misleading shorthand</td></tr>
+    <tr><td class="term neg">our enzyme works on tannery effluent</td><td class="c"><span class="amd un">&mdash;</span></td><td>variant BGH-V-&hellip; retains n% activity in AUTH-JAJ-&lt;date&gt;</td><td>&ldquo;Works&rdquo; has no threshold. Every performance statement names the variant and the matrix</td></tr>
+    <tr><td class="term neg">scaled up</td><td class="c"><span class="amd un">&mdash;</span></td><td>produced at n L with titre x g/L over m consecutive batches</td><td>Scale-up is a claim about reproducibility at volume, not about having run one large batch</td></tr>
+    <tr class="newr"><td class="term neg">clean reference reach / pristine upstream</td><td class="c"><span class="amd new">NEW</span></td><td>the named reach identifier, with its measured load</td><td><b>Rev 1.1.</b> <code>Vol I-01</code> &sect;7 corrects the Rev 0.9 claim that Kannauj is a low-load reference: it sits <b>downstream of two polluted tributary confluences</b>. Reference status is a measured property of a named station, never an assumption from position</td></tr>
+    <tr class="total"><td class="term neg">validated</td><td class="c"><span class="amd un">&mdash;</span></td><td>verified (external) or checked (internal), per &sect;5</td><td>&ldquo;Validated&rdquo; has a specific meaning for analytical methods (<code>Vol IX-01</code>) and is reserved for it</td></tr>
+  </table>
+
+  <div class="note rose">
+    <b>The test applied to every sentence in this document set.</b> Could a competent, hostile reviewer with access to
+    the underlying data contradict this sentence? If yes, the sentence is wrong and is rewritten. If the sentence
+    cannot be contradicted <i>because it does not say anything measurable</i>, it is worse than wrong and is deleted.
+    <br><br>
+    <b>And the harder case, stated honestly.</b> The prohibited list is easy to honour while funding is being raised
+    on technical merit and hard to honour when a licensee's marketing team rewrites the language, or when a press
+    release is being drafted after a good result. <code>Vol X-05</code> therefore requires that <b>licence agreements
+    carry a representation obligation</b>: a licensee may not attribute to BHAGIRATH technology any performance claim
+    that the licensee cannot evidence by the methods in this DPR.
+    <span class="hi">The vocabulary discipline is worth nothing if it stops at the institute's gate.</span>
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <div class="shead"><span class="num">7</span><h2>Glossary</h2><span class="tag">248 Entries By Domain</span></div>
+
+  <h3 class="sub">7.1 &mdash; Genomics, molecular biology and sequencing</h3>
+  <table>
+    <tr><th style="width:21%">Term</th><th>Definition as used in this DPR</th></tr>
+    <tr><td class="term">amplicon survey</td><td>Sequencing of a PCR-amplified marker region to profile community composition. Used for monitoring and drift detection, not for function &mdash; marker genes do not report catabolic capability</td></tr>
+    <tr><td class="term">ANI</td><td>Average nucleotide identity between two genomes. Approximately 95% is the conventional species boundary for prokaryotes and is the threshold used for isolate and MAG species assignment</td></tr>
+    <tr><td class="term">binning</td><td>Grouping assembled contigs into putative genomes using composition, differential coverage across samples, and proximity-ligation linkage</td></tr>
+    <tr><td class="term">cell-free expression</td><td>Protein synthesis in a reconstituted or lysate-based transcription&ndash;translation system without living cells. Used for hours-scale prototyping where transformation would be rate-limiting</td></tr>
+    <tr><td class="term">codon optimisation</td><td>Recoding a gene for the codon usage, GC content and avoided motifs of a specific host. Host-specific: an optimised sequence is a different construct per chassis and is accessioned separately</td></tr>
+    <tr><td class="term">completeness / contamination</td><td>Estimated fraction of expected single-copy marker genes present, and fraction present in multiple copies implying mixed origin. Reported for every MAG without exception</td></tr>
+    <tr><td class="term">contig / scaffold</td><td>A contiguous assembled sequence; a scaffold is contigs ordered and gapped by linking information</td></tr>
+    <tr><td class="term">DNA-SIP</td><td>Stable-isotope probing: incubation with a labelled substrate then density separation of labelled DNA, identifying the organisms that actually assimilated the compound &mdash; evidence of in-situ activity rather than mere presence</td></tr>
+    <tr><td class="term">direct-RNA sequencing</td><td>Nanopore sequencing of native RNA without reverse transcription or amplification, avoiding the corresponding biases. Used for expression evidence under pollution stress</td></tr>
+    <tr><td class="term">enzymatic DNA synthesis</td><td>Template-independent enzymatic oligonucleotide synthesis on a benchtop instrument on site. <b>The keystone autonomy instrument</b>, because it removes the longest external lead time in the build cycle &mdash; 5&ndash;15 days of the 14-day DBTL budget</td></tr>
+    <tr><td class="term">Golden Gate / modular cloning</td><td>Type IIS restriction-enzyme assembly allowing scarless, ordered, one-pot multi-fragment construction with standardised part libraries</td></tr>
+    <tr><td class="term">HiFi reads</td><td>High-accuracy long reads from circular consensus sequencing. Used for MAG closure and confident variant calling</td></tr>
+    <tr><td class="term">Hi-C / proximity ligation</td><td>Crosslinking and ligation of physically proximal DNA, used to assign plasmids, mobile elements and resistance genes to their host genomes &mdash; the only scalable way to link a catabolic plasmid to the organism carrying it</td></tr>
+    <tr><td class="term">MAG</td><td>Metagenome-assembled genome: a genome reconstructed by binning without cultivation. The programme's primary discovery substrate</td></tr>
+    <tr><td class="term">MAGE</td><td>Multiplex automated genome engineering: iterative oligonucleotide-mediated recombination for combinatorial genome editing of a chassis</td></tr>
+    <tr><td class="term">metagenome / metatranscriptome</td><td>The collective genomic, respectively RNA, content of a community sequenced without cultivation. The second reports which genes are expressed under the sampled conditions</td></tr>
+    <tr><td class="term">MIxS</td><td>Minimum-information standards for sequence metadata. Governs the contextual data captured with every sample</td></tr>
+    <tr><td class="term">mobile genetic element</td><td>Plasmid, transposon, integron or phage-associated element capable of transfer between genomes. Relevant both as a source of catabolic genes and as a resistance-dissemination risk</td></tr>
+    <tr><td class="term">MutaT7-class system</td><td>Targeted in-vivo mutagenesis in which a deaminase or error-prone polymerase is fused to T7 RNA polymerase, mutating only the transcribed target window. Enables continuous evolution without genome-wide mutational load</td></tr>
+    <tr><td class="term">operon</td><td>A co-transcribed gene cluster. For pathway targets, expression stoichiometry across an operon is an engineering variable, not a given</td></tr>
+    <tr><td class="term">PACE</td><td>Phage-assisted continuous evolution: continuous-flow selection coupling target activity to phage propagation, allowing many generations per day without manual intervention</td></tr>
+    <tr class="total"><td class="term">ddPCR</td><td>Droplet digital PCR: partition-based absolute quantification without a standard curve. The method of record for resistance-gene and consortium-member quantification</td></tr>
+  </table>
+
+  <h3 class="sub">7.2 &mdash; Protein science and enzymology</h3>
+  <table>
+    <tr><th style="width:21%">Term</th><th>Definition as used in this DPR</th></tr>
+    <tr><td class="term">active-site titration</td><td>Determination of the concentration of catalytically competent active sites, usually by stoichiometric inhibitor or burst-phase measurement. Required for a true <i>k</i><sub>cat</sub>; without it the value is apparent and labelled so</td></tr>
+    <tr><td class="term">ancestral sequence reconstruction</td><td>Inference of ancestral sequences from a phylogeny. Reconstructed ancestors are frequently more thermostable and more substrate-promiscuous than extant descendants, making them useful engineering starting points</td></tr>
+    <tr><td class="term">apparent kinetics</td><td>Kinetic parameters derived without active-site quantification, or in a matrix where substrate availability is not fully defined. Always labelled apparent; never compared with titrated values without the distinction stated</td></tr>
+    <tr class="newr"><td class="term">abiotic control set</td><td><b>New at Rev 1.1.</b> The five-condition control architecture of <code>Vol I-03</code> &sect;6.3 &mdash; full system, heat-killed catalyst, no catalyst, and both in the sulphide-free variant &mdash; which discriminates biocatalytic from chemical conversion. Mandated by <code>SPEC-140</code></td></tr>
+    <tr><td class="term">CLEA</td><td>Crosslinked enzyme aggregate: carrier-free immobilisation by precipitation and chemical crosslinking. High activity per unit mass, no support cost, mechanically fragile</td></tr>
+    <tr><td class="term">cofactor</td><td>A non-protein component required for catalysis. <b>Tightly bound prosthetic groups</b> (haem, copper centres) differ economically from <b>dissociable cosubstrates</b> such as NAD(P)H, which must be regenerated &mdash; the distinction that routes targets to whole-cell or cell-free formats</td></tr>
+    <tr><td class="term">consensus design</td><td>Substituting residues toward the family consensus at conserved positions. A cheap, reliable route to stability gains with modest activity cost</td></tr>
+    <tr><td class="term">diffusion limit</td><td>The upper bound on <i>k</i><sub>cat</sub>/<i>K</i><sub>M</sub> set by substrate encounter rate, approximately 10&#8312;&ndash;10&#8313; M&#8315;&sup1;s&#8315;&sup1;. The programme target of 10&#8309; is three to four orders below it, which is why it is ambitious but not implausible</td></tr>
+    <tr><td class="term">directed evolution</td><td>Iterative mutagenesis and selection or screening for an improved property, without requiring mechanistic understanding</td></tr>
+    <tr><td class="term">epistasis</td><td>Non-additive interaction between mutations. The reason combining individually beneficial substitutions frequently fails, and the central difficulty that machine-learning campaign design addresses</td></tr>
+    <tr class="newr"><td class="term">free fraction</td><td><b>New at Rev 1.1.</b> The freely dissolved, bioavailable portion of an analyte in a sorptive matrix. <b>Kinetics in M4 and M5 are reported against measured free concentration</b>, because a rate computed on total concentration understates <i>k</i><sub>cat</sub>/<i>K</i><sub>M</sub> by a factor that varies with solids loading &mdash; <code>MR-06</code></td></tr>
+    <tr><td class="term">growth coupling</td><td>Engineering a host so that growth rate depends on the target enzyme's activity, converting a screening problem into a culturing problem. The programme's central method &mdash; <code>Vol V-03</code></td></tr>
+    <tr><td class="term">immobilisation</td><td>Attachment or entrapment of catalyst on or within a solid phase to permit retention, reuse and recovery. Converts the enzyme from a consumable to capital equipment</td></tr>
+    <tr class="newr"><td class="term">intracellular enzyme</td><td><b>New at Rev 1.1.</b> An enzyme retained in the cytoplasm, typically because it depends on a dissociable cofactor regenerated by central metabolism. <b>Has no secreted titre</b>; its expression is reported as a fraction of total soluble protein &mdash; <code>SPEC-105d</code></td></tr>
+    <tr><td class="term">LMS</td><td>Laccase&ndash;mediator system: a small-molecule redox shuttle extending laccase oxidation to substrates whose redox potential exceeds the enzyme's own, at the cost of mediator consumption &mdash; the economic gate on the whole approach</td></tr>
+    <tr><td class="term">mediator recovery</td><td>Retention and reuse of the redox mediator. Determines whether an LMS process is economically viable; the kill criterion for <code>TGT-03</code></td></tr>
+    <tr><td class="term">MOF</td><td>Metal&ndash;organic framework: crystalline porous coordination polymer. Used for biomimetic enzyme encapsulation, giving protection with retained substrate access</td></tr>
+    <tr><td class="term">nanoDSF</td><td>Label-free differential scanning fluorimetry using intrinsic tryptophan fluorescence; the standard method for <i>T</i><sub>m</sub> determination here</td></tr>
+    <tr class="newr"><td class="term">metal-centre retention</td><td><b>New at Rev 1.1.</b> Analytical confirmation that a metalloenzyme has kept its catalytic metal after exposure to a displacing species. <b>Required by <code>SPEC-109</code>, because a laccase that retains apparent activity while losing copper has not passed</b></td></tr>
+    <tr><td class="term">PLM</td><td>Protein language model: a sequence model used for zero-shot variant-effect ranking and family-conditioned generation, ranking 10&#8309;&ndash;10&#8310; candidates before any DNA is synthesised</td></tr>
+    <tr><td class="term">substrate tunnel</td><td>The access channel from solvent to a buried active site. Tunnel engineering is decisive for bulky substrates such as azo dyes and fused-ring pharmaceuticals, and is frequently a larger lever than active-site mutation</td></tr>
+    <tr><td class="term">TTN</td><td>Total turnover number: moles of product per mole of catalyst over the catalyst's operational lifetime. <b>Derived from <i>k</i><sub>cat</sub> and <i>t</i><sub>&frac12;</sub>, not independently asserted</b> &mdash; <code>SPEC-107</code></td></tr>
+    <tr class="total"><td class="term">Z&prime; factor</td><td>A dimensionless measure of assay screening-window quality combining signal separation and variability; &ge;0.5 is the threshold below which no screening campaign may open</td></tr>
+  </table>
+
+  <h3 class="sub">7.3 &mdash; Computational methods</h3>
+  <table>
+    <tr><th style="width:21%">Term</th><th>Definition as used in this DPR</th></tr>
+    <tr><td class="term">active learning</td><td>Iterative experimental design in which the model selects the next measurements to maximise information gain under a fixed budget. The loop that makes 10&#8310;-scale sequence space tractable with 10&sup3;-scale measurements</td></tr>
+    <tr><td class="term">co-folding</td><td>Joint structure prediction of protein with ligand, cofactor, metal or partner. Essential here because almost every target enzyme requires a cofactor or metal centre that apo prediction does not place</td></tr>
+    <tr><td class="term">de novo design</td><td>Generation of sequences and backbones not derived from a natural template, with catalytic residues scaffolded into a designed fold. Low success rate per design, high value when it works; a second line rather than the first</td></tr>
+    <tr><td class="term">&Delta;&Delta;G prediction</td><td>Predicted change in folding free energy on mutation. Used as an ensemble across methods, never a single predictor, because individual-method error exceeds the effect size being sought</td></tr>
+    <tr><td class="term">digital twin</td><td>A calibrated computational model of a physical reactor &mdash; CFD plus kinetics &mdash; run alongside the plant for prediction and model-predictive control</td></tr>
+    <tr><td class="term">FBA / community FBA</td><td>Flux balance analysis: constraint-based prediction of steady-state metabolic flux distributions, extended to multi-organism systems for consortium design</td></tr>
+    <tr><td class="term">GEM</td><td>Genome-scale metabolic model: a curated stoichiometric reconstruction of an organism's metabolism, built here from MAGs and validated against measured growth</td></tr>
+    <tr><td class="term">inverse folding</td><td>Design of a sequence predicted to adopt a given backbone. The standard sequence-design step after backbone generation</td></tr>
+    <tr><td class="term">metadynamics</td><td>Enhanced-sampling molecular dynamics using a history-dependent bias to cross barriers inaccessible to unbiased simulation</td></tr>
+    <tr><td class="term">MD</td><td>Molecular dynamics: classical-force-field simulation of atomic motion, used for conformational dynamics, tunnel behaviour and stability hypotheses</td></tr>
+    <tr><td class="term">QM/MM</td><td>Hybrid quantum-mechanical / molecular-mechanical treatment, with the reacting centre quantum and the environment classical. The only route to transition-state characterisation and barrier estimation in an enzyme</td></tr>
+    <tr class="newr"><td class="term">Thiele modulus</td><td><b>New at Rev 1.1.</b> Dimensionless ratio of reaction rate to diffusion rate in a porous catalyst. <b>Bounds the high-rate regime</b>: as intrinsic activity rises, an immobilised bed becomes diffusion-controlled and the apparent rate plateaus regardless of further enzyme improvement &mdash; the ceiling owed by <code>Vol VIII-04</code></td></tr>
+    <tr><td class="term">transition state</td><td>The highest-energy configuration along the reaction coordinate. Stabilising it, rather than the substrate, is what raises <i>k</i><sub>cat</sub> &mdash; which is why tighter binding is not the design objective</td></tr>
+    <tr class="total"><td class="term">zero-shot prediction</td><td>Prediction without task-specific training data, from a general sequence or structure model. Used for initial ranking only; every zero-shot ranking is calibrated against measured data before it guides a campaign</td></tr>
+  </table>
+
+  <h3 class="sub">7.4 &mdash; Microbiology, ecology and containment</h3>
+  <table>
+    <tr><th style="width:21%">Term</th><th>Definition as used in this DPR</th></tr>
+    <tr><td class="term">anammox</td><td>Anaerobic ammonium oxidation: autotrophic conversion of ammonium and nitrite to dinitrogen by a specialised bacterial group. Slow-growing, never engineered here, used as enriched consortia</td></tr>
+    <tr><td class="term">auxotrophy, synthetic</td><td>Engineered dependence on a compound not available in the environment &mdash; here a non-natural amino acid &mdash; giving more robust containment than classical metabolic auxotrophy because the required molecule does not exist in the river</td></tr>
+    <tr><td class="term">biofilm</td><td>Surface-attached microbial community in a self-produced matrix. The operating form of most field reactor biology, with implications for mass transfer and resistance to washout</td></tr>
+    <tr><td class="term">cross-feeding</td><td>Exchange of metabolites between consortium members. Designed obligate cross-feeding is simultaneously a division-of-labour strategy and a containment mechanism, because no member is viable alone</td></tr>
+    <tr><td class="term">culturomics</td><td>High-throughput cultivation using diffusion devices, microfluidics and varied media to recover organisms missed by standard plating</td></tr>
+    <tr><td class="term">EET</td><td>Extracellular electron transfer: movement of electrons between cell and a solid-phase acceptor or donor via cytochromes, conductive appendages or shuttles. The basis of biocathode-driven reduction</td></tr>
+    <tr><td class="term">ELM</td><td>Engineered living material: cells encapsulated in a matrix permeable to substrates and metabolites but not to the cells, so that organisms work without being released</td></tr>
+    <tr><td class="term">escape frequency</td><td>Measured fraction of cells surviving outside the intended containment regime. <code>SPEC-137</code> requires &lt;1 in 10&#8312;, measured rather than asserted</td></tr>
+    <tr><td class="term">genetic firewall</td><td>A mechanism preventing an escaped organism from acquiring the complementing function by horizontal transfer, and killing cells carrying the escaped cassette. Closes the main route by which auxotrophic containment is defeated</td></tr>
+    <tr><td class="term">keystone strain</td><td>The consortium member whose removal disproportionately degrades community function. In designed consortia, the member carrying the engineered rate-limiting enzyme</td></tr>
+    <tr><td class="term">kill switch</td><td>An inducible or environmentally gated circuit causing cell death outside intended conditions &mdash; toxin&ndash;antitoxin, suicide, or thermally gated designs</td></tr>
+    <tr><td class="term">metabolic division of labour</td><td>Distribution of a pathway across several strains so that no cell bears the whole burden, eliminating cross-reaction and lowering per-cell metabolic load</td></tr>
+    <tr><td class="term">PAO</td><td>Polyphosphate-accumulating organism: used for biological phosphorus removal and recovery</td></tr>
+    <tr><td class="term">quorum sensing</td><td>Density-dependent gene regulation via diffusible signals. Used to gate degradative pathway expression to reactor-relevant cell densities</td></tr>
+    <tr class="total"><td class="term">risk group / containment level</td><td>Classification of an organism by hazard, and the corresponding engineered and procedural containment. Assignment and verification in <code>Vol IX-02</code></td></tr>
+  </table>
+
+  <h3 class="sub">7.5 &mdash; Hydraulics, bioprocess, reactor and analytical</h3>
+  <table>
+    <tr><th style="width:21%">Term</th><th>Definition as used in this DPR</th></tr>
+    <tr><td class="term">AE-MS</td><td>Acoustic-ejection mass spectrometry: label-free, high-throughput direct sampling to MS. Covers the majority of real targets, for which no fluorogenic substrate exists</td></tr>
+    <tr><td class="term">AOP</td><td>Advanced oxidation process: radical-based chemical oxidation. Used only as polishing where biology stalls on recalcitrant residue, never as the primary step</td></tr>
+    <tr><td class="term">CETP</td><td>Common effluent treatment plant: shared treatment infrastructure for an industrial cluster. <b>The best addressable unit in the taxonomy</b> &mdash; one operator, one consent, one site, many contributing units</td></tr>
+    <tr><td class="term">CIP / SIP</td><td>Clean-in-place and steam-in-place: automated cleaning and sterilisation of fixed process equipment</td></tr>
+    <tr><td class="term">DIA / PASEF</td><td>Data-independent acquisition and parallel accumulation&ndash;serial fragmentation: proteomics acquisition strategies giving reproducible deep coverage in complex matrices</td></tr>
+    <tr><td class="term">DoE</td><td>Design of experiments: structured multifactor experimentation. The default for media, feed and induction development, not one-factor-at-a-time</td></tr>
+    <tr class="newr"><td class="term">flow-proportional compositing</td><td><b>New at Rev 1.1.</b> Compositing in which aliquot volume is proportional to instantaneous flow. <b>Mandatory for any load determination</b>, because time-proportional compositing over-represents low-flow high-concentration periods and biases load in the direction that flatters a treatment claim &mdash; <code>Vol I-02</code> &sect;5.4</td></tr>
+    <tr class="newr"><td class="term">gauging tier</td><td><b>New at Rev 1.1.</b> The three-tier accuracy policy of <code>Vol I-02</code> &sect;4: Tier 1 screening (&plusmn;20&ndash;30%), Tier 2 design (&plusmn;5&ndash;8%), <b>Tier 3 contractual (&plusmn;2&ndash;5%, installed structure)</b> &mdash; required before any treat-per-kilolitre contract or <code>SPEC-139</code> claim</td></tr>
+    <tr><td class="term">FADS</td><td>Fluorescence-activated droplet sorting: microfluidic sorting of picolitre droplets by fluorescence, giving 10&#8310;&ndash;10&#8312; variants per day</td></tr>
+    <tr><td class="term">fed-batch / perfusion</td><td>Controlled nutrient feeding without (fed-batch) or with (perfusion) continuous medium exchange and cell retention</td></tr>
+    <tr><td class="term">HRT / SRT</td><td>Hydraulic retention time, reactor volume divided by flow; solids retention time, the mean residence of biomass. <b>Decoupling the two is what permits slow-growing specialists to be retained</b></td></tr>
+    <tr><td class="term">HPLC-ICP-MS</td><td>Liquid chromatography coupled to inductively coupled plasma mass spectrometry. The only defensible method for Cr(VI)/Cr(III) speciation, as distinct from total chromium</td></tr>
+    <tr><td class="term">k<sub>L</sub>a</td><td>Volumetric oxygen mass-transfer coefficient. The scale-up criterion that governs whether a bench result reproduces at 2,000 L</td></tr>
+    <tr class="newr"><td class="term">load-duration curve</td><td><b>New at Rev 1.1.</b> Cumulative pollutant load plotted against flow exceedance. <b>The sizing instrument</b>: in a stormwater-diluted drain a reactor sized well below peak flow captures a disproportionate share of load, which is the difference between a packaged plant and a civil works project</td></tr>
+    <tr><td class="term">MBBR</td><td>Moving-bed biofilm reactor: suspended carrier media supporting biofilm, retaining biomass independently of settling</td></tr>
+    <tr><td class="term">non-target screening</td><td>High-resolution MS acquisition and analysis seeking unknown compounds rather than a predefined list. The only way to find transformation products you did not anticipate, and therefore mandatory under <code>SPEC-135</code></td></tr>
+    <tr><td class="term">PAT</td><td>Process analytical technology: in-line and on-line measurement for real-time process understanding and control</td></tr>
+    <tr><td class="term">split sample</td><td>A homogenised sample divided so that an identical portion can be analysed by an independent laboratory. The auditor's standing right under <code>Vol 0-02</code> &sect;8</td></tr>
+    <tr><td class="term">TFF</td><td>Tangential-flow filtration: cross-flow membrane concentration and diafiltration</td></tr>
+    <tr class="total"><td class="term">ZLD</td><td>Zero liquid discharge: a treatment train leaving no liquid effluent. <b>The setting in which load removal has direct economic value</b>, because a ZLD plant pays per kilogram of dissolved solids it must evaporate &mdash; <code>Vol I-04</code> &sect;9.3</td></tr>
+  </table>
+
+  <h3 class="sub">7.6 &mdash; Environmental, regulatory, programme and commercial</h3>
+  <table>
+    <tr><th style="width:21%">Term</th><th>Definition as used in this DPR</th></tr>
+    <tr><td class="term">ABS</td><td>Access and benefit sharing: the obligation arising from access to biological resources and associated knowledge, including benefit-sharing determinations and disclosure of source in patent filings. Non-optional for a programme built on Ganga-derived sequences &mdash; <code>Vol II-07</code></td></tr>
+    <tr><td class="term">ARG</td><td>Antibiotic resistance gene. Quantified by digital PCR across reactor inlet and outlet; <code>SPEC-136</code> requires net reduction. <b>AUTH only &mdash; a sterile synthetic matrix carries neither community nor mobile elements</b></td></tr>
+    <tr class="newr"><td class="term">compliance driver</td><td><b>New at Rev 1.1.</b> The strength of any legal or contractual obligation on a party to purchase the treatment. <code>Vol I-04</code> &sect;8 establishes that <b>only one target family is both differentiated and compliance-driven</b>, and that three have no driver at all</td></tr>
+    <tr class="newr"><td class="term">confidence class</td><td><b>New at Rev 1.1.</b> The four-class data provenance scheme of <code>Vol I-01</code> &sect;1: A programme-measured, B accredited third party, C published official, D indicative literature. <b>C and D may not support a specification, a gate criterion or an external claim</b></td></tr>
+    <tr><td class="term">consent to operate</td><td>The statutory authorisation required for each discharge-affecting installation. Site-specific, time-limited, <b>rank 1 in the precedence order of <code>Vol I-04</code> &sect;2</b>, and one of four irreducible external dependencies</td></tr>
+    <tr><td class="term">DSI</td><td>Digital sequence information: sequence data considered separately from physical material. Its benefit-sharing treatment is internationally unsettled and is tracked rather than assumed</td></tr>
+    <tr><td class="term">EC<sub>50</sub> / LC<sub>50</sub></td><td>Concentration producing a defined effect, or lethality, in 50% of test organisms. Always reported with species, endpoint and exposure duration</td></tr>
+    <tr><td class="term">ecotoxicity battery</td><td>The defined set of bioassays run at every reactor exit &mdash; crustacean acute immobilisation and luminescent-bacteria inhibition as the rapid pair, with chronic and genotoxicity endpoints at defined intervals</td></tr>
+    <tr><td class="term">FTO</td><td>Freedom to operate: the assessment of whether practising a technology would infringe third-party rights. Distinct from patentability, and monitored continuously</td></tr>
+    <tr><td class="term">IBSC</td><td>Institutional biosafety committee: the internal body, including external members, that reviews and authorises recombinant work on site</td></tr>
+    <tr><td class="term">priority date</td><td>The effective date of a patent application for novelty purposes. A legal asset that only becomes more expensive to establish, which is why four provisional filings are a hard Phase-0 criterion</td></tr>
+    <tr><td class="term">running royalty</td><td>A recurring payment as a percentage of licensee net sales, distinct from an upfront or milestone payment. The revenue class on which the higher valuation framing in <code>Vol X-08</code> depends</td></tr>
+    <tr><td class="term">TRL</td><td>Technology readiness level, on the <b>biocatalysis-specific ladder</b> defined in <code>Vol 0-02</code> &sect;2. Not interchangeable with any published scale</td></tr>
+    <tr class="newr"><td class="term">verification class</td><td><b>New at Rev 1.1.</b> The three-class scheme of <code>Vol I-04</code> &sect;1 recording the author's confidence in a reconstructed regulatory value: V1 high, V2 moderate, V3 low or known-revised with <b>no value asserted</b></td></tr>
+    <tr class="total"><td class="term">technology transfer package</td><td>The bundle sold or licensed to an operator: process design, strain or catalyst, protocols, analytical methods and training, with reproducibility demonstrated at the licensee's own site</td></tr>
+  </table>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <div class="shead"><span class="num">8</span><h2>Abbreviation Register</h2><span class="tag">163 Entries</span></div>
+
+  <div class="note rose" style="margin-top:0;margin-bottom:14px">
+    <b>One collision, and it matters.</b> <code>EC</code> denotes <b>Enzyme Commission</b> in enzymology and
+    <b>electrical conductivity</b> in water quality, and both appear in this DPR. <b>The rule: <code>EC</code>
+    unqualified always means Enzyme Commission.</b> Electrical conductivity is written out in full or as
+    <code>&kappa;</code> with units (&micro;S/cm), never as <code>EC</code>. <span class="hi">The irrigation-suitability
+    criteria of <code>Vol I-04</code> &sect;5.1 are the place this would otherwise bite.</span>
+  </div>
+
+  <table>
+    <tr><th style="width:9%">Abbr.</th><th style="width:32%">Expansion</th><th class="c" style="width:10%">Domain</th><th style="width:9%">Abbr.</th><th>Expansion</th></tr>
+    <tr><td class="abbr">ABS</td><td>Access and benefit sharing</td><td class="c"><span class="dom">Reg</span></td><td class="abbr">LMS</td><td>Laccase&ndash;mediator system</td></tr>
+    <tr><td class="abbr">ADMI</td><td>American Dye Manufacturers Institute colour unit</td><td class="c"><span class="dom">Anal</span></td><td class="abbr">LOD / LOQ</td><td>Limit of detection / quantitation</td></tr>
+    <tr><td class="abbr">AE-MS</td><td>Acoustic-ejection mass spectrometry</td><td class="c"><span class="dom">Anal</span></td><td class="abbr">MAG</td><td>Metagenome-assembled genome</td></tr>
+    <tr><td class="abbr">ANI</td><td>Average nucleotide identity</td><td class="c"><span class="dom">Gen</span></td><td class="abbr">MAGE</td><td>Multiplex automated genome engineering</td></tr>
+    <tr><td class="abbr">AOP</td><td>Advanced oxidation process</td><td class="c"><span class="dom">Proc</span></td><td class="abbr">MBBR</td><td>Moving-bed biofilm reactor</td></tr>
+    <tr><td class="abbr">ARG</td><td>Antibiotic resistance gene</td><td class="c"><span class="dom">Env</span></td><td class="abbr">MD</td><td>Molecular dynamics</td></tr>
+    <tr><td class="abbr">ASR</td><td>Ancestral sequence reconstruction</td><td class="c"><span class="dom">Prot</span></td><td class="abbr">MEE</td><td>Multi-effect evaporator</td></tr>
+    <tr class="newr"><td class="abbr">AUTH</td><td>Authentic effluent matrix identifier</td><td class="c"><span class="dom">QA</span></td><td class="abbr">MGE</td><td>Mobile genetic element</td></tr>
+    <tr><td class="abbr">BESS</td><td>Battery energy storage system</td><td class="c"><span class="dom">Util</span></td><td class="abbr">MHET</td><td>Mono(2-hydroxyethyl) terephthalate</td></tr>
+    <tr><td class="abbr">BLI</td><td>Bio-layer interferometry</td><td class="c"><span class="dom">Prot</span></td><td class="abbr">MIxS</td><td>Minimum information about any (x) sequence</td></tr>
+    <tr class="newr"><td class="abbr">BOD&#8325;&sup2;&#8304;</td><td>Biochemical oxygen demand, 5 d at 20 &deg;C</td><td class="c"><span class="dom">Env</span></td><td class="abbr">MLD</td><td>Million litres per day</td></tr>
+    <tr class="newr"><td class="abbr">BOD&#8323;&sup2;&#8311;</td><td>Biochemical oxygen demand, 3 d at 27 &deg;C</td><td class="c"><span class="dom">Env</span></td><td class="abbr">MLSS / MLVSS</td><td>Mixed liquor (volatile) suspended solids</td></tr>
+    <tr><td class="abbr">BSL</td><td>Biosafety level</td><td class="c"><span class="dom">Reg</span></td><td class="abbr">MOF</td><td>Metal&ndash;organic framework</td></tr>
+    <tr class="newr"><td class="abbr">BUF</td><td>Buffer matrix identifier</td><td class="c"><span class="dom">QA</span></td><td class="abbr">MPC</td><td>Model-predictive control</td></tr>
+    <tr><td class="abbr">CD</td><td>Circular dichroism</td><td class="c"><span class="dom">Prot</span></td><td class="abbr">MR</td><td>Matrix rule (MR-01 to MR-08)</td></tr>
+    <tr><td class="abbr">CETP</td><td>Common effluent treatment plant</td><td class="c"><span class="dom">Proc</span></td><td class="abbr">MS/MS</td><td>Tandem mass spectrometry</td></tr>
+    <tr><td class="abbr">CFD</td><td>Computational fluid dynamics</td><td class="c"><span class="dom">Comp</span></td><td class="abbr">NGS</td><td>Next-generation sequencing</td></tr>
+    <tr><td class="abbr">CHP</td><td>Combined heat and power</td><td class="c"><span class="dom">Util</span></td><td class="abbr">NIR</td><td>Near-infrared spectroscopy</td></tr>
+    <tr><td class="abbr">CIP / SIP</td><td>Clean-in-place / steam-in-place</td><td class="c"><span class="dom">Proc</span></td><td class="abbr">NOEC / LOEC</td><td>No- / lowest-observed-effect concentration</td></tr>
+    <tr><td class="abbr">CLEA</td><td>Crosslinked enzyme aggregate</td><td class="c"><span class="dom">Prot</span></td><td class="abbr">NTS</td><td>Non-target screening</td></tr>
+    <tr><td class="abbr">COD</td><td>Chemical oxygen demand</td><td class="c"><span class="dom">Env</span></td><td class="abbr">NTU</td><td>Nephelometric turbidity unit</td></tr>
+    <tr><td class="abbr">CRO</td><td>Contract research organisation</td><td class="c"><span class="dom">Comm</span></td><td class="abbr">OLR</td><td>Organic loading rate</td></tr>
+    <tr><td class="abbr">DBTL</td><td>Design&ndash;build&ndash;test&ndash;learn</td><td class="c"><span class="dom">Prog</span></td><td class="abbr">OPH</td><td>Organophosphate hydrolase</td></tr>
+    <tr><td class="abbr">ddPCR</td><td>Droplet digital PCR</td><td class="c"><span class="dom">Gen</span></td><td class="abbr">OUR</td><td>Oxygen uptake rate</td></tr>
+    <tr class="newr"><td class="abbr">DG</td><td>Data gap (DG-01 to DG-10)</td><td class="c"><span class="dom">Prog</span></td><td class="abbr">PACE</td><td>Phage-assisted continuous evolution</td></tr>
+    <tr><td class="abbr">DIA</td><td>Data-independent acquisition</td><td class="c"><span class="dom">Anal</span></td><td class="abbr">PAO</td><td>Polyphosphate-accumulating organism</td></tr>
+    <tr><td class="abbr">DM</td><td>Demineralised (water)</td><td class="c"><span class="dom">Util</span></td><td class="abbr">PASEF</td><td>Parallel accumulation&ndash;serial fragmentation</td></tr>
+    <tr><td class="abbr">DoE</td><td>Design of experiments</td><td class="c"><span class="dom">Proc</span></td><td class="abbr">PAT</td><td>Process analytical technology</td></tr>
+    <tr class="newr"><td class="abbr">DR</td><td>Declaration rule (DR-1 to DR-3)</td><td class="c"><span class="dom">QA</span></td><td class="abbr">PCT</td><td>Patent Cooperation Treaty</td></tr>
+    <tr><td class="abbr">DSI</td><td>Digital sequence information</td><td class="c"><span class="dom">Reg</span></td><td class="abbr">PET</td><td>Polyethylene terephthalate</td></tr>
+    <tr><td class="abbr">DW</td><td>Dry weight (rate denominator)</td><td class="c"><span class="dom">Proc</span></td><td class="abbr">PFAS</td><td>Per- and polyfluoroalkyl substances</td></tr>
+    <tr><td class="abbr">DyP</td><td>Dye-decolourising peroxidase</td><td class="c"><span class="dom">Prot</span></td><td class="abbr">PLM</td><td>Protein language model</td></tr>
+    <tr class="hard"><td class="abbr">EC</td><td><b>Enzyme Commission &mdash; always. Never electrical conductivity</b></td><td class="c"><span class="dom">Prot</span></td><td class="abbr">PS</td><td>Point-source class (PS-A to PS-G)</td></tr>
+    <tr><td class="abbr">EEM</td><td>Excitation&ndash;emission matrix fluorescence</td><td class="c"><span class="dom">Anal</span></td><td class="abbr">PSA</td><td>Pressure-swing adsorption</td></tr>
+    <tr><td class="abbr">EET</td><td>Extracellular electron transfer</td><td class="c"><span class="dom">Micro</span></td><td class="abbr">PTE</td><td>Phosphotriesterase</td></tr>
+    <tr><td class="abbr">ELM</td><td>Engineered living material</td><td class="c"><span class="dom">Micro</span></td><td class="abbr">QA / QC</td><td>Quality assurance / quality control</td></tr>
+    <tr><td class="abbr">ELN</td><td>Electronic laboratory notebook</td><td class="c"><span class="dom">QA</span></td><td class="abbr">QM/MM</td><td>Quantum mechanics / molecular mechanics</td></tr>
+    <tr><td class="abbr">ESOP</td><td>Employee stock option plan</td><td class="c"><span class="dom">Comm</span></td><td class="abbr">QS</td><td>Quorum sensing</td></tr>
+    <tr><td class="abbr">ETP</td><td>Effluent treatment plant</td><td class="c"><span class="dom">Proc</span></td><td class="abbr">RK</td><td>River reach (RK-01 to RK-05)</td></tr>
+    <tr><td class="abbr">FACS</td><td>Fluorescence-activated cell sorting</td><td class="c"><span class="dom">Prot</span></td><td class="abbr">RO</td><td>Reverse osmosis</td></tr>
+    <tr><td class="abbr">FADS</td><td>Fluorescence-activated droplet sorting</td><td class="c"><span class="dom">Prot</span></td><td class="abbr">ROS</td><td>Reactive oxygen species</td></tr>
+    <tr><td class="abbr">FBA</td><td>Flux balance analysis</td><td class="c"><span class="dom">Comp</span></td><td class="abbr">RV</td><td>Regulatory verification item (RV-01 to RV-11)</td></tr>
+    <tr><td class="abbr">FPLC</td><td>Fast protein liquid chromatography</td><td class="c"><span class="dom">Prot</span></td><td class="abbr">SAR</td><td>Sodium adsorption ratio</td></tr>
+    <tr><td class="abbr">FTIR</td><td>Fourier-transform infrared spectroscopy</td><td class="c"><span class="dom">Anal</span></td><td class="abbr">SBR</td><td>Sequencing batch reactor</td></tr>
+    <tr><td class="abbr">FTO</td><td>Freedom to operate</td><td class="c"><span class="dom">IP</span></td><td class="abbr">SDR</td><td>Short-chain dehydrogenase/reductase</td></tr>
+    <tr><td class="abbr">GCMS</td><td>Gas chromatography&ndash;mass spectrometry</td><td class="c"><span class="dom">Anal</span></td><td class="abbr">SIP</td><td>Stable-isotope probing</td></tr>
+    <tr><td class="abbr">GEM</td><td>Genome-scale metabolic model</td><td class="c"><span class="dom">Comp</span></td><td class="abbr">SOP</td><td>Standard operating procedure</td></tr>
+    <tr><td class="abbr">GLP</td><td>Good laboratory practice</td><td class="c"><span class="dom">QA</span></td><td class="abbr">SPR</td><td>Surface plasmon resonance</td></tr>
+    <tr><td class="abbr">HPLC</td><td>High-performance liquid chromatography</td><td class="c"><span class="dom">Anal</span></td><td class="abbr">SPV</td><td>Special-purpose vehicle</td></tr>
+    <tr><td class="abbr">HRT</td><td>Hydraulic retention time</td><td class="c"><span class="dom">Proc</span></td><td class="abbr">SRB</td><td>Sulphate-reducing bacteria</td></tr>
+    <tr><td class="abbr">IBSC</td><td>Institutional biosafety committee</td><td class="c"><span class="dom">Reg</span></td><td class="abbr">SRT</td><td>Solids retention time</td></tr>
+    <tr><td class="abbr">ICP-MS</td><td>Inductively coupled plasma mass spectrometry</td><td class="c"><span class="dom">Anal</span></td><td class="abbr">TDS</td><td>Total dissolved solids</td></tr>
+    <tr><td class="abbr">ITC</td><td>Isothermal titration calorimetry</td><td class="c"><span class="dom">Prot</span></td><td class="abbr">TEA</td><td>Techno-economic analysis</td></tr>
+    <tr><td class="abbr">KLD</td><td>Kilolitres per day</td><td class="c"><span class="dom">Proc</span></td><td class="abbr">TFF</td><td>Tangential-flow filtration</td></tr>
+    <tr><td class="abbr">k<sub>L</sub>a</td><td>Volumetric oxygen transfer coefficient</td><td class="c"><span class="dom">Proc</span></td><td class="abbr">TOC / TN</td><td>Total organic carbon / total nitrogen</td></tr>
+    <tr><td class="abbr">LC-MS</td><td>Liquid chromatography&ndash;mass spectrometry</td><td class="c"><span class="dom">Anal</span></td><td class="abbr">TRL</td><td>Technology readiness level</td></tr>
+    <tr><td class="abbr">LCA</td><td>Life-cycle assessment</td><td class="c"><span class="dom">Env</span></td><td class="abbr">TTN</td><td>Total turnover number</td></tr>
+    <tr><td class="abbr">TKN</td><td>Total Kjeldahl nitrogen</td><td class="c"><span class="dom">Env</span></td><td class="abbr">TXTL</td><td>Transcription&ndash;translation (cell-free)</td></tr>
+    <tr><td class="abbr">TSP</td><td>Total soluble protein (rate / expression denominator)</td><td class="c"><span class="dom">Prot</span></td><td class="abbr">UHTS</td><td>Ultra-high-throughput screening</td></tr>
+    <tr><td class="abbr">TSS</td><td>Total suspended solids</td><td class="c"><span class="dom">Env</span></td><td class="abbr">UPO</td><td>Unspecific peroxygenase</td></tr>
+    <tr><td class="abbr">UPLC</td><td>Ultra-performance liquid chromatography</td><td class="c"><span class="dom">Anal</span></td><td class="abbr">VSS</td><td>Volatile suspended solids (rate denominator)</td></tr>
+    <tr class="total"><td class="abbr">WT</td><td>Wild type (paired same-day comparator)</td><td class="c"><span class="dom">Prot</span></td><td class="abbr">ZLD</td><td>Zero liquid discharge</td></tr>
+  </table>
+
+  <div class="note">
+    <b>Domain codes</b> &mdash; Gen genomics; Prot protein science; Comp computational; Micro microbiology and
+    containment; Proc bioprocess, hydraulics and reactor; Anal analytical chemistry; Env environmental and
+    ecotoxicological; Reg regulatory and biosafety; QA quality and data; IP intellectual property; Comm commercial;
+    Util utilities and campus; Prog programme control. <b>An abbreviation is expanded at first use in every chapter
+    regardless of appearing here</b> &mdash; a chapter must be readable in isolation.
+  </div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+  <div class="shead"><span class="num">9</span><h2>Symbol Register</h2><span class="tag">Quantities, Units, Owning Specification</span></div>
+
+  <table>
+    <tr><th style="width:12%">Symbol</th><th style="width:24%">Quantity</th><th style="width:18%">Unit</th><th style="width:11%">Spec</th><th>Note on correct use</th></tr>
+    <tr><td class="term">k<sub>cat</sub></td><td class="lab">Turnover number</td><td class="mono">s&#8315;&sup1;</td><td class="id">SPEC-101</td><td>Per active site, from titrated enzyme; otherwise labelled apparent</td></tr>
+    <tr><td class="term">K<sub>M</sub></td><td class="lab">Michaelis constant</td><td class="mono">&micro;M or mM</td><td class="id">SPEC-101</td><td>Enzyme property. Never in the same column as <i>K</i><sub>s</sub></td></tr>
+    <tr><td class="term">k<sub>cat</sub>/K<sub>M</sub></td><td class="lab">Specificity constant</td><td class="mono">M&#8315;&sup1;s&#8315;&sup1;</td><td class="id">SPEC-101</td><td>Diffusion limit &asymp;10&#8312;&ndash;10&#8313;; target &ge;10&#8309;. <b>Against free concentration in sorptive matrices</b></td></tr>
+    <tr><td class="term">K<sub>i</sub></td><td class="lab">Inhibition constant</td><td class="mono">&micro;M</td><td class="id">G1-14</td><td>Inhibition type always stated. <b>Now a gate criterion via the inhibitor inventory</b></td></tr>
+    <tr><td class="term">T<sub>m</sub> / T<sub>50</sub></td><td class="lab">Melting / half-inactivation temperature</td><td class="mono">&deg;C</td><td class="id">SPEC-102</td><td>Thermodynamic stability. Not a lifetime</td></tr>
+    <tr><td class="term">t<sub>&frac12;</sub></td><td class="lab">Operational half-life</td><td class="mono">h</td><td class="id">SPEC-103</td><td>Matrix, temperature and format mandatory. <b>Observed, not extrapolated</b></td></tr>
+    <tr><td class="term">TTN</td><td class="lab">Total turnover number</td><td class="mono">mol/mol</td><td class="id">SPEC-107</td><td><b>Derived from <i>k</i><sub>cat</sub> and <i>t</i><sub>&frac12;</sub>; may not be independently asserted</b></td></tr>
+    <tr><td class="term">SA</td><td class="lab">Specific activity</td><td class="mono">U/mg</td><td class="id">&mdash;</td><td>Basis declared: total protein or target enzyme</td></tr>
+    <tr><td class="term">&mu;, &mu;<sub>max</sub></td><td class="lab">Specific growth rate</td><td class="mono">h&#8315;&sup1;</td><td class="id">SPEC-112</td><td><b>Selection-vessel metric only.</b> Not a reactor objective</td></tr>
+    <tr><td class="term">K<sub>s</sub></td><td class="lab">Monod half-saturation</td><td class="mono">mg/L</td><td class="id">SPEC-113</td><td>Whole-cell property. Distinct from <i>K</i><sub>M</sub>. <b>Verified in M1-W, the dilute variant</b></td></tr>
+    <tr class="newr"><td class="term">q</td><td class="lab">Specific degradation rate</td><td class="mono">g&middot;g X&#8315;&sup1;&middot;h&#8315;&sup1;</td><td class="id">SPEC-114a/b/c</td><td><b>Denominator mandatory (DR-1): VSS, DW, immobilised catalyst or protein. Diagnostic, not the reactor criterion</b></td></tr>
+    <tr class="newr"><td class="term">r<sub>V</sub></td><td class="lab">Volumetric degradation rate</td><td class="mono">mg&middot;L&#8315;&sup1;&middot;h&#8315;&sup1;</td><td class="id">SPEC-114</td><td><b>The hard reactor criterion.</b> <i>r</i><sub>V</sub> = <i>q</i>&middot;<i>X</i>, and <i>V</i> = <i>Q</i>&middot;&Delta;[S]/<i>r</i><sub>V</sub></td></tr>
+    <tr><td class="term">Y<sub>x/s</sub></td><td class="lab">Biomass yield on substrate</td><td class="mono">g/g</td><td class="id">SPEC-115</td><td>Minimised. Subscript mandatory; bare &ldquo;yield&rdquo; prohibited</td></tr>
+    <tr><td class="term">X</td><td class="lab">Biomass or catalyst loading</td><td class="mono">g/L</td><td class="id">&mdash;</td><td>Dry weight basis unless stated; basis must match the <i>q</i> denominator</td></tr>
+    <tr><td class="term">&lambda;</td><td class="lab">Lag phase</td><td class="mono">h</td><td class="id">SPEC-117</td><td>On transfer to authentic effluent; shorter is better here</td></tr>
+    <tr><td class="term">Z&prime;</td><td class="lab">Assay screening window</td><td class="mono">dimensionless</td><td class="id">SPEC-119</td><td>&ge;0.5 to open a campaign</td></tr>
+    <tr class="newr"><td class="term">BOD&#8325;&sup2;&#8304; / BOD&#8323;&sup2;&#8311;</td><td class="lab">Biochemical oxygen demand</td><td class="mono">mg/L as O&#8322;</td><td class="id">DR-2</td><td><b>Period and temperature mandatory. Relationship measured per matrix, never converted</b></td></tr>
+    <tr><td class="term">EC<sub>50</sub></td><td class="lab">Median effect concentration</td><td class="mono">mg/L or % v/v</td><td class="id">SPEC-134</td><td>Species, endpoint and duration always stated</td></tr>
+    <tr class="newr"><td class="term">K<sub>d</sub></td><td class="lab">Solid&ndash;water partition coefficient</td><td class="mono">L/kg</td><td class="id">&mdash;</td><td>Governs sediment enrichment and free fraction. 10&sup2;&ndash;10&#8309; for metals and hydrophobic organics</td></tr>
+    <tr class="total"><td class="term">HRT, SRT</td><td>Retention times</td><td class="mono">h, d</td><td class="id">&mdash;</td><td>Reactor working volume stated so both are derivable</td></tr>
+  </table>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <div class="shead"><span class="num">10</span><h2>Maintenance</h2><span class="tag">How This Chapter Changes</span></div>
+
+  <table>
+    <tr><th style="width:30%">Change</th><th style="width:22%">Authority</th><th>Condition</th></tr>
+    <tr><td class="lab">Add a glossary entry or abbreviation</td><td class="pos">QA function</td><td>Any time. Additions are non-breaking and are published in the next quarterly re-issue</td></tr>
+    <tr><td class="lab">Add a controlled identifier scheme</td><td class="amb">Director</td><td>Must not collide with an existing prefix; registered in &sect;2 before first use</td></tr>
+    <tr class="hard"><td class="lab"><b>Change a definition in &sect;4 (critical distinctions) or a declaration rule in &sect;3.1</b></td><td class="neg">Board, with auditor opinion</td><td><b>These are encoded as enumerated fields and schema constraints in the registry.</b> Changing one is a schema migration and a re-interpretation of historical data, so it requires the same authority as a specification change</td></tr>
+    <tr><td class="lab">Add a prohibited term</td><td class="pos">QA function or Director</td><td>Any time, with the required replacement stated</td></tr>
+    <tr><td class="lab">Remove a prohibited term</td><td class="neg">Board only</td><td>Prohibitions are added easily and removed hard, deliberately</td></tr>
+    <tr><td class="lab">Change a unit convention</td><td class="neg">Board, with auditor opinion</td><td>Affects every historical record. Not done without a migration plan</td></tr>
+    <tr class="total"><td>Reassign an allocated identifier</td><td>Never</td><td>Identifiers are immutable. A superseded object is marked superseded with its successor named</td></tr>
+  </table>
+
+  <div class="note gold">
+    <b>Volume 0 closes here, and Rev 1.1 closes the amendment pass across it.</b> The programme now has a control
+    system (<code>00-02</code> Rev 1.1), a controlled vocabulary with three enforced declaration rules
+    (<code>00-03</code> Rev 1.1), and a corrected specification register and document architecture
+    (<a href="index.html">index.html</a> Rev 1.1).
+    <br><br>
+    <b>One re-issue remains owed:</b> <code>Vol I-03</code> at Rev 1.1, adding the dual BOD convention to all nine
+    matrix property envelopes under rule DR-2. <span class="hi">That one is best made after
+    <code>RV-03</code> confirms the statutory convention, so that it is corrected against the instrument rather than
+    against recollection twice.</span>
+  </div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="s11">
+  <div class="shead"><span class="num">11</span><h2>Amendment Record</h2><span class="tag">Rev 1.0 &rarr; Rev 1.1</span></div>
+
+  <table>
+    <tr><th style="width:5%">&nbsp;</th><th style="width:16%">Change</th><th style="width:28%">Reason</th><th style="width:16%">Raised by</th><th>Effect</th></tr>
+    <tr class="hard"><td class="id">A</td><td class="lab"><b>&sect;3.1 DR-1 declared denominator</b></td><td>A specific rate in g&middot;g&#8315;&sup1;&middot;h&#8315;&sup1; is three different quantities depending on its denominator, differing by an order of magnitude</td><td><code>Vol I-02</code> &sect;6.1</td><td>New reporting rule and schema constraint. <b>Prevented the <code>SPEC-114</code> defect that made the specification uncertifiable and its gate criterion unenforceable</b></td></tr>
+    <tr class="hard"><td class="id">B</td><td class="lab"><b>&sect;3.1 DR-2 declared BOD convention</b></td><td>The Indian statutory convention (3 d, 27 &deg;C) and the international one (5 d, 20 &deg;C) are different measurements; the numbers are not equal</td><td><code>Vol I-04</code> &sect;9.2</td><td>New rule; bare &ldquo;BOD&rdquo; prohibited. <b>Relationship measured per matrix rather than converted</b>, because the ratio depends on the matrix's own degradation kinetics</td></tr>
+    <tr class="hard"><td class="id">C</td><td class="lab"><b>&sect;3.1 DR-3 declared inlet envelope</b></td><td>A percentage reduction is a ratio whose meaning depends entirely on the inlet, and can be met while the residual is an order of magnitude out of compliance</td><td><code>Vol I-04</code> &sect;9.1</td><td>New rule; bare percentages prohibited. <b>Specifications now state residual concentrations with declared inlet envelopes; percentages are derived consequences</b></td></tr>
+    <tr class="newr"><td class="id">D</td><td class="lab">&sect;4 D9 specific vs volumetric rate</td><td><i>q</i> says how good the catalyst is; <i>r</i><sub>V</sub> says how big the reactor must be. Rev 1.0 made the former the reactor criterion</td><td><code>Vol I-02</code> &sect;6</td><td>New disambiguation. Supports the <code>SPEC-114</code> restatement</td></tr>
+    <tr class="newr"><td class="id">E</td><td class="lab">&sect;4 D10 percentage vs residual concentration</td><td>As C above, stated as a conceptual distinction rather than only a reporting rule</td><td><code>Vol I-04</code> &sect;9.1</td><td>New disambiguation</td></tr>
+    <tr class="newr"><td class="id">F</td><td class="lab">&sect;4 D2 titre vs expression level</td><td><b>The <code>SPEC-105</code> category error.</b> An intracellular enzyme has no secreted titre; the two quantities share a phrase and are not interchangeable</td><td><a href="index.html">index.html</a> F.6-A</td><td>D2 extended; <b>every dossier must declare secreted or intracellular at first use</b></td></tr>
+    <tr class="newr"><td class="id">G</td><td class="lab">&sect;6 five new prohibited terms</td><td>Bare percentage, bare specific rate, bare BOD, unqualified &ldquo;reduces chromium&rdquo;, &ldquo;removes salinity/TDS&rdquo;, and &ldquo;clean reference reach&rdquo;</td><td>Volume I, throughout</td><td>21 &rarr; 25 prohibited terms. <b>Two of them protect against the most consequential false claims available to the programme</b></td></tr>
+    <tr class="newr"><td class="id">H</td><td class="lab">&sect;2.3 five new identifier schemes</td><td>Volume I introduced reaches, point-source classes, matrix lots, matrix rules, data gaps and verification items with no registered naming scheme</td><td>Volume I, throughout</td><td>RK, PS, matrix lot, MR, DG and RV schemes registered</td></tr>
+    <tr class="newr"><td class="id">I</td><td class="lab">&sect;8 the <code>EC</code> collision</td><td><code>EC</code> denotes Enzyme Commission in enzymology and electrical conductivity in water quality, and <b>both appear in this DPR</b></td><td>Identified during this pass</td><td>Resolved: <code>EC</code> unqualified always means Enzyme Commission; conductivity written out or as &kappa; with units</td></tr>
+    <tr class="total"><td>J</td><td>&sect;5, &sect;7 new terms of art and entries</td><td>Reference matrix, declared departure, addressable, compliant, confidence class, verification class, free fraction, Thiele modulus, load-duration curve, gauging tier, flow-proportional compositing, abiotic control set, metal-centre retention, intracellular enzyme, compliance driver</td><td>Volume I, throughout</td><td>212 &rarr; 248 glossary entries; 146 &rarr; 163 abbreviations; 8 &rarr; 10 disambiguations</td></tr>
+  </table>
+
+  <div class="note rose">
+    <b>The pattern worth recording.</b> Of the ten changes above, <b>three are reporting rules whose absence directly
+    caused a specification defect</b>, and all three defects were of the same kind: <b>a quantity stated without the
+    context that gives it meaning.</b> An undeclared denominator, an undeclared inlet, an undeclared incubation
+    convention.
+    <br><br>
+    None was a scientific error. Each was a <b>vocabulary</b> error that became a scientific error when an auditor
+    would have had to interpret it. <span class="hi">That is the argument for writing the glossary before the
+    engineering campaigns rather than after &mdash; and for treating a glossary as a schema specification rather than
+    a style guide.</span>
+  </div>
+</section>
+
+<div class="sources">
+  <b>BASIS FOR THIS CHAPTER</b> &mdash; The naming schemes, declaration rules, unit conventions, precision policy,
+  disambiguations, prohibited-term list and maintenance authorities set out above are the promoter's design for the
+  programme's controlled vocabulary and are binding on all volumes. Enzyme classification follows the Enzyme
+  Commission system maintained under the International Union of Biochemistry and Molecular Biology; bacterial
+  nomenclature follows the applicable international code, and the phylum names used are those validly published in
+  2021, with former names given parenthetically where a cited source uses them. Genome-reporting practice follows
+  published minimum-information standards for metagenome-assembled and marker-gene sequences; kinetics reporting
+  follows published community enzymology reporting standards, named and applied clause-by-clause in
+  <span class="mono">Vol VI-02</span>. Date and time representation follows ISO 8601. <b>The Indian statutory BOD
+  convention referred to in rule DR-2 is itself reconstructed and is listed for confirmation as
+  <span class="mono">RV-03</span>; the rule stands regardless of which convention proves correct, because the defect
+  it addresses is the absence of a declared convention rather than the choice of one.</b> Definitions of statutory
+  terms &mdash; consent to operate, biosafety level, access and benefit sharing, institutional biosafety committee,
+  compliant &mdash; are given here at working level only; the governing instruments and their own definitions take
+  precedence for any compliance statement, and <span class="mono">Vol I-04</span> establishes that the programme's
+  regulatory values are unverified pending <span class="mono">G0-16</span>. The technology-readiness ladder referred
+  to is this programme's own, defined in <span class="mono">Vol 0-02</span> &sect;2, and is not equivalent to any
+  published scale. Entry and abbreviation counts stated in the header strip are as at this revision and change with
+  each re-issue.
+  <br><br>
+  <b>BASIS OF ESTIMATES</b> &mdash; This chapter contains no estimates. Specification thresholds referenced by
+  identifier are defined in the master register at <a href="index.html">index.html</a> Section F <b>as amended at
+  Rev 1.1</b> and are reproduced here only as cross-references, not restated or varied. Where this chapter and the
+  master register appear to differ, <b>the master register governs and this chapter is to be corrected at the next
+  revision</b>.
+</div>
+
+<div class="authorblock">
+  <div class="a-l">
+    <div class="a-k">Author</div>
+    <div class="a-n">Mainaksh NP Singh</div>
+    <div class="a-d">M.Tech &mdash; National University of Singapore</div>
+    <a class="a-e" href="mailto:mainaksh@u.nus.edu">mainaksh@u.nus.edu</a>
+  </div>
+  <div class="a-r">
+    <div class="a-k">Document</div>
+    <div class="a-d">BGH-DPR-00-03 &middot; Rev 1.1 &middot; 09 December 2026</div>
+    <div class="a-d">Volume 0, Chapter 03 &mdash; Glossary, Nomenclature &amp; Unit Conventions</div>
+    <div class="a-d">Project BHAGIRATH &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Kannauj, Uttar Pradesh</div>
+    <div class="a-d">248 Entries &middot; 163 Abbreviations &middot; 10 Disambiguations &middot; 25 Prohibited</div>
+  </div>
+</div>
+
+<div class="foot">
+  <span>Project Bhagirath &middot; &#2349;&#2327;&#2368;&#2352;&#2341; &middot; Volume 0 &middot; Chapter 03 &middot; Glossary, Nomenclature &amp; Unit Conventions &middot; Rev 1.1 &middot; Volume 0 Complete</span>
+  <span class="r">Confidential &mdash; Not For Circulation</span>
+</div>
+
+</div>
+</body>
+</html>
